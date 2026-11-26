@@ -1,0 +1,38 @@
+[
+  {
+    "Name": "MaxSurvey.halliburton.com",
+    "Port": 443,
+    "HostUrl": "maxsurvey.halliburton.com",
+    "BaseResource": "/server/api/v3",
+    "BgsBaseResource": "/BgsServer/api/v3",
+    "Username": "",
+    "Password": "",
+    "BgsUserName": "",
+    "BgsPassword": "",
+    "BgsObservatoryUrl": "http://www.geomag.bgs.ac.uk/IIFR/sperry/IFRdata/",
+    "ProxyUrl": "",
+    "SignalRUrl": "https://maxsurvey.halliburton.com/server",
+    "IsProductionServer": 1,
+    "LoginUrl": "/Server/Login?Source=Internal",
+    "LoggedInUrl": "/Server/Internal",
+    "LogoutUrl": "/Server/Logout"
+  },
+  {
+    "Name": "AzureProduction",
+    "Port": 443,
+    "HostUrl": "maxsurvey-api.ienergy.halliburton.com",
+    "BaseResource": "/api/v3",
+    "BgsBaseResource": "/BgsServer/api/v3",
+    "Username": "",
+    "Password": "",
+    "BgsUserName": "",
+    "BgsPassword": "",
+    "BgsObservatoryUrl": "http://www.geomag.bgs.ac.uk/IIFR/sperry/IFRdata/",
+    "ProxyUrl": "",
+    "SignalRUrl": "https://maxsurvey-api.ienergy.halliburton.com",
+    "IsProductionServer": 1,
+    "LoginUrl": "/Login?Source=Internal",
+    "LoggedInUrl": "/Internal",
+    "LogoutUrl": "/Logout"
+  }
+]

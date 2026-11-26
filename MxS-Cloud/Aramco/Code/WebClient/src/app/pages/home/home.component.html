@@ -1,0 +1,25 @@
+<div *ngIf="_commonService.showWitsmlConnectionStatusMessage" class="wistml-config">
+    <h2>{{_commonService.showWitsmlConnectionStatusMessage}}</h2>
+</div>
+
+<div *ngIf="!_commonService.showWitsmlConnectionStatusMessage && _commonService.filteredWellBoreArr?.length == 0"
+    class="wistml-config">
+    <h2>No Data Available</h2>
+</div>
+
+
+<div *ngIf="!_commonService.showWitsmlConnectionStatusMessage  && _commonService.filteredWellBoreArr?.length > 0">
+
+    <div *ngIf="_commonService.selectedDashboardLayout == 'Card'">
+        <app-card></app-card>
+    </div>
+
+    <div *ngIf="_commonService.selectedDashboardLayout == 'Grid'">
+        <app-grid></app-grid>
+    </div>
+
+    <div *ngIf="_commonService.selectedDashboardLayout == 'Map'">
+        <app-map></app-map>
+    </div>
+
+</div>

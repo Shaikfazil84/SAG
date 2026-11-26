@@ -1,0 +1,660 @@
+// ============================================================
+// Theme-aware CSS Custom Properties
+// Defaults are for dark/blue themes (white text on dark bg)
+// Overrides below for green and default (light) themes
+// ============================================================
+
+.user-state-management-container {
+  // --- Text colors ---
+  --usm-text: rgba(255, 255, 255, 0.85);
+  --usm-text-secondary: rgba(255, 255, 255, 0.65);
+  --usm-text-muted: rgba(255, 255, 255, 0.55);
+  --usm-text-hint: rgba(255, 255, 255, 0.45);
+  --usm-text-label: rgba(255, 255, 255, 0.75);
+  --usm-text-placeholder: rgba(255, 255, 255, 0.3);
+
+  // --- Accent color ---
+  --usm-accent: #1890ff;
+  --usm-accent-icon: #0293c4;
+  --usm-accent-05: rgba(24, 144, 255, 0.05);
+  --usm-accent-10: rgba(24, 144, 255, 0.1);
+  --usm-accent-20: rgba(24, 144, 255, 0.2);
+  --usm-accent-50: rgba(24, 144, 255, 0.5);
+
+  // --- Surface / background ---
+  --usm-surface-1: rgba(255, 255, 255, 0.02);
+  --usm-surface-2: rgba(255, 255, 255, 0.03);
+  --usm-surface-3: rgba(255, 255, 255, 0.04);
+  --usm-surface-hover: rgba(255, 255, 255, 0.06);
+  --usm-surface-focus: rgba(255, 255, 255, 0.08);
+
+  // --- Borders ---
+  --usm-border-1: rgba(255, 255, 255, 0.05);
+  --usm-border-2: rgba(255, 255, 255, 0.08);
+  --usm-border-3: rgba(255, 255, 255, 0.1);
+  --usm-border-4: rgba(255, 255, 255, 0.15);
+
+  // --- Shadows ---
+  --usm-shadow: rgba(0, 0, 0, 0.1);
+  --usm-shadow-hover: rgba(0, 0, 0, 0.2);
+  --usm-action-shadow: rgba(255, 77, 79, 0.3);
+
+  // --- Warning colors (theme-independent) ---
+  --usm-warning: #faad14;
+  --usm-warning-bg: rgba(250, 173, 20, 0.05);
+  --usm-warning-border: rgba(250, 173, 20, 0.2);
+
+  // --- Info panel purple (theme-independent) ---
+  --usm-info-purple: #722ed1;
+  --usm-info-purple-bg: rgba(114, 46, 209, 0.1);
+}
+
+// ============================================================
+// Component Styles (using CSS custom properties)
+// Theme overrides are in global theme files:
+//   green.less  -> html.green  overrides
+//   default.less -> html.default overrides
+// ============================================================
+
+.user-state-management-container {
+  padding: 32px 40px;
+  max-width: 1600px;
+  margin: 0 auto;
+  background: transparent;
+  min-height: calc(100vh - 120px);
+
+  // Header Section
+  .page-header {
+    text-align: center;
+    margin-bottom: 24px;
+    padding: 20px;
+    background: var(--usm-surface-1);
+    border-radius: 6px;
+    border: 1px solid var(--usm-border-3);
+
+    h1 {
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--usm-text);
+      margin: 0 0 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+
+      i {
+        font-size: 26px;
+        color: var(--usm-accent-icon);
+      }
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--usm-text-muted);
+      margin: 0;
+      font-weight: 400;
+    }
+  }
+
+  // Warning Banner
+  .warning-banner {
+    margin-bottom: 16px;
+    border-radius: 4px;
+    background: var(--usm-warning-bg);
+    border: 1px solid var(--usm-warning-border);
+
+    ::ng-deep .ant-alert-message {
+      color: var(--usm-warning);
+      font-size: 13px;
+    }
+
+    ::ng-deep .ant-alert-description {
+      color: var(--usm-text-secondary);
+      font-size: 12px;
+    }
+  }
+
+  // Cards Grid
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+    align-items: start;
+
+    @media (max-width: 1200px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  // Action Cards
+  .action-card {
+    border-radius: 6px;
+    background: var(--usm-surface-1);
+    border: 1px solid var(--usm-border-2);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-shadow: 0 2px 8px var(--usm-shadow);
+
+    &:hover {
+      background: var(--usm-surface-3);
+      border-color: var(--usm-border-4);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px var(--usm-shadow-hover);
+    }
+
+    ::ng-deep .ant-card-body {
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    ::ng-deep .ant-spin-container {
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .card-header {
+      background: var(--usm-surface-2);
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--usm-border-2);
+
+      .card-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        color: #fff;
+
+        &.user-icon {
+          background: rgba(255, 77, 79, 0.15);
+          color: #ff4d4f;
+        }
+
+        &.well-icon {
+          background: rgba(250, 173, 20, 0.15);
+          color: #faad14;
+        }
+
+        &.cleanup-icon {
+          background: rgba(82, 196, 26, 0.15);
+          color: #52c41a;
+        }
+      }
+
+      h2 {
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--usm-text);
+        margin: 0;
+      }
+    }
+
+    .card-description {
+      padding: 24px;
+      background: var(--usm-surface-1);
+      border-bottom: 1px solid var(--usm-border-1);
+
+      p {
+        margin: 0 0 12px 0;
+        color: var(--usm-text-secondary);
+        font-size: 13px;
+        line-height: 1.6;
+
+        strong {
+          color: var(--usm-text);
+          font-weight: 600;
+        }
+      }
+
+      ul {
+        margin: 12px 0;
+        padding-left: 0;
+        list-style: none;
+
+        li {
+          padding: 5px 0;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          color: var(--usm-text-secondary);
+          font-size: 12px;
+
+          i {
+            color: var(--usm-accent);
+            font-size: 14px;
+          }
+        }
+      }
+
+      .use-case {
+        margin-top: 12px;
+        padding: 10px 12px;
+        background: var(--usm-accent-10);
+        border-left: 3px solid var(--usm-accent);
+        border-radius: 3px;
+        font-size: 12px;
+        color: var(--usm-text-label);
+
+        strong {
+          color: var(--usm-accent);
+        }
+      }
+    }
+
+    .form-section {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+
+      .input-group {
+        margin-bottom: 16px;
+
+        .input-label {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          font-weight: 500;
+          margin-bottom: 8px;
+          color: var(--usm-text-label);
+          font-size: 13px;
+
+          i {
+            color: var(--usm-accent);
+            font-size: 14px;
+          }
+        }
+
+        .email-input,
+        .guid-input,
+        .well-select {
+          width: 100%;
+          height: 36px;
+          background: var(--usm-surface-3);
+          border: 1px solid var(--usm-border-4);
+          color: var(--usm-text);
+          border-radius: 4px;
+          transition: all 0.3s;
+          font-size: 13px;
+
+          &::placeholder {
+            color: var(--usm-text-placeholder);
+          }
+
+          &:hover {
+            border-color: var(--usm-accent-50);
+            background: var(--usm-surface-hover);
+          }
+
+          &:focus {
+            border-color: var(--usm-accent);
+            background: var(--usm-surface-focus);
+            box-shadow: 0 0 0 2px var(--usm-accent-20);
+            outline: none;
+          }
+        }
+
+        // Specific styles for nz-select
+        ::ng-deep .well-select {
+          .ant-select-selector {
+            background: var(--usm-surface-3) !important;
+            border: 1px solid var(--usm-border-4) !important;
+            color: var(--usm-text) !important;
+            height: 36px !important;
+
+            .ant-select-selection-placeholder {
+              color: var(--usm-text-placeholder);
+            }
+
+            .ant-select-selection-item {
+              color: var(--usm-text);
+              line-height: 34px;
+            }
+          }
+
+          &:hover .ant-select-selector {
+            border-color: var(--usm-accent-50) !important;
+            background: var(--usm-surface-hover) !important;
+          }
+
+          &.ant-select-focused .ant-select-selector {
+            border-color: var(--usm-accent) !important;
+            background: var(--usm-surface-focus) !important;
+            box-shadow: 0 0 0 2px var(--usm-accent-20) !important;
+          }
+        }
+
+        .days-input {
+          width: 100%;
+
+          ::ng-deep .ant-input-number {
+            width: 100%;
+            height: 36px;
+            background: var(--usm-surface-3);
+            border: 1px solid var(--usm-border-4);
+            border-radius: 4px;
+
+            input {
+              background: transparent;
+              color: var(--usm-text);
+              height: 34px;
+            }
+
+            &:hover {
+              border-color: var(--usm-accent-50);
+            }
+
+            &:focus-within {
+              border-color: var(--usm-accent);
+              box-shadow: 0 0 0 2px var(--usm-accent-20);
+            }
+
+            .ant-input-number-handler-wrap {
+              background: var(--usm-surface-3);
+              border-left: 1px solid var(--usm-border-4);
+            }
+
+            .ant-input-number-handler {
+              border: none;
+              color: var(--usm-text-hint);
+
+              &:hover {
+                color: var(--usm-accent);
+              }
+            }
+          }
+        }
+
+        .input-hint {
+          display: flex;
+          margin-top: 6px;
+          font-size: 11px;
+          color: var(--usm-text-hint);
+          align-items: center;
+          gap: 6px;
+
+          i {
+            color: var(--usm-accent);
+          }
+
+          strong {
+            color: var(--usm-text-secondary);
+            font-weight: 500;
+          }
+        }
+      }
+
+      .quick-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 16px;
+        padding: 10px 12px;
+        background: var(--usm-surface-1);
+        border-radius: 4px;
+        border: 1px solid var(--usm-border-1);
+        flex-wrap: wrap;
+
+        .quick-label {
+          font-weight: 500;
+          color: var(--usm-text-secondary);
+          font-size: 12px;
+          margin-right: 4px;
+        }
+
+        button {
+          border-radius: 3px;
+          font-size: 11px;
+          height: 26px;
+          background: var(--usm-surface-3);
+          border: 1px solid var(--usm-border-4);
+          color: var(--usm-text-secondary);
+          transition: all 0.2s;
+
+          &:hover:not(:disabled) {
+            border-color: var(--usm-accent);
+            color: var(--usm-accent);
+            background: var(--usm-accent-10);
+          }
+        }
+      }
+
+      .action-button {
+        margin-top: auto;
+        height: 40px;
+        font-size: 14px;
+        font-weight: 500;
+        border-radius: 4px;
+        transition: all 0.3s;
+
+        &:hover:not(:disabled) {
+          transform: translateY(-1px);
+          box-shadow: 0 4px 12px var(--usm-action-shadow);
+        }
+
+        &:active:not(:disabled) {
+          transform: translateY(0);
+        }
+
+        i {
+          font-size: 16px;
+        }
+      }
+    }
+  }
+
+  // Info Panel
+  .info-panel {
+    margin-bottom: 20px;
+    border-radius: 6px;
+    background: var(--usm-surface-3);
+    border: 1px solid var(--usm-border-2);
+
+    ::ng-deep .ant-card-head {
+      background: var(--usm-info-purple-bg);
+      border-bottom: 1px solid var(--usm-border-2);
+      border-radius: 6px 6px 0 0;
+
+      .ant-card-head-title {
+        color: var(--usm-info-purple);
+        font-weight: 600;
+        font-size: 16px;
+      }
+    }
+
+    ::ng-deep .ant-card-body {
+      background: transparent;
+    }
+
+    .endpoints-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      .endpoint-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        background: var(--usm-surface-1);
+        border-radius: 4px;
+        border-left: 3px solid transparent;
+        transition: all 0.2s;
+
+        &:hover {
+          background: var(--usm-accent-05);
+          border-left-color: var(--usm-accent);
+        }
+
+        .method {
+          padding: 3px 10px;
+          border-radius: 3px;
+          font-weight: 600;
+          font-size: 10px;
+          letter-spacing: 0.5px;
+          min-width: 55px;
+          text-align: center;
+
+          &.delete-method {
+            background: #ff4d4f;
+            color: #fff;
+          }
+
+          &.post-method {
+            background: #52c41a;
+            color: #fff;
+          }
+        }
+
+        code {
+          background: var(--usm-surface-3);
+          padding: 6px 10px;
+          border-radius: 3px;
+          font-size: 11px;
+          color: var(--usm-text-label);
+          font-family: 'Courier New', monospace;
+          flex: 1;
+          border: 1px solid var(--usm-border-3);
+        }
+      }
+    }
+  }
+
+  // Tips Alert
+  .tips-alert {
+    border-radius: 6px;
+    background: var(--usm-accent-05);
+    border: 1px solid var(--usm-accent-20);
+
+    ::ng-deep .ant-alert-message {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--usm-accent);
+    }
+
+    ::ng-deep .ant-alert-description {
+      color: var(--usm-text-secondary);
+
+      ul {
+        line-height: 1.8;
+
+        li {
+          margin-bottom: 6px;
+          color: var(--usm-text-secondary);
+
+          strong {
+            color: var(--usm-accent);
+          }
+        }
+      }
+    }
+
+    ::ng-deep .ant-alert-icon {
+      color: var(--usm-accent);
+    }
+  }
+
+  // Responsive Design
+  @media (max-width: 768px) {
+    padding: 16px;
+
+    .page-header {
+      padding: 20px 16px;
+
+      h1 {
+        font-size: 24px;
+        flex-direction: column;
+
+        i {
+          font-size: 28px;
+        }
+      }
+
+      .subtitle {
+        font-size: 13px;
+      }
+    }
+
+    .cards-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .action-card {
+      .card-header {
+        padding: 16px;
+
+        .card-icon {
+          width: 44px;
+          height: 44px;
+          font-size: 22px;
+        }
+
+        h2 {
+          font-size: 16px;
+        }
+      }
+
+      .form-section {
+        padding: 16px;
+
+        .quick-actions {
+          flex-direction: column;
+          align-items: flex-start;
+
+          button {
+            width: 100%;
+          }
+        }
+      }
+    }
+
+    .info-panel {
+      .endpoints-grid {
+        .endpoint-item {
+          flex-direction: column;
+          align-items: flex-start;
+
+          code {
+            width: 100%;
+            overflow-x: auto;
+            font-size: 10px;
+          }
+        }
+      }
+    }
+  }
+
+  // Spin Loading Override
+  ::ng-deep .ant-spin-blur {
+    opacity: 0.3;
+  }
+}
+
+// Animation
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.user-state-management-container {
+  animation: fadeInUp 0.4s ease-out;
+}

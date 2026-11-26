@@ -1,0 +1,143 @@
+.content{
+    margin-bottom: 10px;
+
+    nz-table{
+        nz-input {
+            width: 100%;
+       }
+        nz-select {
+            width: 100%;
+       }
+    } 
+}
+.surveyAcceptance{
+    [nz-button] {
+        margin: 0 10px 10px 0;
+    }
+}
+
+.heading{
+    background-color: #22313a;
+    padding: 3px 5px;
+    margin-bottom: 10px;
+}
+
+.asaDisabled {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.surveyAcceptance{
+    display: flex;
+    gap: 10px;
+    
+}
+.simulation-form{
+    padding: 10px;
+}
+.disabledstatus{
+    .disabled-table {
+        pointer-events: none;
+        opacity: 0.5;
+      }
+      
+      .disabled-table input,
+      .disabled-table select,
+      .disabled-table nz-checkbox {
+        pointer-events: none; /* Disable form controls */
+      }
+
+}
+.disabledcolor{
+    .ant-btn[disabled]{
+        color: white;
+        border-color: #354c5a;
+        background: #354c5a;
+    }
+}
+
+// Textbox-like styling for editable text spans
+.editable-text {
+    display: inline-block;
+    padding: 0.8px 7px;
+    background-color: #0a1820;
+    border: 1px solid #41404096;
+    border-radius: 2px;
+    min-height: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    color: inherit;
+    cursor: pointer;
+    
+    &:hover {
+        border-color: #40a9ff;
+    }
+    
+    // Disabled state styling
+    &.disabled {
+        background: #354c5a;
+        color: #9b9999 !important;
+        cursor: not-allowed;
+        
+        &:hover {
+            border-color: #41404096;
+        }
+    }
+}
+
+// Disabled input and select styling
+.content {
+    nz-table {
+        input[disabled],
+        nz-select[nz-disabled] {
+            background: #354c5a !important;
+            color: #9b9999 !important;
+            border-color: #41404096 !important;
+        }
+        
+        // Ant Design select disabled styling
+        .ant-select-disabled {
+            .ant-select-selector {
+                background: #354c5a !important;
+                color: #9b9999 !important;
+                border-color: #41404096 !important;
+            }
+        }
+        
+        // Ant Design input disabled styling
+        .ant-input[disabled] {
+            background: #354c5a !important;
+            color: #9b9999 !important;
+            border-color: #41404096 !important;
+        }
+    }
+}
+
+// Invalid expression styling
+.invalid-expression {
+    border-color: #ff4d4f !important;
+    background-color: rgba(255, 77, 79, 0.1) !important;
+    
+    &:focus {
+        border-color: #ff4d4f !important;
+        box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2) !important;
+    }
+}
+
+.invalid-rule-row {
+    background-color: rgba(255, 77, 79, 0.05) !important;
+    
+    .editable-text {
+        border-color: rgba(255, 77, 79, 0.3);
+    }
+}
+
+// Valid expression styling
+.valid-expression {
+    border-color: #52c41a !important;
+    
+    &:focus {
+        border-color: #52c41a !important;
+        box-shadow: 0 0 0 2px rgba(82, 196, 26, 0.2) !important;
+    }
+}

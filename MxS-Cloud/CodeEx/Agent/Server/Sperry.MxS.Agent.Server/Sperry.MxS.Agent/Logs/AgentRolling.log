@@ -1,0 +1,70 @@
+----------------------------------------
+12/09/2024 05:10:06 PM ERR: Failed to receive survey(s) from MaxSurvey server and save to InSite
+System.InvalidOperationException: Sequence contains no elements
+   at System.Linq.Enumerable.Max[TSource](IEnumerable`1 source)
+   at System.Linq.Enumerable.Max[TSource,TResult](IEnumerable`1 source, Func`2 selector)
+   at MaxSurvey.Agent.Services.ReceiveService.<>c__DisplayClass39_0.<<ReceiveSurveys>b__0>d.MoveNext()
+
+----------------------------------------
+----------------------------------------
+12/09/2024 05:51:55 PM ERR: Failed to receive survey(s) from MaxSurvey server and save to InSite
+System.ArgumentNullException: Value cannot be null.
+Parameter name: source
+   at System.Linq.Enumerable.Any[TSource](IEnumerable`1 source)
+   at MaxSurvey.Agent.Services.ReceiveService.GetTotalSurveysInInSite() in D:\Work\Projects\MxS-Cloud\CodeEx\Agent\MaxSurvey.Agent.Services\ReceiveService.cs:line 532
+   at MaxSurvey.Agent.Services.ReceiveService.<>c__DisplayClass39_0.<<ReceiveSurveys>b__0>d.MoveNext() in D:\Work\Projects\MxS-Cloud\CodeEx\Agent\MaxSurvey.Agent.Services\ReceiveService.cs:line 390
+
+----------------------------------------
+----------------------------------------
+12/09/2024 05:52:28 PM ERR: Failed to receive survey(s) from MaxSurvey server and save to InSite
+System.InvalidOperationException: Sequence contains no elements
+   at System.Linq.Enumerable.Max[TSource](IEnumerable`1 source)
+   at System.Linq.Enumerable.Max[TSource,TResult](IEnumerable`1 source, Func`2 selector)
+   at MaxSurvey.Agent.Services.ReceiveService.CheckDuplicates(ICollection`1 surveys) in D:\Work\Projects\MxS-Cloud\CodeEx\Agent\MaxSurvey.Agent.Services\ReceiveService.cs:line 480
+   at MaxSurvey.Agent.Services.ReceiveService.<>c__DisplayClass39_0.<<ReceiveSurveys>b__0>d.MoveNext() in D:\Work\Projects\MxS-Cloud\CodeEx\Agent\MaxSurvey.Agent.Services\ReceiveService.cs:line 399
+
+----------------------------------------
+----------------------------------------
+12/09/2024 05:52:59 PM ERR: Failed to receive survey(s) from MaxSurvey server and save to InSite
+System.InvalidOperationException: Sequence contains no elements
+   at System.Linq.Enumerable.Max[TSource](IEnumerable`1 source)
+   at System.Linq.Enumerable.Max[TSource,TResult](IEnumerable`1 source, Func`2 selector)
+   at MaxSurvey.Agent.Services.ReceiveService.CheckDuplicates(ICollection`1 surveys) in D:\Work\Projects\MxS-Cloud\CodeEx\Agent\MaxSurvey.Agent.Services\ReceiveService.cs:line 480
+   at MaxSurvey.Agent.Services.ReceiveService.<>c__DisplayClass39_0.<<ReceiveSurveys>b__0>d.MoveNext() in D:\Work\Projects\MxS-Cloud\CodeEx\Agent\MaxSurvey.Agent.Services\ReceiveService.cs:line 399
+
+----------------------------------------
+----------------------------------------
+12/09/2024 05:53:29 PM ERR: Failed to receive survey(s) from MaxSurvey server and save to InSite
+System.InvalidOperationException: Sequence contains no elements
+   at System.Linq.Enumerable.Max[TSource](IEnumerable`1 source)
+   at System.Linq.Enumerable.Max[TSource,TResult](IEnumerable`1 source, Func`2 selector)
+   at MaxSurvey.Agent.Services.ReceiveService.CheckDuplicates(ICollection`1 surveys) in D:\Work\Projects\MxS-Cloud\CodeEx\Agent\MaxSurvey.Agent.Services\ReceiveService.cs:line 480
+   at MaxSurvey.Agent.Services.ReceiveService.<>c__DisplayClass39_0.<<ReceiveSurveys>b__0>d.MoveNext() in D:\Work\Projects\MxS-Cloud\CodeEx\Agent\MaxSurvey.Agent.Services\ReceiveService.cs:line 399
+
+----------------------------------------
+----------------------------------------
+12/09/2024 05:55:45 PM ERR: Failed to receive survey(s) from MaxSurvey server and save to InSite
+System.InvalidOperationException: Sequence contains no elements
+   at System.Linq.Enumerable.Max[TSource](IEnumerable`1 source)
+   at System.Linq.Enumerable.Max[TSource,TResult](IEnumerable`1 source, Func`2 selector)
+   at MaxSurvey.Agent.Services.ReceiveService.CheckDuplicates(ICollection`1 surveys)
+   at MaxSurvey.Agent.Services.ReceiveService.<>c__DisplayClass39_0.<<ReceiveSurveys>b__0>d.MoveNext()
+
+----------------------------------------
+----------------------------------------
+12/09/2024 05:58:21 PM ERR: Failed to receive survey(s) from MaxSurvey server and save to InSite
+System.InvalidOperationException: Sequence contains no elements
+   at System.Linq.Enumerable.Max[TSource](IEnumerable`1 source)
+   at System.Linq.Enumerable.Max[TSource,TResult](IEnumerable`1 source, Func`2 selector)
+   at MaxSurvey.Agent.Services.ReceiveService.CheckDuplicates(ICollection`1 surveys)
+   at MaxSurvey.Agent.Services.ReceiveService.<>c__DisplayClass39_0.<<ReceiveSurveys>b__0>d.MoveNext()
+
+----------------------------------------
+----------------------------------------
+12/09/2024 07:44:07 PM ERR: Failed to receive survey(s) from MaxSurvey server and save to InSite
+System.InvalidOperationException: Sequence contains no elements
+   at System.Linq.Enumerable.Max[TSource](IEnumerable`1 source)
+   at System.Linq.Enumerable.Max[TSource,TResult](IEnumerable`1 source, Func`2 selector)
+   at MaxSurvey.Agent.Services.ReceiveService.<>c__DisplayClass40_0.<<ReceiveSurveys>b__0>d.MoveNext() in D:\Work\Projects\MxS-Cloud\CodeEx\Agent\MaxSurvey.Agent.Services\ReceiveService.cs:line 390
+
+----------------------------------------

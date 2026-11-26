@@ -1,0 +1,38 @@
+{
+  "RulesResponse": [
+    {
+      "RuleName": "TestRuleName",
+      "RuleId": "00000000-0000-0000-0000-000000000000",
+      "RuleExpression": "TestRuleExpression",
+      "RuleResultObject": "ThisIsObject",
+      "PreConditionExpression": "TestPreConditionExpression",
+      "PreConditionResult": true,
+      "Result": 1,
+      "Message": "TestMessageRuleResponse"
+    },
+    {
+      "RuleName": "TestRuleName2",
+      "RuleId": "00000000-0000-0000-0000-000000000000",
+      "RuleExpression": "TestRuleExpression2",
+      "RuleResultObject": "ThisIsObject2",
+      "PreConditionExpression": "TestPreConditionExpression2",
+      "PreConditionResult": true,
+      "Result": 2,
+      "Message": "TestMessageRuleResponse2"
+    }
+  ],
+  "ActionResults": [
+    {
+      "ActionName": "TestAction",
+      "Result": 1,
+      "Message": "TestMessageActionResult"
+    },
+    {
+      "ActionName": "TestAction2",
+      "Result": 2,
+      "Message": "TestMessageActionResult2"
+    }
+  ],
+  "Message": "TestMessage",
+  "Result": 3
+}

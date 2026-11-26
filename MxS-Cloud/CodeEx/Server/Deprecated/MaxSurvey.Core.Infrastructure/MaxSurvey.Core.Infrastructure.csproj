@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\Sperry.MxS.Core.Common\Sperry.MxS.Core.Common.csproj" />
+    <ProjectReference Include="..\MaxSurvey.Core.Common\MaxSurvey.Core.Common.csproj" />
+  </ItemGroup>
+
+</Project>

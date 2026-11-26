@@ -1,0 +1,518 @@
+<div class="chart" [ngClass]="{'fullscreen': isFullscreen}">
+  <div class="header">
+    <h4> Chart</h4>
+  </div>
+  <div class="nav">
+
+    <nz-select style="width: 200px" [(ngModel)]="selectedChart" (ngModelChange)="onChartChange($event)">
+      <nz-option *ngFor="let option of dropdownList" [nzValue]="option.id" [nzLabel]="option.name"></nz-option>
+    </nz-select>
+    <ng-container *ngIf="showToolbar">
+      <div class="icon-group">
+        <button nz-button nzType="text" (click)="togglePointLabel()" Title="Point Labels"><span nz-icon nzType="dot-chart"
+            nzTheme="outline"></span></button>
+        <nz-divider nzType="vertical"></nz-divider>
+      </div>
+      <div class="action-btns">
+        <button nz-button nzType="text" nz-tooltip (click)="toggleView('showLegend')" Title="Legend"><span nz-icon
+            nzType="border-horizontal" nzTheme="outline"></span></button>
+        <button nz-button nzType="text" title="Auto scale with QC" (click)="toggleAutoScaleWithQC()"> <img src="icons/QC.png"/> </button>
+        <button nz-button nzType="text" Title="Properties" (click)="showModal()"><span nz-icon nzType="setting"
+            nzTheme="outline"></span></button>
+        <button nz-button nzType="text" (click)="showViewSeriesSelectionModal()" title="Series Selection">
+          <span nz-icon nzType="filter" nzTheme="outline"></span>
+        </button>
+        <button nz-button nzType="text" (click)="toggleFullscreen()" [title]="isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'">
+          <span nz-icon [nzType]="isFullscreen ? 'compress' : 'expand'" nzTheme="outline"></span>
+        </button>
+        <span nz-icon nzType="table" nzTheme="outline" (click)="toggleViewDataGridModal()" title="View Data Grid"
+          style="font-size: 18px; cursor: pointer;"></span>
+
+      </div>
+    </ng-container>
+  </div>
+  <nz-modal appDraggableModal [nzBodyStyle]="{minHeight: '400px'}" [(nzVisible)]="isSettingsVisible" nzTitle="General Properties"
+    (nzOnCancel)="handleCancel()" (nzOnOk)="handleOk()" nzWidth="600px"  [nzMaskClosable]="false">
+    <div>
+      <ng-container *nzModalContent>
+        <app-wb-chart-properties [xAxisMax]="xAxisMax" [xAxisMin]="xAxisMin" [yAxisMax]="yAxisMax"
+          [yAxisMin]="yAxisMin" [selectedChartName]="yAxisName" [hasDisplaySeries]="hasDisplaySeries"></app-wb-chart-properties>
+      </ng-container>
+    </div>
+    <div *nzModalFooter class="prop-modal-footer">
+      <button nz-button nzType="default" [nzSize]="'small'" nz (click)="handleDefault()">Default</button>
+      <div class="btn-group">
+        <button nz-button nzType="default" [nzSize]="'small'" (click)="handleCancel()">Ok</button>
+        <button nz-button nzType="default" [nzSize]="'small'" (click)="handleCancel()">Cancel</button>
+        <button nz-button nzType="primary" [nzSize]="'small'" (click)="handleApply()">Apply</button>
+      </div>
+    </div>
+  </nz-modal>
+  
+  <div class="chart-data-wrapper">
+    <!-- Chart Container -->
+    <div nz-row class="ngx-chart-container" 
+         [style.height.px]="isViewDataGridModalVisible ? chartHeight : null"
+         [style.flex]="isViewDataGridModalVisible ? '0 0 auto' : '1'">
+      <div nz-col class="ngxChartWrapper" [nzXs]="24" [nzXl]="24">
+        <div class="chart-subtitle" *ngIf="chartSubtitle">
+          {{ chartSubtitle }}
+        </div>
+        <div echarts (chartInit)="onChartInit($event)" (contextmenu)="onChartAreaRightClick($event)" [options]="options" [autoResize]="true" class="demo-chart"></div>
+      </div>
+    </div>
+
+    <div class="resize-splitter" *ngIf="isViewDataGridModalVisible"
+         (mousedown)="onSplitterMouseDown($event)">
+      <div class="splitter-line"></div>
+      <div class="splitter-handle">
+        <span class="splitter-dots">⋯</span>
+      </div>
+    </div>
+
+  <!-- Data Grid Below Chart -->
+  <div class="data-grid-container" *ngIf="isViewDataGridModalVisible" [style.height.px]="dataGridHeight">
+    <div class="data-grid-header">
+      <h4>Data Grid</h4>
+      <div class="data-grid-actions">
+        <button nz-button nzType="primary" nzSize="small" (click)="copyFullPrecisionDataGrid()" title="Copy Data" [disabled]="!matrixDataRows || matrixDataRows.length === 0">
+          <span nz-icon nzType="copy" nzTheme="outline"></span>
+        </button>
+        <button nz-button nzType="default" nzSize="small" (click)="closeViewDataGridModal()" title="Close Data Grid">
+          <span nz-icon nzType="close" nzTheme="outline"></span>
+        </button>
+      </div>
+    </div>
+    <div class="data-grid-content">
+      <div class="table-scroll-wrapper" [style.height.px]="dataGridTableHeight" (contextmenu)="onChartAreaRightClick($event)">
+        <nz-table #dataGridTable class="data-grid" [nzData]="matrixDataRows" [nzScroll]="{ x: '1500px', y: (dataGridTableHeight - 50) + 'px' }" nzTableLayout="auto" nzSize="small" nzBordered="true" [nzFrontPagination]="false" [nzShowPagination]="false">
+        <thead>
+          <tr>
+            <th nzLeft="0px" class="series-name-header" style="min-width: 150px; position: sticky; left: 0; z-index: 3;">
+              Series Name
+            </th>
+            <th *ngFor="let column of matrixColumns; let colIndex = index" 
+                style="min-width: 100px; text-align: center;">
+              {{ column.name }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of matrixDataRows; let rowIndex = index">
+            <td nzLeft="0px" 
+                style="min-width: 150px; font-weight: 500; position: sticky; left: 0; z-index: 2;"
+                (click)="onSeriesNameClick(row.seriesName)">
+              {{ row.seriesName }}
+            </td>
+            <td *ngFor="let column of matrixColumns; let colIndex = index" 
+                style="min-width: 100px; text-align: center; font-family: 'Courier New', monospace;"
+                [class.null-data]="isNullOrUndefinedOrBlank(row.values[colIndex])">
+              {{ row.values[colIndex] }}
+            </td>
+          </tr>
+        </tbody>
+      </nz-table>
+      </div>
+    </div>
+  </div>
+  
+  </div><!-- End of chart-data-wrapper -->
+
+  <!-- Context Menu for Series -->
+  <div class="context-menu" *ngIf="contextMenuVisible" [ngStyle]="contextMenuPosition" (click)="$event.stopPropagation()">
+    <div class="context-menu-item">
+      <label nz-checkbox [(ngModel)]="showPointLabel" (ngModelChange)="toggleSeriesPointLabels()">
+        Point labels
+      </label>
+    </div>
+    <div class="context-menu-divider"></div>
+    <div class="context-menu-Properties" (click)="showSeriesProperties()">
+      Properties
+    </div>
+  </div>
+
+  <!-- Context Menu for Chart Area -->
+  <div class="context-menu" *ngIf="chartAreaContextMenuVisible" [ngStyle]="chartAreaContextMenuPosition" (click)="$event.stopPropagation()">
+    <div class="context-menu-item" (click)="showViewSeriesSelectionModal(); chartAreaContextMenuVisible = false">
+      <span style="margin-left: 8px;">Series Selection</span>
+    </div>
+    <div class="context-menu-divider"></div>
+    <div class="context-menu-item">
+      <label nz-checkbox [(ngModel)]="showToolbar" (ngModelChange)="onToolbarToggle()">
+        Toolbar
+      </label>
+    </div>
+    <div class="context-menu-item">
+      <label nz-checkbox [(ngModel)]="isViewDataGridModalVisible" (ngModelChange)="onDataGridToggle()">
+        Data Grid
+      </label>
+    </div>
+    <div class="context-menu-divider"></div>
+    <div class="context-menu-item">
+      <label nz-checkbox [(ngModel)]="showLegend" (ngModelChange)="onLegendToggle()">
+        Legend
+      </label>
+    </div>
+    <div class="context-menu-item">
+      <label nz-checkbox [(ngModel)]="showPointLabel" (ngModelChange)="onPointLabelsToggle()">
+        Point labels
+      </label>
+    </div>
+    <div class="context-menu-item">
+      <label nz-checkbox [(ngModel)]="showPumpStatus" (ngModelChange)="onShowPumpStatusToggle()">
+        Show Pump Status
+      </label>
+    </div>
+    <div class="context-menu-item">
+      <label nz-checkbox [(ngModel)]="autoScaleWithQC" (ngModelChange)="onAutoScaleToggle()">
+        Auto scale with QC
+      </label>
+    </div>
+    <div class="context-menu-divider"></div>
+    <div class="context-menu-item azimuth-submenu" 
+         [class.disabled]="isAzimuthFormatDisabled()" 
+         [style.pointer-events]="isAzimuthFormatDisabled() ? 'none' : 'auto'" 
+         [style.opacity]="isAzimuthFormatDisabled() ? '0.5' : '1'"
+         [style.background-color]="isAzimuthFormatDisabled() ? '#354c5a' : 'transparent'"
+         [style.color]="isAzimuthFormatDisabled() ? '#8e9989' : 'inherit'">
+      <span style="margin-left: 8px;">Select Azimuth Format</span>
+      <span nz-icon nzType="right" nzTheme="outline" *ngIf="!isAzimuthFormatDisabled()"></span>
+      <div class="azimuth-options" *ngIf="!isAzimuthFormatDisabled()">
+        <div class="azimuth-option" 
+             (click)="selectedAzimuthType = 0; adjustChart(0)" 
+             [class.selected]="selectedAzimuthType === 0">
+          Auto adjusted
+        </div>
+        <div class="azimuth-option" 
+             (click)="selectedAzimuthType = 2; adjustChart(2)" 
+             [class.selected]="selectedAzimuthType === 2">
+          0° - 360°
+        </div>
+        <div class="azimuth-option" 
+             (click)="selectedAzimuthType = 1; adjustChart(1)" 
+             [class.selected]="selectedAzimuthType === 1">
+          -180° - 180°
+        </div>
+      </div>
+    </div>
+    <div class="context-menu-divider"></div>
+    <div class="context-menu-item" (click)="showModal(); chartAreaContextMenuVisible = false">
+      <span style="margin-left: 8px;">Properties</span>
+    </div>
+    <div class="context-menu-item" (click)="copyFullPrecisionFromMenu()" [class.disabled]="!matrixDataRows || matrixDataRows.length === 0" [style.pointer-events]="!matrixDataRows || matrixDataRows.length === 0 ? 'none' : 'auto'" [style.opacity]="!matrixDataRows || matrixDataRows.length === 0 ? '0.5' : '1'">
+      <span style="margin-left: 8px;">Full Precision Copy</span>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Series Selection Modal -->
+<nz-modal appDraggableModal [(nzVisible)]="isViewSeriesSelectionModalVisible" nzTitle="Select series" 
+  (nzOnCancel)="closeViewSeriesSelectionModal()" nzWidth="1100px"  [nzMaskClosable]="false">
+  <div *nzModalContent>
+    <!-- Grouped series for Caz tabs -->
+    <div *ngIf="showGroupedSeries" class="series-groups-container">
+      <div class="series-group-row">
+        <!-- Show Caz2 first when on Caz2 tab, otherwise Caz1 first -->
+        <ng-container *ngIf="activeSidebar === 'Caz2'">
+          <!-- Caz2 Section First -->
+          <div class="series-group">
+            <div class="group-header">
+              Caz2
+            </div>
+            <nz-table [nzData]="caz2Group" [nzShowPagination]="false" nzSize="small" [nzBordered]="true">
+              <thead>
+                <tr>
+                  <th *ngIf="showReferenceColumn" nzWidth="70px">Reference<br/>Solution</th>
+                  <th nzWidth="40px">
+                    <label nz-checkbox [ngModel]="isAllCaz2Selected()" 
+                           (ngModelChange)="toggleAllCaz2($event)"></label>
+                  </th>
+                  <th>Series</th>
+                  <th nzWidth="50px">Y Axis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let series of caz2Group; let i = index">
+                  <td *ngIf="showReferenceColumn" style="text-align: center;">
+                    <input type="radio" name="ref_Caz2" 
+                           [checked]="series.isReference" 
+                           (change)="onReferenceSelectionChange('Caz2', i)" />
+                  </td>
+                  <td><label nz-checkbox [(ngModel)]="series.selected"></label></td>
+                  <td>
+                    <span class="series-color-indicator" [style.background-color]="series.color"></span>
+                    {{ series.name }}
+                  </td>
+                  <td>{{ series.yAxisUnit }}</td>
+                </tr>
+              </tbody>
+            </nz-table>
+          </div>
+
+          <!-- Caz1 Section Second -->
+          <div class="series-group">
+            <div class="group-header">
+              Caz1
+            </div>
+            <nz-table [nzData]="caz1Group" [nzShowPagination]="false" nzSize="small" [nzBordered]="true">
+              <thead>
+                <tr>
+                  <th *ngIf="showReferenceColumn" nzWidth="70px">Reference<br/>Solution</th>
+                  <th nzWidth="40px">
+                    <label nz-checkbox [ngModel]="isAllCaz1Selected()" 
+                           (ngModelChange)="toggleAllCaz1($event)"></label>
+                  </th>
+                  <th>Series</th>
+                  <th nzWidth="50px">Y Axis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let series of caz1Group; let i = index">
+                  <td *ngIf="showReferenceColumn" style="text-align: center;">
+                    <input type="radio" name="ref_Caz1" 
+                           [checked]="series.isReference" 
+                           (change)="onReferenceSelectionChange('Caz1', i)" />
+                  </td>
+                  <td><label nz-checkbox [(ngModel)]="series.selected"></label></td>
+                  <td>
+                    <span class="series-color-indicator" [style.background-color]="series.color"></span>
+                    {{ series.name }}
+                  </td>
+                  <td>{{ series.yAxisUnit }}</td>
+                </tr>
+              </tbody>
+            </nz-table>
+          </div>
+        </ng-container>
+
+        <ng-container *ngIf="activeSidebar === 'Caz1'">
+          <!-- Caz1 Section First -->
+          <div class="series-group">
+            <div class="group-header">
+              Caz1
+            </div>
+            <nz-table [nzData]="caz1Group" [nzShowPagination]="false" nzSize="small" [nzBordered]="true">
+              <thead>
+                <tr>
+                  <th *ngIf="showReferenceColumn" nzWidth="70px">Reference<br/>Solution</th>
+                  <th nzWidth="40px">
+                    <label nz-checkbox [ngModel]="isAllCaz1Selected()" 
+                           (ngModelChange)="toggleAllCaz1($event)"></label>
+                  </th>
+                  <th>Series</th>
+                  <th nzWidth="50px">Y Axis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let series of caz1Group; let i = index">
+                  <td *ngIf="showReferenceColumn" style="text-align: center;">
+                    <input type="radio" name="ref_Caz1" 
+                           [checked]="series.isReference" 
+                           (change)="onReferenceSelectionChange('Caz1', i)" />
+                  </td>
+                  <td><label nz-checkbox [(ngModel)]="series.selected"></label></td>
+                  <td>
+                    <span class="series-color-indicator" [style.background-color]="series.color"></span>
+                    {{ series.name }}
+                  </td>
+                  <td>{{ series.yAxisUnit }}</td>
+                </tr>
+              </tbody>
+            </nz-table>
+          </div>
+
+          <!-- Caz2 Section Second -->
+          <div class="series-group">
+            <div class="group-header">
+              Caz2
+            </div>
+            <nz-table [nzData]="caz2Group" [nzShowPagination]="false" nzSize="small" [nzBordered]="true">
+              <thead>
+                <tr>
+                  <th *ngIf="showReferenceColumn" nzWidth="70px">Reference<br/>Solution</th>
+                  <th nzWidth="40px">
+                    <label nz-checkbox [ngModel]="isAllCaz2Selected()" 
+                           (ngModelChange)="toggleAllCaz2($event)"></label>
+                  </th>
+                  <th>Series</th>
+                  <th nzWidth="50px">Y Axis</th>
+                </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let series of caz2Group; let i = index">
+                <td *ngIf="showReferenceColumn" style="text-align: center;">
+                  <input type="radio" name="ref_Caz2" 
+                         [checked]="series.isReference" 
+                         (change)="onReferenceSelectionChange('Caz2', i)" />
+                </td>
+                <td><label nz-checkbox [(ngModel)]="series.selected"></label></td>
+                <td>
+                  <span class="series-color-indicator" [style.background-color]="series.color"></span>
+                  {{ series.name }}
+                </td>
+                <td>{{ series.yAxisUnit }}</td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </div>
+        </ng-container>
+
+        <!-- Icarus Section (Only for Chart 1) -->
+        <div class="series-group" *ngIf="icarusGroup && icarusGroup.length > 0">
+          <div class="group-header">
+            Icarus
+          </div>
+          <nz-table [nzData]="icarusGroup" [nzShowPagination]="false" nzSize="small" [nzBordered]="true">
+            <thead>
+              <tr>
+                <th *ngIf="showReferenceColumn" nzWidth="70px">Reference<br/>Solution</th>
+                <th nzWidth="40px">
+                  <label nz-checkbox [ngModel]="isAllIcarusSelected()" 
+                         (ngModelChange)="toggleAllIcarus($event)"></label>
+                </th>
+                <th>Series</th>
+                <th nzWidth="50px">Y Axis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let series of icarusGroup; let i = index">
+                <td *ngIf="showReferenceColumn" style="text-align: center;">
+                  <input type="radio" name="ref_Icarus" 
+                         [checked]="series.isReference" 
+                         (change)="onReferenceSelectionChange('Icarus', i)" />
+                </td>
+                <td><label nz-checkbox [(ngModel)]="series.selected"></label></td>
+                <td>
+                  <span class="series-color-indicator" [style.background-color]="series.color"></span>
+                  {{ series.name }}
+                </td>
+                <td>{{ series.yAxisUnit }}</td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Standard series list for other tabs -->
+    <div *ngIf="!showGroupedSeries">
+      <div class="series-selection-header">
+        <div class="selection-info">
+          <span>Selected: {{ getSelectedSeriesCount() }} / {{ getTotalSeriesCount() }}</span>
+        </div>
+        <div class="selection-controls">
+          <button nz-button nzType="link" nzSize="small" (click)="selectAllSeries()">Select All</button>
+          <button nz-button nzType="link" nzSize="small" (click)="deselectAllSeries()">Deselect All</button>
+        </div>
+      </div>
+      
+      <nz-table [nzData]="availableSeries" [nzShowPagination]="false" nzSize="small" [nzBordered]="true">
+        <thead>
+          <tr>
+            <th nzWidth="40px"></th>
+            <th>Series</th>
+            <th nzWidth="80px">Y Axis</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let series of availableSeries">
+            <td>
+              <label nz-checkbox 
+                [ngModel]="series.selected" 
+                (ngModelChange)="onSeriesSelectionChange(series.name, $event)"></label>
+            </td>
+            <td>
+              <span class="series-color-indicator" [style.background-color]="series.color"></span>
+              {{ series.name }}
+            </td>
+            <td>{{ series.yAxisUnit }}</td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </div>
+  </div>
+  
+  <div *nzModalFooter>
+    <button nz-button nzType="primary" (click)="applySeriesSelection()">OK</button>
+    <button nz-button nzType="default" (click)="closeViewSeriesSelectionModal()">Cancel</button>
+  </div>
+</nz-modal>
+
+<!-- Series Properties Modal -->
+<nz-modal appDraggableModal [(nzVisible)]="isSeriesPropertiesModalVisible" nzTitle="Series Properties"
+  (nzOnCancel)="closeSeriesPropertiesModal()" nzWidth="380px" [nzMaskClosable]="false">
+  <div *nzModalContent (click)="$event.stopPropagation()">
+    <div class="series-properties-content">
+      <!-- Series Name -->
+      <h4 class="series-name">{{ seriesPropertiesData.seriesName }}</h4>
+
+      <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+        <div>
+          <label nz-checkbox [(ngModel)]="seriesPropertiesData.pointLabels">Point Labels</label>
+        </div>
+        <div>
+          <label nz-checkbox [(ngModel)]="seriesPropertiesData.showPumpStatus">Show Pump Status</label>
+        </div>
+      </div>
+
+      <!-- Line and Marker sections side by side -->
+      <div class="sections-grid">
+        <!-- Line Section -->
+        <div class="section-container">
+          <h5 class="section-title">Line</h5>
+
+          <!-- Color -->
+          <div class="form-row">
+            <label>Color :</label>
+            <input type="color" [(ngModel)]="seriesPropertiesData.lineColor">
+          </div>
+
+          <!-- Style -->
+          <div class="form-row">
+            <label>Style :</label>
+            <nz-select [(ngModel)]="seriesPropertiesData.lineStyle" nzSize="small" [nzDropdownMatchSelectWidth]="false">
+              <nz-option *ngFor="let style of lineStyleOptions" [nzValue]="style.value" [nzLabel]="style.label"></nz-option>
+            </nz-select>
+          </div>
+
+          <!-- Weight -->
+          <div class="form-row">
+            <label>Weight :</label>
+            <nz-input-number [(ngModel)]="seriesPropertiesData.lineWeight" [nzMin]="1" [nzMax]="10"
+              nzSize="small"></nz-input-number>
+          </div>
+        </div>
+
+        <!-- Marker Section -->
+        <div class="section-container">
+          <h5 class="section-title">Marker</h5>
+
+          <!-- Shape -->
+          <div class="form-row">
+            <label>Shape :</label>
+            <nz-select [(ngModel)]="seriesPropertiesData.markerShape" nzSize="small" [nzDropdownMatchSelectWidth]="false">
+              <nz-option *ngFor="let shape of markerShapeOptions" [nzValue]="shape.value" [nzLabel]="shape.label"></nz-option>
+            </nz-select>
+          </div>
+
+          <!-- Size -->
+          <div class="form-row">
+            <label>Size :</label>
+            <nz-input-number [(ngModel)]="seriesPropertiesData.markerSize" [nzMin]="4" [nzMax]="20"
+              nzSize="small"></nz-input-number>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *nzModalFooter>
+    <div style="display: flex; justify-content: space-between; width: 100%;">
+      <button nz-button nzType="default" (click)="setDefaultSeriesProperties()">Default</button>
+      <button nz-button nzType="primary" (click)="applySeriesProperties()">OK</button>
+      <button nz-button nzType="default" (click)="closeSeriesPropertiesModal()">Cancel</button>
+      <button nz-button nzType="primary" (click)="applySeriesPropertiesOnly()">Apply</button>
+    </div>
+  </div>
+</nz-modal>

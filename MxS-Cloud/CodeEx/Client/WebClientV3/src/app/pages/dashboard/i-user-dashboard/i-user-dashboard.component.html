@@ -1,0 +1,440 @@
+<div class="container">
+    <!-- Zoom Slider Overlay -->
+    <div class="zoom-slider-overlay" *ngIf="showSlider && enableZoom" (click)="closeSlider()"></div>
+    
+    <!-- Zoom Slider -->
+    <div class="zoom-slider-container" *ngIf="showSlider && enableZoom" (click)="$event.stopPropagation()">
+        <div class="zoom-slider-panel">
+            <span class="zoom-label">Zoom: {{zoomLevel}}%</span>
+            <nz-slider [(ngModel)]="zoomLevel" [nzMin]="0" [nzMax]="100" [nzStep]="10"
+                (ngModelChange)="onZoomChange($event)">
+            </nz-slider>
+        </div>
+    </div>
+
+    <div class="dasboard-view" 
+         *ngIf="_internalUserCommonService.selectedDashboardLayout == 'Dashboard'"
+         [ngStyle]="enableZoom ? {'transform': 'scale(' + (1 + (zoomLevel - 50) / 100) + ')', 'transform-origin': 'top left'} : {}">
+        <div nz-row [nzGutter]="16" class="nomargin" 
+             cdkDropList 
+             (cdkDropListDropped)="onCardDrop($event)"
+             [cdkDropListData]="_internalUserCommonService.internalWellListArr"
+             cdkDropListOrientation="mixed">
+            <ng-container *ngFor="let dashboardData of _internalUserCommonService.internalWellListArr; let i =index; trackBy: trackByWellId">
+                <div nz-col nzXs="24" nzSm="24" nzMd="16" nzLg="8" nzXl="6"
+                    *ngIf="dashboardData.isAddToDashboardBtnDisable" 
+                    class="dashboard"
+                    cdkDrag
+                    [cdkDragData]="dashboardData"
+                    (contextmenu)="onContextMenu($event, dashboardData.Id)">
+                    <div class="drag-overlay" *cdkDragPlaceholder></div>
+                    <nz-card [nzExtra]="extraTemplate" [ngClass]="{
+                        'not-executed': dashboardData.ASAStatusEnum === 0,
+                        'pass-box': dashboardData.ASAStatusEnum === 1,
+                        'fail-box': dashboardData.ASAStatusEnum === 2,
+                        'pre-condition-false-box': dashboardData.ASAStatusEnum === 3,
+                        'suspended-session-expired-box': dashboardData.ASAStatusEnum === 4,
+                        'suspended-asa-failed-box': dashboardData.ASAStatusEnum === 5,
+                        'suspended-well-not-pinned-box': dashboardData.ASAStatusEnum === 6,
+                        'na-box': dashboardData.ASAStatusEnum === 7,
+                        'nothing-box': dashboardData.ASAStatusEnum === null || dashboardData.ASAStatusEnum === undefined
+                      }" [class]="dashboardData.isActiveWell ? 'active-well' : ''"
+                        [style.cursor]="_internalUserCommonService.isStandaloneWellWindow ? 'default' : 'pointer'"
+                        (click)="onCardClick($event, dashboardData.Id)">
+
+                        <div class="dashboard-values">
+                            <!-- Debug: useBracketsOnDashboard={{useBracketsOnDashboard}}, ProcessingStatus={{dashboardData.ProcessingStatus}} -->
+                            <div class="values">
+                                <div class="heading" [ngClass]="{
+                                    'ok': dashboardData.ProcessingStatus === 'OK',
+                                    'error': dashboardData.ProcessingStatus === 'Error',
+                                    'waitObs': dashboardData.ProcessingStatus === 'Wait Obs',
+                                    'waitObs5mins': dashboardData.ProcessingStatus === 'Wait Obs 5 mins',
+                                    'waitObs10mins': dashboardData.ProcessingStatus === 'Wait Obs 10 mins',
+                                    'waitObs20mins': dashboardData.ProcessingStatus === 'Wait Obs 20 mins'
+                                }"
+                                    [title]="'Processing Status: ' + (dashboardData.ProcessingStatus ? dashboardData.ProcessingStatus : 'NA')">
+                                    <span *ngIf="useBracketsOnDashboard && dashboardData.ProcessingStatus === 'Error'">[</span>{{dashboardData.NewSurveysCount}}<span *ngIf="useBracketsOnDashboard && dashboardData.ProcessingStatus === 'Error'">]</span>
+                                </div>
+                                <ng-template #NewSurveytitleTemplate>
+                                    <div>Processing Status : {{dashboardData.ProcessingStatus ?
+                                        dashboardData.ProcessingStatus : 'NA'}}</div>
+                                </ng-template>
+                                <span class="label">New Surveys</span>
+
+                            </div>
+
+                            <div class="values">
+                                <div class="heading">
+                                    <span
+                                        [ngClass]="{
+                                    'not-executed': dashboardData.ASAStatusEnum === 0,
+                                    'pass': dashboardData.ASAStatusEnum === 1,
+                                    'fail': dashboardData.ASAStatusEnum === 2,
+                                    'pre-condition-false': dashboardData.ASAStatusEnum === 3,
+                                    'suspended-session-expired': dashboardData.ASAStatusEnum === 4,
+                                    'suspended-asa-failed': dashboardData.ASAStatusEnum === 5,
+                                    'suspended-well-not-pinned': dashboardData.ASAStatusEnum === 6,
+                                    'na': dashboardData.ASAStatusEnum === 7,
+                                    'nothing': dashboardData.ASAStatusEnum === null || dashboardData.ASAStatusEnum === undefined}"
+                                        [title]="'ASA Mode: ' + ASAModeEnum[dashboardData.ASAMode] + '\n' + 'ASA Status: ' + ASAStatusEnum[dashboardData.ASAStatusEnum]"
+                                        class="bg-values">
+                                        <span *ngIf="useBracketsOnDashboard && dashboardData.ASAStatusEnum === 5">[</span>{{ getASALeftValue(dashboardData) }}<span *ngIf="useBracketsOnDashboard && dashboardData.ASAStatusEnum === 5">]</span>
+                                    </span>
+                                </div>
+                                <ng-template #ASAtitleTemplate>
+                                    <div>ASA Mode : {{ASAModeEnum[dashboardData.ASAMode]}}</div>
+                                    <div>ASA Status : {{ASAStatusEnum[dashboardData.ASAStatusEnum]}}</div>
+                                </ng-template>
+                                <span class="label">ASA Left</span>
+
+
+                            </div>
+
+
+                            <div class="values">
+                                <div class="heading">{{wellStatusList[dashboardData.Status]}}</div>
+                                <span class="label">Well Status</span>
+                            </div>
+
+                            <div class="values">
+                                <div class="heading">{{dashboardData.ProcessingStatus ? dashboardData.ProcessingStatus :
+                                    'NA'}}</div>
+                                <span class="label">Processing Status</span>
+                            </div>
+
+
+                            <div class="values">
+                                <div class="heading">{{dashboardData.SinceLastSurveyTime ?
+                                    dashboardData.SinceLastSurveyTime : 'NA'}} </div>
+                                <span class="label">Since last survey</span>
+                            </div>
+
+                            <!-- <div class="values">
+                                <div class="heading">{{dashboardData.LastSurveyDepth}} {{WellUnitSystem[dashboardData.UnitSystem] == 'English' ? 'ft' : 'm'}} </div>
+                                <span class="label">Depth</span>
+                            </div> -->
+
+                            <div class="values">
+                                <div class="heading">
+                                    {{
+                                    (dashboardData.LastSurveyDepth !== null)
+                                    ? _unitsHandlingService.formatNumberNoCommas(
+                                    (dashboardData.LastSurveyDepth
+                                    | unitFromat: 'LastSurveyDepth' : (dashboardData.UnitSystem === 1 ? 'Metric' : 'English')
+                                    | async),
+                                    dashboardData.UnitSystem,
+                                    1
+                                    ) + ' ' + (WellUnitSystem[dashboardData.UnitSystem] === 'English' ? 'ft' : 'm')
+                                    : 'N/A'
+                                    }}
+                                </div>
+                                <span class="label">Depth</span>
+                            </div>
+
+                            <!-- <div class="values">
+                                <div class="heading">
+                                    {{ dashboardData.LastSurveyDepth !== null ? (dashboardData.LastSurveyDepth | number:'1.2-2') + ' ' + (WellUnitSystem[dashboardData.UnitSystem] == 'English' ? 'ft' : 'm') : 'NA' }}
+                                </div>
+                                <span class="label">Depth</span>
+                            </div> -->
+
+                            <div class="values">
+                                <div class="heading" [title]="ASAModeEnum[dashboardData.ASAMode]">
+                                    {{ASAModeEnum[dashboardData.ASAMode]}}</div>
+                                <span class="label">ASA Mode</span>
+                            </div>
+
+                            <div class="values">
+                                <div class="heading" [title]="ASAStatusEnum[dashboardData.ASAStatusEnum]">
+                                    {{ASAStatusEnum[dashboardData.ASAStatusEnum]}}</div>
+                                <span class="label">ASA Status</span>
+                            </div>
+
+                            <div class="values">
+                                <div class="heading" [title]="dashboardData.Rig ? dashboardData.Rig : 'NA'">{{dashboardData.Rig ? dashboardData.Rig : 'NA'}}</div>
+                                <span class="label">Rig Name</span>
+                            </div>
+
+                        </div>
+
+                    </nz-card>
+
+                    <ng-template #extraTemplate>
+                        <div class="header">
+                            <div class="well-name">
+                                <h3>
+                                    <span *ngIf="dashboardData?.isWellUpdated">*</span>
+                                    <!-- In standalone well window (open-well route), well name is not clickable since details are already shown -->
+                                    <a *ngIf="!_internalUserCommonService.isStandaloneWellWindow" 
+                                       (click)="navigateToDetails(dashboardData.Id)" 
+                                       [title]="dashboardData.Name">
+                                    {{dashboardData.Name}}</a>
+                                    <span *ngIf="_internalUserCommonService.isStandaloneWellWindow" 
+                                          [title]="dashboardData.Name">
+                                    {{dashboardData.Name}}</span>
+                                </h3>
+                            </div>
+
+                            <div class="action-icon">
+                                <div class="info-warning" *ngIf="dashboardData.showWarnIcon">
+                                    <div nz-icon nzType="warning" nzTheme="fill" [title]="dashboardData.warnMessage">
+                                    </div>
+                                </div>
+
+                                <div class="ifs-status-dot"
+                                    [style.background-color]="getIfsStatusColor(dashboardData.IfsStatus)"
+                                    [title]="'IFS: ' + getIfsStatusText(dashboardData.IfsStatus)">
+                                </div>
+
+                                <a (click)="$event.stopPropagation(); _internalUserCommonService.setNewSurveyCountDepth(dashboardData.Id)"
+                                    title="Reset Count">
+                                    <span nz-icon nzType="redo" nzTheme="outline"></span>
+                                </a>
+
+                                <div class="info-circle"
+                                    *ngIf="dashboardData.Status == 0 || hasPendingRuns(dashboardData)">
+                                    <span nz-icon nzType="info-circle" nzTheme="outline" title="Pending Review"></span>
+                                </div>
+
+                                <!-- <div class="info-circle">
+                                    <span nz-icon [nzType]="dashboardData.Locked ? 'lock' : 'unlock'" nzTheme="outline"  [title]="dashboardData.Locked ? 'Locked' : 'Unlocked'" (click)="dashboardData.Locked ? unlockWell(dashboardData) : lockWell(dashboardData)"></span>
+                                </div> -->
+
+
+
+                                <div class="info-circle" [title]="dashboardData.magSettingErrorInfoMessage"
+                                    *ngIf="dashboardData.magSettingErrorInfoMessage">
+                                    <span nz-icon nzType="redo" nzTheme="outline"></span>
+                                </div>
+
+<!-- 
+                                <div>
+                                    <a (click)="openWell(dashboardData)" title="Open Well In New Window">
+                                        <span nz-icon nzType="export" nzTheme="outline"></span>
+                                    </a>
+                                </div> -->
+                               
+                                <div>
+                                    <a (click)="testRemoveClick($event, dashboardData)"
+                                        title="Remove Well From Dashboard" style="cursor: pointer; z-index: 9999;">
+                                        <span nz-icon nzType="close" nzTheme="outline"></span>
+                                    </a>
+                                </div>
+
+
+                            </div>
+                        </div>
+
+                    </ng-template>
+
+                </div>
+            </ng-container>
+
+
+        </div>
+    </div>
+
+
+
+    <div class="original-table" 
+         style="padding: 5px;"
+         *ngIf="_internalUserCommonService.internalUserdashboardCardCount !== 0 && _internalUserCommonService.selectedDashboardLayout == 'Grid'"
+         [ngStyle]="enableZoom ? {'transform': 'scale(' + (1 + (zoomLevel - 50) / 100) + ')', 'transform-origin': 'top left'} : {}">
+        <nz-table #basicTable [nzData]="['']" [nzFrontPagination]="false" [nzShowPagination]="false" nzSize="small"
+            nzTableLayout="fixed" [nzBordered]="true">
+            <thead>
+                <tr>
+                    <th>Well Name</th>
+                    <th>Rig Name</th>
+                    <th>New Surveys</th>
+                    <th>ASA Left</th>
+                    <th>Well Status</th>
+                    <th>Processing Status</th>
+                    <th>Since Last Survey</th>
+                    <th>Depth</th>
+                    <th>ASA Mode</th>
+                    <th>ASA Status</th>
+                    <th>IFS Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container
+                    *ngFor="let dashboardData of _internalUserCommonService.internalWellListArr; let i = index; trackBy: trackByWellId">
+                    <tr *ngIf="dashboardData.isAddToDashboardBtnDisable"
+                        [ngClass]="dashboardData.isActiveWell ? 'active-wells' : ''"
+                        (click)="onGridRowClick($event, dashboardData, i)"
+                        (contextmenu)="onContextMenu($event, dashboardData.Id)"
+                        [style.cursor]="_internalUserCommonService.isStandaloneWellWindow ? 'default' : 'pointer'">
+                        <td>
+                            <!-- In standalone well window, well name is not clickable -->
+                            <a *ngIf="!_internalUserCommonService.isStandaloneWellWindow"
+                               (click)="$event.stopPropagation(); navigateToDetails(dashboardData.Id)"
+                               [title]="dashboardData.Name">{{dashboardData.Name}}</a>
+                            <span *ngIf="_internalUserCommonService.isStandaloneWellWindow"
+                                  [title]="dashboardData.Name">{{dashboardData.Name}}</span>
+                            <span *ngIf="dashboardData?.isWellUpdated">*</span>
+                        </td>
+                        <td>{{dashboardData.Rig ? dashboardData.Rig : 'NA'}}</td>
+                        <td>
+                            <div class="dashboard-values">
+                                <div [ngClass]="{
+                                        'ok': dashboardData.ProcessingStatus === 'OK',
+                                        'error': dashboardData.ProcessingStatus === 'Error',
+                                        'waitObs': dashboardData.ProcessingStatus === 'Wait Obs',
+                                        'waitObs5mins': dashboardData.ProcessingStatus === 'Wait Obs 5 mins',
+                                        'waitObs10mins': dashboardData.ProcessingStatus === 'Wait Obs 10 mins',
+                                        'waitObs20mins': dashboardData.ProcessingStatus === 'Wait Obs 20 mins'
+                                    }"
+                                    [title]="'Processing Status: ' + (dashboardData.ProcessingStatus ? dashboardData.ProcessingStatus : 'NA')">
+                                    <span *ngIf="useBracketsOnDashboard && dashboardData.ProcessingStatus === 'Error'">[</span>{{ dashboardData.NewSurveysCount ? dashboardData.NewSurveysCount : '0' }}<span *ngIf="useBracketsOnDashboard && dashboardData.ProcessingStatus === 'Error'">]</span>
+                                    <ng-template #NewSurveytitleTemplate>
+                                        <div>Processing Status : {{dashboardData.ProcessingStatus ?
+                                            dashboardData.ProcessingStatus : 'NA'}}</div>
+                                    </ng-template>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="dashboard-values">
+                                <div [ngClass]="{
+                                                'not-executed': dashboardData.ASAStatusEnum === 0,
+                                                'pass': dashboardData.ASAStatusEnum === 1,
+                                                'fail': dashboardData.ASAStatusEnum === 2,
+                                                'pre-condition-false': dashboardData.ASAStatusEnum === 3,
+                                                'suspended-session-expired': dashboardData.ASAStatusEnum === 4,
+                                                'suspended-asa-failed': dashboardData.ASAStatusEnum === 5,
+                                                'suspended-well-not-pinned': dashboardData.ASAStatusEnum === 6,
+                                                'na': dashboardData.ASAStatusEnum === 7,
+                                                'nothing': dashboardData.ASAStatusEnum === null || dashboardData.ASAStatusEnum === undefined
+                                                }"
+                                    [title]="'ASA Mode: ' + ASAModeEnum[dashboardData.ASAMode] + '\n' + 'ASA Status: ' + ASAStatusEnum[dashboardData.ASAStatusEnum]">
+                                    <span *ngIf="useBracketsOnDashboard && dashboardData.ASAStatusEnum === 5">[</span>{{ getASALeftValue(dashboardData) }}<span *ngIf="useBracketsOnDashboard && dashboardData.ASAStatusEnum === 5">]</span>
+                                    <ng-template #ASAtitleTemplate>
+                                        <div>ASA Mode : {{ASAModeEnum[dashboardData.ASAMode]}}</div>
+                                        <div>ASA Status : {{ASAStatusEnum[dashboardData.ASAStatusEnum]}}</div>
+                                    </ng-template>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>{{ wellStatusList[dashboardData.Status] }}</td>
+                        <td>{{ dashboardData.ProcessingStatus ? dashboardData.ProcessingStatus : 'NA' }}</td>
+                        <td>{{ dashboardData.SinceLastSurveyTime ? dashboardData.SinceLastSurveyTime : 'NA' }}</td>
+                        <td>
+                            {{
+                            (dashboardData.LastSurveyDepth !== null)
+                            ? _unitsHandlingService.formatNumberNoCommas(
+                            (dashboardData.LastSurveyDepth
+                            | unitFromat: 'LastSurveyDepth' : (dashboardData.UnitSystem === 1 ? 'Metric' : 'English')
+                            | async),
+                            dashboardData.UnitSystem,
+                            1
+                            ) + ' ' + (WellUnitSystem[dashboardData.UnitSystem] === 'English' ? 'ft' : 'm')
+                            : 'N/A'
+                            }}
+                        </td>
+                        <td [title]="ASAModeEnum[dashboardData.ASAMode]">{{ ASAModeEnum[dashboardData.ASAMode] }}</td>
+                        <td [title]="ASAStatusEnum[dashboardData.ASAStatusEnum]">{{
+                            ASAStatusEnum[dashboardData.ASAStatusEnum] }}</td>
+                        <td [title]="'IFS: ' + getIfsStatusText(dashboardData.IfsStatus)">
+                            <span class="ifs-status-dot ifs-status-dot-inline"
+                                [style.background-color]="getIfsStatusColor(dashboardData.IfsStatus)"></span>
+                            {{ getIfsStatusText(dashboardData.IfsStatus) }}
+                        </td>
+                        <td style="display: flex;gap: 5px; align-items: center;">
+                            <div class="info-warning" *ngIf="dashboardData.showWarnIcon">
+                                <div nz-icon nzType="warning" nzTheme="fill" [title]="dashboardData.warnMessage">
+                                </div>
+                            </div>
+                            <div class="info-circle"
+                                *ngIf="dashboardData.Status == 0 || hasPendingRuns(dashboardData)">
+                                <span nz-icon nzType="info-circle" nzTheme="outline" title="Pending Review"></span>
+                            </div>
+
+                            <div>
+                                <a (click)="$event.stopPropagation(); _internalUserCommonService.setNewSurveyCountDepth(dashboardData.Id)"
+                                    title="Reset Count">
+                                    <span nz-icon nzType="redo" nzTheme="outline"></span>
+                                </a>
+                            </div>
+                            
+                            <div>
+                                <a (click)="testRemoveClick($event, dashboardData)"
+                                    title="Remove Well From Dashboard" style="cursor: pointer; z-index: 9999;">
+                                    <span nz-icon nzType="close" nzTheme="outline"></span>
+                                </a>
+                            </div>
+                            <!-- <div class="info-circle">
+                                <span nz-icon [nzType]="dashboardData.Locked ? 'lock' : 'unlock'" nzTheme="outline"  [title]="dashboardData.Locked ? 'Locked' : 'Unlocked'" (click)="dashboardData.Locked ? unlockWell(dashboardData) : lockWell(dashboardData)"></span>
+                            </div> -->
+                            <!-- <div>
+                                <a (click)="editWellFromDashboard(dashboardData); $event.stopPropagation()"
+                                   [class.cursor]="dashboardData.LockedBy?.toLowerCase() == _internalUserCommonService.userInfo?.email?.toLowerCase()"
+                                   [class.disabled]="dashboardData.LockedBy?.toLowerCase() !== _internalUserCommonService.userInfo?.email?.toLowerCase()"
+                                   [title]="dashboardData.LockedBy?.toLowerCase() == _internalUserCommonService.userInfo?.email?.toLowerCase() ? 'Edit Well' : 'Well is locked by another user'">
+                                    <span nz-icon nzType="edit" nzTheme="outline"></span>
+                                </a>
+                            </div>
+                            <div>
+                                <a (click)="_internalUserCommonService.removeWellFromDashboard(dashboardData)"
+                                    title="Remove Well From Dashboard">
+                                    <span nz-icon nzType="close" nzTheme="outline"></span>
+                                </a>
+                            </div> -->
+                        </td>
+                    </tr>
+                </ng-container>
+            </tbody>
+        </nz-table>
+    </div>
+</div>
+
+
+<div *ngIf="!(_internalUserCommonService.internalUserdashboardCardCount > 0)" class="no-data">
+    <h2>No data available. Please add well from 'Home' page</h2>
+</div>
+
+<!-- Context Menu -->
+<div *ngIf="contextMenuVisible" 
+     class="context-menu-overlay"
+     (click)="closeContextMenu()">
+</div>
+    <ul nz-menu 
+        class="context-menu"
+        *ngIf="contextMenuVisible"
+        [ngStyle]="{'left': contextMenuPosition.x, 'top': contextMenuPosition.y}"
+        (click)="$event.stopPropagation()">
+        <li nz-menu-item (click)="openWellInNewTab()" [nzDisabled]="isWellOpenedInNewTab(contextMenuWellId)">
+            Open Well in New Tab
+        </li>
+        <li nz-menu-item (click)="canEditWell() ? editWellFromContextMenu() : $event.preventDefault()" [nzDisabled]="!canEditWell()">
+            Edit Well
+        </li>
+        <li nz-menu-item (click)="resetZoom()">
+            Reset Zoom
+        </li>
+        <li nz-menu-item (click)="toggleSlider()">
+            Show Slider
+        </li>
+        <li nz-menu-item>
+            Open Previous Wells
+        </li>
+        <li nz-menu-item (click)="closeAllWells()">
+            Close All Wells
+        </li>
+    </ul>
+
+<!--[ngClass]="{
+                      'not-executed': dashboardData.ASAStatusEnum === 0,
+                      'pass': dashboardData.ASAStatusEnum === 1,
+                      'fail': dashboardData.ASAStatusEnum === 2,
+                      'pre-condition-false': dashboardData.ASAStatusEnum === 3,
+                      'suspended-session-expired': dashboardData.ASAStatusEnum === 4,
+                      'suspended-asa-failed': dashboardData.ASAStatusEnum === 5,
+                      'suspended-well-not-pinned': dashboardData.ASAStatusEnum === 6,
+                      'na': dashboardData.ASAStatusEnum === 7,
+                      'nothing': dashboardData.ASAStatusEnum === null || dashboardData.ASAStatusEnum === undefined
+                    }"-->

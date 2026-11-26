@@ -1,0 +1,166 @@
+<!-- <div class="flex-container">
+    <div class="search-box-group">
+        <div class="flex-item">
+            <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                <input type="text" (input)="search($event,'Websitename','bgsWebsiteRawData','bgsWebsiteData')" nz-input
+                    placeholder="Search BGS Website" style="width: 100%;" />
+            </nz-input-group>
+            <ng-template #suffixIconButton>
+                <button nz-button nzType="primary" nzSearch><span nz-icon nzType="search"></span></button>
+            </ng-template>
+        </div>
+    </div>
+    <div class="flex-item">
+        <button (click)="onAddBtn('showBgsEditModal')" class="addBtn" nz-button nzType="primary">Add BGS
+            WebSite</button>
+    </div>
+</div> -->
+<div class="site-page-header-ghost-wrapper">
+    <nz-page-header [nzGhost]="false">
+        <nz-page-header-title>
+            <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                <input type="text" (input)="search($event,'Websitename','bgsWebsiteRawData','bgsWebsiteData')" nz-input
+                    placeholder="Search BGS Website" style="width: 100%;" />
+            </nz-input-group>
+            <ng-template #suffixIconButton>
+                <button nz-button nzType="primary" nzSearch><span nz-icon nzType="search"></span></button>
+            </ng-template>
+        </nz-page-header-title>
+
+        <nz-page-header-extra>
+            <div class="flex left-header">
+                <div class="upload-btn-wrapper settings">
+                    <button (click)="onAddBtn('showBgsEditModal')" class="addBtn" nz-button nzType="primary">Add BGS
+                        WebSite</button>
+                </div>
+            </div>
+        </nz-page-header-extra>
+    </nz-page-header>
+</div>
+
+<div class="original-table">
+    <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="24" [nzVirtualMinBufferPx]="750"
+        [nzVirtualMaxBufferPx]="1600" [nzVirtualForTrackBy]="trackByIndex" [nzFrontPagination]="false"
+        [nzShowPagination]="false" [nzData]="_adminJsonService.bgsWebsiteData" [nzScroll]="{ x: '100%', y:'750px' }"
+        nzSize="small" nzTableLayout="fixed" (nzQueryParams)="sortTableData($event, 'bgsWebsiteData')">
+        <thead>
+            <tr class="table-row">
+                <ng-container *ngFor="let header of _adminJsonService.bgsTableHeaders; let i = index">
+                    <th *ngIf="header.Visible" nzColumnKey="{{header.columnKey}}"
+                        [nzSortFn]="header.Variable === 'SerialNumber'? undefined: true && header.columnKey === 'action'? undefined :true"
+                        class="table-column" nzEllipsis nz-resizable nzBounds="window" nzPreview
+                        [nzWidth]="header.ColumnWidth" [style.width.px]="header.ColumnWidth"
+                        [style.min-width.px]="header.ColumnWidth"
+                        (nzResizeEnd)="onResizebgs($event, header.FriendlyName)">
+                        {{ header.FriendlyName }}
+                        <span *ngIf="header.UnitName !== '' ">({{ header.UnitName }})</span>
+                        <nz-resize-handle nzDirection="right">
+                            <div class="right-wrap">
+                                <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                            </div>
+                        </nz-resize-handle>
+                    </th>
+                </ng-container>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-template nz-virtual-scroll let-data let-index="index">
+                <tr class="table-row" [class.selected]="isSelected(data)" (click)="onSelectRow($event, data, index)">
+                    <ng-container *ngFor="let header of _adminJsonService.bgsTableHeaders; let i = index">
+                        <td class="table-column" [style.width.px]="header.ColumnWidth"
+                            [style.min-width.px]="header.ColumnWidth" *ngIf="header.Visible" nzEllipsis
+                            [title]="header.Variable === 'SerialNumber' ? i + 1 : getVariableValue(data,header.Variable, header.EnumName, header.SubName, header.DecimalFormat)||''">
+                            <ng-container *ngIf="header.Variable === 'SerialNumber'">
+                                {{index + 1}}
+                            </ng-container>
+
+                            <ng-container
+                                *ngIf="i === _adminJsonService.bgsTableHeaders.length - 1 && header.columnKey == 'action'; else otherContent">
+                                <div class="action-btns">
+                                    <button (click)="onBgsEditClick('showBgsEditModal',data, 'bgsWebsiteForm')"
+                                        nz-button nzType="primary" nzSize="small" nz-tooltip
+                                        nzTooltipTitle="Edit BGS WebSite">
+                                        <span nz-icon nzType="edit" nzTheme="outline"></span>
+                                    </button>
+                                    <button nz-popconfirm
+                                        nzPopconfirmTitle="Are you sure you want to delete the BGS WebSite '{{data.Websitename}}' ?"
+                                        nzPopconfirmPlacement="bottom"
+                                        (nzOnConfirm)="deleteBgs(data.Id, data.Websitename, data.SiteStatus)" nz-button
+                                        nzType="primary" nzDanger nzSize="small" nz-tooltip
+                                        nzTooltipTitle="Delete BGS WebSite">
+                                        <span nz-icon nzType="delete" nzTheme="outline"></span>
+                                    </button>
+                                </div>
+                            </ng-container>
+
+                            <ng-template #otherContent>
+                                {{ getVariableValue(data, header.Variable,header.EnumName, header.DecimalFormat) }}
+                            </ng-template>
+                        </td>
+                    </ng-container>
+                </tr>
+            </ng-template>
+        </tbody>
+    </nz-table>
+</div>
+
+<nz-modal appDraggableModal [(nzVisible)]="showBgsEditModal" [nzTitle]="BgsWebsiteModalTitle"
+    (nzOnCancel)="onBgsModalCancel('showBgsEditModal')" [nzMaskClosable]="false">
+
+    <ng-container *nzModalContent>
+        <div class="mt-1 model-body">
+            <form [formGroup]="bgsWebsiteForm">
+                <nz-form-item>
+                    <nz-form-label [nzSm]="8" [nzXs]="24" nzRequired>BGS WebSite Name</nz-form-label>
+                    <nz-form-control nzErrorTip=" Please Enter BGS WebSite Name" nzHasFeedback [nzSm]="16" [nzXs]="24">
+                        <input nz-input formControlName="Websitename" pattern="^\s*\S.*$"
+                            (keydown)="onKeyDown($event)" />
+                    </nz-form-control>
+                </nz-form-item>
+                <nz-form-item>
+                    <nz-form-label [nzSm]="8" [nzXs]="24" nzRequired>BGS WebSite URL</nz-form-label>
+                    <nz-form-control nzErrorTip="Please Enter valid BGS WebSite URL" nzHasFeedback [nzSm]="16"
+                        [nzXs]="24">
+                        <input nz-input formControlName="Websiteurl" (keydown)="onKeyDown($event)" />
+                    </nz-form-control>
+                </nz-form-item>
+                <nz-form-item>
+                    <nz-form-label [nzSm]="8" [nzXs]="24" nzRequired>Username</nz-form-label>
+                    <nz-form-control nzErrorTip="Please Enter the Username" nzHasFeedback [nzSm]="16" [nzXs]="24">
+                        <input nz-input formControlName="Username" (keydown)="onKeyDown($event)" pattern="^\s*\S.*$" />
+                    </nz-form-control>
+                </nz-form-item>
+                <nz-form-item>
+                    <nz-form-label [nzSm]="8" [nzXs]="24" nzRequired>Password</nz-form-label>
+                    <nz-form-control nzErrorTip=" Please Enter the Password" nzHasFeedback [nzSm]="16" [nzXs]="24">
+                        <input formControlName="Password" type="password" nz-input (keydown)="onKeyDown($event)" />
+                    </nz-form-control>
+                </nz-form-item>
+                <nz-form-item class="form-item-mb">
+                    <nz-form-label [nzSm]="8" [nzXs]="24">Type</nz-form-label>
+                    <nz-form-control nzErrorTip="Please Enter the site status" nzHasFeedback [nzSm]="16" [nzXs]="24">
+                        <nz-select formControlName="SiteStatus">
+                            <nz-option nzValue="Active" nzLabel="Active"></nz-option>
+                            <nz-option nzValue="Standby" nzLabel="Standby"></nz-option>
+                        </nz-select>
+                    </nz-form-control>
+                </nz-form-item>
+            </form>
+        </div>
+    </ng-container>
+
+    <div *nzModalFooter>
+        <div *ngIf="testBgsSuccess" class="connection-sucess">
+            <span style="color: #1cfc03;" nz-icon nzType="check" nzTheme="outline"></span>
+            Connection Successful
+        </div>
+        <button nz-button
+            [disabled]="!bgsWebsiteForm.valid ||bgsWebsiteForm.get('Websiteurl').value == ''||bgsWebsiteForm.get('Username').value == ''||bgsWebsiteForm.get('Password').value == ''"
+            nzType="primary" (click)="testBgsConnection('bgsWebsiteForm')">Test Connection</button>
+        <button
+            [disabled]="!testBgsSuccess ||!bgsWebsiteForm.valid ||!bgsWebsiteForm.get('Websiteurl').value||!bgsWebsiteForm.get('Username').value||!bgsWebsiteForm.get('Password').value"
+            nz-button (click)="onSaveBgs('bgsWebsiteForm')" nzType="primary">Save</button>
+        <button nz-button nzType="default" (click)="onBgsModalCancel('showBgsEditModal')">Cancel</button>
+    </div>
+
+</nz-modal>

@@ -1,0 +1,207 @@
+<nz-modal appDraggableModal [(nzVisible)]="visible" 
+  [nzTitle]="modalTitleTpl"
+  (nzOnCancel)="closeModal()"
+  [nzWidth]="isFullscreen ? '100vw' : '90%'"
+  [nzStyle]="isFullscreen ? { top: '0px', paddingBottom: '0px', maxWidth: '100vw', height: '100vh' } : {}"
+  [nzBodyStyle]="isFullscreen ? { height: 'calc(100vh - 110px)', overflow: 'auto' } : {}"
+  nzMask="false" 
+  (click)="$event.stopPropagation()">
+
+<ng-template #modalTitleTpl>
+  <span>Import surveys from InSite</span>
+</ng-template>
+  <div *nzModalContent (click)="closeContextMenu()">
+    <button class="fullscreen-btn" (click)="toggleFullscreen(); $event.stopPropagation()"
+      [title]="isFullscreen ? 'Restore' : 'Fullscreen'">
+      <span *ngIf="!isFullscreen">⛶</span>
+      <span *ngIf="isFullscreen">⊡</span>
+    </button>
+    <!-- InSite Server Selection -->
+    <fieldset class="insite-server-section">
+      <legend>InSite ADI Server :</legend>
+      <nz-select [(ngModel)]="selectedInsiteServer" 
+        (ngModelChange)="onInsiteServerChange($event)">
+        <nz-option *ngFor="let server of insiteServerList" 
+          [nzValue]="server.ipAddress" 
+          [nzLabel]="server.ipAddress">
+        </nz-option>
+      </nz-select>
+      <button nz-button nzType="primary" (click)="onBrowseInsite(); $event.stopPropagation()">Browse</button>
+      <label nz-checkbox [(ngModel)]="showNewOnly" (ngModelChange)="onShowNewOnlyChange()">Show new only</label>
+    </fieldset>
+
+    <div class="insite-main-container">
+      <!-- Well List -->
+      <div class="well-list-container">
+        <fieldset class="section-wrapper">
+          <legend class="section-title">Well List :</legend>
+          <div class="well-list-scroll">
+            <div *ngFor="let well of insiteWellList" 
+              class="well-list-item"
+              [class.selected-well]="insiteSelectedWell === well"
+              (click)="onInsiteWellSelect(well); $event.stopPropagation()">
+              {{ well.name }}
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- Run List -->
+      <div class="run-list-container">
+        <fieldset class="section-wrapper">
+          <legend class="section-title">Run List :</legend>
+          <nz-table #virtualRunTable [nzData]="insiteRunList" [nzSize]="'small'" 
+            [nzShowPagination]="false" [nzPageSize]="insiteRunList.length"
+            [nzScroll]="{ y: '150px' }" [nzBordered]="true" [nzVirtualItemSize]="24" 
+            [nzVirtualMinBufferPx]="100" [nzVirtualMaxBufferPx]="200">
+            <thead>
+              <tr>
+                <th [nzWidth]="'60px'" [style.width.px]="60" [style.min-width.px]="60">Sl.NO</th>
+                <th>Run</th>
+                <th>Record</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-template nz-virtual-scroll let-run let-index="index">
+                <tr (click)="onSelectRunRow($event, run, index)"
+                  [class.selected]="isSelected(run, 'selectedRunListItems')"
+                  style="cursor: pointer;">
+                  <td [style.width.px]="60" [style.min-width.px]="60">{{ index + 1 }}</td>
+                  <td>{{ run.RunNumber }}</td>
+                  <td>{{ run.Record }}</td>
+                  <td>{{ run.Description }}</td>
+                </tr>
+              </ng-template>
+            </tbody>
+          </nz-table>
+        </fieldset>
+      </div>
+
+      <!-- Directional Tool and Pumps Info -->
+      <div class="directional-tool-container">
+        <fieldset class="section-wrapper">
+          <legend class="section-title-large">Directional Tool and Pumps info:</legend>
+          <div class="directional-info">
+            <div class="directional-field">
+              <label>Run</label>
+              <span>{{ insiteDirectionalToolInfo?.run || '' }}</span>
+            </div>
+            <div class="directional-field">
+              <label>Type</label>
+              <span>{{ insiteDirectionalToolInfo?.type || '' }}</span>
+            </div>
+            <div class="directional-field">
+              <label>Serial</label>
+              <span>{{ insiteDirectionalToolInfo?.serial || '' }}</span>
+            </div>
+            <div class="directional-field">
+              <label>To Bit({{ _internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 1 ? 'm' : 'ft' }})</label>
+              <span>{{ insiteDirectionalToolInfo?.toBit != null ? ((insiteDirectionalToolInfo.toBit | unitFromat:'DistanceToBit':(_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 1 ? 'Metric' : 'English') | async) | number:(_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 1 ? '1.3-3' : '1.2-2')) : '' }}</span>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+
+    <!-- Values Grid -->
+    <div class="values-section">
+      <fieldset class="values-wrapper">
+        <legend class="section-title">Values :</legend>
+        <nz-table #virtualValuesTable [nzData]="filteredInsiteSurveyValues" [nzSize]="'small'" 
+          [nzShowPagination]="false" [nzPageSize]="filteredInsiteSurveyValues.length"
+          [nzScroll]="{ x: '1800px', y: '400px' }" [nzBordered]="true" [nzVirtualItemSize]="24" 
+          [nzVirtualMinBufferPx]="200" [nzVirtualMaxBufferPx]="400" 
+          [nzVirtualForTrackBy]="trackByIndex"
+          (nzQueryParams)="sortTableData($event)">
+          <thead>
+            <tr>
+              <ng-container *ngFor="let header of insiteValuesHeaders; let i = index">
+                <th *ngIf="header.Visible" 
+                  [nzLeft]="i === 0"
+                  [nzWidth]="header.ColumnWidth + 'px'"
+                  [style.width.px]="header.ColumnWidth" 
+                  [style.min-width.px]="header.ColumnWidth"
+                  [nzColumnKey]="header.columnKey"
+                  [nzSortFn]="header.showSortIcon ? true : undefined"
+                  [style.cursor]="header.Variable === 'SlNo' ? 'pointer' : 'default'"
+                  (click)="header.Variable === 'SlNo' ? selectAllValueRows() : null"
+                  nzEllipsis>
+                  {{ header.FriendlyName }}
+                  <span *ngIf="header.UnitName !== ''">
+                    ( {{ getUnitLabel(header) }} )
+                  </span>
+                </th>
+              </ng-container>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-template nz-virtual-scroll let-value let-index="index">
+              <tr (click)="onSelectValueRow($event, value, index)"
+                (mousedown)="onRowMouseDown($event, value, index)"
+                (mouseenter)="onRowMouseEnter($event, value, index)"
+                (contextmenu)="onRightClick($event, value, index)"
+                [class.selected]="isSelected(value, 'selectedValuesItems')"
+                style="cursor: pointer;">
+                <ng-container *ngFor="let header of insiteValuesHeaders; let i = index">
+                  <td *ngIf="header.Visible"
+                    [nzLeft]="i === 0"
+                    [style.width.px]="header.ColumnWidth" 
+                    [style.min-width.px]="header.ColumnWidth"
+                    [title]="header.Variable === 'SlNo' ? (index + 1) : getSurveyValue(value, header)">
+                    <span *ngIf="!header.RequiresUnitConversion">
+                      {{ header.Variable === 'SlNo' ? (index + 1) : getSurveyValue(value, header) }}
+                    </span>
+                    <span *ngIf="header.RequiresUnitConversion">
+                      <span>
+                        {{ formatValueNoCommas(
+                          (getSurveyValue(value, header)
+                          | unitFromat:header.Variable:
+                          (_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 1 ? 'Metric' : 'English')
+                          | async),
+                          header
+                        ) }}
+                      </span>
+                    </span>
+                  </td>
+                </ng-container>
+              </tr>
+            </ng-template>
+          </tbody>
+        </nz-table>
+      </fieldset>
+    </div>
+
+    <!-- Logs Section -->
+    <div class="logs-section">
+      <fieldset class="logs-wrapper">
+        <legend class="section-title">Logs :</legend>
+        <textarea nz-input [(ngModel)]="insiteLogs" rows="4" readonly
+          class="logs-textarea"></textarea>
+      </fieldset>
+    </div>
+  </div>
+
+  <div *nzModalFooter>
+    <button nz-button nzType="primary" (click)="onImportFromInsite(); $event.stopPropagation()">Import</button>
+    <button nz-button nzType="default" (click)="closeModal(); $event.stopPropagation()">Close</button>
+  </div>
+</nz-modal>
+
+<!-- Context Menu for Values Table -->
+<ul nz-menu *ngIf="showContextMenu" [style.left.px]="menuPosition.x" [style.top.px]="menuPosition.y" class="right-menu">
+  <li nz-menu-item (click)="copySurveys()" [nzDisabled]="isCopyDisabled()">
+    Copy
+  </li>
+</ul>
+
+<!-- Browse Database Server Modal -->
+<app-query-insite-config
+  [(visible)]="isBrowseConfigVisible"
+  [secondModeLabel]="'Browse'"
+  (okClicked)="onBrowseConfigOk($event)"
+  (connectClicked)="onBrowseConfigConnect()"
+  (logoutClicked)="onBrowseConfigLogout()"
+  (aboutClicked)="onBrowseConfigAbout()"
+  (helpClicked)="onBrowseConfigHelp()">
+</app-query-insite-config>

@@ -1,0 +1,52 @@
+.unauthorized-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 20px;
+}
+
+/* Force dark text colors to ensure visibility */
+:host ::ng-deep .ant-result {
+  background-color: white;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+:host ::ng-deep .ant-result-title {
+  color: #ff4d4f !important;
+  font-weight: 600 !important;
+  font-size: 24px !important;
+}
+
+:host ::ng-deep .ant-result-subtitle {
+  color: #262626 !important;
+  font-size: 16px !important;
+  margin-top: 16px !important;
+  line-height: 1.6 !important;
+  font-weight: 400 !important;
+}
+
+:host ::ng-deep .ant-result-extra {
+  margin-top: 32px !important;
+}
+
+:host ::ng-deep .ant-btn-primary {
+  height: 40px !important;
+  padding: 0 24px !important;
+  font-size: 16px !important;
+  background-color: #1890ff !important;
+  border-color: #1890ff !important;
+  color: white !important;
+}
+
+:host ::ng-deep .ant-result-icon {
+  margin-bottom: 24px !important;
+}
+
+/* Ensure the result content has dark text */
+:host ::ng-deep .ant-result-content {
+  color: #262626 !important;
+}

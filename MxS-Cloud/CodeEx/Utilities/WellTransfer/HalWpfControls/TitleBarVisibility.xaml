@@ -1,0 +1,56 @@
+﻿<UserControl x:Class="Halliburton.Visualization.TitleBarVisibility"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             xmlns:local="clr-namespace:Halliburton.Visualization"
+             d:DesignHeight="33" d:DesignWidth="320">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/Shared.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="SystemButtonsContainerStyle" TargetType="{x:Type Control}" >
+                <Style.Resources>
+                    <local:WindowStateToMaxButtonCheckedConverter x:Key="WindowStateToMaxButtonCheckedConverter"/>
+                </Style.Resources>
+                <Setter Property="HorizontalAlignment" Value="Right" />
+                <Setter Property="VerticalAlignment" Value="Top" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Control}" >
+                            <StackPanel Orientation="Horizontal">
+                                <ToggleButton Style="{StaticResource HelpButtonStyle}" Command="ApplicationCommands.Help" Visibility="{Binding HelpButton,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:HalWindow}}}">
+                                    <Image Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Images/IconHelp.png" Width="20" Height="17" />
+                                </ToggleButton>
+
+                                <ToggleButton Style="{StaticResource MinimizeButtonStyle}" Command="{x:Static local:HalWindowCommands.MinimizeWindow}" Visibility="{Binding MinButton,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:HalWindow}}}">
+                                    <Line Stroke="White" StrokeThickness="3" X2="10" Y1="10" Y2="10"/>
+                                </ToggleButton>
+                                
+                                <ToggleButton Style="{StaticResource MaximizeButtonStyle}" Command="{x:Static local:HalWindowCommands.MaximizeWindow}" Visibility="{Binding MaxButton,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:HalWindow}}}"
+                                              IsChecked="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:HalWindow}}, Path=WindowState, Converter={StaticResource WindowStateToMaxButtonCheckedConverter}, Mode=OneWay}">
+                                    <Rectangle Stroke="White" StrokeThickness="2" Width="10" Height="8" />
+                                </ToggleButton>
+
+                                <ToggleButton   Style="{StaticResource CloseButtonStyle}" 
+                                                VerticalContentAlignment="Top" Foreground="White" Command="ApplicationCommands.Close" Visibility="{Binding CloseButton,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:HalWindow}}}"/>
+                                      
+                            </StackPanel>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+        <Grid>
+            <DockPanel>
+                <Control x:Name="ControllButtonContainer"  Style="{StaticResource SystemButtonsContainerStyle}" DockPanel.Dock="Right"/>
+                <Image  x:Name="image" Source="{Binding HalImageSource,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:HalWindow}}}" 
+                        VerticalAlignment="Center" DockPanel.Dock="Left" Visibility="{Binding HalImage,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:HalWindow}}}"
+                        Height="45"/>
+            </DockPanel>
+        </Grid>
+</UserControl>

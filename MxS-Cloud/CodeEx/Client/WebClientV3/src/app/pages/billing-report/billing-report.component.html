@@ -1,0 +1,30 @@
+<div class="billing-report-header">
+    <h3>
+        <img src="icon.png" class="header-icon" />
+        <span>Generate Billing Report</span>
+    </h3>
+</div>
+
+<div nz-row>
+    <nz-form-item>
+        <nz-form-label [nzSpan]="6">From :</nz-form-label>
+        <nz-form-control [nzSpan]="18">
+            <nz-date-picker [(ngModel)]="fromDate" nzFormat="dd-MMM-yy" [nzAllowClear]="false"></nz-date-picker>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label [nzSpan]="6">To :</nz-form-label>
+        <nz-form-control [nzSpan]="18">
+            <nz-date-picker [(ngModel)]="toDate" nzFormat="dd-MMM-yy" [nzAllowClear]="false"></nz-date-picker>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-control>
+            <label nz-checkbox [(ngModel)]="isDefinitive" style="margin-left: 50px;">Definitive only</label>
+        </nz-form-control>
+    </nz-form-item>
+
+    <button nz-button [nzType]="'primary'" type="button" (click)="generateReport()" style="margin-left: auto; display: block;">Generate</button>
+</div>

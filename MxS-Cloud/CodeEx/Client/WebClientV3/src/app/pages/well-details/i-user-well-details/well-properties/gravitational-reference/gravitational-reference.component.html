@@ -1,0 +1,51 @@
+<div class="gravitational-reference-container">
+  <nz-form-item>
+    <nz-form-label [nzSpan]="8" nzLabelAlign="left">GTotal</nz-form-label>
+    <nz-form-control 
+      [nzSpan]="14" 
+      [nzValidateStatus]="getGTotalValidationStatus()"
+      [nzErrorTip]="'Value should be between 0.995 and 1.005'">
+      <nz-input-group nzAddOnAfter="g">
+        <nz-input-number
+          [(ngModel)]="gTotal"
+          (ngModelChange)="onGTotalChange($event)"
+          [nzMin]="0"
+          [nzMax]="2"
+          [nzStep]="0.0001"
+          [nzPrecision]="4"
+          [nzFormatter]="formatGTotal"
+          [nzParser]="parseGTotal"
+          [nzPlaceHolder]="'0.0000'"
+          [nzDisabled]="isWellLocked()"
+          [title]="getGTotalTooltip()"
+          style="width: 100%">
+        </nz-input-number>
+      </nz-input-group>
+    </nz-form-control>
+    <nz-form-control [nzSpan]="2">
+      <!-- Empty column for spacing/alignment -->
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-control [nzSpan]="24" style="text-align: right;">
+      <button 
+        nz-button 
+        nzType="primary" 
+        nzSize="small"
+        (click)="calculateGravityValues()"
+        [disabled]="isWellLocked()">
+        Calculate Gravity Values
+      </button>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item *ngIf="isUserInput" style="margin-top: 8px;">
+    <nz-form-control [nzSpan]="24">
+      <div class="user-input-info">
+        <span nz-icon nzType="info-circle" nzTheme="outline"></span>
+        <span>User-provided value</span>
+      </div>
+    </nz-form-control>
+  </nz-form-item>
+</div>

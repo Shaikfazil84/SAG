@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: processor
+  labels:
+    app: processor
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: processor
+  template:
+    metadata:
+      labels:
+        app: processor
+    spec:
+      containers:
+      # Registry and tag are overwritten by the pipeline at deploy time.
+      # Promoted from the dev registry only after the prod approval.
+      - image: sdscmnprdcr.azurecr.io/maxsurvey/processor:IMAGE_TAG_SET_BY_PIPELINE
+        imagePullPolicy: Always
+        name: processor
+        resources: 
+          limits:
+            cpu: 4
+            memory: 16Gi
+          requests:
+            cpu: 200m
+            memory: 500Mi
+
+        envFrom:
+        - configMapRef:
+            name: mxs-prd-config
+      nodeSelector:
+          kubernetes.azure.com/agentpool: mxsd8lin
+      restartPolicy: Always
+      imagePullSecrets:
+      - name: ips

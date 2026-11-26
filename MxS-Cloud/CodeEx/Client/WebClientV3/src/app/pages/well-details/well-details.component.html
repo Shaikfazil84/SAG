@@ -1,0 +1,7 @@
+<app-i-user-well-details *ngIf=" (_commonService.isInternalUser || !environment.userauthentication) && _internalUserCommonService.isWebpageLoaded"></app-i-user-well-details>
+<app-e-user-well-details *ngIf="_commonService.isExternalUser"> </app-e-user-well-details>
+
+<div *ngIf="(_commonService.isInternalUser || !environment.userauthentication) && !_internalUserCommonService.isWebpageLoaded" class="page-loader">
+    <nz-spin nzSimple [nzSize]="'large'" ></nz-spin>
+    <h2>Loading Well...</h2>
+</div>

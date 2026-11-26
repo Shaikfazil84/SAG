@@ -1,0 +1,22 @@
+[
+  {
+    "DateTime": "2023-04-16T15:50:38.1244571+05:30",
+    "Depth": 0.34439515647642749,
+    "AziErrorAzimuth": 0.11740470618004459,
+    "AziErrorInclination": 0.25868438070481048,
+    "AziErrorDipe": 0.764286750955033,
+    "AziErrorBe": 0.477804531810995,
+    "AziErrorAzimuthMagnetic": 0.34179193598004748,
+    "AziErrordDecle": 0.05552721465605006
+  },
+  {
+    "DateTime": "2023-04-16T15:50:38.1244571+05:30",
+    "Depth": 0.34439515647642749,
+    "AziErrorAzimuth": 0.215,
+    "AziErrorInclination": 0.25145,
+    "AziErrorDipe": 0.22552,
+    "AziErrorBe": 2.21215,
+    "AziErrorAzimuthMagnetic": 1.258,
+    "AziErrordDecle": 2.25
+  }
+]

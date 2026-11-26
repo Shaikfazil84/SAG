@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mxs-config
+data:
+  #AZURE_FUNCTIONS_ENVIRONMENT: Cloud
+  ASPNETCORE_ENVIRONMENT: {{ .Values.configmap.data.ASPNETCORE_ENVIRONMENT }}
+  FUNCTIONS_WORKER_RUNTIME: {{ .Values.configmap.data.FUNCTIONS_WORKER_RUNTIME }}
+  AllowedHosts: {{ .Values.configmap.data.AllowedHosts }}
+  ResStudioWebAppServer__ResStudioServerInfo__IsCloudDeployment: {{ .Values.configmap.data.ResStudioWebAppServer__ResStudioServerInfo__IsCloudDeployment }}
+  ResStudioWebAppServer__ResStudioServerInfo__NetworkInfo__Address: {{ .Values.configmap.data.ResStudioWebAppServer__ResStudioServerInfo__NetworkInfo__Address }}
+  ResStudioWebAppServer__ResStudioServerInfo__NetworkInfo__Port: {{ .Values.configmap.data.ResStudioWebAppServer__ResStudioServerInfo__NetworkInfo__Port }}
+  HubName: {{ .Values.configmap.data.HubName }}
+  # OKTA__TokenParameters__Scope: ""
+  # OKTA__TokenParameters__GrantType: ""
+  # OKTA__TokenParameters__ClientId: ""
+  # OKTA__TokenParameters__ClientSecret: ""
+  # OKTA__TokenParameters__TokenIssuer: ""
+  # ClientCredential__Audience: ""
+  # ClientCredential__Authority: ""
+  # DeployementInfo__Environment: "Cloud"
+  DatabaseSQL__Name: {{ .Values.configmap.data.DatabaseSQL__Name }}
+  DatabaseSQL__ConnectionString: {{ .Values.configmap.data.DatabaseSQL__ConnectionString }}
+  Azure__SignalR__ConnectionString: {{ .Values.configmap.data.Azure__SignalR__ConnectionString }}
+  APPINSIGHTS_INSTRUMENTATIONKEY: {{ .Values.configmap.data.APPINSIGHTS_INSTRUMENTATIONKEY }}
+  ApplicationInsights__ConnectionString: {{ .Values.configmap.data.ApplicationInsights__ConnectionString }}
+  ApplicationInsights__AppInsightsAPIURL: {{ .Values.configmap.data.ApplicationInsights__AppInsightsAPIURL}}
+  ApplicationInsights__APIKey: {{ .Values.configmap.data.ApplicationInsights__APIKey}}
+  MxSWebAppServer__MxSServerInfo__IsCloudDeployment: {{ .Values.configmap.data.MxSWebAppServer__MxSServerInfo__IsCloudDeployment }}
+  MxSWebAppServer__MxSServerInfo__NetworkInfo__Address: {{ .Values.configmap.data.MxSWebAppServer__MxSServerInfo__NetworkInfo__Address }}
+  MxSWebAppServer__MxSServerInfo__NetworkInfo__Port: {{ .Values.configmap.data.MxSWebAppServer__MxSServerInfo__NetworkInfo__Port }}
+  MxSWebAppServer__MxSServerInfo__HubName: {{ .Values.configmap.data.MxSWebAppServer__MxSServerInfo__HubName }}
+  DataProvider__Address: {{ .Values.configmap.data.DataProvider__Address }}
+  Processor__Address: {{ .Values.configmap.data.Processor__Address }}
+  Reporting__Address: {{ .Values.configmap.data.Reporting__Address }}
+  CoordSys__Address: {{ .Values.configmap.data.CoordSys__Address }}
+  Archive__Address: {{ .Values.configmap.data.Archive__Address }}
+  AngularClient__OldScheme__Audience: {{ .Values.configmap.data.AngularClient__OldScheme__Audience}}
+  AngularClient__OldScheme__Authority: {{ .Values.configmap.data.AngularClient__OldScheme__Authority}}
+  DeployEnv: {{ .Values.configmap.DeployEnv }}

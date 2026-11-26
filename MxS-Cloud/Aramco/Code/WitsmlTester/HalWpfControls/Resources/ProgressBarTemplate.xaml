@@ -1,0 +1,12 @@
+﻿<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:Halliburton.Visualization">
+
+    <ControlTemplate x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type local:HalWpfControls}, ResourceId=HalProgressBarTemplate}"  TargetType="{x:Type ProgressBar}">
+        <Border x:Name="PART_Track" CornerRadius="5,5,5,5" Width="{TemplateBinding Width}" SnapsToDevicePixels="True" Background="{Binding Background, RelativeSource={RelativeSource TemplatedParent}}">
+            <Border Name="PART_Indicator" CornerRadius="4,4,4,4" HorizontalAlignment="Left" Width="{TemplateBinding Value}" Background="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}"/>
+        </Border>
+    </ControlTemplate>
+</ResourceDictionary>
+   

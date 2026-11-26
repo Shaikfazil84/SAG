@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<ImportAllowedOptions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                      xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <ExcelAllowedOptions>
+    <ExcelAllowedOption>
+      <HeaderName>Enabled</HeaderName>
+      <OptionType>TRUE</OptionType>
+      <ListOptions>
+        <string>Yes</string>
+        <string>TRUE</string>
+        <string>1</string>
+      </ListOptions>
+    </ExcelAllowedOption>
+    <ExcelAllowedOption>
+      <HeaderName>Enabled</HeaderName>
+      <OptionType>FALSE</OptionType>
+      <ListOptions>
+        <string>No</string>
+        <string>FALSE</string>
+        <string>0</string>
+      </ListOptions>
+    </ExcelAllowedOption>
+    <ExcelAllowedOption>
+      <HeaderName>Pump Status</HeaderName>
+      <OptionType>On</OptionType>
+      <ListOptions>
+        <string>On</string>
+        <string>Yes</string>
+        <string>up</string>
+        <string>1</string>
+      </ListOptions>
+    </ExcelAllowedOption>
+    <ExcelAllowedOption>
+      <HeaderName>Pump Status</HeaderName>
+      <OptionType>Off</OptionType>
+      <ListOptions>
+        <string>Off</string>
+        <string>No</string>
+        <string>Down</string>
+        <string>0</string>
+      </ListOptions>
+    </ExcelAllowedOption>
+    <ExcelAllowedOption>
+      <HeaderName>Azimuth Type</HeaderName>
+      <OptionType>LongCollar</OptionType>
+      <ListOptions>
+        <string>LongCollar</string>
+        <string>Long Collar</string>
+        <string>LC</string>
+        <string>0</string>
+      </ListOptions>
+    </ExcelAllowedOption>
+    <ExcelAllowedOption>
+      <HeaderName>Azimuth Type</HeaderName>
+      <OptionType>ShortCollar</OptionType>
+      <ListOptions>
+        <string>ShortCollar</string>
+        <string>Short Collar</string>
+        <string>SC</string>
+        <string>1</string>
+      </ListOptions>
+    </ExcelAllowedOption>
+  </ExcelAllowedOptions>
+</ImportAllowedOptions>

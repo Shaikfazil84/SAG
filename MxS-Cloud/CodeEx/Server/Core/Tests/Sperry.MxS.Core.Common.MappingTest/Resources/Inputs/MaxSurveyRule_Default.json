@@ -1,0 +1,23 @@
+{
+  "$id": "1",
+  "SolutionId": "00000000-0000-0000-0000-000000000000",
+  "Solution": null,
+  "IsMandatory": false,
+  "IsEnabled": true,
+  "PreConditionRule": null,
+  "PreConditionMapId": "00000000-0000-0000-0000-000000000000",
+  "IsValidRule": false,
+  "LHS": "",
+  "RHS": "",
+  "LogicalCondition": 0,
+  "Operator": 0,
+  "RuleName": "",
+  "UnitSystem": "",
+  "Deleted": false,
+  "CreatedBy": null,
+  "CreatedTime": "2023-04-15T15:36:05.8646708Z",
+  "LastEditedBy": null,
+  "LastEditedTime": "2023-04-15T15:36:05.8646708Z",
+  "Id": "20f3cb43-106e-4e82-a3ef-4c067d75a4d8",
+  "State": 1
+}

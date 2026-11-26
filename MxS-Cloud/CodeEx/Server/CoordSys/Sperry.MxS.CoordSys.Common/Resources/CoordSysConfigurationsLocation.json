@@ -1,0 +1,767 @@
+[
+  {
+    "PrimaryKey": 1,
+    "SystemKey": 1,
+    "Name": "Alaska"
+  },
+  {
+    "PrimaryKey": 2,
+    "SystemKey": 1,
+    "Name": "Alabama"
+  },
+  {
+    "PrimaryKey": 3,
+    "SystemKey": 1,
+    "Name": "Arkansas"
+  },
+  {
+    "PrimaryKey": 4,
+    "SystemKey": 1,
+    "Name": "Arizona"
+  },
+  {
+    "PrimaryKey": 5,
+    "SystemKey": 2,
+    "Name": "Polar"
+  },
+  {
+    "PrimaryKey": 6,
+    "SystemKey": 1,
+    "Name": "California"
+  },
+  {
+    "PrimaryKey": 7,
+    "SystemKey": 1,
+    "Name": "Colorado"
+  },
+  {
+    "PrimaryKey": 8,
+    "SystemKey": 1,
+    "Name": "Connecticut"
+  },
+  {
+    "PrimaryKey": 9,
+    "SystemKey": 1,
+    "Name": "Delaware"
+  },
+  {
+    "PrimaryKey": 10,
+    "SystemKey": 2,
+    "Name": "USA Lake Surveys"
+  },
+  {
+    "PrimaryKey": 11,
+    "SystemKey": 1,
+    "Name": "Florida"
+  },
+  {
+    "PrimaryKey": 12,
+    "SystemKey": 1,
+    "Name": "Georgia"
+  },
+  {
+    "PrimaryKey": 13,
+    "SystemKey": 2,
+    "Name": "Ghana"
+  },
+  {
+    "PrimaryKey": 14,
+    "SystemKey": 2,
+    "Name": "Guam"
+  },
+  {
+    "PrimaryKey": 15,
+    "SystemKey": 1,
+    "Name": "Hawaii"
+  },
+  {
+    "PrimaryKey": 16,
+    "SystemKey": 2,
+    "Name": "Lake Huron"
+  },
+  {
+    "PrimaryKey": 17,
+    "SystemKey": 1,
+    "Name": "Iowa"
+  },
+  {
+    "PrimaryKey": 18,
+    "SystemKey": 1,
+    "Name": "Idaho"
+  },
+  {
+    "PrimaryKey": 19,
+    "SystemKey": 2,
+    "Name": "France"
+  },
+  {
+    "PrimaryKey": 20,
+    "SystemKey": 1,
+    "Name": "Illinois"
+  },
+  {
+    "PrimaryKey": 21,
+    "SystemKey": 1,
+    "Name": "Indiana"
+  },
+  {
+    "PrimaryKey": 22,
+    "SystemKey": 1,
+    "Name": "Kansas"
+  },
+  {
+    "PrimaryKey": 23,
+    "SystemKey": 1,
+    "Name": "Kentucky"
+  },
+  {
+    "PrimaryKey": 24,
+    "SystemKey": 1,
+    "Name": "Louisiana"
+  },
+  {
+    "PrimaryKey": 25,
+    "SystemKey": 1,
+    "Name": "Massachusetts"
+  },
+  {
+    "PrimaryKey": 26,
+    "SystemKey": 2,
+    "Name": "Micronesia"
+  },
+  {
+    "PrimaryKey": 27,
+    "SystemKey": 1,
+    "Name": "Maryland"
+  },
+  {
+    "PrimaryKey": 28,
+    "SystemKey": 1,
+    "Name": "Maine"
+  },
+  {
+    "PrimaryKey": 29,
+    "SystemKey": 1,
+    "Name": "Michigan"
+  },
+  {
+    "PrimaryKey": 30,
+    "SystemKey": 1,
+    "Name": "Minnesota"
+  },
+  {
+    "PrimaryKey": 31,
+    "SystemKey": 1,
+    "Name": "Missouri"
+  },
+  {
+    "PrimaryKey": 32,
+    "SystemKey": 1,
+    "Name": "Mississippi"
+  },
+  {
+    "PrimaryKey": 33,
+    "SystemKey": 1,
+    "Name": "Montana"
+  },
+  {
+    "PrimaryKey": 34,
+    "SystemKey": 1,
+    "Name": "North Carolina"
+  },
+  {
+    "PrimaryKey": 35,
+    "SystemKey": 1,
+    "Name": "North Dakota"
+  },
+  {
+    "PrimaryKey": 36,
+    "SystemKey": 1,
+    "Name": "Nebraska"
+  },
+  {
+    "PrimaryKey": 37,
+    "SystemKey": 1,
+    "Name": "New Hampshire"
+  },
+  {
+    "PrimaryKey": 38,
+    "SystemKey": 1,
+    "Name": "New Jersey"
+  },
+  {
+    "PrimaryKey": 39,
+    "SystemKey": 1,
+    "Name": "New Mexico"
+  },
+  {
+    "PrimaryKey": 40,
+    "SystemKey": 1,
+    "Name": "Nevada"
+  },
+  {
+    "PrimaryKey": 41,
+    "SystemKey": 1,
+    "Name": "New York"
+  },
+  {
+    "PrimaryKey": 42,
+    "SystemKey": 9,
+    "Name": "New Zealand"
+  },
+  {
+    "PrimaryKey": 43,
+    "SystemKey": 1,
+    "Name": "Ohio"
+  },
+  {
+    "PrimaryKey": 44,
+    "SystemKey": 1,
+    "Name": "Oklahoma"
+  },
+  {
+    "PrimaryKey": 45,
+    "SystemKey": 1,
+    "Name": "Oregon"
+  },
+  {
+    "PrimaryKey": 46,
+    "SystemKey": 1,
+    "Name": "Pennsylvania"
+  },
+  {
+    "PrimaryKey": 47,
+    "SystemKey": 2,
+    "Name": "Pueto Rico"
+  },
+  {
+    "PrimaryKey": 48,
+    "SystemKey": 1,
+    "Name": "Rhode Island"
+  },
+  {
+    "PrimaryKey": 49,
+    "SystemKey": 2,
+    "Name": "American Samoa"
+  },
+  {
+    "PrimaryKey": 50,
+    "SystemKey": 1,
+    "Name": "South Carolina"
+  },
+  {
+    "PrimaryKey": 51,
+    "SystemKey": 1,
+    "Name": "South Dakota"
+  },
+  {
+    "PrimaryKey": 52,
+    "SystemKey": 1,
+    "Name": "Tennessee"
+  },
+  {
+    "PrimaryKey": 53,
+    "SystemKey": 1,
+    "Name": "Texas"
+  },
+  {
+    "PrimaryKey": 54,
+    "SystemKey": 1,
+    "Name": "48 States"
+  },
+  {
+    "PrimaryKey": 55,
+    "SystemKey": 1,
+    "Name": "Utah"
+  },
+  {
+    "PrimaryKey": 56,
+    "SystemKey": 1,
+    "Name": "Virginia"
+  },
+  {
+    "PrimaryKey": 57,
+    "SystemKey": 1,
+    "Name": "Vermont"
+  },
+  {
+    "PrimaryKey": 58,
+    "SystemKey": 1,
+    "Name": "Washington"
+  },
+  {
+    "PrimaryKey": 59,
+    "SystemKey": 1,
+    "Name": "Wisconsin"
+  },
+  {
+    "PrimaryKey": 60,
+    "SystemKey": 1,
+    "Name": "West Virginia"
+  },
+  {
+    "PrimaryKey": 61,
+    "SystemKey": 1,
+    "Name": "Wyoming"
+  },
+  {
+    "PrimaryKey": 62,
+    "SystemKey": 3,
+    "Name": "Argentina"
+  },
+  {
+    "PrimaryKey": 63,
+    "SystemKey": 3,
+    "Name": "Peru"
+  },
+  {
+    "PrimaryKey": 64,
+    "SystemKey": 3,
+    "Name": "Colombia"
+  },
+  {
+    "PrimaryKey": 65,
+    "SystemKey": 4,
+    "Name": "Qatar"
+  },
+  {
+    "PrimaryKey": 66,
+    "SystemKey": 4,
+    "Name": "Bahrain"
+  },
+  {
+    "PrimaryKey": 67,
+    "SystemKey": 4,
+    "Name": "Iraq"
+  },
+  {
+    "PrimaryKey": 68,
+    "SystemKey": 5,
+    "Name": "Egypt"
+  },
+  {
+    "PrimaryKey": 69,
+    "SystemKey": 6,
+    "Name": "United Kingdom"
+  },
+  {
+    "PrimaryKey": 70,
+    "SystemKey": 5,
+    "Name": "Libya"
+  },
+  {
+    "PrimaryKey": 71,
+    "SystemKey": 7,
+    "Name": "India"
+  },
+  {
+    "PrimaryKey": 72,
+    "SystemKey": 4,
+    "Name": "Oman"
+  },
+  {
+    "PrimaryKey": 73,
+    "SystemKey": 4,
+    "Name": "United Arab Emirates"
+  },
+  {
+    "PrimaryKey": 74,
+    "SystemKey": 4,
+    "Name": "Saudi Arabia"
+  },
+  {
+    "PrimaryKey": 75,
+    "SystemKey": 4,
+    "Name": "Sudan"
+  },
+  {
+    "PrimaryKey": 76,
+    "SystemKey": 8,
+    "Name": "Mexico"
+  },
+  {
+    "PrimaryKey": 77,
+    "SystemKey": 6,
+    "Name": "Norway"
+  },
+  {
+    "PrimaryKey": 78,
+    "SystemKey": 6,
+    "Name": "Netherlands"
+  },
+  {
+    "PrimaryKey": 79,
+    "SystemKey": 6,
+    "Name": "Austria"
+  },
+  {
+    "PrimaryKey": 80,
+    "SystemKey": 6,
+    "Name": "Italy"
+  },
+  {
+    "PrimaryKey": 81,
+    "SystemKey": 3,
+    "Name": "Venezuela"
+  },
+  {
+    "PrimaryKey": 82,
+    "SystemKey": 5,
+    "Name": "Nigeria"
+  },
+  {
+    "PrimaryKey": 83,
+    "SystemKey": 3,
+    "Name": "Barbados"
+  },
+  {
+    "PrimaryKey": 84,
+    "SystemKey": 7,
+    "Name": "Thailand"
+  },
+  {
+    "PrimaryKey": 85,
+    "SystemKey": 9,
+    "Name": "Australia"
+  },
+  {
+    "PrimaryKey": 86,
+    "SystemKey": 6,
+    "Name": "Germany"
+  },
+  {
+    "PrimaryKey": 87,
+    "SystemKey": 6,
+    "Name": "Poland"
+  },
+  {
+    "PrimaryKey": 88,
+    "SystemKey": 6,
+    "Name": "Yugoslavia"
+  },
+  {
+    "PrimaryKey": 89,
+    "SystemKey": 7,
+    "Name": "Brunei"
+  },
+  {
+    "PrimaryKey": 90,
+    "SystemKey": 3,
+    "Name": "Bolivia"
+  },
+  {
+    "PrimaryKey": 91,
+    "SystemKey": 10,
+    "Name": "Northern Hemisphere"
+  },
+  {
+    "PrimaryKey": 92,
+    "SystemKey": 10,
+    "Name": "Southern Hemisphere"
+  },
+  {
+    "PrimaryKey": 93,
+    "SystemKey": 7,
+    "Name": "Bangladesh"
+  },
+  {
+    "PrimaryKey": 94,
+    "SystemKey": 11,
+    "Name": "Northern Hemisphere"
+  },
+  {
+    "PrimaryKey": 95,
+    "SystemKey": 11,
+    "Name": "Southern Hemisphere"
+  },
+  {
+    "PrimaryKey": 96,
+    "SystemKey": 7,
+    "Name": "Japan"
+  },
+  {
+    "PrimaryKey": 97,
+    "SystemKey": 12,
+    "Name": "Alberta, Canada"
+  },
+  {
+    "PrimaryKey": 98,
+    "SystemKey": 7,
+    "Name": "Indonesia"
+  },
+  {
+    "PrimaryKey": 99,
+    "SystemKey": 6,
+    "Name": "Croatia"
+  },
+  {
+    "PrimaryKey": 100,
+    "SystemKey": 6,
+    "Name": "Turkmenistan"
+  },
+  {
+    "PrimaryKey": 101,
+    "SystemKey": 5,
+    "Name": "Angola"
+  },
+  {
+    "PrimaryKey": 102,
+    "SystemKey": 7,
+    "Name": "China"
+  },
+  {
+    "PrimaryKey": 103,
+    "SystemKey": 13,
+    "Name": "Airy 1830"
+  },
+  {
+    "PrimaryKey": 104,
+    "SystemKey": 13,
+    "Name": "Airy 1849"
+  },
+  {
+    "PrimaryKey": 105,
+    "SystemKey": 13,
+    "Name": "Australian 1965"
+  },
+  {
+    "PrimaryKey": 106,
+    "SystemKey": 13,
+    "Name": "Bessel 1841"
+  },
+  {
+    "PrimaryKey": 107,
+    "SystemKey": 13,
+    "Name": "Clarke 1866"
+  },
+  {
+    "PrimaryKey": 108,
+    "SystemKey": 13,
+    "Name": "Clarke 1880"
+  },
+  {
+    "PrimaryKey": 109,
+    "SystemKey": 13,
+    "Name": "Everest 1830"
+  },
+  {
+    "PrimaryKey": 110,
+    "SystemKey": 13,
+    "Name": "International 1924"
+  },
+  {
+    "PrimaryKey": 111,
+    "SystemKey": 13,
+    "Name": "Krasovsky 1940"
+  },
+  {
+    "PrimaryKey": 112,
+    "SystemKey": 13,
+    "Name": "World Geodetic 1960"
+  },
+  {
+    "PrimaryKey": 113,
+    "SystemKey": 13,
+    "Name": "World Geodetic 1972"
+  },
+  {
+    "PrimaryKey": 114,
+    "SystemKey": 13,
+    "Name": "World Geodetic 1984"
+  },
+  {
+    "PrimaryKey": 115,
+    "SystemKey": 13,
+    "Name": "Geodetic Reference System 1967"
+  },
+  {
+    "PrimaryKey": 116,
+    "SystemKey": 13,
+    "Name": "Geodetic Reference System 1980"
+  },
+  {
+    "PrimaryKey": 117,
+    "SystemKey": 14,
+    "Name": "Airy 1830"
+  },
+  {
+    "PrimaryKey": 118,
+    "SystemKey": 14,
+    "Name": "Airy 1849"
+  },
+  {
+    "PrimaryKey": 119,
+    "SystemKey": 14,
+    "Name": "Australian 1965"
+  },
+  {
+    "PrimaryKey": 120,
+    "SystemKey": 14,
+    "Name": "Bessel 1841"
+  },
+  {
+    "PrimaryKey": 121,
+    "SystemKey": 14,
+    "Name": "Clarke 1866"
+  },
+  {
+    "PrimaryKey": 122,
+    "SystemKey": 14,
+    "Name": "Clarke 1880"
+  },
+  {
+    "PrimaryKey": 123,
+    "SystemKey": 14,
+    "Name": "Everest 1830"
+  },
+  {
+    "PrimaryKey": 124,
+    "SystemKey": 14,
+    "Name": "International 1924"
+  },
+  {
+    "PrimaryKey": 125,
+    "SystemKey": 14,
+    "Name": "Krasovsky 1940"
+  },
+  {
+    "PrimaryKey": 126,
+    "SystemKey": 14,
+    "Name": "World Geodetic 1960"
+  },
+  {
+    "PrimaryKey": 127,
+    "SystemKey": 14,
+    "Name": "World Geodetic 1972"
+  },
+  {
+    "PrimaryKey": 128,
+    "SystemKey": 14,
+    "Name": "World Geodetic 1984"
+  },
+  {
+    "PrimaryKey": 129,
+    "SystemKey": 14,
+    "Name": "Geodetic Reference System 1967"
+  },
+  {
+    "PrimaryKey": 130,
+    "SystemKey": 14,
+    "Name": "Geodetic Reference System 1980"
+  },
+  {
+    "PrimaryKey": 131,
+    "SystemKey": 4,
+    "Name": "Kuwait"
+  },
+  {
+    "PrimaryKey": 132,
+    "SystemKey": 5,
+    "Name": "Algeria"
+  },
+  {
+    "PrimaryKey": 133,
+    "SystemKey": 6,
+    "Name": "Portugal"
+  },
+  {
+    "PrimaryKey": 134,
+    "SystemKey": 6,
+    "Name": "Greece"
+  },
+  {
+    "PrimaryKey": 135,
+    "SystemKey": 7,
+    "Name": "Malaysia"
+  },
+  {
+    "PrimaryKey": 136,
+    "SystemKey": 3,
+    "Name": "Brazil"
+  },
+  {
+    "PrimaryKey": 137,
+    "SystemKey": 3,
+    "Name": "Ecuador"
+  },
+  {
+    "PrimaryKey": 138,
+    "SystemKey": 6,
+    "Name": "Russia"
+  },
+  {
+    "PrimaryKey": 139,
+    "SystemKey": 14,
+    "Name": "AGD66 (Australian Geodetic Datum)"
+  },
+  {
+    "PrimaryKey": 140,
+    "SystemKey": 6,
+    "Name": "Lithuania"
+  },
+  {
+    "PrimaryKey": 141,
+    "SystemKey": 7,
+    "Name": "Pakistan"
+  },
+  {
+    "PrimaryKey": 142,
+    "SystemKey": 8,
+    "Name": "Trinidad and Tobago"
+  },
+  {
+    "PrimaryKey": 143,
+    "SystemKey": 12,
+    "Name": "Offshore Canada"
+  },
+  {
+    "PrimaryKey": 144,
+    "SystemKey": 5,
+    "Name": "Cameroon"
+  },
+  {
+    "PrimaryKey": 145,
+    "SystemKey": 5,
+    "Name": "Gabon"
+  },
+  {
+    "PrimaryKey": 146,
+    "SystemKey": 6,
+    "Name": "Kazakhstan"
+  },
+  {
+    "PrimaryKey": 147,
+    "SystemKey": 5,
+    "Name": "Niger"
+  },
+  {
+    "PrimaryKey": 148,
+    "SystemKey": 5,
+    "Name": "Congo"
+  },
+  {
+    "PrimaryKey": 149,
+    "SystemKey": 7,
+    "Name": "Vietnam"
+  },
+  {
+    "PrimaryKey": 150,
+    "SystemKey": 6,
+    "Name": "Azerbajan"
+  },
+  {
+    "PrimaryKey": 151,
+    "SystemKey": 4,
+    "Name": "Yemen"
+  },
+  {
+    "PrimaryKey": 156,
+    "SystemKey": 3,
+    "Name": "Suriname"
+  },
+  {
+    "PrimaryKey": 157,
+    "SystemKey": 7,
+    "Name": "Philippines"
+  }
+]

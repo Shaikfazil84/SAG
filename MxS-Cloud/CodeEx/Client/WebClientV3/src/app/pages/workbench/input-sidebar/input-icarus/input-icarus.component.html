@@ -1,0 +1,199 @@
+<form nz-form class="icarus-form" [formGroup]="icarusForm" (ngSubmit)="submitIcarusForm()">
+  <nz-form-item class="consec-form-item">
+    <!-- <nz-form-label [nzSpan]="12">Consecutive Stations</nz-form-label> -->
+    <nz-form-label [nzSpan]="12" title="Minimum value :5">
+      Consecutive stations
+    </nz-form-label>
+    <nz-form-control [nzSpan]="12" nzErrorTip="Minimum value is 5" [nzValidateStatus]="isInvalid('consecStations') ? 'error' : ''">
+      <input nz-input placeholder="9" nzSize="small" formControlName="consecStations" nzSize="small" title="Minimum Value 5"
+             [ngClass]="isInvalid('consecStations') ? 'error-input' : null" (blur)="onChangeProcessForm()"
+             (contextmenu)="onContextMenu($event, 'consecStations')"
+             (keydown)="onInputKeyDown($event, 'consecStations')"/>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-collapse>
+    <nz-collapse-panel [nzHeader]="headerTemplate" nzActive="true" [nzExtra]="extraGravityInp">
+
+      <ng-template #headerTemplate>
+        <span title="Value should between 0.995 to 1.005.">
+          Gravity
+        </span>
+      </ng-template>
+
+      <nz-form-item>
+        <div class="sub-heading">
+          Theoretical gravity for tool at rigsite
+        </div>
+        <!-- <nz-form-label [nzSpan]="24">--Theoretical gravity for tool at
+          rigsite-----------------------------</nz-form-label> -->
+        <nz-form-label [nzSpan]="12">Probe</nz-form-label>
+        <nz-form-control [nzSpan]="12">
+          <nz-select formControlName="probe" (ngModelChange)="probeChangeHandler($event);onChangeProcessForm()"
+            nzSize="small">
+            <nz-option *ngFor="let option of inputData?.gravity['probe']" [nzValue]="option.name || ''"
+              [nzLabel]="option.name || ''"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">
+          Select a Latitude
+          <ng-container *ngIf="lockSelectLatitude">
+            <img src="icons/lock.png" style="margin-left: 5px;" />
+          </ng-container>
+        </nz-form-label>
+        <nz-form-control [nzSpan]="12">
+          <nz-select formControlName="IcarusLatitudeType"
+            (ngModelChange)="selectLatChangeHandler($event);onChangeProcessForm()" nzSize="small"
+            [nzDisabled]="lockSelectLatitude">
+            <nz-option *ngFor="let option of inputData?.gravity['latitude']" [nzValue]="option.id || '0'"
+              [nzLabel]="option.name || ''"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">Callibration Latitude</nz-form-label>
+        <nz-form-control [nzSpan]="12" class="inline-form-control">
+          <input nz-input nzSize="small" formControlName="calibrationLatitude"
+            (focusout)="focusFunctionForLatitude1();onChangeProcessForm()"
+            (contextmenu)="onContextMenu($event, 'calibrationLatitude')"
+            (keydown)="onInputKeyDown($event, 'calibrationLatitude')" />
+          <button nz-button [disabled]="isDecimalBtnActive" nzType="primary" nzSize="small" type="button"
+            (click)="convertStringToDouble(['calibrationLatitude','wellLatitude'])">.00</button>
+        </nz-form-control>
+      </nz-form-item>
+      <!-- <nz-form-item>
+        <nz-form-label [nzSpan]="12">Well Latitude</nz-form-label>
+        <nz-form-control [nzSpan]="12" class="inline-form-control">
+          <input nz-input nzSize="small" formControlName="wellLatitude" />
+          <button nz-button [disabled]="isDecimalBtnActive" nzType="primary" type="button" nzSize="small" (click)="convertToDegree()">°</button>
+        </nz-form-control>
+      </nz-form-item> -->
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">Well Latitude</nz-form-label>
+        <nz-form-control [nzSpan]="12" class="inline-form-control">
+          <input nz-input nzSize="small" formControlName="wellLatitude" (focusout)="focusFunctionForLatitude();onChangeProcessForm()"
+            (contextmenu)="onContextMenu($event, 'wellLatitude')"
+            (keydown)="onInputKeyDown($event, 'wellLatitude')" />
+          <button nz-button [disabled]="!isDecimalBtnActive" nzType="primary" type="button" nzSize="small"
+            (click)="convertDoubleToString(['calibrationLatitude', 'wellLatitude'])">°</button>
+        </nz-form-control>
+      </nz-form-item>
+      <!-- <ng-template #extraGravityInp>
+      <nz-form-item class="gravity-input">
+        <nz-form-control>
+          <nz-input-group nzAddOnAfter="g">
+            <input (click)="onGravityClickHandler($event)"  nz-input  [ngClass]="isInvalid('TheorerticGravity') ? 'error-input': null"  formControlName="TheorerticGravity" nzSize="small" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+    </ng-template> -->
+
+      <ng-template #extraGravityInp>
+        <nz-form-item class="gravity-input">
+          <nz-form-control>
+            <nz-input-group nzAddOnAfter="g" nzSize="small">
+              <input nz-input (blur)="validateGravity($event);onChangeProcessForm();onGravityChangeHandler($event)" 
+                [ngClass]="isInvalid('TheorerticGravity') ? 'error-input': null" formControlName="TheorerticGravity" title="Value should between 0.995 to 1.005."
+                nzSize="small"
+                (contextmenu)="onContextMenu($event, 'TheorerticGravity')"
+                (keydown)="onInputKeyDown($event, 'TheorerticGravity')" />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+      </ng-template>
+    </nz-collapse-panel>
+
+  </nz-collapse>
+  <nz-collapse>
+    <nz-collapse-panel nzHeader="OSS Values" nzActive="true">
+      <!-- <nz-form-item>
+        <nz-form-label [nzSpan]="12">dGx</nz-form-label>
+        <nz-form-control [nzSpan]="12" class="inline-form-control">
+          <nz-input-group  nzSize="small" nzAddOnAfter="mg">
+            <input nz-input placeholder="0.0000"   [ngClass]="isInvalid('icarusDGx') ? 'error-input': 
+            null" nzSize="small" formControlName="icarusDGx" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item> -->
+
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">dGx</nz-form-label>
+        <nz-form-control [nzSpan]="12" class="inline-form-control">
+          <nz-input-group nzSize="small" nzAddOnAfter="mg">
+            <input nz-input [ngClass]="isInvalid('icarusDGx') ? 'error-input' : null" nzSize="small"
+              formControlName="icarusDGx" (change)="formatInputValue($event, 4, 'icarusDGx')" 
+              (blur)="onChangeProcessForm()" 
+              (contextmenu)="onContextMenu($event, 'icarusDGx')"
+              (keydown)="onInputKeyDown($event, 'icarusDGx')" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">dGy</nz-form-label>
+        <nz-form-control [nzSpan]="12" class="inline-form-control">
+          <nz-input-group nzSize="small" nzAddOnAfter="mg">
+            <input nz-input [ngClass]="isInvalid('icarusDGy') ? 'error-input':
+             null" nzSize="small" formControlName="icarusDGy" (change)="formatInputValue($event,4,'icarusDGy')" 
+             (blur)="onChangeProcessForm()" 
+             (contextmenu)="onContextMenu($event, 'icarusDGy')"
+             (keydown)="onInputKeyDown($event, 'icarusDGy')" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">dGz</nz-form-label>
+        <nz-form-control [nzSpan]="12" class="inline-form-control">
+          <nz-input-group nzSize="small" nzAddOnAfter="mg">
+            <input nz-input [ngClass]="isInvalid('icarusDGz') ? 'error-input':
+             null" nzSize="small" formControlName="icarusDGz" (change)="formatInputValue($event,4,'icarusDGz')" 
+             (blur)="onChangeProcessForm()" 
+             (contextmenu)="onContextMenu($event, 'icarusDGz')"
+             (keydown)="onInputKeyDown($event, 'icarusDGz')" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">SF Gx</nz-form-label>
+        <nz-form-control [nzSpan]="12" class="inline-form-control">
+          <nz-input-group nzSize="small" nzAddOnAfter="%">
+            <input nz-input [ngClass]="isInvalid('icarusSFGx') ? 'error-input':
+             null" nzSize="small" formControlName="icarusSFGx" (change)="formatInputValue($event,3,'icarusSFGx')" 
+             (blur)="onChangeProcessForm()" 
+             (contextmenu)="onContextMenu($event, 'icarusSFGx')"
+             (keydown)="onInputKeyDown($event, 'icarusSFGx')" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">SF Gy</nz-form-label>
+        <nz-form-control [nzSpan]="12" class="inline-form-control">
+          <nz-input-group nzSize="small" nzAddOnAfter="%">
+            <input nz-input [ngClass]="isInvalid('icarusSFGy') ? 'error-input':
+             null" nzSize="small" formControlName="icarusSFGy" (change)="formatInputValue($event,3,'icarusSFGy')" 
+             (blur)="onChangeProcessForm()" 
+             (contextmenu)="onContextMenu($event, 'icarusSFGy')"
+             (keydown)="onInputKeyDown($event, 'icarusSFGy')" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+
+    </nz-collapse-panel>
+  </nz-collapse>
+  <div class="process-btn">
+    <button [disabled]="!deferProcessing" nz-button nzType="primary" type="submit">Process</button>
+  </div>
+</form>
+
+<!-- Context Menu for OSS Values -->
+<ul nz-menu *ngIf="showContextMenu" 
+    [style.left.px]="contextMenuPosition.x" 
+    [style.top.px]="contextMenuPosition.y" 
+    style="position: fixed; z-index: 9999;" 
+    class="right-menu oss-context-menu">
+  <li nz-menu-item [nzDisabled]="!isCutCopyEnabled()" (click)="onContextMenuCut()">Cut <span style="float: right; margin-left: 20px; opacity: 0.6;">Ctrl+X</span></li>
+  <li nz-menu-item [nzDisabled]="!isCutCopyEnabled()" (click)="onContextMenuCopy()">Copy <span style="float: right; margin-left: 20px; opacity: 0.6;">Ctrl+C</span></li>
+  <li nz-menu-item [nzDisabled]="!hasClipboardData" (click)="onContextMenuPaste()">Paste <span style="float: right; margin-left: 20px; opacity: 0.6;">Ctrl+V</span></li>
+</ul>

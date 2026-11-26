@@ -1,0 +1,111 @@
+{
+  "Asia Pacific": {
+    "Australia": ["Perth"],
+    "Bangladesh": ["Bangladesh"],
+    "Brunei": ["Brunei"],
+    "Cambodia": ["Cambodia"],
+    "China": ["Tianjin"],
+    "India": ["India"],
+    "Indonesia": ["Balikpapan", "Duri", "Jakarta"],
+    "Japan": ["Niigata"],
+    "Korea": ["Korea"],
+    "Malaysia": ["Kemaman", "Labuan"],
+    "Myanmar": ["Myanmar"],
+    "New Zealand": ["New Plymouth"],
+    "Papua New Guinea": ["Papua New Guinea"],
+    "Philippines": ["Philippines"],
+    "Thailand": ["Bangkok"],
+    "Viet Nam": ["Viet Nam"]
+  },
+  "ESSA": {
+    "Angola": ["Luanda"],
+    "Austria": ["Austria"],
+    "Cabinda": ["Cabinda"],
+    "Cameroon": ["Cameroon"],
+    "Congo": ["Congo"],
+    "Denmark": ["Denmark"],
+    "DRC": ["Dem Rep of Congo"],
+    "Equatorial Guinea": ["Equatorial Guinea"],
+    "France": ["France"],
+    "Gabon": ["Gabon"],
+    "Germany": ["Germany"],
+    "Ghana": ["Ghana"],
+    "Hungary": ["Hungary"],
+    "Israel": ["Israel"],
+    "Kenya": ["Kenya"],
+    "Mozambique": ["Mozambique"],
+    "Netherlands": ["Netherlands"],
+    "Nigeria": ["Port Harcourt"],
+    "Norway": ["Norway"],
+    "Poland": ["Poland"],
+    "Portugal": ["Portugal"],
+    "Romania": ["Romania"],
+    "Tanzania": ["Tanzania"],
+    "Togo": ["Togo"],
+    "Turkey": ["Turkey"],
+    "UK": ["Aberdeen","Falklands"],
+    "Ukraine": ["Ukraine"]
+  },
+  "Eurasia": {
+    "Azerbaijan": ["Azerbaijan"],
+    "Georgia": ["Georgia"],
+    "Kazakhstan": ["Aktau"],
+    "Russia": [
+      "Astrakhan",
+      "BurService",
+      "Buzuluk",
+      "Chernushinskiy",
+      "Gubkinsky",
+      "Khanty-Mansiysk",
+      "Krasnoyarsk",
+      "Moscow",
+      "N. Urengoy",
+      "Naryan-Mar",
+      "Nefteyugansk",
+      "Nizhnevartovsk",
+      "Noyabrsk",
+      "Nyagan",
+      "Taas",
+      "Tomsk",
+      "Usinsk",
+      "Uvat"
+    ],
+    "Turkmenistan": ["Turkmenistan"]
+  },
+  "Gulf of Mexico": {
+    "USA": ["Lafayette", "Houston", "Anchorage", "Bakersfield", "Carmichaels-Northeast", "Casper", "Midland Odessa", "Oklahoma"]
+  },
+  "Latin America": {
+    "Argentina": ["Neuquen"],
+    "Bolivia": ["Bolivia"],
+    "Brazil": ["Catu", "Aracaju", "Macae", "Manaus"],
+    "Colombia": ["Bogota"],
+    "Ecuador": ["Ecuador"],
+    "Guyana": ["Guyana"],
+    "Mexico": ["Poza Rica", "Cuidad Del Carmen", "Reforma", "Reynosa"],
+    "Peru": ["Peru"],
+    "Trinidad": ["Trinidad"],
+    "Venezuela": ["Maturin", "Pta Camacho"]
+  },
+  "Middle East/North Africa": {
+    "Algeria": ["Hassi Messaoud"],    
+    "Bahrain": ["Bahrain"],
+    "Egypt": ["Cairo"],
+    "Iraq": ["Iraq-Basrah", "Erbil"],
+    "Kuwait": ["Kuwait"],
+    "Libya": ["Tripoli", "Libya"],
+    "Oman": ["Oman"],
+    "Pakistan": ["Pakistan"],
+    "Qatar": ["Qatar"],
+    "Saudi Arabia": ["Saudi Arabia"],
+    "United Arab Emirates": ["Abu Dhabi", "Dubai", "Southern Gulf (Dubai)"],
+    "Yemen": ["Yemen"]
+  },
+  "Northern US": {
+    "Canada": ["Nisku"],
+    "USA": ["Anchorage", "Casper", "Oklahoma", "Bakersfield", "Carmichaels-Northeast", "Houston", "Lafayette","Midland Odessa"]
+  },
+  "Southern US": {
+    "USA": ["Carmichaels-Northeast", "Houston", "Lafayette", "Midland Odessa", "Anchorage", "Bakersfield", "Casper", "Oklahoma"]
+  }
+}

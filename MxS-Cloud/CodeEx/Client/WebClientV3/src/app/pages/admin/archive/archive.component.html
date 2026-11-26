@@ -1,0 +1,88 @@
+<!-- <div class="search-box-group mt-1">
+    <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+        <input (input)="searchWells($event,'Name')" type="text" [(ngModel)]="searchText" nz-input
+            placeholder="Search All Wells" />
+    </nz-input-group>
+    <ng-template #suffixIconButton>
+        <button nz-button nzType="primary" nzSearch><span nz-icon nzType="search"></span></button>
+    </ng-template>
+</div> -->
+<div class="site-page-header-ghost-wrapper">
+    <nz-page-header [nzGhost]="false">
+        <nz-page-header-title>
+            <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                <input (input)="searchWells($event,'Name')" type="text" [(ngModel)]="searchText" nz-input
+                    placeholder="Search All Wells" />
+            </nz-input-group>
+            <ng-template #suffixIconButton>
+                <button nz-button nzType="primary" nzSearch><span nz-icon nzType="search"></span></button>
+            </ng-template>
+        </nz-page-header-title>
+    </nz-page-header>
+</div>
+
+<div class="original-table">
+    <nz-table #virtualTable [nzBordered]="true" [nzFrontPagination]="false" [nzShowPagination]="false"
+        [nzScroll]="{ x: '100%', y:'800px' }" nzSize="small" nzTableLayout="fixed" [nzVirtualItemSize]="24"
+        [nzVirtualMinBufferPx]="750" [nzVirtualMaxBufferPx]="1600" [nzData]="wellList"
+        [nzVirtualForTrackBy]="trackByIndex" (nzQueryParams)="sortTableData($event, 'wellList')">
+        <thead>
+            <tr class="table-row">
+                <ng-container *ngFor="let header of _adminJsonService.managementHeaders; let i = index">
+                    <th nzEllipsis nz-resizable nzBounds="window" nzPreview nzColumnKey="{{header.columnKey}}"
+                        [nzSortFn]="header.Variable === 'SerialNumber'? undefined: true && header.columnKey === 'action'? undefined :true"
+                        [nzWidth]="header.ColumnWidth" [style.width.px]="header.ColumnWidth" class="table-column"
+                        [style.min-width.px]="header.ColumnWidth" [nzFilterFn]="header.isFilterIconVisible"
+                        [nzFilters]="this[header.filterVariable]" [nzFilterMultiple]="false"
+                        (nzResizeEnd)="onResizemanagement($event, header.FriendlyName)">
+                        {{ header.FriendlyName }}
+                        <span *ngIf="header.UnitName !== '' ">({{ header.UnitName }})</span>
+                        <nz-resize-handle nzDirection="right">
+                            <div class="resize-trigger"></div>
+                        </nz-resize-handle>
+                    </th>
+                </ng-container>
+                <th style="width: auto;"></th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <ng-template nz-virtual-scroll let-data let-index="index">
+                <tr [class.selected]="isSelected(data)" (click)="onSelectRow($event, data, index)" class="table-row">
+                    <ng-container *ngFor="let header of _adminJsonService.managementHeaders; let i = index">
+                        <td class="table-column" [style.width.px]="header.ColumnWidth"
+                            [style.min-width.px]="header.ColumnWidth" *ngIf="header.Visible" nzEllipsis [title]="header.columnKey === 'Locked' ? (data[header.Variable] ? 'Locked' : 'Unlocked') :
+          header.Variable === 'SerialNumber' ? index + 1 : (data[header.Variable] ? data[header.Variable] : '')">
+                            <ng-container *ngIf="header.Variable === 'SerialNumber'">
+                                {{index + 1}}
+                            </ng-container>
+
+                            <ng-container
+                                *ngIf="i === _adminJsonService.managementHeaders.length - 1 && header.columnKey == 'action'; else otherContent">
+                                <div class="action-btns">
+                                    <button nz-button nzType="primary" nzSize="small" nz-tooltip nzTooltipTitle="Move Well"(click)="showConfirm(data.Id)">
+                                       <span nz-icon nzType="drag" nzTheme="outline"></span>
+                                    </button>
+                                </div>
+                            </ng-container>
+
+                            <ng-template #otherContent>
+                                {{
+                                header.columnKey === 'Locked' ? (data[header.Variable] ? 'Locked' : 'Unlocked') :
+                                (header.Variable === 'Run.RunNumber' ? data.Run.RunNumber :
+                                (header.Variable === 'Run.SerialNumber' ? data.Run.SerialNumber :
+                                (header.IsDateFormat ? (data[header.Variable] | dateFormat) :
+                                (header.EnumName ? this[header.EnumName][data[header.Variable]] :
+                                (header.FormatType !== undefined && header.FormatType !== null ?
+                                data[header.Variable]?.toFixed(header.FormatType) : (data[header.Variable] ?
+                                data[header.Variable] : ''))))))
+                                }}
+                            </ng-template>
+                        </td>
+
+                    </ng-container>
+                </tr>
+            </ng-template>
+        </tbody>
+    </nz-table>
+</div>

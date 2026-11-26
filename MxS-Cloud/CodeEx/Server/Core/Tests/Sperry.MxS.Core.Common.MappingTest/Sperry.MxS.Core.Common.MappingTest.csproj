@@ -1,0 +1,145 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Resources\Inputs\CorrectedSurvey_AllData.json" />
+    <None Remove="Resources\Inputs\CorrectedSurvey_BasicInfo.json" />
+    <None Remove="Resources\Inputs\CorrectedSurvey_Default.json" />
+    <None Remove="Resources\Inputs\CorrectedSurvey_List.json" />
+    <None Remove="Resources\Inputs\CorrectedSurvey_WithAllData.json" />
+    <None Remove="Resources\Inputs\CorrectedSurvey_WithNulls.json" />
+    <None Remove="Resources\Inputs\MaxSurveyRule_Default.json" />
+    <None Remove="Resources\Inputs\MaxSurveyRule_WithAllData.json" />
+    <None Remove="Resources\Inputs\PlanSurvey_AllData.json" />
+    <None Remove="Resources\Inputs\PlanSurvey_Default.json" />
+    <None Remove="Resources\Inputs\PlanSurvey_List.json" />
+    <None Remove="Resources\Inputs\PlanSurvey_WithAllData.json" />
+    <None Remove="Resources\Inputs\PlanSurvey_WithNulls.json" />
+    <None Remove="Resources\Inputs\RawSurvey_AllData.json" />
+    <None Remove="Resources\Inputs\RawSurvey_Default.json" />
+    <None Remove="Resources\Inputs\RawSurvey_List.json" />
+    <None Remove="Resources\Inputs\RuleSetResponse_Default.json" />
+    <None Remove="Resources\Inputs\RuleSetResponse_WithAllData.json" />
+    <None Remove="Resources\Inputs\RuleSetResponse_WithNulls.json" />
+    <None Remove="Resources\Inputs\Solution_AllData.json" />
+    <None Remove="Resources\Inputs\Solution_Default.json" />
+    <None Remove="Resources\Inputs\Solution_List.json" />
+    <None Remove="Resources\Outputs\CorrectedSurveyToAziErrorInput_AllData_baseline.json" />
+    <None Remove="Resources\Outputs\CorrectedSurveyToAziErrorInput_Default_baseline.json" />
+    <None Remove="Resources\Outputs\CorrectedSurveyToAziErrorInput_List_baseline.json" />
+    <None Remove="Resources\Outputs\CorrectedSurveyToDQCSurveyInput_AllData_baseline.json" />
+    <None Remove="Resources\Outputs\CorrectedSurveyToDQCSurveyInput_Default_baseline.json" />
+    <None Remove="Resources\Outputs\CorrectedSurveyToDQCSurveyInput_List_baseline.json" />
+    <None Remove="Resources\Outputs\CorrectedSurveyToPlanSurvey_AllData_baseline.json" />
+    <None Remove="Resources\Outputs\CorrectedSurveyToPlanSurvey_Default_baseline.json" />
+    <None Remove="Resources\Outputs\CorrectedSurveyToPlanSurvey_List_baseline.json" />
+    <None Remove="Resources\Outputs\CorrectedSurveyToPlanSurvey_WithAllData_baseline.json" />
+    <None Remove="Resources\Outputs\CorrectedSurveyToPlanSurvey_WithNulls_baseline.json" />
+    <None Remove="Resources\Outputs\CorrectedSurveyToSurvey_AllData_baseline.json" />
+    <None Remove="Resources\Outputs\CorrectedSurveyToSurvey_baseline.json" />
+    <None Remove="Resources\Outputs\CorrectedSurveyToSurvey_BasicInfo_baseline.json" />
+    <None Remove="Resources\Outputs\CorrectedSurveyToSurvey_Default_baseline.json" />
+    <None Remove="Resources\Outputs\CorrectedSurveyToSurvey_List_baseline.json" />
+    <None Remove="Resources\Outputs\CorrectedSurveyToSurvey_WithAllData_baseline.json" />
+    <None Remove="Resources\Outputs\CorrectedSurveyToSurvey_WithNulls_baseline.json" />
+    <None Remove="Resources\Outputs\MxSRuleToRule_Default_baseline.json" />
+    <None Remove="Resources\Outputs\MxSRuleToRule_WithAllData_baseline.json" />
+    <None Remove="Resources\Outputs\PlanSurveyToAziErrorInput_AllData_baseline.json" />
+    <None Remove="Resources\Outputs\PlanSurveyToAziErrorInput_Default_baseline.json" />
+    <None Remove="Resources\Outputs\PlanSurveyToAziErrorInput_List_baseline.json" />
+    <None Remove="Resources\Outputs\PlanSurveyToCorrectedSurvey_AllData_baseline.json" />
+    <None Remove="Resources\Outputs\PlanSurveyToCorrectedSurvey_Default_baseline.json" />
+    <None Remove="Resources\Outputs\PlanSurveyToCorrectedSurvey_List_baseline.json" />
+    <None Remove="Resources\Outputs\PlanSurveyToCorrectedSurvey_WithAllData_baseline.json" />
+    <None Remove="Resources\Outputs\PlanSurveyToCorrectedSurvey_WithNulls_baseline.json" />
+    <None Remove="Resources\Outputs\PlanSurveyToSurvey_AllData_baseline.json" />
+    <None Remove="Resources\Outputs\PlanSurveyToSurvey_Default_baseline.json" />
+    <None Remove="Resources\Outputs\PlanSurveyToSurvey_List_baseline.json" />
+    <None Remove="Resources\Outputs\RawSurveyToSurvey_AllData_baseline.json" />
+    <None Remove="Resources\Outputs\RawSurveyToSurvey_Default_baseline.json" />
+    <None Remove="Resources\Outputs\RawSurveyToSurvey_List_baseline.json" />
+    <None Remove="Resources\Outputs\RuleSetResponseToMxSRuleSetResponse_Default_baseline.json" />
+    <None Remove="Resources\Outputs\RuleSetResponseToMxSRuleSetResponse_WithAllData_baseline.json" />
+    <None Remove="Resources\Outputs\RuleSetResponseToMxSRuleSetResponse_WithNulls_baseline.json" />
+    <None Remove="Resources\Outputs\SolutionToAziErrorParameter_AllData_baseline.json" />
+    <None Remove="Resources\Outputs\SolutionToAziErrorParameter_Default_baseline.json" />
+    <None Remove="Resources\Outputs\SolutionToAziErrorParameter_List_baseline.json" />
+    <None Remove="Resources\Outputs\SolutionToDQCInputParameters_AllData_baseline.json" />
+    <None Remove="Resources\Outputs\SolutionToDQCInputParameters_Default_baseline.json" />
+    <None Remove="Resources\Outputs\SolutionToDQCInputParameters_List_baseline.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\Inputs\CorrectedSurvey_AllData.json" />
+    <EmbeddedResource Include="Resources\Inputs\CorrectedSurvey_Default.json" />
+    <EmbeddedResource Include="Resources\Inputs\CorrectedSurvey_List.json" />
+    <EmbeddedResource Include="Resources\Inputs\MaxSurveyRule_Default.json" />
+    <EmbeddedResource Include="Resources\Inputs\MaxSurveyRule_WithAllData.json" />
+    <EmbeddedResource Include="Resources\Inputs\PlanSurvey_AllData.json" />
+    <EmbeddedResource Include="Resources\Inputs\PlanSurvey_Default.json" />
+    <EmbeddedResource Include="Resources\Inputs\PlanSurvey_List.json" />
+    <EmbeddedResource Include="Resources\Inputs\RawSurvey_AllData.json" />
+    <EmbeddedResource Include="Resources\Inputs\RawSurvey_Default.json" />
+    <EmbeddedResource Include="Resources\Inputs\RawSurvey_List.json" />
+    <EmbeddedResource Include="Resources\Inputs\RuleSetResponse_Default.json" />
+    <EmbeddedResource Include="Resources\Inputs\RuleSetResponse_WithAllData.json" />
+    <EmbeddedResource Include="Resources\Inputs\Solution_AllData.json" />
+    <EmbeddedResource Include="Resources\Inputs\Solution_Default.json" />
+    <EmbeddedResource Include="Resources\Inputs\Solution_List.json" />
+    <EmbeddedResource Include="Resources\Outputs\CorrectedSurveyToAziErrorInput_AllData_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\CorrectedSurveyToAziErrorInput_Default_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\CorrectedSurveyToAziErrorInput_List_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\CorrectedSurveyToDQCSurveyInput_AllData_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\CorrectedSurveyToDQCSurveyInput_Default_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\CorrectedSurveyToDQCSurveyInput_List_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\CorrectedSurveyToPlanSurvey_AllData_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\CorrectedSurveyToPlanSurvey_Default_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\CorrectedSurveyToPlanSurvey_List_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\CorrectedSurveyToSurvey_AllData_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\CorrectedSurveyToSurvey_Default_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\CorrectedSurveyToSurvey_List_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\MxSRuleToRule_Default_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\MxSRuleToRule_WithAllData_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\PlanSurveyToAziErrorInput_AllData_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\PlanSurveyToAziErrorInput_Default_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\PlanSurveyToAziErrorInput_List_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\PlanSurveyToCorrectedSurvey_AllData_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\PlanSurveyToCorrectedSurvey_Default_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\PlanSurveyToCorrectedSurvey_List_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\PlanSurveyToSurvey_AllData_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\PlanSurveyToSurvey_Default_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\PlanSurveyToSurvey_List_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\RawSurveyToSurvey_AllData_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\RawSurveyToSurvey_Default_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\RawSurveyToSurvey_List_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\RuleSetResponseToMxSRuleSetResponse_Default_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\RuleSetResponseToMxSRuleSetResponse_WithAllData_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\SolutionToAziErrorParameter_AllData_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\SolutionToAziErrorParameter_Default_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\SolutionToAziErrorParameter_List_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\SolutionToDQCInputParameters_AllData_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\SolutionToDQCInputParameters_Default_baseline.json" />
+    <EmbeddedResource Include="Resources\Outputs\SolutionToDQCInputParameters_List_baseline.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.5.0" />
+    <PackageReference Include="NUnit" Version="3.13.3" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.4.2" />
+    <PackageReference Include="NUnit.Analyzers" Version="3.6.1" />
+    <PackageReference Include="coverlet.collector" Version="3.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Sperry.MxS.Core.Common\Sperry.MxS.Core.Common.csproj" />
+  </ItemGroup>
+
+</Project>

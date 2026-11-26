@@ -1,0 +1,130 @@
+.tabs {
+    display: flex;
+    margin: 2px 5px 0px 5px;
+
+  }
+  
+  .tab-button {
+    padding: 3px 20px;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    border-top-right-radius: 6px;
+    margin: 0px 1px;
+   
+  }
+  
+  .tab-button.active {
+    transform: translateY(0px);
+    font-weight: 600;
+  }
+  
+  .tab-content {
+    margin: 0 0px !important;
+  }
+
+
+  .tabs-vertical {
+    position: fixed;
+    right: 0;
+    top: 50.5%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    width: 25px;
+  }
+
+  #wellPageDiv{
+    position: relative;
+  }
+  
+  .tabs-vertical .tab-button {
+    padding: 3px 2px;
+    height: 19vh; /* Adjust this value as needed to fit better */
+    border: none;
+    cursor: pointer;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-align: center;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 12px;
+  }
+  
+  
+
+
+  .selected-heading{
+    display: flex;
+    justify-content: space-between;
+
+    padding: 2px 5px;
+    font-weight: 600;
+    width: 100%;
+    h4{
+      width: 100%;
+    }
+    .action{
+      display: flex;
+      gap: 5px;
+      width: auto;
+      font-size: 16px;
+
+      .help{
+        color: #2b88f1;
+      }
+
+      .close{
+        color: #ccae01;
+      }
+    }
+  }
+
+  .Properties-content{
+    margin: 5px;
+  }
+
+  .sidebar{
+    padding: 5px 5px;
+  }
+
+  .welldetails-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    z-index: 999;
+    top: 0px;
+    background-color: var(--background-color, #22313a); // Prevents content from showing through
+    padding-bottom: 5px; // Adds some spacing
+  }
+
+  // Constrain the layout to prevent entire page scrolling
+  nz-layout {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  nz-content {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 100%;
+  }
+
+  // Fix scrolling for specific tabs only (Originals, Surveys, Runs)
+  .well-content-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .tab-content {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }

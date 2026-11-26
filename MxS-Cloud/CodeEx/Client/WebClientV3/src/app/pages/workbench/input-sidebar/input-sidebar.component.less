@@ -1,0 +1,42 @@
+.sider-layout-main {
+  margin-left: 6px;
+  height: 93vh;
+  position: relative;
+}
+
+.sidebar-container {
+  height: 93vh;
+  overflow: auto;
+}
+
+.siderbar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 8px;
+}
+
+.siderbar-trigger {
+  padding: 4px;
+  cursor: pointer;
+}
+
+.hide-element {
+  display: none;
+}
+
+.show-element {
+  display: block;
+}
+
+.resize-handle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  cursor: ew-resize;
+  background-color: transparent;
+  z-index: 1000;
+  transition: background-color 0.2s;
+}

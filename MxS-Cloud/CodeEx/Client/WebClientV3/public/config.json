@@ -1,0 +1,14 @@
+{
+  "ISSUER": "https://myappstest.halliburton.com/oauth2/default",
+  "CLIENT_ID": "0oa1lkvhinueYqcQm0h8",
+  "baseUrl": "http://localhost:52302/api/v3",
+  "clientUrl": "http://localhost:52302/api/v3",
+  "signalRUrl": "http://localhost:52302/ServerRealtimeService",
+  "isLogEnabled": true,
+  "userState": {
+    "debounceTime": 1500,
+    "autoSaveInterval": 3000,
+    "cleanupCheckIntervalDays": 1,
+    "cleanupAgeDays": 90
+  }
+}

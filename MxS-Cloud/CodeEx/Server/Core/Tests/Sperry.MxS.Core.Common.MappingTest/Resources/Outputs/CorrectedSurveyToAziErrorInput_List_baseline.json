@@ -1,0 +1,22 @@
+[
+  {
+    "DateTime": "2019-08-03T00:45:21",
+    "Depth": 9362.0,
+    "AziErrorAzimuth": 0.5,
+    "AziErrorInclination": 0.876,
+    "AziErrorDipe": 0.435,
+    "AziErrorBe": 0.425,
+    "AziErrorAzimuthMagnetic": 0.3455,
+    "AziErrordDecle": 0.5234
+  },
+  {
+    "DateTime": "2019-08-03T06:25:20",
+    "Depth": 9599.0,
+    "AziErrorAzimuth": 0.345,
+    "AziErrorInclination": 0.0234,
+    "AziErrorDipe": 0.2345,
+    "AziErrorBe": 0.0345,
+    "AziErrorAzimuthMagnetic": 0.2345,
+    "AziErrordDecle": 3445.45
+  }
+]

@@ -1,0 +1,41 @@
+<div class="menu-container">
+    <div nz-row [nzGutter]="10">
+        <div nz-col nzSpan="10">
+            <nz-form-item>
+              <nz-form-label nzSpan="10" nzLabelAlign="left">Audio Alert Type:</nz-form-label>
+              <nz-form-control nzSpan="14">
+                <label nz-checkbox [(ngModel)]="textToSpeech" (ngModelChange)="onTextToSpeechChange()">Text To Speech</label>
+                <br />
+                <label nz-checkbox [(ngModel)]="soundfile" (ngModelChange)="onSoundFileChange()">Sound (WAV) file</label>
+              </nz-form-control>
+            </nz-form-item>
+        </div>
+    </div>
+    <div><p>Available audible alert events and options</p></div>
+
+    <div style="padding-top: 10px;">
+        <nz-table #basicTable [nzData]="audioList" [nzBordered]="true" [nzFrontPagination]="false" nzSize="small"
+            class="table-container">
+            <thead>
+                <tr>
+                    <th>Sl.No</th>
+                    <th>Active</th>
+                    <th>Alert Event Type</th>
+                    <th>WAV File</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let data of audioList; let i = index" >
+                    <td>{{ i + 1 }}</td>
+                    <td><input type="checkbox" [(ngModel)]="data.isActive" (ngModelChange)="onActiveChange(data)" /></td>
+                    <td>{{ data.alertEventType }}</td>
+                    <td>
+                        <nz-select [(ngModel)]="data.selectedWavFile" [nzDisabled]="!data.isActive" (ngModelChange)="onSelectedFileChange(data)">
+                            <nz-option *ngFor="let file of data.wavFiles" [nzValue]="file" [nzLabel]="file"></nz-option>
+                        </nz-select>
+                    </td>
+                </tr>
+            </tbody>
+        </nz-table>
+    </div>
+</div>

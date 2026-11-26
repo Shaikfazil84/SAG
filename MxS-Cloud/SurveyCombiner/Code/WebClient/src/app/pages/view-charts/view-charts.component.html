@@ -1,0 +1,14 @@
+<div class="chart-settings">
+    <nz-select [(ngModel)]="selectedSurveyChart" (ngModelChange)="showChart(selectedAzimuthType)">
+        <nz-option *ngFor="let item of chartNameArr" [nzValue]="item.value" [nzLabel]="item.chartName"></nz-option>
+    </nz-select>
+    
+    <nz-select [(ngModel)]="selectedAzimuthType" (ngModelChange)="showChart($event)" *ngIf="selectedSurveyChart === 0">
+        <nz-option  *ngFor="let option of azimuthOptions" [nzValue]="option.value" [nzLabel]="option.label"></nz-option>
+    </nz-select>
+</div>
+
+<div >
+    <div class="chart-container" id="chart1" echarts [options]="_allSurveyChartOption"></div>
+    <!-- <div class="chart-container" id="chart2" echarts [options]="inclinationChartOption"></div> -->
+  </div>

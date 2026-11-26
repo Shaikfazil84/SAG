@@ -1,0 +1,32 @@
+<nz-page-header nzBackIcon [nzGhost]="false">
+  <nz-page-header-title *ngIf="selectedChart === 'errorSummary'">Overall Summary</nz-page-header-title>
+  <nz-page-header-title *ngIf="selectedChart === 'errorSummaryPerServiceProvider'">Summary Per Service Provider</nz-page-header-title>
+      <nz-page-header-extra>
+    <button nz-button nzType="primary" (click)="_commonService.viewVendorBasedErrorReport()">
+      <i nz-icon nzType="eye" nzTheme="outline"></i>
+      View Report
+    </button>
+  </nz-page-header-extra>
+
+  <nz-page-header-extra>
+    <nz-select [(ngModel)]="selectedChart" style="width: 300px;">
+      <nz-option [nzValue]="'errorSummary'" nzLabel="Overall Summary"></nz-option>
+      <nz-option [nzValue]="'errorSummaryPerServiceProvider'" nzLabel="Error Summary Per Service Provider"></nz-option>
+    </nz-select>
+  </nz-page-header-extra>
+</nz-page-header>
+
+<div class="pie-chart" *ngIf="selectedChart === 'errorSummary'">
+  <div class="chart error-summary">
+    <h3 class="chart-heading">Overall Summary</h3>
+    <div echarts [options]="errorSummaryChart" class="chart-container"></div>
+  </div>
+
+</div>
+
+<div class="pie-chart multi" *ngIf="selectedChart === 'errorSummaryPerServiceProvider'">
+  <div class="chart" *ngFor="let chart of errorSummaryPerServiceProviderCharts">
+    <h3 class="chart-heading">{{ chart.title }}</h3>
+    <div echarts [options]="chart.options" class="chart-container"></div>
+  </div>
+</div>

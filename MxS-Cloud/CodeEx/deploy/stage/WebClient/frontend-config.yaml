@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mxs-frontend-config
+  labels:
+    app: frontend
+data:
+  # Mounted over /usr/share/nginx/html/config.json and read before the app bootstraps.
+  # This is the only thing that differs between stage and prod for the frontend image.
+  config.json: |
+    {
+      "ISSUER": "https://myappstest.halliburton.com/oauth2/default",
+      "CLIENT_ID": "0oa1lkvhinueYqcQm0h8",
+      "baseUrl": "https://stg.maxsurvey-api.ienergy.halliburton.com/api/v3",
+      "clientUrl": "https://stg.maxsurvey-api.ienergy.halliburton.com/api/v3",
+      "signalRUrl": "https://stg.maxsurvey-api.ienergy.halliburton.com/ServerRealtimeService/",
+      "isLogEnabled": true,
+      "userState": {
+        "debounceTime": 1500,
+        "autoSaveInterval": 3000,
+        "cleanupCheckIntervalDays": 1,
+        "cleanupAgeDays": 90
+      }
+    }

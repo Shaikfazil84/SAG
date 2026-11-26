@@ -1,0 +1,979 @@
+<div class="site-page-header-ghost-wrapper">
+  <nz-page-header [nzGhost]="false">
+    <nz-page-header-title>{{_internalUserCommonService.selectedWellDataForInternalUser.Name}}</nz-page-header-title>
+    <nz-page-header-extra>
+      <div class="flex right-header">
+
+        <div>
+          <nz-form-label>Run :</nz-form-label>
+          <nz-select [(ngModel)]="selectedRunNumber" [nzSize]="'small'" (ngModelChange)="filterByRun()"
+            class="run-options" style="min-width: 120px;">
+            <nz-option [nzValue]="'All'" [nzLabel]="'All'"></nz-option>
+            <nz-option *ngFor="let runItem of filteredRunsWithDisplay" [nzValue]="runItem.value"
+              [nzLabel]="runItem.label">
+            </nz-option>
+          </nz-select>
+        </div>
+
+        <div>
+          <nz-form-label>Export</nz-form-label>
+          <nz-select (click)="$event.stopPropagation()" [nzSize]="'small'"
+            [(ngModel)]="_internalUserCommonService.selectedExportTemplate"
+            *ngIf="_internalUserCommonService.selectedExportTemplate" [nzShowSearch]="true"
+            (ngModelChange)="onExportTemplateChange()"
+            class="import-export-options">
+            <nz-option
+              *ngFor="let value of _internalUserCommonService.selectedDisplayTemplateinformation | alphabeticalSort:'TemplateName'"
+              [nzValue]="value.Id" [nzLabel]="value.TemplateName"></nz-option>
+          </nz-select>
+        </div>
+
+        <div>
+          <button nz-button nzType="primary"
+            (click)="exportTableToExcel('surveyTable', _internalUserCommonService.selectedWellDataForInternalUser.Name + ' run' + ' ' + selectedRunNumber)"
+            [disabled]="_internalUserCommonService.filteredRawSurveyArr?.length === 0">Export</button>
+        </div>
+
+        <div>
+          <nz-form-label>View</nz-form-label>
+          <nz-select (click)="$event.stopPropagation()" [nzSize]="'small'" class="import-export-options"
+            [(ngModel)]="_internalUserCommonService.selectedImportTemplate"
+            *ngIf="_internalUserCommonService.selectedImportTemplate"
+            (ngModelChange)="onUserViewTemplateChange()"
+            [nzShowSearch]="true">
+            <nz-option
+              *ngFor="let value of _internalUserCommonService.selectedDisplayTemplateinformation | alphabeticalSort:'TemplateName'"
+              [nzValue]="value.Id" [nzLabel]="value.TemplateName"></nz-option>
+          </nz-select>
+        </div>
+
+        <div>
+          <nz-form-label>Category</nz-form-label>
+          <nz-select [(ngModel)]="selectedSurveyCategory" (click)="$event.stopPropagation()" [nzSize]="'small'"
+            (ngModelChange)="filterByCategory()" class="category-options">
+            <nz-option *ngFor="let data of categoryOptions | enumKeyValueList | alphabeticalSort:'name'"
+              [nzValue]="data.index" [nzLabel]="data.name">
+            </nz-option>
+          </nz-select>
+        </div>
+
+        <div>
+          <label nz-checkbox [(ngModel)]="isShowDefinativeEnabled" (ngModelChange)="showDefinative()">Show
+            Definitive</label>
+        </div>
+
+        <div>
+          <div class="upload-btn-wrapper settings">
+            <button nz-button nzType="primary" [nzSize]="'small'" (click)="onSettingsColumns()"
+              [disabled]="isDefaultTemplateSelected" title="Column Options">
+              <span nz-icon nzType="setting" nzTheme="outline"></span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </nz-page-header-extra>
+  </nz-page-header>
+</div>
+
+
+<div class="original-table" #parentDiv>
+  <nz-table #virtualTable (keydown)="onKeyDown($event)" [nzBordered]="true" [nzVirtualItemSize]="24"
+    [nzVirtualMinBufferPx]="400" [nzVirtualMaxBufferPx]="800"
+    [nzData]="_internalUserCommonService.filteredRawSurveyArr" [nzVirtualForTrackBy]="trackByIndex"
+    [nzFrontPagination]="false" [nzShowPagination]="false" [nzScroll]="_internalUserCommonService.tableScroll"
+    nzSize="small" nzTableLayout="fixed" id="surveyTable"
+    (nzQueryParams)="sortTableData($event)"
+    (contextmenu)="onRightClick($event,null,null,'selectedRawSurveysData',_internalUserCommonService.filteredRawSurveyArr, 'showMenu')">
+    <thead>
+      <tr class="table-row" cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="drop($event)">
+        <th [style.width.px]="50" [style.min-width.px]="50" nzLeft [style.cursor]="'pointer'"
+          (click)="selectAllSurveys()">Sl.No</th>
+        <ng-container *ngFor="let header of _internalUserCommonService.correctedSurveysHeadersArr; let i = index;">
+          <th *ngIf="header.Visible" class="table-column" cdkDrag nz-resizable nzBounds="window" nzPreview
+            [nzWidth]="header.ColumnWidth" (nzResizeEnd)="onResize($event, header.FriendlyName)"
+            [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+            (nzResizeEnd)="onResize($event, header.FriendlyName)" [nzColumnKey]="header.columnKey"
+            (nzFilterChange)="onFiltersChange(header.columnKey,$event)" [nzSortFn]="true"
+            [nzFilterFn]="header.isFilterIconVisible" [nzFilters]="this[header.filterVariable]"
+            [nzFilterMultiple]="false" nzEllipsis
+            (contextmenu)="onColumnHeaderRightClick($event, header)">
+            <div class="drag-header-content">
+              {{header.FriendlyName}}
+              <span *ngIf="header.UnitName !== ''">
+                ( {{ getUnitLabel(header) }} )
+              </span>
+            </div>
+            <div class="drag-placeholder" *cdkDragPlaceholder></div>
+            <nz-resize-handle nzDirection="right" (click)="$event.stopPropagation()" (mousedown)="$event.stopPropagation()">
+              <div class="right-wrap">
+                <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+              </div>
+            </nz-resize-handle>
+          </th>
+        </ng-container>
+      </tr>
+    </thead>
+    <tbody>
+      <ng-template nz-virtual-scroll let-data let-index="index">
+        <tr #headerRow *ngIf="data.CorrectedSurvey" [class.selected]="isSelected(data, 'selectedRawSurveysData')"
+          (click)="onSelectRow($event, data, index, 'selectedRawSurveysData', _internalUserCommonService.filteredRawSurveyArr,'showMenu')"
+          (mousedown)="onRowMouseDown($event, data, index, 'selectedRawSurveysData', _internalUserCommonService.filteredRawSurveyArr)"
+          (mouseenter)="onRowMouseEnter($event, data, index, 'selectedRawSurveysData', _internalUserCommonService.filteredRawSurveyArr)"
+          class="table-row">
+
+          <td nzEllipsis [style.width.px]="50" [style.min-width.px]="50" [title]="index + 1" nzLeft>{{ index + 1 }}</td>
+
+          <ng-container *ngFor="let header of _internalUserCommonService.correctedSurveysHeadersArr">
+            <ng-container *ngIf="header.Visible">
+              <td class="table-column" nzEllipsis
+                *ngIf="(header.FriendlyName?.toLowerCase() === 'latitude' || header.FriendlyName?.toLowerCase() === 'longitude') && shouldShowDecimalDegrees(header)"
+                [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth" (contextmenu)="onRightClick($event, data, index, 'selectedRawSurveysData', _internalUserCommonService.filteredRawSurveyArr, 
+    data.CorrectedSurvey.SurveyStatus === SurveyStatusEnum.Error ? 'showErrorMenu' : 'showMenu', 
+    data.CorrectedSurvey.SurveyStatus, header)">
+                <span
+                  [title]="convertToDecimalDegrees(data, header)">
+                  {{ convertToDecimalDegrees(data, header) }}
+                </span>
+              </td>
+              <td class="table-column" nzEllipsis *ngIf="(header.FriendlyName !== 'ASA' && header.FriendlyName !== 'Azi Type' &&
+                  header.FriendlyName !== 'Pumps' && header.FriendlyName !== 'Comment'&& header.FriendlyName !== 'Type' && header.FriendlyName !== 'Gx Raw' &&
+                  header.FriendlyName !== 'Gy Raw' && header.FriendlyName !== 'Gz Raw' && header.FriendlyName !== 'Bx Raw' && header.FriendlyName !== 'By Raw'
+                  && header.FriendlyName !== 'Bz Raw' && header.FriendlyName !== 'Sag Inc' && header.FriendlyName !== 'Depth') && !shouldShowDecimalDegrees(header)"
+                [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth" (contextmenu)="onRightClick($event, data, index, 'selectedRawSurveysData', _internalUserCommonService.filteredRawSurveyArr,
+                  data.CorrectedSurvey.SurveyStatus === SurveyStatusEnum.Error ? 'showErrorMenu' : 'showMenu',
+                  data.CorrectedSurvey.SurveyStatus, header)"
+                [ngClass]="{
+                  'error': (header.FriendlyName === 'Bt QC Delta' && data.CorrectedSurvey.BtLevel === 2 && data.CorrectedSurvey.BtQcDelta != null) ||
+                           (header.FriendlyName === 'MWD Inc' && data.CorrectedSurvey.InclinationLevel === 2 && data.CorrectedSurvey.MWDInclination != null) ||
+                           (header.FriendlyName === 'MWD SC' && data.CorrectedSurvey.AzimScLevel === 2 && data.CorrectedSurvey.MWDShortCollar != null) ||
+                           (header.FriendlyName === 'Rig SC' && data.CorrectedSurvey.AzimScLevel === 2 && data.CorrectedSurvey.RigAzimuthSC != null) ||
+                           (header.FriendlyName === 'MWD LC' && data.CorrectedSurvey.AzimLcLevel === 2 && data.CorrectedSurvey.MWDLongCollar != null) ||
+                           (header.FriendlyName === 'Rig Inc' && data.CorrectedSurvey.InclinationLevel === 2 && data.CorrectedSurvey.RigInclination != null) ||
+                           (header.FriendlyName === 'Gt QC Delta' && data.CorrectedSurvey.GtLevel === 2 && data.CorrectedSurvey.GtQcDelta != null) ||
+                           (header.FriendlyName === 'Rig LC' && data.CorrectedSurvey.AzimLcLevel === 2 && data.CorrectedSurvey.RigAzimuthLC != null) ||
+                           (header.FriendlyName === 'Dip QC Delta' && data.CorrectedSurvey.DipLevel === 2 && data.CorrectedSurvey.DipQcDelta != null) ||
+                           (header.FriendlyName === 'BtDip QC Delta' && data.CorrectedSurvey.BtDipLevel === 2 && data.CorrectedSurvey.BtDipQcDelta != null),
+                  'warning': (header.FriendlyName === 'Bt QC Delta' && data.CorrectedSurvey.BtLevel === 1 && data.CorrectedSurvey.BtQcDelta != null) ||
+                             (header.FriendlyName === 'MWD Inc' && data.CorrectedSurvey.InclinationLevel === 1 && data.CorrectedSurvey.MWDInclination != null) ||
+                             (header.FriendlyName === 'MWD SC' && data.CorrectedSurvey.AzimScLevel === 1 && data.CorrectedSurvey.MWDShortCollar != null) ||
+                             (header.FriendlyName === 'Rig SC' && data.CorrectedSurvey.AzimScLevel === 1 && data.CorrectedSurvey.RigAzimuthSC != null) ||
+                             (header.FriendlyName === 'MWD LC' && data.CorrectedSurvey.AzimLcLevel === 1 && data.CorrectedSurvey.MWDLongCollar != null) ||
+                             (header.FriendlyName === 'Rig Inc' && data.CorrectedSurvey.InclinationLevel === 1 && data.CorrectedSurvey.RigInclination != null) ||
+                             (header.FriendlyName === 'Gt QC Delta' && data.CorrectedSurvey.GtLevel === 1 && data.CorrectedSurvey.GtQcDelta != null) ||
+                             (header.FriendlyName === 'Rig LC' && data.CorrectedSurvey.AzimLcLevel === 1 && data.CorrectedSurvey.RigAzimuthLC != null) ||
+                             (header.FriendlyName === 'Dip QC Delta' && data.CorrectedSurvey.DipLevel === 1 && data.CorrectedSurvey.DipQcDelta != null) ||
+                             (header.FriendlyName === 'BtDip QC Delta' && data.CorrectedSurvey.BtDipLevel === 1 && data.CorrectedSurvey.BtDipQcDelta != null)
+                }">
+
+                <ng-container>
+                  <span
+                    *ngIf="!header.RequiresUnitConversion && header.Variable !== 'RigTimeOffset' && header.Variable !== 'CorrectedSurvey.RigTimeOffset'"
+                    [title]="data | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset">
+                    {{ data |
+                    variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset:
+                    header.columnKey
+                    }}
+                  </span>
+                  <span
+                    *ngIf="!header.RequiresUnitConversion && (header.Variable === 'RigTimeOffset' || header.Variable === 'CorrectedSurvey.RigTimeOffset')"
+                    [title]="data.CorrectedSurvey?.FormattedRigTimeOffset ?? data.FormattedRigTimeOffset ?? (data | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset)">
+                    {{ data.CorrectedSurvey?.FormattedRigTimeOffset ?? data.FormattedRigTimeOffset ?? (data |
+                    variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset:
+                    header.columnKey)
+                    }}
+                  </span>
+                  <span *ngIf="header.RequiresUnitConversion">
+                    <span>
+                      {{ formatValueNoCommas(
+                      (getNestedValue(data, header.Variable)
+                      | unitFromat:header.Variable:
+                      (_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 1 ? 'Metric' :
+                      'English')
+                      | async),
+                      header
+                      ) }}
+                    </span>
+
+                  </span>
+                </ng-container>
+              </td>
+              <td nzEllipsis *ngIf="header.FriendlyName === 'ASA'" [style.width.px]="header.ColumnWidth"
+                [style.min-width.px]="header.ColumnWidth"
+                (contextmenu)="onRightClick($event,data,index,'selectedRawSurveysData',_internalUserCommonService.filteredRawSurveyArr,'showMenu')">
+                <span
+                  [title]="data | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset"
+                  (click)="showASAResultViewModal(data)"
+                  [ngStyle]="{'color': data.CorrectedSurvey.ASAResult === 1 ? '#0ccb0c' : data.CorrectedSurvey.ASAResult === 2 ? '#ff0000' : ''}"
+                  class="underline">
+                  {{ data |
+                  variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset
+                  }}
+                </span>
+              </td>
+
+              <td nzEllipsis *ngIf="header.FriendlyName === 'Message'" [style.width.px]="header.ColumnWidth"
+                [style.min-width.px]="header.ColumnWidth"
+                (contextmenu)="onRightClick($event,data,index,'selectedRawSurveysData',_internalUserCommonService.filteredRawSurveyArr,'showMenu')">
+                <span [title]="data.CorrectedSurvey?.RuleSetResponse?.Message || ''">
+                  {{ data.CorrectedSurvey?.RuleSetResponse?.Message || '' }}
+                </span>
+              </td>
+
+              <td *ngIf="header.FriendlyName === 'Pumps'"
+                (contextmenu)="onRightClick($event,data,index,'selectedRawSurveysData',_internalUserCommonService.filteredRawSurveyArr,'showPumpsMenu')"
+                [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                [title]="data.CorrectedSurvey.PumpStatus !== undefined && data.CorrectedSurvey.PumpStatus !== null ? pumpsEnum[data.CorrectedSurvey.PumpStatus] : ''">
+                <select data-enum="pumpsEnum"
+                  (ngModelChange)="onPumpStatusChange($event, data.Depth);updateSurveyStatus(data)"
+                  [(ngModel)]="data.CorrectedSurvey.PumpStatus" class="custom-select"
+                  [disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()">
+                  <option *ngFor="let item of pumpsEnum | enumKeyValueList" [value]="item.index" [label]="item.name">
+                  </option>
+                </select>
+              </td>
+
+              <td *ngIf="header.FriendlyName === 'Type'"
+                (contextmenu)="onRightClick($event,data,index,'selectedRawSurveysData',_internalUserCommonService.filteredRawSurveyArr,'showSurveyTypeMenu')"
+                [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                [title]="data.CorrectedSurvey.SurveyType !== undefined && data.CorrectedSurvey.SurveyType !== null ? surveyTypeEnum[data.CorrectedSurvey.SurveyType] : ''">
+                <!-- Show plain text by default, edit mode when row is selected -->
+                <ng-container *ngIf="!isRowInEditMode(data.Id); else editSurveyType">
+                  <span class="editable-text"
+                    [class.disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()">
+                    {{ data |
+                    variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset:header.columnKey
+                    }}
+                  </span>
+                </ng-container>
+                <ng-template #editSurveyType>
+                  <select data-enum="surveyTypeEnum" [(ngModel)]="data.CorrectedSurvey.SurveyType"
+                    (ngModelChange)="onClickSurveyTypeOrPumps($event, true, data)"
+                    style="width: 100%;" class="custom-select"
+                    [disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()">
+                    <option *ngFor="let item of surveyTypeEnum | enumKeyValueList" [value]="item.index"
+                      [label]="item.name"></option>
+                  </select>
+                </ng-template>
+              </td>
+
+              <td *ngIf="header.FriendlyName === 'Depth'" class="table-column" [style.width.px]="header.ColumnWidth"
+                [style.min-width.px]="header.ColumnWidth"
+                (contextmenu)="onRightClick($event,data,index,'selectedRawSurveysData',_internalUserCommonService.filteredRawSurveyArr,'showMenu')">
+                <!-- Show plain text by default, edit mode when row is selected -->
+                <ng-container *ngIf="!isRowInEditMode(data.Id); else editDepth">
+                  <span class="editable-text"
+                    [class.disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()"
+                    [ngStyle]="{
+                      'background-color': data.CorrectedSurvey.Depth !== data.Depth ? '#82B8EA' : 'transparent',
+                      'color': data.CorrectedSurvey.Depth !== data.Depth ? 'black' : 'inherit'
+                    }">
+                    {{ formatValueNoCommas(
+                      (getNestedValue(data, header.Variable)
+                      | unitFromat:header.Variable:
+                      (_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 1 ? 'Metric' :
+                      'English')
+                      | async),
+                      header
+                      ) }}
+                  </span>
+                </ng-container>
+                <ng-template #editDepth>
+                  <input type="number" step="any"
+                    [value]="formatValueNoCommas(
+                      (getNestedValue(data, header.Variable)
+                      | unitFromat:header.Variable:
+                      (_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 1 ? 'Metric' :
+                      'English')
+                      | async),
+                      header
+                      )"
+                    class="custom-select"
+                    (keydown)="preventNegative($event)"
+                    (focus)="storePreviousValue($event, data, 'Depth')"
+                    (blur)="onfocusBlurWithUnitConversion($event, data, 'Depth', header.FormatType)"
+                    [disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()"
+                    [class.selected-row]="isSelected"
+                    [ngStyle]="{
+                      'background-color': data.CorrectedSurvey.Depth !== data.Depth ? '#82B8EA' : 'transparent',
+                      'color': data.CorrectedSurvey.Depth !== data.Depth ? 'black' : 'inherit'
+                    }" />
+                </ng-template>
+              </td>
+
+              <td *ngIf="header.FriendlyName === 'Comment'" nzEllipsis class="table-column" [style.width.px]="header.ColumnWidth"
+                [style.min-width.px]="header.ColumnWidth"
+                (contextmenu)="onRightClick($event,data,index,'selectedRawSurveysData',_internalUserCommonService.filteredRawSurveyArr,'showMenu')">
+                <!-- Show plain text by default, edit mode when row is selected -->
+                <ng-container *ngIf="!isRowInEditMode(data.Id); else editComment">
+                  <span class="editable-text"
+                    nz-tooltip
+                    [nzTooltipTitle]="data.CorrectedSurvey?.Comment || ''"
+                    nzTooltipPlacement="top"
+                    [class.disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()">
+                    {{ data |
+                    variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset:header.columnKey
+                    }}
+                  </span>
+                </ng-container>
+                <ng-template #editComment>
+                  <input type="text" [value]="data.CorrectedSurvey.Comment || ''" class="custom-select"
+                    maxlength="50"
+                    (focus)="storePreviousValue($event, data, 'Comment')"
+                    (blur)="onCommentBlur($event, data)"
+                    [disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()" />
+                </ng-template>
+              </td>
+
+              <td *ngIf="header.FriendlyName === 'Bx Raw'" class="table-column" [style.width.px]="header.ColumnWidth"
+                [style.min-width.px]="header.ColumnWidth"
+                (contextmenu)="onRightClick($event,data,index,'selectedRawSurveysData',_internalUserCommonService.filteredRawSurveyArr,'showMenu')">
+                <!-- Show plain text by default, edit mode when row is selected -->
+                <ng-container *ngIf="!isRowInEditMode(data.Id); else editBx">
+                  <span class="editable-text"
+                    [class.disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()"
+                    [ngStyle]="{
+                      'background-color': data.CorrectedSurvey.Bx !== data.Bx ? '#82B8EA' : 'transparent',
+                      'color': data.CorrectedSurvey.Bx !== data.Bx ? 'black' : 'inherit'
+                    }">
+                    {{ data |
+                    variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset:
+                    header.columnKey
+                    }}
+                  </span>
+                </ng-container>
+                <ng-template #editBx>
+                  <input
+                    [value]="(data | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset:header.columnKey) || ''"
+                    class="custom-select" (focus)="storePreviousValue($event, data, 'Bx')"
+                    (blur)="onfocusBlur($event, data, 'Bx', header.FormatType)"
+                    [disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()"
+                    [class.selected-row]="isSelected" [ngStyle]="{
+                      'background-color': data.CorrectedSurvey.Bx !== data.Bx ? '#82B8EA' : 'transparent',
+                      'color': data.CorrectedSurvey.Bx !== data.Bx ? 'black' : 'inherit'
+                    }" />
+                </ng-template>
+              </td>
+
+              <td *ngIf="header.FriendlyName === 'By Raw'" class="table-column" [style.width.px]="header.ColumnWidth"
+                [style.min-width.px]="header.ColumnWidth"
+                (contextmenu)="onRightClick($event,data,index,'selectedRawSurveysData',_internalUserCommonService.filteredRawSurveyArr,'showMenu')">
+                <!-- Show plain text by default, edit mode when row is selected -->
+                <ng-container *ngIf="!isRowInEditMode(data.Id); else editBy">
+                  <span class="editable-text"
+                    [class.disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()"
+                    [ngStyle]="{
+                      'background-color': data.CorrectedSurvey.By !== data.By ? '#82B8EA' : 'transparent',
+                      'color': data.CorrectedSurvey.By !== data.By ? 'black' : 'inherit'
+                    }">
+                    {{ data |
+                    variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset:
+                    header.columnKey
+                    }}
+                  </span>
+                </ng-container>
+                <ng-template #editBy>
+                  <input
+                    [value]="(data | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset:header.columnKey) || ''"
+                    class="custom-select" (focus)="storePreviousValue($event, data, 'By')"
+                    (blur)="onfocusBlur($event, data, 'By', header.FormatType)"
+                    [disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()"
+                    [class.selected-row]="isSelected" [ngStyle]="{
+                    'background-color': data.CorrectedSurvey.By !== data.By ? '#82B8EA' : 'transparent',
+                    'color': data.CorrectedSurvey.By !== data.By ? 'black' : 'inherit'
+                  }" />
+                </ng-template>
+              </td>
+
+              <td *ngIf="header.FriendlyName === 'Bz Raw'" class="table-column" [style.width.px]="header.ColumnWidth"
+                [style.min-width.px]="header.ColumnWidth"
+                (contextmenu)="onRightClick($event,data,index,'selectedRawSurveysData',_internalUserCommonService.filteredRawSurveyArr,'showMenu')">
+                <!-- Show plain text by default, edit mode when row is selected -->
+                <ng-container *ngIf="!isRowInEditMode(data.Id); else editBz">
+                  <span class="editable-text"
+                    [class.disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()"
+                    [ngStyle]="{
+                      'background-color': data.CorrectedSurvey.Bz !== data.Bz ? '#82B8EA' : 'transparent',
+                      'color': data.CorrectedSurvey.Bz !== data.Bz ? 'black' : 'inherit'
+                    }">
+                    {{ data |
+                    variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset:
+                    header.columnKey
+                    }}
+                  </span>
+                </ng-container>
+                <ng-template #editBz>
+
+                  <input
+                    [value]="(data | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset:header.columnKey) || ''"
+                    class="custom-select" (focus)="storePreviousValue($event, data, 'Bz')"
+                    (blur)="onfocusBlur($event, data, 'Bz', header.FormatType)"
+                    [disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()"
+                    [class.selected-row]="isSelected" [ngStyle]="{
+                    'background-color': data.CorrectedSurvey.Bz !== data.Bz ? '#82B8EA' : 'transparent',
+                    'color': data.CorrectedSurvey.Bz !== data.Bz ? 'black' : 'inherit'
+                  }" />
+                </ng-template>
+              </td>
+
+              <td *ngIf="header.FriendlyName === 'Sag Inc'" class="table-column" [style.width.px]="header.ColumnWidth"
+                [style.min-width.px]="header.ColumnWidth"
+                (contextmenu)="onRightClick($event,data,index,'selectedRawSurveysData',_internalUserCommonService.filteredRawSurveyArr,'showMenu')">
+                <!-- Show plain text by default, edit mode when row is selected -->
+                <ng-container *ngIf="!isRowInEditMode(data.Id); else editSagInclination">
+                  <span class="editable-text"
+                    [class.disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()"
+                    [ngStyle]="{
+                    'background-color': data.CorrectedSurvey.SagInclination !== data.SagInclination ? '#82B8EA' : 'transparent',
+                    'color': data.CorrectedSurvey.SagInclination !== data.SagInclination ? 'black' : 'inherit'
+                   }">
+                    {{ data |
+                    variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset:
+                    header.columnKey
+                    }}
+                  </span>
+                </ng-container>
+                <ng-template #editSagInclination>
+                  <input
+                    [value]="(data | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset:header.columnKey) || ''"
+                    class="custom-select" (focus)="storePreviousValue($event, data, 'SagInclination')"
+                    (blur)="onfocusBlur($event, data, 'SagInclination', header.FormatType)"
+                    [disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()"
+                    [class.selected-row]="isSelected" [ngStyle]="{
+                    'background-color': data.CorrectedSurvey.SagInclination !== data.SagInclination ? '#82B8EA' : 'transparent',
+                    'color': data.CorrectedSurvey.SagInclination !== data.SagInclination ? 'black' : 'inherit'
+                  }" />
+                </ng-template>
+              </td>
+
+              <td *ngIf="header.FriendlyName === 'Gx Raw'" class="table-column" [style.width.px]="header.ColumnWidth"
+                [style.min-width.px]="header.ColumnWidth"
+                (contextmenu)="onRightClick($event,data,index,'selectedRawSurveysData',_internalUserCommonService.filteredRawSurveyArr,'showMenu')">
+                <!-- Show plain text by default, edit mode when row is selected -->
+                <ng-container *ngIf="!isRowInEditMode(data.Id) ; else editGx">
+                  <span class="editable-text"
+                    [class.disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()"
+                    [ngStyle]="{
+                      'background-color': data.CorrectedSurvey.Gx !== data.Gx ? '#82B8EA' : 'transparent',
+                      'color': data.CorrectedSurvey.Gx !== data.Gx ? 'black' : 'inherit'
+                    }">
+                    {{ data |
+                    variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset:
+                    header.columnKey
+                    }}
+                  </span>
+                </ng-container>
+
+                <ng-template #editGx>
+                  <input step="any"   [title]="data.CorrectedSurvey.Gx || ''"
+                    [value]="(data | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset:header.columnKey) || ''"
+                    class="custom-select" (focus)="storePreviousValue($event, data, 'Gx')"
+                    (blur)="onfocusBlur($event, data, 'Gx', header.FormatType)"
+                    [disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()"
+                    [class.selected-row]="isSelected" [ngStyle]="{
+                  'background-color': data.CorrectedSurvey.Gx !== data.Gx ? '#82B8EA' : 'transparent',
+                  'color': data.CorrectedSurvey.Gx !== data.Gx ? 'black' : 'inherit'
+                }" />
+
+                </ng-template>
+
+              </td>
+
+              <td *ngIf="header.FriendlyName === 'Gy Raw'" class="table-column" [style.width.px]="header.ColumnWidth"
+                [style.min-width.px]="header.ColumnWidth"
+                (contextmenu)="onRightClick($event,data,index,'selectedRawSurveysData',_internalUserCommonService.filteredRawSurveyArr,'showMenu')">
+                <!-- Show plain text by default, edit mode when row is selected -->
+                <ng-container *ngIf="!isRowInEditMode(data.Id); else editGy">
+                  <span class="editable-text"
+                    [class.disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()"
+                    [ngStyle]="{
+                    'background-color': data.CorrectedSurvey.Gy !== data.Gy ? '#82B8EA' : 'transparent',
+                    'color': data.CorrectedSurvey.Gy !== data.Gy ? 'black' : 'inherit'
+                  }">
+                    {{ data |
+                    variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset:
+                    header.columnKey
+                    }}
+                  </span>
+                </ng-container>
+                <ng-template #editGy>
+                  <input step="any"   [title]="data.CorrectedSurvey.Gy || ''"
+                    [value]="(data | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset:header.columnKey) || ''"
+                    class="custom-select" (focus)="storePreviousValue($event, data, 'Gy')"
+                    (blur)="onfocusBlur($event, data, 'Gy', header.FormatType)"
+                    [disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()"
+                    [class.selected-row]="isSelected" [ngStyle]="{
+                      'background-color': data.CorrectedSurvey.Gy !== data.Gy ? '#82B8EA' : 'transparent',
+                      'color': data.CorrectedSurvey.Gy !== data.Gy ? 'black' : 'inherit'
+                    }" />
+                </ng-template>
+              </td>
+
+              <td *ngIf="header.FriendlyName === 'Gz Raw'" class="table-column" [style.width.px]="header.ColumnWidth"
+                [style.min-width.px]="header.ColumnWidth"
+                (contextmenu)="onRightClick($event,data,index,'selectedRawSurveysData',_internalUserCommonService.filteredRawSurveyArr,'showMenu')">
+                <!-- Show plain text by default, edit mode when row is selected -->
+                <ng-container *ngIf="!isRowInEditMode(data.Id); else editGz">
+                  <span class="editable-text"
+                    [class.disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()"
+                    [ngStyle]="{
+                      'background-color': data.CorrectedSurvey.Gz !== data.Gz ? '#82B8EA' : 'transparent',
+                      'color': data.CorrectedSurvey.Gz !== data.Gz ? 'black' : 'inherit'
+                    }">
+                    {{ data |
+                    variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset:
+                    header.columnKey
+                    }}
+                  </span>
+                </ng-container>
+                <ng-template #editGz>
+                  <input step="any"   [title]="data.CorrectedSurvey.Gz || ''"
+                    [value]="(data | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset:header.columnKey) || ''"
+                    class="custom-select" (focus)="storePreviousValue($event, data, 'Gz')"
+                    (blur)="onfocusBlur($event, data, 'Gz', header.FormatType)"
+                    [disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()"
+                    [class.selected-row]="isSelected" [ngStyle]="{
+                    'background-color': data.CorrectedSurvey.Gz !== data.Gz ? '#82B8EA' : 'transparent',
+                    'color': data.CorrectedSurvey.Gz !== data.Gz ? 'black' : 'inherit'
+                  }" />
+                </ng-template>
+              </td>
+              <td *ngIf="header.FriendlyName === 'Azi Type'" [style.width.px]="header.ColumnWidth"
+                [style.min-width.px]="header.ColumnWidth"
+                (contextmenu)="onRightClick($event,data,index,'selectedRawSurveysData',_internalUserCommonService.filteredRawSurveyArr,'showMenu')"
+                [title]="data.CorrectedSurvey.AzimuthType !== undefined && data.CorrectedSurvey.AzimuthType !== null ? aziTypeEnum[data.CorrectedSurvey.AzimuthType] : ''">
+                <!-- Show plain text by default, edit mode when row is selected -->
+                <ng-container *ngIf="!isRowInEditMode(data.Id); else editAzimuthType">
+                  <span class="editable-text"
+                    [class.disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()">
+                    {{ data |
+                    variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset:
+                    header.columnKey
+                    }}
+                  </span>
+                </ng-container>
+                <ng-template #editAzimuthType>
+                  <select data-enum="aziTypeEnum" [(ngModel)]="data.CorrectedSurvey.AzimuthType" style="width: 100%;"
+                    class="custom-select" (ngModelChange)="onAzimuthTypeChange($event, data);updateSurveyStatus(data)"
+                    [disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()">
+                    <option *ngFor="let item of aziTypeEnum | enumKeyValueList" [value]="item.index"
+                      [label]="item.name">
+                    </option>
+                  </select>
+                </ng-template>
+              </td>
+            </ng-container>
+          </ng-container>
+        </tr>
+      </ng-template>
+    </tbody>
+  </nz-table>
+</div>
+
+<!-- <nz-dropdown-menu #surveyOptions="nzDropdownMenu"> -->
+<ul nz-menu *ngIf="showMenu" [style.left.px]="menuPosition.x" [style.top.px]="menuPosition.y" class="right-menu">
+  <li nz-menu-item
+    (click)="!isDisabledSurveys() ? processCorrectedSurvey(true,false,false) : $event.preventDefault();hideAllMenu();"
+    [nzDisabled]="isDisabledSurveys()">Process </li>
+
+  <li nz-menu-item
+    (click)="!isDisabledSurveys() ? processCorrectedSurvey(false,false,false) : $event.preventDefault();hideAllMenu()"
+    [nzDisabled]="isDisabledSurveys()">Process With no MSA</li>
+
+  <li nz-menu-item
+    (click)="!isDisabledSurveys() ? processCorrectedSurvey(false,true,false) : $event.preventDefault();hideAllMenu()"
+    [nzDisabled]="isDisabledSurveys()">Process Positions Only</li>
+
+  <li nz-menu-item
+    (click)="!isDisabledSurveys() ? processCorrectedSurvey(false,false,true) : $event.preventDefault();hideAllMenu()"
+    [nzDisabled]="isDisabledSurveys()">Process Uncertainity Only</li>
+
+  <li nz-menu-item [nzDisabled]="isDisabledSurveys()"
+    (click)="!isDisabledSurveys() ? resetToOriginals() : $event.preventDefault();hideAllMenu()">Reset to Original</li>
+
+  <li nz-menu-item
+    (click)="!isDisabledSurveys() ? showASASimulationViewModal(selectedRawSurveysData) : $event.preventDefault();hideAllMenu()"
+    [nzDisabled]="isDisabledSurveys()">Simulate ASA</li>
+
+  <li nz-menu-item
+    (click)="!isCopyOrFullPrecisionEnabled() && !isWorkbenchRestricted() ? _internalUserCommonService.addSurveysToWorkbench(selectedRawSurveysData, 0, false) : $event.preventDefault();hideAllMenu()"
+    [nzDisabled]="isCopyOrFullPrecisionEnabled() || isWorkbenchRestricted()">WorkBench Icarus</li>
+  <li nz-menu-item
+    (click)="!isCopyOrFullPrecisionEnabled() && !isWorkbenchRestricted() ? _internalUserCommonService.addSurveysToWorkbench(selectedRawSurveysData, 1, false) : $event.preventDefault();hideAllMenu()"
+    [nzDisabled]="isCopyOrFullPrecisionEnabled() || isWorkbenchRestricted()">WorkBench Cazandra</li>
+  <li nz-menu-item
+    (click)="!isCopyOrFullPrecisionEnabled() && !isWorkbenchRestricted() ? _internalUserCommonService.addSurveysToWorkbench(selectedRawSurveysData, 3, false) : $event.preventDefault();hideAllMenu()"
+    [nzDisabled]="isCopyOrFullPrecisionEnabled() || isWorkbenchRestricted()">WorkBench AziError</li>
+
+  <!-- <li nz-menu-item (click)="!isDisabledSurveys() && exportTableToExcel('surveyTable', _internalUserCommonService.selectedWellDataForInternalUser.Name + 'CorrectedSurvey');hideAllMenu()" [nzDisabled]="isDisabledSurveys()">
+      Export Survey(s) </li> -->
+
+  <li nz-menu-item
+    (click)="!isDisabledExportSurveys() ? exportTableToExcel('surveyTable', _internalUserCommonService.selectedWellDataForInternalUser.Name + 'CorrectedSurvey'): $event.preventDefault();hideAllMenu()"
+    [nzDisabled]="isDisabledExportSurveys()">
+    Export Survey(s) (Ctrl+E)</li>
+
+  <li nz-menu-item (click)="isCopyOrFullPrecisionEnabled() ? null : copySurveys(true);hideAllMenu()"
+    [nzDisabled]="isCopyOrFullPrecisionEnabled()">Copy</li>
+
+  <li nz-menu-item (click)="isCopyOrFullPrecisionEnabled() ? null : copySurveys(false);hideAllMenu()"
+    [nzDisabled]="isCopyOrFullPrecisionEnabled()">Full Precision Copy</li>
+</ul>
+
+<ul nz-menu *ngIf="showSurveyTypeMenu" [style.left.px]="menuPosition.x" [style.top.px]="menuPosition.y"
+  class="right-menu">
+  <li nz-menu-item *ngFor="let item of surveyTypeEnumForMenu"
+    [nzDisabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()"
+    (click)="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() == _commonService.userInfo.email?.toLowerCase() ? onClickSurveyTypeOrPumps(item.value, true) : $event.preventDefault(); hideAllMenu()">
+    {{ item.name }}
+  </li>
+</ul>
+
+<!-- Added separate right click for pumps menu -->
+<ul nz-menu *ngIf="showPumpsMenu" [style.left.px]="menuPosition.x" [style.top.px]="menuPosition.y" class="right-menu">
+  <li nz-menu-item *ngFor="let item of pumpsEnumForMenu"
+    [nzDisabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()"
+    (click)="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() == _commonService.userInfo.email?.toLowerCase() ? onClickSurveyTypeOrPumps(item.value, false) : $event.preventDefault();hideAllMenu()">
+    {{ item.name }}
+  </li>
+</ul>
+
+<ul nz-menu *ngIf="showErrorMenu" [style.left.px]="menuPosition.x" [style.top.px]="menuPosition.y" class="right-menu">
+  <li nz-menu-item
+    (click)="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() == _commonService.userInfo.email?.toLowerCase() ? processCorrectedSurvey(true,false,false) : $event.preventDefault();hideAllMenu()"
+    [nzDisabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()">
+    Process </li>
+
+  <li nz-menu-item
+    [nzDisabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()"
+    (click)="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() == _commonService.userInfo.email?.toLowerCase() ? resetToOriginals() : $event.preventDefault();hideAllMenu()">
+    Reset to Original</li>
+  <li nz-menu-item (click)="!isShowErrorDisabled() && showSurveyStatusError();hideAllMenu()"
+    [nzDisabled]="isShowErrorDisabled()">Show Error</li>
+</ul>
+
+<!-- Column Header Context Menu -->
+<ul nz-menu *ngIf="showColumnHeaderMenu" [style.left.px]="menuPosition.x" [style.top.px]="menuPosition.y" class="right-menu">
+  <li nz-menu-item (click)="saveColumnLayoutGlobally()">
+    <span nz-icon nzType="save" nzTheme="outline"></span>
+    Save Column(s) Layout
+  </li>
+</ul>
+
+<nz-modal appDraggableModal [(nzVisible)]="isonColumnOptionVissible" nzTitle="Column Options" nzMask="false"
+  (nzOnCancel)="onColumnOptionCancel()">
+  <div *nzModalContent class="transfer-check column-options-content">
+    <div class="transfer-wrapper">
+      <nz-transfer *ngIf="_internalUserCommonService.correctedSurveysUsersList?.length > 0"
+        [nzDataSource]="_internalUserCommonService.correctedSurveysUsersList" [nzTitles]="['Available', 'Selected']"
+        [nzDisabled]="disabled" [nzShowSearch]="showSearch" (nzChange)="change($event)" class="transfer-check"
+        nzSearchPlaceholder="Search Here" [nzFilterOption]="filterOption">
+      </nz-transfer>
+      <div class="transfer-ud-actions">
+        <button nz-button class="ud-btn" [disabled]="!exactlyOneSelectedRightItem" (click)="moveSurveyColumnUp()">U</button>
+        <button nz-button class="ud-btn" [disabled]="!exactlyOneSelectedRightItem" (click)="moveSurveyColumnDown()">D</button>
+      </div>
+    </div>
+    <div style="margin-top: 8px;">
+      <nz-switch [(ngModel)]="showSearch" nzCheckedChildren="Show Search" nzUnCheckedChildren="Show Search"></nz-switch>
+    </div>
+  </div>
+  <div *nzModalFooter>
+    <!-- <button nz-button nzType="default" class="default" (click)="defaultColumnOptions()"
+      [disabled]="!isTransferListModified()" [class.disabled-red]="!isTransferListModified()">Default</button> -->
+    <button nz-button nzType="primary" (click)="onSubmitColumOptions()" [disabled]="!isTransferChanged">Ok</button>
+    <button nz-button nzType="default" (click)="onColumnOptionCancel()">Cancel</button>
+  </div>
+</nz-modal>
+
+<nz-modal appDraggableModal [(nzVisible)]="isASAResultModalVisible" [nzTitle]="asaResultModalTitle" (nzOnCancel)="closeASAResultModal()" (nzAfterClose)="onASAResultModalClosed()"
+  [nzWidth]="isASAResultModalFullscreen ? '100vw' : '1000px'"
+  [nzStyle]="isASAResultModalFullscreen ? { top: '0px', paddingBottom: '0px', maxWidth: '100vw', height: '100vh' } : {}"
+  [nzBodyStyle]="isASAResultModalFullscreen ? { height: 'calc(100vh - 110px)', overflow: 'auto' } : {}">
+  <div *nzModalContent>
+    <div *ngIf="selectedASAResultModalData">
+      <form nz-form>
+        <nz-form-item>
+          <nz-form-label [nzSpan]="5">Survey Date Time :</nz-form-label>
+          <nz-form-control nzHasFeedback [nzSpan]="8">
+            <input nz-input [value]="selectedASAResultModalData?.CorrectedSurvey?.DateTime | date:'M/d/yyyy h:mm:ss a'"
+              readonly />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label [nzSpan]="5">Survey Depth :</nz-form-label>
+          <nz-form-control nzHasFeedback [nzSpan]="8">
+            <nz-input-group
+              [nzAddOnAfter]="_internalUserCommonService.selectedWellDataForInternalUser?.UnitSystem | unitLabel">
+              <input nz-input
+                [value]="((selectedASAResultModalData.CorrectedSurvey.Depth | unitFromat:'Depth':(_internalUserCommonService.selectedWellDataForInternalUser?.UnitSystem === 1 ? 'Metric' : 'English')) | async)?.toFixed(2)"
+                readonly />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label [nzSpan]="5">ASA Result :</nz-form-label>
+          <nz-form-control nzHasFeedback [nzSpan]="8">
+            <!-- <input nz-input [(ngModel)]="RuleResultEnum[selectedASAResultModalData.CorrectedSurvey.ASAResult]" readonly  [ngModelOptions]="{standalone: true}"/> -->
+            <input nz-input [value]="getASAResultDisplayValue()" readonly />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label [nzSpan]="5">Message :</nz-form-label>
+          <nz-form-control nzHasFeedback [nzSpan]="8">
+            <input nz-input [(ngModel)]="selectedASAResultModalData.CorrectedSurvey.Message" readonly
+              [ngModelOptions]="{standalone: true}" />
+          </nz-form-control>
+        </nz-form-item>
+      </form>
+      <div class="rules-table original-table" [style.width]="isASAResultModalFullscreen ? '100%' : 'auto'">
+        <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="24" [nzVirtualMinBufferPx]="750"
+          [nzVirtualMaxBufferPx]="1600"
+          [nzData]="selectedASAResultModalData?.CorrectedSurvey?.RuleSetResponse?.RulesResponse"
+         (nzQueryParams)="sortASAModalTableData($event)" [nzVirtualForTrackBy]="trackByIndex" [nzFrontPagination]="false"
+          [nzShowPagination]="false" [nzScroll]="isASAResultModalFullscreen ? { y: 'calc(100vh - 300px)' } : { x: '1800px', y: '250px' }" nzSize="small" [nzTableLayout]="isASAResultModalFullscreen ? 'auto' : 'fixed'"
+          [ngStyle]="isASAResultModalFullscreen ? {'width': '100%', 'display': 'block'} : {}">
+          <thead>
+            <tr class="table-row">
+              <ng-container *ngFor="let header of _surveyPlanJsonService.rulesetModalHeadersArr; let i = index;">
+                <th *ngIf="header.Visible" nz-resizable class="table-column"
+                  (nzResizeEnd)="onRulesetResize($event, header.FriendlyName)" [nzWidth]="header.ColumnWidth"
+                  [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                  nzColumnKey="{{header.columnKey}}" [nzSortFn]="true" nzEllipsis>
+                  {{header.FriendlyName}}
+                  <nz-resize-handle nzDirection="right">
+                    <div class="resize-trigger"></div>
+                  </nz-resize-handle>
+                </th>
+              </ng-container>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-template nz-virtual-scroll let-data let-index="index">
+              <tr class="table-row" [class.selected]="isSelected(data,'selectedASAResultRuleData')"
+                (click)="selectedASAResultRuleData = data">
+                <ng-container *ngFor="let header of _surveyPlanJsonService.rulesetModalHeadersArr; let i = index">
+                  <ng-container *ngIf="header.Visible">
+                    <td nzEllipsis [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                      class="table-column">
+                      <ng-container *ngIf="header.Variable === 'SerialNumber'; else otherContent">
+                        {{ index + 1 }}
+                      </ng-container>
+                      <ng-template #otherContent>
+                        <span
+                          [title]="data | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset">
+                          {{ data |
+                          variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset
+                          }}
+                        </span>
+                      </ng-template>
+                    </td>
+                  </ng-container>
+
+                </ng-container>
+              </tr>
+            </ng-template>
+          </tbody>
+        </nz-table>
+      </div>
+    </div>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="default" (click)="closeASAResultModal()">Close</button>
+  </div>
+</nz-modal>
+
+<nz-modal appDraggableModal [(nzVisible)]="isVisibleStausError" nzTitle="Error Message" (nzOnCancel)="onCancelStausError()"
+  [nzFooter]="null" [nzWidth]="400" nzMask="false">
+  <ng-container *nzModalContent>
+    <p>{{selectedRawSurveysData[0].CorrectedSurvey.ErrorMessage}}</p>
+  </ng-container>
+</nz-modal>
+
+<nz-modal appDraggableModal [(nzVisible)]="isASASimulationModalVisible" [nzTitle]="asaSimulationModalTitle"
+  (nzOnCancel)="closeSimulationASAModal()" (nzAfterClose)="onSimulationASAModalClosed()" [nzWidth]="isASASimulationModalFullscreen ? '100vw' : '1000px'"
+  [nzStyle]="isASASimulationModalFullscreen ? { top: '0px', paddingBottom: '0px', maxWidth: '100vw', height: '100vh' } : {}"
+  [nzBodyStyle]="isASASimulationModalFullscreen ? { height: 'calc(100vh - 110px)', overflow: 'auto' } : {}">
+  <div *nzModalContent [style.width]="isASASimulationModalFullscreen ? '100%' : 'auto'">
+    <nz-table #basicTable [nzData]="asaSimulationArr" [nzFrontPagination]="false" nzShowPagination="false"
+      nzSize="small" [nzBordered]="true" [nzScroll]="isASASimulationModalFullscreen ? { y: '250px' } : { x: '100%', y: '200px' }" [nzTableLayout]="isASASimulationModalFullscreen ? 'auto' : 'fixed'"
+      [ngStyle]="isASASimulationModalFullscreen ? {'width': '100%', 'display': 'block'} : {}"
+      (nzQueryParams)="sortASAModalTableData($event)">
+      <thead>
+        <tr class="table-row">
+          <th [style.width.px]="50" [style.min-width.px]="50" [style.cursor]="'pointer'" (click)="selectAllASASimulation()">Sl.No</th>
+          <ng-container *ngFor="let header of simulateASARuleHeadersArr; let i=index">
+            <th *ngIf="header.Visible" nz-resizable nzBounds="window" nzPreview [nzWidth]="header.ColumnWidth"
+              [nzSortFn]="header.showSortIcon" (nzResizeEnd)="addSimlationHeaderResize($event, header.FriendlyName)"
+              [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+              nzColumnKey="{{header.Variable}}" nzEllipsis class="table-column">
+              {{header.FriendlyName}}
+              <span *ngIf="header.RequiresUnitConversion">
+                <span *ngIf="header.UnitName !== ''">
+                  ( {{ getUnitLabel(header) }} )
+                </span>
+              </span>
+              <nz-resize-handle nzDirection="right">
+                <div class="right-wrap">
+                  <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                </div>
+              </nz-resize-handle>
+            </th>
+          </ng-container>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-template nz-virtual-scroll let-well let-index="index">
+          <tr class="table-row" [class.selected]="isSelected(well,'selectedSimulationASAData')"
+            (mousedown)="onRowMouseDown($event, well, index, 'selectedSimulationASAData', asaSimulationArr)"
+            (mouseenter)="onRowMouseEnter($event, well, index, 'selectedSimulationASAData', asaSimulationArr)"
+            (click)="onSelectRow($event, well, index,'selectedSimulationASAData',asaSimulationArr,'')">
+            <td nzEllipsis [style.width.px]="50" [style.min-width.px]="50" [title]="index + 1">{{index + 1 }}</td>
+            <ng-container *ngFor="let header of simulateASARuleHeadersArr">
+              <td nzEllipsis [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth">
+                <ng-container *ngIf="header.Variable === 'Depth'; else otherColumn">
+                  {{ formatValueNoCommas(
+                    (well[header.Variable] |
+                    unitFromat:'Depth':(_internalUserCommonService.selectedWellDataForInternalUser?.UnitSystem === 1 ?
+                    'Metric' :
+                    'English')) | async,
+                    header
+                  ) }}
+                </ng-container>
+                <ng-template #otherColumn>
+                  <ng-container *ngIf="header.Variable === 'ASAResult'; else normalColumn">
+                    <span
+                      [ngStyle]="{'color': well.ASAResult === 1 ? '#0ccb0c' : well.ASAResult === 2 ? '#ff0000' : ''}">
+                      {{ getVariableValue(well, header.Variable, header.EnumName, header.IsDateFormat, header.FormatType) }}
+                    </span>
+                  </ng-container>
+                  <ng-template #normalColumn>
+                    {{ getVariableValue(well, header.Variable, header.EnumName, header.IsDateFormat, header.FormatType) }}
+                  </ng-template>
+                </ng-template>
+              </td>
+            </ng-container>
+          </tr>
+        </ng-template>
+      </tbody>
+    </nz-table>
+    <div *ngIf="selectedSimulationASAModalArr">
+      <form nz-form>
+        <nz-form-item>
+          <nz-form-label [nzSpan]="5">Survey Date Time :</nz-form-label>
+          <nz-form-control nzHasFeedback [nzSpan]="8">
+            <input nz-input [value]="selectedSimulationASAModalArr?.DateTime | date:'M/d/yyyy h:mm:ss a'" readonly />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label [nzSpan]="5">Survey Depth :</nz-form-label>
+          <nz-form-control nzHasFeedback [nzSpan]="8">
+            <nz-input-group
+              [nzAddOnAfter]="_internalUserCommonService.selectedWellDataForInternalUser?.UnitSystem | unitLabel">
+              <input nz-input
+                [value]="((selectedSimulationASAModalArr?.Depth | unitFromat:'Depth':(_internalUserCommonService.selectedWellDataForInternalUser?.UnitSystem === 1 ? 'Metric' : 'English')) | async)?.toFixed(2)"
+                readonly />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label [nzSpan]="5">ASA Result :</nz-form-label>
+          <nz-form-control nzHasFeedback [nzSpan]="8">
+            <input nz-input [(ngModel)]="RuleResultEnum[selectedSimulationASAModalArr?.ASAResult]" readonly
+              [ngModelOptions]="{standalone: true}" />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label [nzSpan]="5">Message :</nz-form-label>
+          <nz-form-control nzHasFeedback [nzSpan]="8">
+            <input nz-input
+              [value]="selectedSimulationASAModalArr?.RuleSetResponse?.Message || ''" readonly />
+          </nz-form-control>
+        </nz-form-item>
+      </form>
+      <div class="rules-table original-table" [style.width]="isASASimulationModalFullscreen ? '100%' : 'auto'">
+        <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="24" [nzVirtualMinBufferPx]="750"
+          [nzVirtualMaxBufferPx]="1600" [nzData]="selectedSimulationASAModalArr?.RuleSetResponse?.RulesResponse"
+            (nzQueryParams)="sortASAModalTableData($event)" [nzVirtualForTrackBy]="trackByIndex" [nzFrontPagination]="false"
+          [nzShowPagination]="false" [nzScroll]="isASASimulationModalFullscreen ? { y: 'calc(100vh - 550px)' } : { x: '100%', y: '150px' }" nzSize="small" [nzTableLayout]="isASASimulationModalFullscreen ? 'auto' : 'fixed'"
+          [ngStyle]="isASASimulationModalFullscreen ? {'width': '100%', 'display': 'block'} : {}">
+          <thead>
+            <tr class="table-row">
+              <ng-container *ngFor="let header of _surveyPlanJsonService.rulesetModalHeadersArr; let i = index;">
+                <th *ngIf="header.Visible" class="table-column" nz-resizable nzBounds="window" nzPreview
+                  [nzWidth]="header.ColumnWidth" (nzResizeEnd)="onRulesetResize($event, header.FriendlyName)"
+                  [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                  nzColumnKey="{{header.columnKey}}" [nzSortFn]="true" nzEllipsis>
+                  {{header.FriendlyName}}
+                  <span *ngIf="header.UnitName !== ''">
+                    ( {{ getUnitLabel(header) }} )
+                  </span>
+
+                  <nz-resize-handle nzDirection="right">
+                    <div class="resize-trigger"></div>
+                  </nz-resize-handle>
+                </th>
+              </ng-container>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-template nz-virtual-scroll let-data let-index="index">
+              <tr class="table-row" [class.selected]="isSelected(data,'selectedASASimulationRuleData')"
+                (click)="selectedASASimulationRuleData = data">
+                <ng-container *ngFor="let header of _surveyPlanJsonService.rulesetModalHeadersArr; let i = index">
+                  <ng-container *ngIf="header.Visible">
+                    <td nzEllipsis [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                      class="table-column">
+                      <ng-container *ngIf="header.Variable === 'SerialNumber'; else otherContent">
+                        {{ index + 1 }}
+                      </ng-container>
+                      <ng-template #otherContent>
+                        <span
+                          [title]="data | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset">
+                          {{ data | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset }}
+                        </span>
+                      </ng-template>
+                    </td>
+                  </ng-container>
+
+                </ng-container>
+              </tr>
+            </ng-template>
+          </tbody>
+        </nz-table>
+      </div>
+    </div>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="default" (click)="closeSimulationASAModal()">Close</button>
+  </div>
+</nz-modal>
+
+<ng-template #asaResultModalTitle>
+  <div style="display: flex; align-items: center; width: 100%;">
+    <span style="flex: 1;">ASA Result View</span>
+    <button nz-button nzType="text" nzSize="small" (click)="toggleASAResultModalFullscreen()" 
+      style="margin-right: 24px;"
+      [title]="isASAResultModalFullscreen ? 'Exit Fullscreen' : 'Fullscreen'">
+      <span nz-icon [nzType]="isASAResultModalFullscreen ? 'compress' : 'expand'" nzTheme="outline"></span>
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #asaSimulationModalTitle>
+  <div style="display: flex; align-items: center; width: 100%;">
+    <span style="flex: 1;">ASA Simulation View</span>
+    <!-- <a (click)="selectAllASASimulation()" style="margin-right: 16px; cursor: pointer; color: #1890ff;">Select All</a> -->
+    <button nz-button nzType="text" nzSize="small" (click)="toggleASASimulationModalFullscreen()" 
+      style="margin-right: 24px;"
+      [title]="isASASimulationModalFullscreen ? 'Exit Fullscreen' : 'Fullscreen'">
+      <span nz-icon [nzType]="isASASimulationModalFullscreen ? 'compress' : 'expand'" nzTheme="outline"></span>
+    </button>
+  </div>
+</ng-template>

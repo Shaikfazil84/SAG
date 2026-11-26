@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{4A1CF6FA-DF5F-4AFE-B746-CE2D9E13E0A3}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Sperry.Survey.QC.WITSML.DataProvider</RootNamespace>
+    <AssemblyName>Sperry.Survey.QC.WITSML.DataProvider</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Energistics.DataAccess">
+      <HintPath>..\3rdParty\Energistics.DataAccess.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Interfaces\IProcessPayloadStateManager.cs" />
+    <Compile Include="Interfaces\IWitsmlConnectionInfoManager.cs" />
+    <Compile Include="Interfaces\IWitsmlModelTranslator.cs" />
+    <Compile Include="Models\Azimuth.cs" />
+    <Compile Include="Models\AziVertSect.cs" />
+    <Compile Include="Models\CommonData.cs" />
+    <Compile Include="Models\CorrectionUsed.cs" />
+    <Compile Include="Models\DefaultDatum.cs" />
+    <Compile Include="Models\DispEW.cs" />
+    <Compile Include="Models\DispNS.cs" />
+    <Compile Include="Models\DogLegSeverity.cs" />
+    <Compile Include="Models\Easting.cs" />
+    <Compile Include="Models\GravAxialRaw.cs" />
+    <Compile Include="Models\GravityToolface.cs" />
+    <Compile Include="Models\GravTotalFieldCalc.cs" />
+    <Compile Include="Models\GravTotalFieldReference.cs" />
+    <Compile Include="Models\GravTran1Raw.cs" />
+    <Compile Include="Models\GravTran2Raw.cs" />
+    <Compile Include="Models\GridConUsed.cs" />
+    <Compile Include="Models\Inclination.cs" />
+    <Compile Include="Models\Latitude.cs" />
+    <Compile Include="Models\LocalX.cs" />
+    <Compile Include="Models\LocalY.cs" />
+    <Compile Include="Models\Location.cs" />
+    <Compile Include="Models\Longitude.cs" />
+    <Compile Include="Models\MagAxialRaw.cs" />
+    <Compile Include="Models\MagDeclUsed.cs" />
+    <Compile Include="Models\MagDipAngleCalc.cs" />
+    <Compile Include="Models\MagDipAngleReference.cs" />
+    <Compile Include="Models\MagneticToolface.cs" />
+    <Compile Include="Models\MagTotalFieldCalc.cs" />
+    <Compile Include="Models\MagTotalFieldReference.cs" />
+    <Compile Include="Models\MagTran1Raw.cs" />
+    <Compile Include="Models\MagTran2Raw.cs" />
+    <Compile Include="Models\MeasuredDepth.cs" />
+    <Compile Include="Models\MeasuredDepthMax.cs" />
+    <Compile Include="Models\MeasuredDepthMin.cs" />
+    <Compile Include="Models\Northing.cs" />
+    <Compile Include="Models\RateBuild.cs" />
+    <Compile Include="Models\RateTurn.cs" />
+    <Compile Include="Models\RawData.cs" />
+    <Compile Include="Models\StnGridConUsed.cs" />
+    <Compile Include="Models\StnMagDeclUsed.cs" />
+    <Compile Include="Models\Trajectories.cs" />
+    <Compile Include="Models\Trajectory.cs" />
+    <Compile Include="Models\TrajectoryStation.cs" />
+    <Compile Include="Models\TVD.cs" />
+    <Compile Include="Models\Valid.cs" />
+    <Compile Include="Models\VerticalSection.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="WitsmlModelTranslator.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\Sperry.Survey.QC.Common\Sperry.Survey.QC.Common.csproj">
+      <Project>{c5b3f4ce-130e-413c-800a-308c562406c0}</Project>
+      <Name>Sperry.Survey.QC.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Core\Sperry.Witsml.Service\Sperry.Witsml.Service.csproj">
+      <Project>{c487815c-c13d-455c-bfcf-ecd3325d0339}</Project>
+      <Name>Sperry.Witsml.Service</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\TestData.xml" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

@@ -1,0 +1,22 @@
+:host {
+  display: inline-block;
+
+  @media (max-width: 576px) {
+    display: block;
+    width: 100%;
+
+    ::ng-deep nz-upload {
+      display: block;
+      width: 100%;
+    }
+
+    ::ng-deep .ant-upload {
+      display: block;
+      width: 100%;
+    }
+
+    button[nz-button] {
+      width: 100%;
+    }
+  }
+}

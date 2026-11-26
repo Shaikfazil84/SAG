@@ -1,0 +1,531 @@
+<div *ngIf="selectedWell !== null && selectedWell !== undefined;  else noDataError" class="soluntion-properties">
+    <form nz-form [formGroup]="multiIFR1Form">
+        <div class="sol-IFR2">
+            <div nz-row class="row-spacing">
+                <div nz-col class="column-spacing">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="8" nzLabelAlign="left">Latitude:</nz-form-label>
+                        <nz-form-control [nzSpan]="14">
+                            <div class="form-field">
+                                <input nz-input formControlName="Latitude" nzSize="small" type="text" (ngModelChange)="onLatitudeChange($event)"  />
+                                <button nz-button nzType="primary" nzSize="small" class="extra-btn" [disabled]="isLatitudeButtonDisabled" (click)="convertLatLon('latitude')" >.00</button>
+                            </div>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <div nz-col class="second-column">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="5" nzLabelAlign="left">Distance:</nz-form-label>
+                        <nz-form-control [nzSpan]="20">
+                            <div class="form-field">
+                                <input nz-input formControlName="Distance" (ngModelChange)="updateMutliWellData('distance')" nzSize="small" type="number" />
+                                <nz-select formControlName="DistanceUnit" (ngModelChange)="updateMutliWellData('distanceUnit')" class="distance-select">
+                                    <nz-option *ngFor="let data of multiifr1DistanceOptionArr || []" [nzValue]="data.value"
+                                        [nzLabel]="data.label"></nz-option>
+                                </nz-select>
+                                <label class="checkbox-margin"></label>
+                            </div>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <div nz-col class="column-btn">
+                    <button nz-button nzType="primary" nzSize="small" (click)="searchMIBWells()">Search</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="sol-IFR2">
+            <div nz-row class="row-spacing">
+
+                <div nz-col class="column-spacing">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="8" nzLabelAlign="left">Longitude:</nz-form-label>
+                        <nz-form-control [nzSpan]="14">
+                            <div class="form-field">
+                                <input nz-input formControlName="Longitude" (ngModelChange)="onLongitudeChange($event)" nzSize="small" type="text" />
+                                <button nz-button nzType="primary" nzSize="small" class="extra-btn" [disabled]="isLongitudeButtonDisabled" (click)="convertLatLon('longitude')">°</button>
+                            </div>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <div nz-col class="second-column">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="5" nzLabelAlign="left">TVDss Start:</nz-form-label>
+                        <nz-form-control [nzSpan]="20">
+                            <div class="form-field">
+                                
+                                <!-- <input nz-input formControlName="TVDStart" (ngModelChange)="updateMutliWellData('tVDStart')" nzSize="small" type="text"/> -->
+                                <input nz-input formControlName="TVDStart" (keypress)="allowOnlyDecimalNumbers($event)" (ngModelChange)="updateMutliWellData('tVDStart')"nzSize="small" type="text"/>
+                                <nz-select formControlName="TVDStartUnit" (ngModelChange)="updateMutliWellData('tVDStartUnit')" class="tvd-select">
+                                    <nz-option *ngFor="let data of multiifr1TVDOptionArr || []" [nzValue]="data.value"
+                                        [nzLabel]="data.label"></nz-option>
+                                </nz-select>
+                                <label nz-checkbox formControlName="Definitive"
+                                    (ngModelChange)="updateMutliWellData('definitive')" class="checkbox-margin">Definitive
+                                    Only</label>
+                            </div>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <div nz-col class="column-btn">
+                    <button nz-button nzType="primary" nzSize="small" (click)="calculateResults()">Calculate</button>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <nz-collapse>
+        <nz-collapse-panel [nzHeader]="'Well Selector'" [nzActive]="true">
+            <div nz-row class="multiifr1-wellselector">
+                <div nz-col [nzSpan]="24" style="position: relative;">
+                    <button nz-button nzType="primary" nzSize="small" title="Available Wells Column Options" 
+                        (click)="openWellSelectorModal('available')" 
+                        style="position: absolute; left: calc(50% - 40px); z-index: 10;">
+                        <span nz-icon nzType="setting" nzTheme="outline"></span>
+                    </button>
+                    <button nz-button nzType="primary" nzSize="small" title="Selected Wells Column Options" 
+                        (click)="openWellSelectorModal('selected')" 
+                        style="position: absolute; right: 10px; z-index: 10;">
+                        <span nz-icon nzType="setting" nzTheme="outline"></span>
+                    </button>
+                    <nz-transfer [nzDataSource]="getTransferData()" [nzDisabled]="disabled" [nzShowSearch]="showSearch"
+                        [nzShowSelectAll]="false" [nzRenderList]="[renderList, renderList]"
+                        [nzTitles]="['Available Wells', 'Selected Wells']"
+                        (nzChange)="TransferData($event)">
+                        <ng-template #renderList let-items let-direction="direction" let-stat="stat"
+                            let-disabled="disabled" 
+                            let-onItemSelect="onItemSelect">
+                            <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="1"
+                                [nzData]="direction === 'left' ? potentialWells : selectedWells"
+                                [nzVirtualForTrackBy]="trackByIndex" [nzFrontPagination]="false"
+                                [nzShowPagination]="false" [nzScroll]="{ x: 'auto', y: '200px' }"
+                                nzSize="small" nzTableLayout="fixed" (nzQueryParams)="sortTableData($event, direction)">
+                                <thead>
+                                    <tr class="table-row">
+                                        
+                                        <!-- Checkbox Column -->
+                                        <th [nzDisabled]="disabled || isListEmpty(direction)" [nzChecked]="stat.checkAll"
+                                            [nzIndeterminate]="stat.checkHalf"
+                                            (nzCheckedChange)="onItemSelectAll($event, direction)"
+                                            (click)="$event.stopPropagation(); onHeaderClick(direction, 'SerialNumber')">
+                                        </th>
+
+                                        <!-- Dynamic Columns from wellSelectorHeaders -->
+                                        <ng-container *ngFor="let header of getHeadersByDirection(direction); let i = index">
+                                            <ng-container *ngIf="header.Visible">
+                                                <!-- Left (Available) list: enable sorting based on showSortIcon property -->
+                                                <th *ngIf="direction === 'left'" class="table-column" nz-resizable
+                                                    nzBounds="window" nzPreview
+                                                    [nzWidth]="header.ColumnWidth"
+                                                    (nzResizeEnd)="onResizeWellSelector($event, header.FriendlyName, direction)"
+                                                    [style.width.px]="header.ColumnWidth"
+                                                    [style.min-width.px]="header.ColumnWidth"
+                                                    nzColumnKey="{{header.columnKey}}" 
+                                                    [nzSortFn]="header.showSortIcon" 
+                                                    nzEllipsis>
+                                                    <span (click)="$event.stopPropagation(); onHeaderClick(direction, header.Variable)">{{ header.FriendlyName }}</span>
+                                                    <span *ngIf="header.UnitName !== ''">( {{ header.UnitName }} )</span>
+                                                    <nz-resize-handle nzDirection="right">
+                                                        <div class="right-wrap">
+                                                            <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                                                        </div>
+                                                    </nz-resize-handle>
+                                                </th>
+
+                                                <!-- Right (Selected) list: no sorting UI -->
+                                                <th *ngIf="direction === 'right'" class="table-column" nz-resizable
+                                                    nzBounds="window" nzPreview
+                                                    [nzWidth]="header.ColumnWidth"
+                                                    (nzResizeEnd)="onResizeWellSelector($event, header.FriendlyName, direction)"
+                                                    [style.width.px]="header.ColumnWidth"
+                                                    [style.min-width.px]="header.ColumnWidth" nzEllipsis>
+                                                    <span (click)="$event.stopPropagation(); onHeaderClick(direction, header.Variable)">{{ header.FriendlyName }}</span>
+                                                    <span *ngIf="header.UnitName !== ''">( {{ header.UnitName }} )</span>
+                                                    <nz-resize-handle nzDirection="right">
+                                                        <div class="right-wrap">
+                                                            <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                                                        </div>
+                                                    </nz-resize-handle>
+                                                </th>
+                                            </ng-container>
+                                        </ng-container>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <ng-template nz-virtual-scroll let-multiWell let-index="index">
+                                        <tr (click)="onItemSelect(multiWell)" class="table-row" [class.selected]="isSelected(multiWell, direction === 'left' ? 'potentialResult' : 'selectedResult')"
+                                        (click)="onSelectRow($event, multiWell, index, direction === 'left' ? 'potentialResult' : 'selectedResult', direction === 'left' ? potentialWells : selectedWells, direction === 'left' ? 'availableWellShowMenu' : 'selectedWellShowMenu')"
+                                        (contextmenu)="onRightClick(
+                                                $event,
+                                                multiWell,
+                                                index,
+                                                direction === 'left' ? 'potentialResult' : 'selectedResult',
+                                                direction === 'left' ? potentialWells : selectedWells,
+                                                direction === 'left' ? 'availableWellShowMenu' : 'selectedWellShowMenu'
+                                            )">
+
+                                            <td [nzChecked]="!!multiWell.checked"
+                                                [nzDisabled]="disabled || multiWell.disabled"
+                                                (nzCheckedChange)="onItemSelect(multiWell)">
+                                            </td>
+
+                                            <ng-container
+                                                *ngFor="let header of getHeadersByDirection(direction); let i = index">
+                                                <ng-container *ngIf="header.Visible">
+                                                    <td class="table-column" nzEllipsis [style.width.px]="header.ColumnWidth"
+                                                        [style.min-width.px]="header.ColumnWidth">
+                                                        <ng-container
+                                                            *ngIf="header.Variable === 'SerialNumber'; else distanceContent">
+                                                            {{ index + 1 }}
+                                                        </ng-container>
+
+                                                        <ng-template #distanceContent>
+                                                             <ng-container *ngIf="header.Variable === 'distance'; else otherContent">
+                                                                <span
+                                                                [title]="multiWell | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset">
+                                                                {{ multiWell | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset}}
+                                                            </span>
+                                                             </ng-container>
+                                                        </ng-template>
+
+                                                        <ng-template #otherContent>
+                                                            <ng-container *ngIf="header.Variable !== 'Latitude' && header.Variable !=='Longitude' else LatiLongi">
+                                                                <span
+                                                                    [title]="multiWell.well | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset">
+                                                                    {{ multiWell.well
+                                                                    |variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset}}
+                                                                </span>
+                                                            </ng-container>
+                                                        </ng-template>
+
+                                                        <ng-template #LatiLongi>
+                                                            <span *ngIf="header.Variable === 'Latitude'">{{ multiWell.updatedLatitude }}</span>
+                                                            <span *ngIf="header.Variable === 'Longitude'">{{ multiWell.updatedLongitude }}</span>
+                                                        </ng-template>
+                                                    </td>
+                                                </ng-container>
+                                            </ng-container>
+                                        </tr>
+                                    </ng-template>
+                                </tbody>
+                            </nz-table>
+                        </ng-template>
+                    </nz-transfer>
+                </div>
+            </div>
+
+        </nz-collapse-panel>
+
+        <nz-collapse-panel [nzHeader]="'Results'" [nzActive]="true" [nzExtra]="extraTpl">
+            <div class="original-table" >
+                <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="1" [nzVirtualMinBufferPx]="1000"
+                    [nzVirtualMaxBufferPx]="2000" [nzData]="['']" [nzVirtualForTrackBy]="trackByIndex"
+                    [nzFrontPagination]="false" [nzShowPagination]="false" [nzScroll]="{ x: '100%', y: '200px' }"
+                    nzSize="small" nzTableLayout="fixed">
+                    <thead>
+                                    <tr class="table-row">
+                                <ng-container *ngFor="let header of multiWellIFR1ResultsHeaderArr; let i = index;">
+                                <th *ngIf="header.Visible" class="table-column" nz-resizable nzBounds="window" nzPreview
+                                    [nzWidth]="header.ColumnWidth" (nzResizeEnd)="onResize($event, header.FriendlyName)"
+                                    [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                                    nzColumnKey="{{header.Variable}}" nzEllipsis>
+                                    <span (click)="$event.stopPropagation(); onHeaderClick('results', header.Variable)">{{header.FriendlyName}}</span>
+                                    <span *ngIf="header.UnitName !== ''">({{header.UnitName}})</span>
+                                    <nz-resize-handle nzDirection="right">
+                                        <div class="resize-trigger"></div>
+                                    </nz-resize-handle>
+                                </th>
+                            </ng-container>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <div *ngIf="results.length > 0; else noResultDataError"></div>
+                        <tr *ngFor="let result of results; let index = index" class="table-row" [class.selected]="isSelected(result,'selectedResultTableHeader')"
+                        (click)="onSelectRow($event, result, index, 'selectedResultTableHeader', results, 'resultsShowMenu')"
+                        (contextmenu)="onRightClick($event, result, index, 'selectedResultTableHeader', results, 'resultsShowMenu')">
+                            <ng-container *ngFor="let header of multiWellIFR1ResultsHeaderArr">
+                                <ng-container *ngIf="header.Visible">
+                                    <td class="table-column" nzEllipsis [style.width.px]="header.ColumnWidth"
+                                    [style.min-width.px]="header.ColumnWidth">
+                                        <!-- Serial Number -->
+                                        <ng-container *ngIf="header.Variable === 'SerialNumber'; else checkName">
+                                            {{ index + 1 }}
+                                        </ng-container>
+                    
+                                        <!-- Well Name -->
+                                        <ng-template #checkName>
+                                            <ng-container *ngIf="header.Variable === 'wellName'; else checkInputs">
+                                                <span
+                                                    [title]="result | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset">
+                                                    {{ result |
+                                                    variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset
+                                                    }}
+                                                </span>
+                                            </ng-container>
+                                        </ng-template>
+                    
+                                        <!-- Inputs Length -->
+                                        <ng-template #checkInputs>
+                                            <ng-container *ngIf="header.Variable === 'inputs'; else defaultContent">
+                                                <span *ngIf="result.output?.inputs?.length; else showNull"
+                                                    (click)="showInputResultModel(result)"
+                                                    class="hover-text">
+                                                    {{ result.output?.inputs?.length }}
+                                                </span>
+                                                <ng-template #showNull> </ng-template>
+                                            </ng-container>
+                                        </ng-template>
+                    
+                                        <!-- Default Content -->
+                                        <ng-template #defaultContent>
+                                            <span
+                                                [title]="result?.output !== null ? (result.output | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset) : ''">
+                                                {{ result?.output !== null ? (result.output |
+                                                variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset)
+                                                : '' }}
+                                            </span>
+                                        </ng-template>
+                                    </td>
+                                </ng-container>
+                            </ng-container>
+                        </tr>
+                    </tbody>
+                </nz-table>
+            </div>
+        </nz-collapse-panel>
+    </nz-collapse>
+</div>
+
+
+<ng-template #extraTpl >
+    <button class = "button" nz-button nzType="primary" [nzSize]="'small'" title="Column Options" (click)="$event.stopPropagation();onpenMultiIFR1Modal()"><span nz-icon
+        nzType="setting" nzTheme="outline"></span></button>
+</ng-template>
+
+<nz-modal appDraggableModal [(nzVisible)]="isMultiIFR1ResultsColumnVisible" nzTitle="Column Options" nzMask="false"
+    (nzOnCancel)="onCancelMultiIFR1ColumnOption()">
+    <div *nzModalContent class="transfer-check column-options-content">
+        <div class="transfer-wrapper">
+            <nz-transfer *ngIf="usersList?.length > 0" [nzDataSource]="usersList" [nzTitles]="['Available', 'Selected']"
+                [nzDisabled]="disabled" [nzShowSearch]="showSearch" (nzChange)="change($event)" class="transfer-check"
+                nzSearchPlaceholder="Search Here" [nzFilterOption]="filterOption">
+            </nz-transfer>
+            <div class="transfer-ud-actions">
+                <button nz-button class="ud-btn" [disabled]="!exactlyOneSelectedResultColumn" (click)="moveResultColumnUp()">U</button>
+                <button nz-button class="ud-btn" [disabled]="!exactlyOneSelectedResultColumn" (click)="moveResultColumnDown()">D</button>
+            </div>
+        </div>
+
+        <div style="margin-top: 8px;">
+            <nz-switch [(ngModel)]="showSearch" (ngModelChange)="onSearchToggleChange($event)" nzCheckedChildren="Show Search"
+                nzUnCheckedChildren="Show Search"></nz-switch>
+        </div>
+    </div>
+
+    <div *nzModalFooter>
+        <button nz-button nzType="default" class="default" [disabled]="!isMultiIFR1ResultsTransferListModified()"
+            [class.disabled-red]="!isMultiIFR1ResultsTransferListModified()"
+            (click)="isMultiIFR1ResultsTransferListModified() && defaultMultiIFR1ColumnOptions()">Default</button>
+        <button nz-button nzType="primary" (click)="onSubmitMultiIFR1ColumOptions()">Ok</button>
+        <button nz-button nzType="default" (click)="onCancelMultiIFR1ColumnOption()">Cancel</button>
+    </div>
+</nz-modal>
+
+
+<!-- No Data Message -->
+<ng-template #noDataError>
+    <div class="error-message">
+        <p>No data available. Please add well from 'Home' or 'Dashboard' page!.</p>
+    </div>
+</ng-template>
+
+<ng-template #noResultDataError>
+    <div class="error-message">
+        <p>No data available. Please Calculate the well!.</p>
+    </div>
+</ng-template>
+
+<!-- Transfer Modal For Available and Selected Columns  -->
+<nz-modal appDraggableModal [(nzVisible)]="isWellSelectorColumnOptionVisible" nzTitle="Column Options" nzMask="false"
+    (nzOnCancel)="onCancelWellSelectorColumnOption()">
+    <div *nzModalContent class="transfer-check column-options-content">
+        <div class="transfer-wrapper">
+            <nz-transfer *ngIf="_multiIFR1JsonService.headersList?.length > 0"
+                [nzDataSource]="_multiIFR1JsonService.headersList" [nzTitles]="['Available', 'Selected']"
+                [nzDisabled]="disabled" [nzShowSearch]="showSearch" nzSearchPlaceholder="Search Here"
+                [nzFilterOption]="filterOption" (nzChange)="onChangeWellSelector($event)" class="transfer-check">
+            </nz-transfer>
+            <div class="transfer-ud-actions">
+                <button nz-button class="ud-btn" [disabled]="!exactlyOneSelectedWellColumn" (click)="moveWellColumnUp()">U</button>
+                <button nz-button class="ud-btn" [disabled]="!exactlyOneSelectedWellColumn" (click)="moveWellColumnDown()">D</button>
+            </div>
+        </div>
+
+        <div style="margin-top: 8px;">
+            <nz-switch [(ngModel)]="showSearch" (ngModelChange)="onSearchToggleChange($event)" nzCheckedChildren="Show Search"
+                nzUnCheckedChildren="Show Search"></nz-switch>
+        </div>
+    </div>
+
+    <div *nzModalFooter>
+        <button nz-button nzType="default" class="default" [disabled]="!isWellSelectorTransferListModified()"
+            [class.disabled-red]="!isWellSelectorTransferListModified()"
+            (click)="isWellSelectorTransferListModified() && defaultWellSelectorColumnOptions()">Default</button>
+        <button nz-button nzType="primary" (click)="onSubmitWellSelectorColumOptions()">Ok</button>
+        <button nz-button nzType="default" (click)="onCancelWellSelectorColumnOption()">Cancel</button>
+    </div>
+</nz-modal>
+
+
+<ng-template #inputResultTitle>
+    <div class="modal-header-title" style="display:flex;align-items:center;justify-content:space-between;width:100%">
+        <div>IFR1 Back Calculator Result View</div>
+    </div>
+</ng-template>
+
+
+<nz-modal appDraggableModal [(nzVisible)]="isInputResultVisual" [nzTitle]="inputResultTitle" (nzOnCancel)="onCancelResultView()" nzMask="false" [nzWidth]="isInputResultFullScreen ? '100%' : '800px'" [nzWrapClassName]="'multi-modal ' + (isInputResultFullScreen ? 'full-screen-modal' : '')">
+        <div *nzModalContent>
+            <button *ngIf="isInputResultVisual" class="modal-full-toggle button" nz-button nzType="text" nzSize="small" (click)="$event.stopPropagation(); toggleInputResultFullScreen()" [title]="isInputResultFullScreen ? 'Exit Fullscreen' : 'Fullscreen'">
+                <span nz-icon [nzType]="isInputResultFullScreen ? 'compress' : 'expand'" nzTheme="outline"></span>
+            </button>
+        <nz-divider class="result-deivider" nzPlain nzText="Result" nzVariant="solid"  nzOrientation="left"></nz-divider>
+        <div class="result-inputview">
+            <div nz-row>
+                <div nz-col [nzSpan]="20">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="3" nzLabelAlign="left">Well Name </nz-form-label>
+                        <nz-form-control [nzSpan]="20">
+                          <input nz-input placeholder="Well Name" [(ngModel)]="inputIFR1BackCalculatorResult.wellName" type="text" nzSize="small" readonly />
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+            </div>
+            <div nz-row>
+                <div nz-col [nzSpan]="10">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="6" nzLabelAlign="left">Bte Acc </nz-form-label>
+                        <nz-form-control [nzSpan]="16">
+                          <input nz-input placeholder="Bte Acc" [value]="inputIFR1BackCalculatorResult.output.dBeAccuracy | number:'1.1-1'" type="text" nzSize="small" readonly />
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div nz-col [nzSpan]="10">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="6" nzLabelAlign="left">Bte Err </nz-form-label>
+                        <nz-form-control [nzSpan]="16">
+                          <input nz-input placeholder="Bte Err" [value]="inputIFR1BackCalculatorResult.output.dBeErrorEstimate | number:'1.1-1'" type="text" nzSize="small" readonly />
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+            </div>
+            <div nz-row>
+                <div nz-col [nzSpan]="10">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="6" nzLabelAlign="left">Dipe Acc </nz-form-label>
+                        <nz-form-control [nzSpan]="16">
+                          <input nz-input placeholder="Dipe Acc" [value]="inputIFR1BackCalculatorResult.output.dipeAccuracy | number:'1.3-3'"type="text" nzSize="small" readonly />
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div nz-col [nzSpan]="10">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="6" nzLabelAlign="left">Dipe Err </nz-form-label>
+                        <nz-form-control [nzSpan]="16">
+                          <input nz-input placeholder="Dipe Err" [value]="inputIFR1BackCalculatorResult.output.dipeErrorEstimate | number:'1.3-3'" type="text" nzSize="small" readonly />
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+            </div>
+        </div>
+        <div class="original-table">
+            <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="24" nzSize="small" nzTableLayout="fixed"
+                [nzData]="inputIFR1BackCalculatorResult.output?.inputs" [nzVirtualForTrackBy]="trackByIndex"
+                [nzFrontPagination]="false" [nzShowPagination]="false" [nzScroll]="{ x: '100%', y: '240px' }">
+                <thead>
+                    <tr class="table-row">
+                                <ng-container *ngFor="let header of inputIFR1BackCalcResultViewHeader; let i=index">
+                            <th *ngIf="header.Visible" nz-resizable nzBounds="window" nzPreview [nzWidth]="header.ColumnWidth"
+                                (nzResizeEnd)="onResultViewHeaderResize($event, header.FriendlyName)"
+                                [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                                nzColumnKey="{{header.columnKey}}" nzEllipsis class="table-column">
+                                <span (click)="$event.stopPropagation(); onHeaderClick('inputs', header.Variable)">{{header.FriendlyName}}</span>
+                                <span *ngIf="header.UnitName !== ''">({{header.UnitName}})</span>
+                                <nz-resize-handle nzDirection="right">
+                                    <div class="right-wrap">
+                                        <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                                    </div>
+                                </nz-resize-handle>
+                            </th>
+                        </ng-container>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-template nz-virtual-scroll let-data let-index="index">
+                        <tr class="table-row" [ngClass]="{'row-red': data.isValid == false}" [class.selected]="isSelected(data,'selectedResultViewData')"
+                        (click)="onSelectRow($event, data, index, 'selectedResultViewData', inputIFR1BackCalculatorResult.output?.inputs, 'inputsShowMenu')"
+                        (contextmenu)="onRightClick($event, data, index, 'selectedResultViewData', results, 'inputsShowMenu')">
+                            <ng-container *ngFor="let header of inputIFR1BackCalcResultViewHeader; let i = index">
+                                <td *ngIf="header.Visible" nzEllipsis [style.width.px]="header.ColumnWidth"
+                                    [style.min-width.px]="header.ColumnWidth" class="table-column">
+                                    <ng-container *ngIf="header.Variable === 'SerialNumber'; else defaultContent">
+                                        {{ index + 1 }}
+                                    </ng-container>
+                                    <ng-template #defaultContent>
+                                    <ng-container >
+                                        <span [title]="data | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset">
+                                            {{ data | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset }}
+                                        </span>
+                                    </ng-container>
+                                </ng-template>
+                                </td>
+                            </ng-container>
+                        </tr>
+                    </ng-template>
+                </tbody>
+            </nz-table>
+        </div>
+    </div>
+    <div *nzModalFooter>
+        <button nz-button nzType="primary" (click)="onCancelResultView()">Cancel</button>
+    </div>
+</nz-modal>
+
+<ul nz-menu  *ngIf="availableWellShowMenu"  [style.left.px]="menuPosition.x" [style.top.px]="menuPosition.y" class="right-menu importMenu-right-menu">
+
+    <li nz-menu-item (click)="!isCopyOrFullPrecisionavailableWellEnabled() ? copyMultiWell(true, 'wellSelectorHeaders', 'left') : null" [nzDisabled]="isCopyOrFullPrecisionavailableWellEnabled()">Copy</li>
+
+    <li nz-menu-item (click)="!isCopyOrFullPrecisionavailableWellEnabled() ? copyMultiWell(false , 'wellSelectorHeaders', 'left') : null" [nzDisabled]="isCopyOrFullPrecisionavailableWellEnabled()">Full Precision Copy</li>
+
+</ul>
+
+<ul nz-menu  *ngIf="selectedWellShowMenu"  [style.left.px]="menuPosition.x" [style.top.px]="menuPosition.y" class="right-menu importMenu-right-menu">
+
+    <li nz-menu-item (click)="!isCopyOrFullPrecisionselectedWellEnabled() ? copyMultiWell(true, 'wellSelectorHeaders', 'right') : null" [nzDisabled]="isCopyOrFullPrecisionselectedWellEnabled()">Copy</li>
+
+    <li nz-menu-item (click)="!isCopyOrFullPrecisionselectedWellEnabled() ? copyMultiWell(false , 'wellSelectorHeaders', 'right') : null" [nzDisabled]="isCopyOrFullPrecisionselectedWellEnabled()">Full Precision Copy</li>
+
+</ul>
+
+<ul nz-menu  *ngIf="resultsShowMenu"  [style.left.px]="menuPosition.x" [style.top.px]="menuPosition.y" class="right-menu"> 
+    
+    <li nz-menu-item (click)="!isCopyOrFullPrecisionEnabled() ? copyResults(true, 'multiWellIFR1ResultsHeaderArr') : null" [nzDisabled]="isCopyOrFullPrecisionEnabled()">Copy</li>
+
+    <li nz-menu-item (click)="!isCopyOrFullPrecisionEnabled() ? copyResults(false , 'multiWellIFR1ResultsHeaderArr') : null" [nzDisabled]="isCopyOrFullPrecisionEnabled()">Full Precision Copy</li>
+
+</ul>
+
+<ul nz-menu  *ngIf="inputsShowMenu"  [style.left.px]="menuPosition.x" [style.top.px]="menuPosition.y" class="right-menu importMenu-right-menu">
+
+    <li nz-menu-item (click)="!isCopyOrFullPrecisionResultViewEnabled() ? copyResultView(true, 'inputIFR1BackCalcResultViewHeader') : null" [nzDisabled]="isCopyOrFullPrecisionResultViewEnabled()">Copy</li>
+
+    <li nz-menu-item (click)="!isCopyOrFullPrecisionResultViewEnabled() ? copyResultView(false , 'inputIFR1BackCalcResultViewHeader') : null" [nzDisabled]="isCopyOrFullPrecisionResultViewEnabled()">Full Precision Copy</li>
+
+</ul>
+
+

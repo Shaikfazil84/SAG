@@ -1,0 +1,193 @@
+﻿<Window x:Class="Sperry.TempMgr.App.Views.TemplateDetailView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:tkControls="clr-namespace:Microsoft.Windows.Controls;assembly=WPFToolkit"
+        xmlns:dataEnum="clr-namespace:MaxSurvey.Client.Common.Enum;assembly=MaxSurvey.Client.Common"
+        xmlns:cgGrid="clr-namespace:Hal.Core.Presentation.Infrastructure.Grid;assembly=Hal.Core.Presentation.Infrastructure"
+        xmlns:local="clr-namespace:MaxSurvey.Client.Common.Models;assembly=MaxSurvey.Client.Common"
+        xmlns:cc="clr-namespace:MaxSurvey.Client.Infrastructure.Controls;assembly=MaxSurvey.Client.Infrastructure"
+        xmlns:inf="clr-namespace:MaxSurvey.Client.Infrastructure;assembly=MaxSurvey.Client.Infrastructure"
+        xmlns:converter="clr-namespace:MaxSurvey.Client.Infrastructure.Converter;assembly=MaxSurvey.Client.Infrastructure"
+        xmlns:behaviors="clr-namespace:MaxSurvey.Client.Infrastructure.Behaviors;assembly=MaxSurvey.Client.Infrastructure"
+        xmlns:sharedDataEnum="clr-namespace:MaxSurvey.Core.Common.Enums;assembly=MaxSurvey.Core.Common"
+        xmlns:templateViews="clr-namespace:Sperry.TempMgr.App.Views"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:models="clr-namespace:MaxSurvey.Core.Infrastructure.Models;assembly=MaxSurvey.Core.Infrastructure"
+        xmlns:markupExtension="clr-namespace:MaxSurvey.Client.Infrastructure.MarkupExtension;assembly=MaxSurvey.Client.Infrastructure"
+        xmlns:customComboBoxes="clr-namespace:MaxSurvey.Client.Infrastructure.Controls.CustomComboBoxes;assembly=MaxSurvey.Client.Infrastructure"
+        mc:Ignorable="d"
+        Title="Template Manager"
+        Width="850" MinWidth="650"
+        Height="650" MinHeight="250" Background="SlateGray"
+        ShowInTaskbar="True" WindowStartupLocation="CenterScreen"
+        Foreground="White">
+    
+    <Window.Resources>
+        <FrameworkElement x:Key="ProxyElement" DataContext="{Binding }" />
+        <ObjectDataProvider MethodName="GetValues"
+                            ObjectType="{x:Type sys:Enum}"
+                            x:Key="RocOptions">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="sharedDataEnum:ROCOptions" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <converter:TimeZoneHeaderConverter x:Key="TimeZoneHeaderConverter" />
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <DataTemplate x:Key="ColumnItemTemplate" DataType="{x:Type models:ColumnItem}">
+            <TextBlock>
+                <TextBlock.Text>
+                    <MultiBinding Converter="{StaticResource TimeZoneHeaderConverter}">
+                        <Binding Path="FriendlyName" />
+                        <Binding Path="DataContext.Item.TimeZoneType" Source="{StaticResource ProxyElement}" />
+                        <Binding Path="DataContext.RigTimeZone" Source="{StaticResource ProxyElement}" />
+                    </MultiBinding>
+                </TextBlock.Text>
+            </TextBlock>
+        </DataTemplate>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <ContentControl Visibility="Collapsed" Content="{StaticResource ProxyElement}" />
+
+        <Grid>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+
+            </Grid.ColumnDefinitions>
+
+            <Grid Margin="5,0" >
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Label Content="Create/Edit Export Template" FontWeight="ExtraBold" Grid.ColumnSpan="3" 
+                       FontSize="16" Margin="0,4" Foreground="White" />
+                <!--<Label Grid.Row="1" Grid.ColumnSpan="3"
+                   Content="Select the columns that will be used in the template. Next, choose the directory to save exports to." />-->
+
+                <Label Grid.Row="1" Margin="1,4,2,2" Content="Template name:" />
+                <TextBox Grid.Row="1" HorizontalAlignment="Left"  Margin="1,2" Grid.Column="1" Width="250" Text="{Binding Item.TemplateName,Mode=TwoWay}" />
+               
+                <Label Grid.Row="2"  Margin="1,2" Content="Template description:" />
+                <TextBox Grid.Row="2"  HorizontalAlignment="Left"  Margin="1,2" Grid.Column="1" Width="250" Text="{Binding Item.Description,Mode=TwoWay}" />
+                
+                <Label   Content="Changes made:"  Grid.Row="3"  Margin="1,2"/>
+                <TextBox Grid.Row="3"  HorizontalAlignment="Left"  Margin="1,2" Grid.Column="1" Width="250" Text="{Binding Item.ChangesMade,Mode=TwoWay}" />
+                
+                <Label   Content="Export directory:"  Margin="1,2" Grid.Row="4" />
+                <TextBox IsReadOnly="True"  HorizontalAlignment="Left"  Margin="1,2" Grid.Column="1" Width="250" Grid.Row="4" Text="{Binding Item.OutputFolder,Mode=TwoWay}" />
+                
+                <Button Grid.Row="4" HorizontalAlignment="Left"  Margin="255,0,0,1" Grid.Column="1" Height="29" Content="Browse" Width="80" Command="{Binding BrowseCommand}" />
+                <customComboBoxes:ComboBoxControl Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" VerticalAlignment="Center" HeaderWidth="235"  Margin="1,2"
+                                    ItemsSource="{Binding Source={markupExtension:EnumExtension {x:Type sharedDataEnum:TimeZoneTypes}}}"
+                                    DisplayMemberPath="Description" SelectedValuePath="Value" HorizontalAlignment="Left"   Width="490"
+                                    SelectedValue="{Binding Item.TimeZoneType}"
+                                    HighlightBackground="{DynamicResource WarningBrush}" AutoHighlight="False">
+                    <customComboBoxes:ComboBoxControl.HeaderContent>
+                        <Label VerticalAlignment="Center" Content="Time zone:" />
+                    </customComboBoxes:ComboBoxControl.HeaderContent>
+                </customComboBoxes:ComboBoxControl>
+                <customComboBoxes:ComboBoxControl Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" VerticalAlignment="Center" HeaderWidth="235"  Margin="1,2"
+                                    SelectedItem="{Binding Path=Item.ROC ,UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left"   Width="490"
+                                    ItemsSource="{Binding Source={StaticResource RocOptions}}" Text="{Binding Item.ROC}" 
+                                    HighlightBackground="{DynamicResource WarningBrush}" AutoHighlight="False">
+                    <customComboBoxes:ComboBoxControl.HeaderContent>
+                        <Label VerticalAlignment="Center" Content="ROC:" />
+                    </customComboBoxes:ComboBoxControl.HeaderContent>
+                </customComboBoxes:ComboBoxControl>
+                <CheckBox ToolTip="Export Non-Definitive Surveys" Margin="5,15" Grid.Row="7" Grid.Column="0" HorizontalAlignment="Stretch"
+                          VerticalAlignment="Stretch"
+                          IsChecked="{Binding Path=Item.ExportNonDefinitiveSurveys,UpdateSourceTrigger=PropertyChanged,Mode=TwoWay}" Content="Enable export of non-definitive surveys" />
+                <CheckBox ToolTip="IFS export templates expose the IFS result columns (Depth, Inclination Final, Azimuth Final, DNorthing, DEasting, Ddisplacement, DPosition)."
+                          Margin="5,4" Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Left" VerticalAlignment="Center"
+                          IsChecked="{Binding Path=IsIfsTemplate,UpdateSourceTrigger=PropertyChanged,Mode=TwoWay}"
+                          Command="{Binding ToggleIfsTemplateCommand}" Content="IFS Template" />
+            </Grid>
+        </Grid>
+
+        <Grid Margin="5,5" Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="40" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="80" />
+            </Grid.ColumnDefinitions>
+            
+            <Label Grid.Row="0" Grid.Column="0">Available columns:</Label>
+            <Label Grid.Row="0" Grid.Column="2">Selected columns:</Label>
+            
+            <ListBox Name="AvailableListBox" Grid.Row="1" Grid.Column="0"
+                     ItemsSource="{Binding AvaibleItems}" behaviors:ListBoxBehaviour.IsLocateFirstItemByKey="true"
+                     SelectionMode="Extended" ItemTemplate="{StaticResource ColumnItemTemplate}"
+                     HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="MouseDoubleClick">
+                        <i:InvokeCommandAction Command="{Binding SelectCommand}" CommandParameter="{Binding SelectedItems,ElementName=AvailableListBox}"/>
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+            </ListBox>
+            
+            <ListBox Name="SelectedListBox" Grid.Row="1" Grid.Column="2"
+                     ItemsSource="{Binding SelectedItems}" behaviors:ListBoxBehaviour.IsLocateFirstItemByKey="true"
+                     SelectionMode="Extended" ItemTemplate="{StaticResource ColumnItemTemplate}"
+                     HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="MouseDoubleClick">
+                        <i:InvokeCommandAction Command="{Binding RemoveCommand}" CommandParameter="{Binding SelectedItems,ElementName=SelectedListBox}"/>
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+            </ListBox>
+            
+            <StackPanel Margin="5,0,5,0" Grid.Row="1" Grid.Column="1" Orientation="Vertical"
+                        VerticalAlignment="Center">
+                <Button Margin="2 8" Content="&gt;" Command="{Binding SelectCommand}"
+                        CommandParameter="{Binding SelectedItems,ElementName=AvailableListBox}" />
+                <Button Margin="2 8" Content="&lt;" Command="{Binding RemoveCommand}"
+                        CommandParameter="{Binding SelectedItems,ElementName=SelectedListBox}" />
+            </StackPanel>
+            
+            <StackPanel Margin="3,0,3,0" Grid.Row="1" Grid.Column="3" Orientation="Vertical"
+                        VerticalAlignment="Top">
+                <Button Margin="2 8" Content="Reset" Command="{Binding ResetCommand}"
+                        CommandParameter="{Binding SelectedItems,ElementName=SelectedListBox}" />
+                <Button Margin="2 8" Content="Move Up" Command="{Binding MoveUpperCommand}"
+                        CommandParameter="{Binding SelectedItems,ElementName=SelectedListBox}" />
+                <Button Margin="2 8" Content="Move Down" Command="{Binding MoveLowerCommand}"
+                        CommandParameter="{Binding SelectedItems,ElementName=SelectedListBox}" />
+            </StackPanel>
+        </Grid>
+
+        <Separator Grid.Row="2" VerticalAlignment="Top" Margin="0,2,0,0" />
+        <Grid Grid.Row="3" Margin="0,5">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Save" Margin="5,2" Width="80" IsDefault="True" Command="{Binding SaveCommand}" />
+                <Button Content="Cancel" Margin="5,2" Width="80" IsCancel="True" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

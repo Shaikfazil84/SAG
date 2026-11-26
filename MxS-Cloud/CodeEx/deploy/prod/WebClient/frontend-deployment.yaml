@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  labels:
+    app: frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+      # Registry and tag are overwritten by the pipeline at deploy time.
+      # Promoted from the dev registry only after the prod approval.
+      # One image for every environment; config.json below supplies the per-environment values.
+      - image: sdscmnprdcr.azurecr.io/maxsurvey/frontend:IMAGE_TAG_SET_BY_PIPELINE
+        imagePullPolicy: Always
+        name: frontend
+        resources: 
+          limits:
+            cpu: 2
+            memory: 4Gi
+          requests:
+            cpu: 200m
+            memory: 500Mi
+        volumeMounts:
+        - name: runtime-config
+          mountPath: /usr/share/nginx/html/config.json
+          subPath: config.json
+      volumes:
+      - name: runtime-config
+        configMap:
+          name: mxs-frontend-config
+      nodeSelector:
+          kubernetes.azure.com/agentpool: mxsd8lin
+      restartPolicy: Always
+      imagePullSecrets:
+      - name: ips

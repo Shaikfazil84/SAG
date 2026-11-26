@@ -1,0 +1,151 @@
+////////////////////////////////////////////////////////////////////////////////
+//                                                                            
+//  This template script provides the code necessary to build an entry-point 
+//  function to be called in an InstallScript custom action. 
+//                                                                            
+//                                                                            
+//    File Name:  Setup.rul                                                   
+//                                                                            
+//  Description:  InstallShield script                                        
+//
+////////////////////////////////////////////////////////////////////////////////
+
+// Include Ifx.h for built-in InstallScript function prototypes, for Windows 
+// Installer API function prototypes and constants, and to declare code for
+// the OnBegin and OnEnd events.
+#include "ifx.h"
+
+// The keyword export identifies MyFunction() as an entry-point function.
+// The argument it accepts must be a handle to the Installer database.
+export prototype FindInsiteAndADITable(HWND);
+export prototype UpdateADITable(HWND);
+export prototype DeleteInstallDir (HWND);
+
+
+function FindInsiteAndADITable(hMSI)
+	STRING szKey, szName, svValue; //szReleaseNumber,  szReleaseVersion, svReleaseNumberValue, svReleaseVersionValue;
+	NUMBER nvType, nvSize, nResult ;
+    
+begin
+
+//REGDB_OPTIONS = REGDB_OPTIONS & ~REGDB_OPTION_WOW64_64KEY; 
+MessageBox ("1- STARTING in FindInsiteAndADITable", INFORMATION); 
+REGDB_OPTIONS = REGDB_OPTIONS | REGDB_OPTION_WOW64_64KEY; 
+	RegDBSetDefaultRoot ( HKEY_LOCAL_MACHINE );
+	
+	nvType = REGDB_STRING;
+	szKey = "SOFTWARE\\WOW6432Node\\IDAS";
+	szName = "IDASPATH";  
+	//IDASPATH is c:\INSITE
+	//ADIPATH is c:\ADI
+MessageBox ("*****2- STARTING in FindInsiteAndADITable*****", INFORMATION); 
+RegDBGetKeyValueEx ( szKey, szName, nvType, svValue, nvSize );
+SprintfBox (INFORMATION, "Tables found to be", "HERE tables found to be %s", svValue);
+
+	if ( RegDBGetKeyValueEx ( szKey, szName, nvType, svValue, nvSize ) = 0 ) then
+		MessageBox ( "Sperry InSite was found installed on your machine. If InSite is running, please close Sperry Insite before proceeding", SEVERE );
+		MsiSetProperty (hMSI, "FOUND_INSITE", "1");
+	//Need more than that...maybe a MSI property and a dialog  in action and seq with the condition of this being set. 
+	//Need to check also if INSITE is running not just found. check this cmd >tasklist /fi "USERNAME ne NT AUTHORITY\SYSTEM" /fi "STATUS eq running"
+// this cmd gives all chrome.exe running: tasklist /fi "USERNAME ne NT AUTHORITY\SYSTEM" /fi "STATUS eq running" /fi "IMAGENAME eq "chrome.exe"	
+	
+	endif;
+
+
+	MsiSetProperty ( hMSI, "SYSTEMMANAGER", svValue ^ "Programs\\SystemManager" );
+	
+	// Set ADI\Tables folder at the same time
+	szKey = "SOFTWARE\\IDAS";
+	szName = "ADIPATH";
+	RegDBGetKeyValueEx ( szKey, szName, nvType, svValue, nvSize );
+	MsiSetProperty ( hMSI, "TABLES", svValue ^ "Tables" );
+	SprintfBox (INFORMATION, "Tables found to be", "HERE tables found to be %s", svValue ^ "Tables");
+
+		//copy the Rio.Txt under that directtroy TABLES
+//CopyFile (INSTALLDIR ^ "Rio.txt" , svValue ^ "Tables");
+//	nResult= CopyFile (INSTALLDIR ^ "Rio.txt" , svValue ^ "Tables");
+ // if (nResult != 0 ) then
+//	MessageBox ("COULD NOT COPY the darn INSTALLDIR and Tables thingy", WARNING);
+//	endif;
+//for some reason this is not working...Rio.txt still doesn't exist...
+Enable (LOGGING);
+
+end;
+
+
+///////////////////////////////////////////////////////////////////////////////
+//
+//  Function: UpdateADITable
+//
+//  Purpose: This function calls DatabaseTableBuilder.exe to update the ADI table
+//
+///////////////////////////////////////////////////////////////////////////////
+function UpdateADITable(hMSI)
+	STRING szKey, szName, szValue, szProgram, szCmdLine, svPropertyValue, svInstallDir ;
+	NUMBER nResult, nvType, nvSize, nvBufferSize;
+    
+begin
+
+//REGDB_OPTIONS = REGDB_OPTIONS & ~REGDB_OPTION_WOW64_64KEY; 
+
+	//copy the Rio.Txt under that directtroy TABLES
+	MsiGetProperty (hMSI, INSTALLDIR, svInstallDir, nvBufferSize);
+	MsiGetProperty (hMSI, "TABLES", svPropertyValue, nvBufferSize);
+/*nResult= CopyFile ( svInstallDir ^ "MaxActivity4_2.txt" , svPropertyValue);
+*/
+//	nResult= CopyFile (INSTALLDIR ^ "Rio.txt" , svValue ^ "Tables");
+ // if (nResult != 0 ) then
+//	MessageBox ("COULD NOT COPY the darn INSTALLDIR and Tables thingy", WARNING);
+//	endif;
+	
+REGDB_OPTIONS = REGDB_OPTIONS | REGDB_OPTION_WOW64_64KEY; 
+	RegDBSetDefaultRoot ( HKEY_LOCAL_MACHINE );
+
+	nvType = REGDB_STRING;
+	szKey = "SOFTWARE\\WOW6432Node\\IDAS";
+	szName = "ADIPATH";
+    
+   RegDBGetKeyValueEx ( szKey , szName , nvType , szValue , nvSize );
+    ChangeDirectory ( szValue ^ "Tables" );
+    szProgram = "DatabaseTableBuilder.exe";
+    szCmdLine = " IFSConfig.txt";  
+    LaunchAppAndWait ( szProgram, szCmdLine, WAIT );
+    szCmdLine = " MxsIFSResults.txt";  
+    LaunchAppAndWait ( szProgram, szCmdLine, WAIT );
+
+
+Enable (LOGGING);
+
+end;  
+
+
+    
+///////////////////////////////////////////////////////////////////////////////
+//                                                                           
+// Function:  DeleteInstallDir
+//                                                                           
+//  Purpose:  This function will be called by the script engine when
+//            Windows(TM) Installer executes your custom action.
+//                                                                           
+///////////////////////////////////////////////////////////////////////////////
+function DeleteInstallDir(hMSI)
+    // To Do:  Declare local variables.
+	STRING szDir;
+	NUMBER nBuffer;
+
+begin
+	nBuffer= 600;
+
+szDir = INSTALLDIR ;
+//MessageBox ("DELETING INSTALLDIR" , INFORMATION);
+
+ChangeDirectory ("C:");
+if ( DeleteDir ( szDir, ALLCONTENTS ) = 0 ) then
+		// success.
+        MessageBox ( "InstallDir Plugins got deleted successuflly.", INFORMATION );
+    else
+        MessageBox ("Unable to delete InstallDirs Folder.", INFORMATION);
+        //SprintfBox (INFORMATION, "DeleteRio","szDir is %s and couldn't delete it",szDir);
+    endif;
+    
+end;

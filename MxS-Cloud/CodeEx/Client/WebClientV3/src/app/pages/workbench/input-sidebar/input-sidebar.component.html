@@ -1,0 +1,24 @@
+<nz-layout class="sider-layout-main">
+
+  <nz-sider nzCollapsible [(nzCollapsed)]="isCollapsed" nzBreakpoint="xl" [nzTrigger]="null" [nzCollapsedWidth]="30"
+    [nzWidth]="sidebarWidth">
+    <div class="sidebar-container">
+      <div class="siderbar-header">
+        <h4 [ngClass]="isCollapsed ? 'hide-element': 'show-element'">Input</h4>
+        <div class="siderbar-trigger" nz-icon [nzType]="isCollapsed ? 'menu-unfold' : 'menu-fold'"
+          (click)="isCollapsed = !isCollapsed" title="Auto Hide" ></div>
+      </div>
+
+      <div [ngClass]="isCollapsed ? 'hide-element': 'show-element'">
+        <app-input-icarus (processForm)="processForm()" [icarusForm]="icarusForm" [deferProcessing]="deferProcessing" [ngClass]="activeSidebar === 'Icarus' ? 'show-element' : 'hide-element'"></app-input-icarus>
+        <app-input-caz (processForm)="processForm()" [cazForm]="cazOneForm" variable="cazOneData" [deferProcessing]="deferProcessing" [ngClass]="activeSidebar === 'Caz1' ? 'show-element' : 'hide-element'"></app-input-caz>
+        <app-input-caz (processForm)="processForm()" [cazForm]="cazTwoForm" variable="cazTwoData" [deferProcessing]="deferProcessing" [ngClass]="activeSidebar === 'Caz2' ? 'show-element' : 'hide-element'"></app-input-caz>
+        <app-input-azi-error (processForm)="processForm()" [aziErrorInputForm]="aziErrorForm" [deferProcessing]="deferProcessing" [ngClass]="activeSidebar === 'AziError' ? 'show-element' : 'hide-element'"></app-input-azi-error>
+      </div>
+    </div>
+    <div class="resize-handle" 
+         (mousedown)="onResizeStart($event)"
+         *ngIf="!isCollapsed"
+         title="Drag to resize"></div>
+  </nz-sider>
+</nz-layout>

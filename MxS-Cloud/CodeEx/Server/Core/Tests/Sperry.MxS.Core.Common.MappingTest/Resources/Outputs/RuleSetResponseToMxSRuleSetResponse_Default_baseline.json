@@ -1,0 +1,16 @@
+{
+  "$id": "1",
+  "Deleted": false,
+  "CorrectedSurveyId": "00000000-0000-0000-0000-000000000000",
+  "CorrectedSurvey": null,
+  "RulesResponse": [],
+  "ActionResults": [],
+  "Message": "TestMessage",
+  "Result": 3,
+  "CreatedBy": null,
+  "CreatedTime": "2023-04-15T08:02:41.5877203Z",
+  "LastEditedBy": null,
+  "LastEditedTime": "2023-04-15T08:02:41.5877203Z",
+  "Id": "44e9d0c2-ff53-4fbc-9a20-3641f1747af2",
+  "State": 1
+}

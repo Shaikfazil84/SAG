@@ -1,0 +1,213 @@
+﻿<Window
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:tkControls="clr-namespace:Microsoft.Windows.Controls;assembly=WPFToolkit"
+    xmlns:cgGrid="clr-namespace:Hal.Core.Presentation.Infrastructure.Grid;assembly=Hal.Core.Presentation.Infrastructure"
+    xmlns:infrastructure="clr-namespace:MaxSurvey.Client.Infrastructure;assembly=MaxSurvey.Client.Infrastructure"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    x:Class="Sperry.TempMgr.App.Views.TemplateListView"
+    xmlns:local="clr-namespace:Sperry.TempMgr.App.Views"
+    xmlns:imageComboBox="clr-namespace:MaxSurvey.Client.Infrastructure.Controls.CustomComboBoxes;assembly=MaxSurvey.Client.Infrastructure"
+    xmlns:searchTextBox="clr-namespace:MaxSurvey.Client.Infrastructure.Controls.SearchTextBox;assembly=MaxSurvey.Client.Infrastructure"
+    xmlns:converter="clr-namespace:MaxSurvey.Client.Infrastructure.Converter;assembly=MaxSurvey.Client.Infrastructure"
+    mc:Ignorable="d"
+    Title="{Binding ShowName}"
+    Width="1200" MinWidth="550"
+    MinHeight="500" 
+    Background="SlateGray"
+    Foreground="White"
+    ShowInTaskbar="True" 
+    WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <FrameworkElement x:Key="ProxyElement" DataContext="{Binding ''}" />
+        <converter:NetworkIdToDisplayNameConverter x:Key="NetworkIdToDisplayNameConverter" />
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <ContentControl Visibility="Collapsed" Content="{StaticResource ProxyElement}" />
+        <Label Content="{Binding TemplateHeading}" Foreground="white" FontWeight="ExtraBold" FontSize="16" Margin="2,4,0,2" Grid.Row="0"/>
+
+        <TabControl Grid.Row="1" Margin="0,20,0,0" Background="SlateGray">
+            <TabItem Header="Local Templates" Background="SlateGray" Width="170" Height="30" FontWeight="Bold" Padding="10,5">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Orientation="Vertical" Margin="2,5,2,5">
+                        <Label Content="{Binding LocalTemplateMassage}" Foreground="white"/>
+                    </StackPanel>
+                    <searchTextBox:SearchTextBox Margin="5,2,0,0" Width="250" LabelText="Enter search criteria" 
+                                                 Foreground="White" HorizontalAlignment="Left" Height="35" Grid.Row="1" Grid.Column="0"
+                                                 Text="{Binding LocalSearchCriteria, Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
+                                                 SearchCommand="{Binding LocalSearchCommand}" VerticalAlignment="Center" >
+                        <searchTextBox:SearchTextBox.Resources>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="White" />
+                            </Style>
+                        </searchTextBox:SearchTextBox.Resources>
+                    </searchTextBox:SearchTextBox>
+
+                    <Border BorderThickness="2" BorderBrush="LightGray" Margin="4" Grid.Row="2" DockPanel.Dock="Top">
+
+                        <cgGrid:HalWPFGrid Grid.Row="1"  Margin="4,0,0,0"
+                                 x:Name="TemplateGrid"
+                                 ItemsSource="{Binding LocalExportImportTemplateList}"
+                                 HorizontalAlignment="Stretch" 
+                                 HorizontalContentAlignment="Stretch"  
+                                 AutoGenerateColumns="False"
+                                 IsReadOnly="True" 
+                                 ColumnHeaderHeight="28"  
+                                 VerticalAlignment="Stretch"
+                                 ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                 SelectionMode="Single" 
+                                 CanUserResizeRows="False" 
+                                 CanUserAddRows="False"
+                                 CanUserDeleteRows="False"
+                                 MinColumnWidth="50"
+                                 MinRowHeight="20"
+                                 MaxWidth="2560"
+                                 MaxHeight="1600"
+                                 RowHeight="22"
+                                 EnableColumnVirtualization="True"
+                                 EnableRowVirtualization="True"
+                                 ScrollViewer.CanContentScroll="True"
+                                 VirtualizingStackPanel.IsVirtualizing="true"
+                                 VirtualizingPanel.IsVirtualizingWhenGrouping="True"
+                                 SelectedItem="{Binding Path=LocalExportImportSelectedTemplate, Mode=TwoWay}" 
+                                 ContextMenu="{x:Null}">
+                            <cgGrid:HalWPFGrid.Columns>
+                                <cgGrid:DataGridReadOnlyBindingColumn Width="180" Header=" Template Name" Binding="{Binding TemplateName}"/>
+                                <cgGrid:DataGridReadOnlyBindingColumn Width="180" Header="Import File Name" Binding="{Binding ImportFileName}"/>
+                                <cgGrid:DataGridReadOnlyBindingColumn Width="*" Header="Description"  Binding="{Binding Description}" />
+                            </cgGrid:HalWPFGrid.Columns>
+                            <cgGrid:HalWPFGrid.InputBindings>
+                                <MouseBinding MouseAction="LeftDoubleClick" Command="{Binding EditTemplateCommand}" CommandParameter="{Binding LocalExportImportSelectedTemplate}" />
+                            </cgGrid:HalWPFGrid.InputBindings>
+                        </cgGrid:HalWPFGrid>
+                    </Border>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Grid.Row="3">
+                        <Button Content="New Template" Margin="5,2" Width="120" Command="{Binding NewTemplateCommand}" Height="30"/>
+                        <Button Content="Edit Template" Margin="5,2" Width="120" Command="{Binding EditTemplateCommand}" CommandParameter="{Binding LocalExportImportSelectedTemplate}" Height="30"/>
+                        <Button Content="Delete Template" Margin="5,2" Width="120" Command="{Binding DeleteTemplateCommand}" CommandParameter="{Binding LocalExportImportSelectedTemplate}" Height="30"/>
+                        <Button Content="Import Template" Margin="5,2" Width="120" Command="{Binding ImportTemplateCommand}" Height="30"/>
+                        <Button Content="Publish Template" Margin="5,2" Width="120" Command="{Binding PublishTemplateCommand}" CommandParameter="{Binding LocalExportImportSelectedTemplate}" Height="30"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Server Templates" Background="SlateGray" Width="170" Height="30" FontWeight="Bold" Padding="10,5" IsEnabled="{Binding IsOnlineMode}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="350" />
+                    </Grid.ColumnDefinitions>
+                    <Label Content="{Binding ServerTemplateMassage}" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Margin="2,5,2,5" Foreground="white"/>
+
+                    <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Orientation="Horizontal" Height="35" Grid.Row="2" Grid.Column="0">
+
+                        <Label   Content="Display templates for:" VerticalAlignment="Center"  Foreground="white"/>
+                        <imageComboBox:ImageComboBoxControl  Grid.Column="1" SelectedIndex="0" Width="230" Margin="5,0"
+                                   ItemsSource="{Binding DisplayOptions}"
+                                   SelectedItem="{Binding Path=SelectedServerDisplayOption, Mode=TwoWay}"
+                                   VerticalAlignment="Center" Foreground="white" />
+
+                        <Label Content="ROC:" VerticalAlignment="Center" Margin="5,0" Foreground="white"/>
+                        <imageComboBox:ImageComboBoxControl Width="100" 
+                                   ItemsSource="{Binding RocOptions}" 
+                                   SelectedItem="{Binding Path=SelectedServerRoc, Mode=TwoWay}" 
+                                   VerticalAlignment="Center" Margin="5,0" />
+
+                        <searchTextBox:SearchTextBox Margin="5,2,0,0" Width="250" LabelText="Enter search criteria"
+                                   Text="{Binding ServerSearchCriteria, Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
+                                   SearchCommand="{Binding ServerSearchCommand}" VerticalAlignment="Center" Foreground="white"/>
+
+                    </StackPanel>
+
+                   
+
+                    <Border Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" BorderThickness="2" BorderBrush="LightGray" Margin="4">
+
+
+                        <Grid Grid.Row="3" Margin="4,0,0,0" Grid.ColumnSpan="2" >
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="5.8*"></ColumnDefinition>
+                                <ColumnDefinition Width="0.1*"></ColumnDefinition>
+                                <ColumnDefinition Width="3.9*"></ColumnDefinition>
+
+                            </Grid.ColumnDefinitions>
+                            <cgGrid:HalWPFGrid Grid.Column="0"  
+                                 ItemsSource="{Binding ServerExportImportTemplateList}"
+                                 HorizontalAlignment="Stretch" 
+                                 HorizontalContentAlignment="Stretch"  
+                                 AutoGenerateColumns="False"
+                                 IsReadOnly="True" 
+                                 ColumnHeaderHeight="28"  
+                                 VerticalAlignment="Stretch"
+                                 ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                 SelectionMode="Single" 
+                                 CanUserResizeRows="False" 
+                                 CanUserAddRows="False"
+                                 CanUserDeleteRows="False"
+                                 MinColumnWidth="50"
+                                 MinRowHeight="20"
+                                 MaxWidth="2560"
+                                 MaxHeight="1600"
+                                 RowHeight="22"
+                                 EnableColumnVirtualization="True"
+                                 EnableRowVirtualization="True"
+                                 ScrollViewer.CanContentScroll="True"
+                                 VirtualizingStackPanel.IsVirtualizing="true"
+                                 VirtualizingPanel.IsVirtualizingWhenGrouping="True"
+                                 SelectedItem="{Binding Path=ServerExportImportSelectedTemplate, Mode=TwoWay}" 
+                                 ContextMenu="{x:Null}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="SelectionChanged">
+                                        <i:InvokeCommandAction Command="{Binding ServerSelectedItemChangedCommand}" CommandParameter="{Binding ServerExportImportSelectedTemplate}"/>
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                                <cgGrid:HalWPFGrid.InputBindings>
+                                    <MouseBinding MouseAction="LeftDoubleClick" Command="{Binding ServerTemplateViewCommand}" CommandParameter="{Binding ServerExportImportSelectedTemplate}" />
+                                </cgGrid:HalWPFGrid.InputBindings>
+                                <cgGrid:HalWPFGrid.Columns>
+                                    <cgGrid:DataGridReadOnlyBindingColumn Width="180" Header=" Template Name" Binding="{Binding TemplateName}" />
+                                    <cgGrid:DataGridReadOnlyBindingColumn Width="180" Header="Import File Name" Binding="{Binding ImportFileName}"/>
+                                    <cgGrid:DataGridReadOnlyBindingColumn Width="*" Header="Description"  Binding="{Binding Description}" />
+                                </cgGrid:HalWPFGrid.Columns>
+                            </cgGrid:HalWPFGrid>
+                        </Grid>
+                    </Border>
+
+
+                  
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="4" Background="LightGray">
+                        <Button Content="Download Template" Margin="5,2" Width="180" Command="{Binding DownloadTemplateCommand}" CommandParameter="{Binding ServerExportImportSelectedTemplate}" Height="30"/>
+                        <Button Content="Delete Template" Margin="5,2" Width="180" Command="{Binding DeleteServerTemplateCommand}" CommandParameter="{Binding ServerExportImportSelectedTemplate}" Height="30"/>
+                        <Button Content="View Template" Margin="5,2" Width="180" Command="{Binding ServerTemplateViewCommand}" CommandParameter="{Binding ServerExportImportSelectedTemplate}" Height="30"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+        </TabControl>
+        <DockPanel Grid.Row="2">
+            <Button Content="Close" DockPanel.Dock="Right"  VerticalAlignment="Top" HorizontalAlignment="Right" IsCancel="True" Width="120" Margin="10,2,2,10" Height="30"/>
+        </DockPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,175 @@
+[
+  {
+    "Order": 0,
+    "Visible": true,
+    "Variable": "SerialNumber",
+    "FriendlyName": "S.No",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 60,
+    "columnKey" : "SerialNumber"
+  },
+    {
+      "Order": 0,
+      "FriendlyName": "Well Name",
+      "Visible": true,
+      "Variable": "Name",
+      "UnitName": "",
+      "FormatType": null,
+      "IsFrozen": false,
+      "ColumnWidth": 500,
+      "columnKey" : "Name"
+    },
+    {
+      "Order": 1,
+      "FriendlyName": "ROC",
+      "Visible": true,
+      "Variable": "ROC",
+      "UnitName": "",
+      "FormatType": null,
+      "IsFrozen": false,
+      "ColumnWidth": 120,
+      "EnumName" : "rocOptionList",
+      "FilterColumn": "filterROC",
+      "isFilterIconVisible" : true,
+      "filterVariable" : "filterROC",
+      "columnKey" : "ROC"
+    },
+    {
+      "Order": 2,
+      "FriendlyName": "Customer",
+      "Visible": true,
+      "Variable": "Customer",
+      "UnitName": "",
+      "FormatType": null,
+      "IsFrozen": false,
+      "ColumnWidth": 220,
+      "columnKey" : "Customer"
+    },
+    {
+      "Order": 3,
+      "FriendlyName": "Country",
+      "Visible": true,
+      "Variable": "Country",
+      "UnitName": "",
+      "FormatType": null,
+      "IsFrozen": false,
+      "ColumnWidth": 120,
+      "columnKey" : "Country"
+    },
+    {
+      "Order": 4,
+      "FriendlyName": "District",
+      "Visible": true,
+      "Variable": "District",
+      "UnitName": "",
+      "FormatType": null,
+      "IsFrozen": false,
+      "ColumnWidth": 100,
+      "columnKey" : "District"
+    },
+    {
+      "Order": 5,
+      "FriendlyName": "Lock",
+      "Visible": true,
+      "Variable": "Locked",
+      "UnitName": "",
+      "FormatType": null,
+      "IsFrozen": false,
+      "ColumnWidth": 100,
+      "filterVariable" : "filterLock",
+      "columnKey" : "Locked"
+    },
+    {
+      "Order": 6,
+      "FriendlyName": "Locked By",
+      "Visible": true,
+      "Variable": "LockedBy",
+      "UnitName": "",
+      "FormatType": null,
+      "IsFrozen": false,
+      "ColumnWidth": 220,
+      "columnKey" : "LockedBy"
+    },
+    {
+      "Order": 7,
+      "FriendlyName": "Export Template",
+      "Visible": false,
+      "Variable": "ExportTemplateId",
+      "UnitName": "",
+      "FormatType": null,
+      "IsFrozen": false,
+      "ColumnWidth": 150,
+      "columnKey" : "ExportTemplate"
+    },
+    {
+      "Order": 8,
+      "FriendlyName": "Import Template",
+      "Visible": false,
+      "Variable": "ImportTemplateId",
+      "UnitName": "",
+      "FormatType": null,
+      "IsFrozen": false,
+      "ColumnWidth": 150,
+      "columnKey" : "ImportTemplate"
+    },
+    {
+      "Order": 9,
+      "FriendlyName": "Last Edited By",
+      "Visible": true,
+      "Variable": "LastEditedBy",
+      "UnitName": "",
+      "FormatType": null,
+      "IsFrozen": false,
+      "ColumnWidth": 200,
+      "columnKey" : "LastEditedBy"
+    },
+    {
+      "Order": 10,
+      "FriendlyName": "Last Edited Date",
+      "Visible": true,
+      "Variable": "LastEditedTime",
+      "UnitName": "",
+      "FormatType": null,
+      "IsFrozen": false,
+      "ColumnWidth": 145,
+      "IsDateFormat": true,
+      "columnKey" : "LastEditedDate"
+    },
+    {
+      "Order": 11,
+      "FriendlyName": "Created By",
+      "Visible": true,
+      "Variable": "CreatedBy",
+      "UnitName": "",
+      "FormatType": null,
+      "IsFrozen": false,
+      "ColumnWidth": 200,
+      "columnKey" : "CreatedBy"
+    },
+    {
+      "Order": 12,
+      "FriendlyName": "Created Date",
+      "Visible": true,
+      "Variable": "CreatedTime",
+      "UnitName": "",
+      "FormatType": null,
+      "IsFrozen": false,
+      "ColumnWidth": 145,
+      "IsDateFormat": true,
+      "columnKey" : "CreatedDate"
+    },
+    {
+      "Order": 13,
+      "FriendlyName": "Well ID",
+      "Visible": false,
+      "Variable": "InsiteWellId",
+      "UnitName": "",
+      "FormatType": null,
+      "IsFrozen": false,
+      "ColumnWidth": 250,
+      "columnKey" : "WellID"
+    }
+    
+  ]

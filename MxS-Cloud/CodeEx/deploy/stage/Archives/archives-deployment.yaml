@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: archives
+  labels:
+    app: archives
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: archives
+  template:
+    metadata:
+      labels:
+        app: archives
+    spec:
+      containers:
+      - image: sdscmndevcr.azurecr.io/maxsurvey/archives:latest
+        imagePullPolicy: Always
+        name: archives
+        resources: 
+          limits:
+            cpu: 3
+            memory: 8Gi
+          requests:
+            cpu: 1
+            memory: 2Gi
+        envFrom:
+        - configMapRef:
+            name: mxs-stg-config
+      nodeSelector:
+          kubernetes.azure.com/agentpool: system
+      restartPolicy: Always
+      imagePullSecrets:
+      - name: ips
+#---
+#
+# apiVersion: apps/v1
+# kind: StatefulSet
+# metadata:
+#   name: archives
+#   labels:
+#     app: archives
+# spec:
+#   replicas: 1
+#   selector:
+#     matchLabels:
+#       app: archives
+#   serviceName: archives
+#   template:
+#     metadata:
+#       labels:
+#         app: archives
+#     spec:
+#       containers:
+#       - image: sdscmndevcr.azurecr.io/maxsurvey/archives:latest
+#         imagePullPolicy: Always
+#         name: archives
+#         resources: 
+#           limits:
+#             cpu: 500m
+#             memory: 2000Mi
+#           requests:
+#             cpu: 500m
+#             memory: 2000Mi
+#         envFrom:
+#         - configMapRef:
+#             name: mxs-config
+#       nodeSelector:
+#           kubernetes.azure.com/agentpool: mxslin
+#       restartPolicy: Always
+#       imagePullSecrets:
+#       - name: ips

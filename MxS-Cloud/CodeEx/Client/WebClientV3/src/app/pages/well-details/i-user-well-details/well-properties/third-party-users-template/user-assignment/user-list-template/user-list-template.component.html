@@ -1,0 +1,72 @@
+<div nz-row>
+ <div nz-col nzSpan="4">
+    <div class="search">
+      <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton" nzSize="small">
+        <input type="text" nz-input placeholder="Enter search criteria" [(ngModel)]="searchText" 
+        (input)="search()" (paste)="onPaste($event)" />
+      </nz-input-group>
+    </div>
+    <ng-template #suffixIconButton>
+      <button nz-button nzType="primary" nzSearch nzSize="small">
+        <span nz-icon nzType="search"></span>
+      </button>
+    </ng-template>
+  </div>
+</div>
+
+<nz-transfer *ngIf="usersList?.length > 0" [nzDataSource]="usersList" [nzDisabled]="disabled"
+  [nzShowSearch]="showSearch" [nzShowSelectAll]="false" [nzRenderList]="[renderList, renderList]"
+  (nzChange)="change($event)" class="transfer-search">
+  <ng-template #renderList let-items let-direction="direction" let-stat="stat" let-disabled="disabled"
+    let-onItemSelectAll="onItemSelectAll" let-onItemSelect="onItemSelect">
+    <nz-table #t [nzData]="$asTransferItems(items)" nzSize="small">
+      <thead>
+        <tr>
+          <th [nzDisabled]="disabled" [nzChecked]="stat.checkAll" [nzIndeterminate]="stat.checkHalf"
+            (nzCheckedChange)="onItemSelectAll($event)"></th>
+          <th *ngIf="direction === 'left'">First Name</th>
+          <th *ngIf="direction === 'left'">Last Name</th>
+          <th *ngIf="direction === 'left'">Email Id</th>
+          <th *ngIf="direction === 'right'" colspan="3">Mapped User to the Current Well</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of t.data" (click)="onItemSelect(data)">
+          <td [nzChecked]="!!data.checked" [nzDisabled]="disabled || data.disabled"
+            (nzCheckedChange)="onItemSelect(data)"></td>
+          <td *ngIf="direction === 'left'">{{ data['firstName'] }}</td>
+          <td *ngIf="direction === 'left'"> {{ data['lastName'] }}</td>
+          <td>{{ data['email'] }}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </ng-template>
+</nz-transfer>
+
+<!-- <div style="margin-top: 8px;">
+  <nz-switch [(ngModel)]="showSearch" nzCheckedChildren="showSearch" nzUnCheckedChildren="showSearch"></nz-switch>
+</div>
+
+ <nz-transfer *ngIf="usersList?.length > 0" [nzDataSource]="usersList"
+  [nzShowSelectAll]="false" [nzRenderList]="[renderList, renderList]"
+   (nzChange)="change($event)" class="transfer-search">
+   <ng-template #renderList let-items let-direction="direction">
+     <nz-table #t [nzData]="$asTransferItems(items)" nzSize="small">
+       <thead>
+         <tr>
+           <th *ngIf="direction === 'left'">First Name</th>
+           <th *ngIf="direction === 'left'">Last Name</th>
+           <th *ngIf="direction === 'left'">Email Id</th>
+           <th *ngIf="direction === 'right'" colspan="3">Mapped User to the Current Well</th>
+         </tr>
+       </thead>
+       <tbody>
+         <tr *ngFor="let data of t.data; let i=index" (click)="onSelectRow($event, data, i)" [class.selected]="isSelected(data)">
+           <td *ngIf="direction === 'left'">{{ data['firstName'] }}</td>
+           <td *ngIf="direction === 'left'"> {{ data['lastName'] }}</td>
+           <td>{{ data['email'] }}</td>
+         </tr>
+       </tbody>
+     </nz-table>
+   </ng-template>
+ </nz-transfer> -->

@@ -1,0 +1,53 @@
+<nz-header *ngIf="oktaAuth.isAuthenticated">
+    <div class="app-header">
+      <div class="logo">
+        <span class="header-trigger" (click)="updateSideBarCollapsedFunc(isCollapsed = !isCollapsed)">
+          <i class="trigger" nz-icon [nzType]="isCollapsed ? 'menu-unfold' : 'menu-fold'"
+            [title]="isCollapsed ? 'Expand' : 'Collapse'"></i>
+        </span>
+
+        <img src="assets/halliburton-logo.png"/>
+      </div>
+
+      <!-- <div class="logo">
+        <img src="assets/maxsurvey-icon.png"/>
+      </div> -->
+
+      <div class="contact-info">
+        <!-- <div class="email">
+          <span nz-icon nzType="phone" nzTheme="outline"></span> +1 (281) 871-4020
+        </div>
+
+        <div class="phone">
+          <span nz-icon nzType="mail" nzTheme="outline"></span> <a href="mailto:sperrysurveysolutions@halliburton.com">SperrySurveySolutions@Halliburton.com</a>
+        </div> -->
+
+        <div class="help">
+          <a href="assets/MaxSurveyAgent.html" target="_blank"><span nz-icon nzType="question-circle" nzTheme="outline" title="Help"></span></a>
+        </div>
+        <div class="user-info" *ngIf="oktaAuth.userInfo">
+          <a nz-dropdown nzTrigger="click" [nzDropdownMenu]="userInfoMenu" class="user-info">
+          <span>{{oktaAuth.userInfo.name}}</span>
+          <nz-avatar nzIcon="user"></nz-avatar>
+          <i nz-icon nzType="caret-down" nzTheme="outline"></i> 
+        </a>
+        </div>
+
+      </div>
+      
+
+     
+    </div>
+  </nz-header>
+
+  <nz-dropdown-menu #userInfoMenu="nzDropdownMenu">
+    <ul nz-menu *ngIf="oktaAuth.userInfo">
+      <li nz-menu-item>
+        {{oktaAuth.userInfo.name}}
+      </li>
+      <li nz-menu-item (click)="oktaAuth.logout()">
+        Logout
+      </li>
+    </ul>
+  </nz-dropdown-menu>
+  

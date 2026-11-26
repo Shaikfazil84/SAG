@@ -1,0 +1,84 @@
+[
+  {
+    "FriendlyName": "Sl.No",
+    "Visible": true,
+    "Variable": "SerialNumber",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 60,
+    "columnKey" : "SerialNumber"
+  },
+  {
+    "Order": 0,
+    "FriendlyName": "Well Name",
+    "Visible": true,
+    "Variable": "wellName",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 250,
+    "columnKey" : "Name",
+    "showSortIcon" : true
+  },
+  {
+    "Order": 0,
+    "FriendlyName": "Inputs",
+    "Visible": true,
+    "Variable": "inputs",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 150
+  },
+  {
+    "Order": 1,
+    "FriendlyName": "Bte Acc",
+    "Visible": true,
+    "Variable": "dBeAccuracy",
+    "UnitName": "",
+    "FormatType": 1,
+    "IsFrozen": false,
+    "ColumnWidth": 150
+  },
+  {
+    "Order": 2,
+    "FriendlyName": "Bte Err",
+    "Visible": true,
+    "Variable": "dBeErrorEstimate",
+    "UnitName": "",
+    "FormatType": 1,
+    "IsFrozen": false,
+    "ColumnWidth": 150
+  },
+  {
+    "Order": 3,
+    "FriendlyName": "Dipe Acc",
+    "Visible": true,
+    "Variable": "dipeAccuracy",
+    "UnitName": "",
+    "FormatType": 3,
+    "IsFrozen": false,
+    "ColumnWidth": 150
+  },
+  {
+    "Order": 4,
+    "FriendlyName": "Dipe Err",
+    "Visible": true,
+    "Variable": "dipeErrorEstimate",
+    "UnitName": "",
+    "FormatType": 3,
+    "IsFrozen": false,
+    "ColumnWidth": 150
+  },
+  {
+    "Order": 5,
+    "FriendlyName": "Message",
+    "Visible": true,
+    "Variable": "errorMessage",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 250
+  }
+]

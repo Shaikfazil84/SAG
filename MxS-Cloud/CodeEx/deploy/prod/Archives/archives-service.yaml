@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: archives
+  name: archives
+spec:
+  internalTrafficPolicy: Cluster
+  ports:
+  - port: 80
+    protocol: TCP
+    targetPort: 52340
+  selector:
+    app: archives
+  sessionAffinity: None
+  type: ClusterIP

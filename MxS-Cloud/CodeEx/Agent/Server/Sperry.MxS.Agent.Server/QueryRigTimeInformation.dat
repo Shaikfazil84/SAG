@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<QueryRigTimeInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <RigTime>2014-10-05T00:05:14.161</RigTime>
+  <QueryTime>2023-12-15T03:51:34.3370848Z</QueryTime>
+  <SurveyActive>false</SurveyActive>
+</QueryRigTimeInformation>

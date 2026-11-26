@@ -1,0 +1,183 @@
+<div class="survey">
+    <nz-page-header nzBackIcon [nzGhost]="false">
+        <nz-page-header-title>{{wellBoreRequestResponse?.wellboreState?.wellboreInfo?.wellboreId?.value}}</nz-page-header-title>
+        <nz-page-header-extra>
+            <nz-radio-group [(ngModel)]="selectedSurveyType" (ngModelChange)="onSurveyTypeChange()">
+                <label nz-radio nzValue="All">All</label>
+                <label nz-radio nzValue="AutoApproved">Auto Approved</label>
+                <label nz-radio nzValue="UserApproved">User Approved</label>
+                <label nz-radio nzValue="AutoRejected">Auto Rejected</label>
+                <label nz-radio nzValue="UserRejected">User Rejected</label>
+                <label nz-radio nzValue="Gyro">Gyro</label>
+                <label nz-radio nzValue="Unknown">Unknown</label>
+            </nz-radio-group>
+            <button nz-button nzSize="small" nz-tooltip nzTooltipTitle="Run MSA" 
+                (click)="InitiateRunMSA()" class="msa-btn" style="margin-right: 10px;">
+                MSA
+            </button>
+            <button nz-button nzType="primary" nzSize="small" style="margin-right: 10px;"
+                (click)="exportTableToExcel('Survey')">Export</button>
+        </nz-page-header-extra>
+    </nz-page-header>
+
+    <div *ngIf="filteredSurveyData" class="table-settings">
+        <nz-table [nzData]="filteredSurveyData" [nzBordered]="true" #virtualTable [nzBordered]="true"
+            [nzVirtualItemSize]="8" [nzVirtualForTrackBy]="trackByIndex" [nzFrontPagination]="false"
+            id="filteredSurveyDataTable" [nzShowPagination]="false" [nzScroll]="{ x: '100%', y: 'calc(94vh - 70px)' }"
+            [nzSize]="'small'">
+            <thead>
+                <tr class="table-row">
+                    <th *ngFor="let header of wellboreSurveyHeaders" class="table-column">
+                        {{ header.label }} <span *ngIf="header.unit">({{ header.unit }})</span>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let header of wellboreSurveyHeaders">
+                    <!-- <ng-container *ngFor="let data of filteredSurveyData;"> -->
+                    <ng-template nz-virtual-scroll let-data let-index="index">
+                        <tr class="table-row" [ngClass]="{
+                        'selected-row': selectedRows.includes(index)}" (click)="onRowClick($event, index)">
+                            <td class="table-column"  (contextmenu)="data.surveyStatus !== surveyStatusEnum.AutoApproved || data.surveyStatus !== surveyStatusEnum.AutoRejected ? onRightClick($event, data,index) : '' ">
+                                <div class="flex">
+                                    <select [(ngModel)]="data.surveyStatus" (ngModelChange)="onSurveyStatusChange(data)"
+                                        style="width: 100%; padding:2px" class="custom-select">
+                                        <option *ngFor="let option of surveyStatusOptions" [label]="option.key"
+                                            [value]="option.value"
+                                            [disabled]="option.value === surveyStatusEnum.AutoRejected || option.value === surveyStatusEnum.AutoApproved">
+                                        </option>
+                                    </select>
+
+                                    <div style="width: 30px;">
+                                        <nz-icon nzType="stop" nzTheme="outline" nz-tooltip
+                                            [nzTooltipTitle]="errorTemplate"
+                                            [nzTooltipOverlayStyle]="{ 'max-width': '800px', 'white-space': 'normal' }"
+                                            class="error-message" *ngIf="data?.errors?.length > 0">
+                                        </nz-icon>
+                                    </div>
+                                </div>
+
+                            </td>
+                            <td class="table-column" (contextmenu)="data.surveyStatus !== surveyStatusEnum.AutoApproved  ? onToolCodeRightClick($event, data,index) : '' ">
+                                <div class="flex">
+                                    <select [(ngModel)]="data.overrideToolCode"
+                                        (ngModelChange)="onSurveyToolCodeChange(data)" style="width: 100%; padding:2px"
+                                        class="custom-select">
+                                        <option *ngFor="let option of surveyToolCodeOptions" [label]="option.key"
+                                            [value]="option.value"
+                                            >
+                                        </option>
+                                    </select>
+                                </div>
+                            </td>
+
+                            <td class="table-column">{{ data?.serviceCompany != null ? data.serviceCompany : ' ' }}</td>
+                            <td class="table-column">{{ data?.gravAxialRaw != null ? data.gravAxialRaw.toFixed(4) : ' '
+                                }}</td>
+                            <td class="table-column">{{ data?.gravTran1Raw != null ? data.gravTran1Raw.toFixed(4) : ' '
+                                }}</td>
+                            <td class="table-column">{{ data?.gravTran2Raw != null ? data.gravTran2Raw.toFixed(4) : ' '
+                                }}</td>
+                            <td class="table-column">{{ data?.magAxialRaw != null ? data.magAxialRaw.toFixed(2) : ' ' }}
+                            </td>
+                            <td class="table-column">{{ data?.magTran1Raw != null ? data.magTran1Raw.toFixed(2) : ' ' }}
+                            </td>
+                            <td class="table-column">{{ data?.magTran2Raw != null ? data.magTran2Raw.toFixed(2) : ' ' }}
+                            </td>
+                            <td class="table-column">{{ data?.inclination != null ? data.inclination.toFixed(2) : ' ' }}
+                            </td>
+                            <td class="table-column">{{ data?.calculatedInclination != null ?
+                                data.calculatedInclination.toFixed(2) : ' ' }}
+                            </td>
+                            <td class="table-column">{{ data?.azimuth != null ? data.azimuth.toFixed(2) : ' ' }}</td>
+                            <td class="table-column">{{ data?.calculatedAzimuth != null ?
+                                data.calculatedAzimuth.toFixed(2) : ' ' }}</td>
+                            <td class="table-column">{{ data?.measuredDepth != null ? data.measuredDepth.toFixed(2) : '
+                                ' }}</td>
+
+                            <td class="table-column">{{ data?.toolCode.value != null ? data.toolCode.value : ' ' }}</td>
+                            <td class="table-column">{{ data?.shortCollarAzimuth != null ?
+                                data.shortCollarAzimuth.toFixed(2) : ' ' }}</td>
+                            <td class="table-column">{{ data?.longCollarAzimuth != null ?
+                                data.longCollarAzimuth.toFixed(2) : ' ' }}</td>
+                            <td class="table-column">{{ data?.iFR1ShortCollarAzimuth != null ?
+                                data.iFR1ShortCollarAzimuth.toFixed(2) : ' ' }}</td>
+                            <td class="table-column">{{ data?.iFR1LongCollarAzimuth != null ?
+                                data.iFR1LongCollarAzimuth.toFixed(2) : ' ' }}</td>
+
+                            <td class="table-column">{{ data?.msaSolutionAz != null ? data.msaSolutionAz.toFixed(2) : '
+                                ' }}</td>
+                            <td class="table-column">{{ data?.msaSolutionInc != null ? data.msaSolutionInc.toFixed(2) :
+                                ' ' }}</td>
+                            <td class="table-column">{{ data?.msaSolutionBt != null ? data.msaSolutionBt.toFixed(2) : '
+                                ' }}</td>
+                            <td class="table-column">{{ data?.msaSolutionGt != null ? data.msaSolutionGt.toFixed(2) : '
+                                ' }}</td>
+                            <td class="table-column">{{ data?.msaSolutionDip != null ? data.msaSolutionDip.toFixed(2) :
+                                ' ' }}</td>
+                            <td class="table-column">{{ data?.msaService != null ? data.msaService : ' ' }}</td>
+                            <td class="table-column">{{ data?.msaComments != null ? data.msaComments : ' ' }}</td>
+                            <td class="table-column">
+
+                                <nz-icon nzType="message" nzTheme="outline" nz-tooltip [nzTooltipTitle]="data?.comment"
+                                    class="message" *ngIf="data?.comment">
+                                </nz-icon>
+
+                                <ng-template #errorTemplate>
+                                    <div>
+                                        <strong>Errors:</strong>
+                                        <ul style="margin: 4px 0; padding-left: 16px;">
+                                            <li *ngFor="let errors of data?.errors">
+                                                <ng-container
+                                                    *ngFor="let msg of errors.errorMessages[0].split('\n'); let last = last">
+                                                    {{ msg }}<span *ngIf="!last">. </span>
+                                                </ng-container>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </ng-template>
+                            </td>
+                        </tr>
+                    </ng-template>
+                </ng-container>
+                <!-- </ng-container> -->
+            </tbody>
+        </nz-table>
+    </div>
+
+    <ul *ngIf="showMenu" class="dropdown-menu"
+        [ngStyle]="{ position: 'fixed', top: menuPosition.y + 'px', left: menuPosition.x + 'px', zIndex: '99999' }">
+        <li *ngFor="let option of rightClickStatusOptions" (click)="onSelectSurveyStatus(option.value)">
+            {{ option.key }}
+        </li>
+    </ul>
+
+    <ul *ngIf="showToolCodeMenu" class="dropdown-menu"
+    [ngStyle]="{
+      position: 'fixed',
+      top: menuPosition.y + 'px',
+      left: menuPosition.x + 'px',
+      zIndex: '99999'
+    }">
+  <li *ngFor="let option of rightClickToolCodeStatusOptions" (click)="onSelectToolCode(option.value)">
+    {{ option.key }}
+  </li>
+</ul>
+
+
+</div>
+
+
+
+
+
+
+
+
+<nz-modal [(nzVisible)]="isCommentModalVisible" nzTitle="Add Comment" (nzOnCancel)="handleCancel()"
+    (nzOnOk)="handleOk()">
+    <ng-container *nzModalContent>
+        <textarea nz-input [(ngModel)]="comment" placeholder="Add your comment here" rows="4"
+            style="width: 100%;"></textarea>
+    </ng-container>
+</nz-modal>

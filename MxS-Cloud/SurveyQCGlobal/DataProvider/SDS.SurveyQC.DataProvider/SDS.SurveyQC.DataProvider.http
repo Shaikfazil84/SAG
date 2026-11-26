@@ -1,0 +1,6 @@
+@SDS.SurveyQC.DataProvider_HostAddress = http://localhost:5037
+
+GET {{SDS.SurveyQC.DataProvider_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

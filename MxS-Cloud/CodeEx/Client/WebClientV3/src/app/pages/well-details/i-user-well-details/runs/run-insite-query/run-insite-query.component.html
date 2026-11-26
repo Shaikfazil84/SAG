@@ -1,0 +1,100 @@
+<nz-modal appDraggableModal [(nzVisible)]="visible" nzTitle="Select INSITE Directional Run"
+  nzClassName="run-insite-query-modal" (nzOnCancel)="onCancel()" nzWidth="600px"
+  [nzMaskClosable]="false">
+  <div *nzModalContent>
+    <!-- Server IP Section -->
+    <div nz-row [nzGutter]="16" style="margin-bottom: 16px;">
+      <div nz-col [nzSpan]="24">
+        <label style="display: block; margin-bottom: 8px;">Server IP:</label>
+        <div style="display: flex; gap: 8px;">
+          <nz-select [(ngModel)]="serverIP" 
+                     (ngModelChange)="onServerIPChange($event)" 
+                     style="flex: 1;">
+            <nz-option *ngFor="let server of serverList" 
+                       [nzValue]="server.ipAddress" 
+                       [nzLabel]="server.ipAddress">
+            </nz-option>
+          </nz-select>
+          <button nz-button nzType="default" (click)="onBrowse()">Browse</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Well Section -->
+    <div nz-row [nzGutter]="16" style="margin-bottom: 16px;">
+      <div nz-col [nzSpan]="24">
+        <label style="display: block; margin-bottom: 8px;">Well List:</label>
+        <nz-select 
+          [(ngModel)]="selectedWell" 
+          nzShowSearch 
+          [nzPlaceHolder]="isLoadingWellList ? 'Loading wells...' : 'Select a well'"
+          [nzLoading]="isLoadingWellList"
+          style="width: 100%;"
+          [nzSize]="'large'"
+          (ngModelChange)="onWellChange()">
+          <nz-option *ngFor="let well of wellList" 
+                     [nzValue]="well" 
+                     [nzLabel]="well">
+          </nz-option>
+        </nz-select>
+      </div>
+    </div>
+
+    <!-- Directional Runs Table -->
+    <div nz-row [nzGutter]="16">
+      <div nz-col [nzSpan]="24">
+        <nz-table 
+          #basicTable 
+          [nzData]="directionalRuns" 
+          [nzShowPagination]="false"
+          [nzScroll]="{ y: '200px' }"
+          [nzLoading]="isLoadingRuns"
+          nzSize="small" nzBordered="true">
+          <thead>
+            <tr>
+              <th>Sl.No</th>
+              <th>Run</th>
+              <th>Type</th>
+              <th>Serial</th>
+              <th>P or S</th>
+              <th>To Bit (ft)</th>
+              <th>Toolface Offset</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let run of directionalRuns; let i = index" 
+                [class.selected-row]="selectedRun?.id === run.id"
+                (click)="onSelectRun(run)"
+                style="cursor: pointer;">
+              <td>{{ i + 1 }}</td>
+              <td>{{ run.run }}</td>
+              <td>{{ run.type }}</td>
+              <td>{{ run.serial }}</td>
+              <td>{{ run.primaryOrSecondary }}</td>
+              <td>{{ run.toBit }}</td>
+              <td>{{ run.toolfaceOffset }}</td>
+            </tr>
+            <tr *ngIf="directionalRuns.length === 0 && !isLoadingRuns">
+              <td colspan="7" style="text-align: center; color: #999;">
+                {{ selectedWell ? 'No runs found for this well' : 'Please select a well' }}
+              </td>
+            </tr>
+          </tbody>
+        </nz-table>
+      </div>
+    </div>
+  </div>
+
+  <div *nzModalFooter>
+    <button nz-button nzType="primary" (click)="onOk()" [disabled]="!selectedRun">OK</button>
+    <button nz-button nzType="default" (click)="onCancel()">Cancel</button>
+  </div>
+</nz-modal>
+
+<!-- Browse Database Server Modal -->
+<app-query-insite-config
+  [(visible)]="browseDatabaseServerVisible"
+  [secondModeLabel]="'Browse'"
+  (okClicked)="onBrowseDatabaseServerOk($event)"
+  (cancelClicked)="onBrowseDatabaseServerCancel()">
+</app-query-insite-config>

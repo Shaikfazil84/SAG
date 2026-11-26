@@ -1,0 +1,93 @@
+[
+  {
+    "Order": 0,
+    "FriendlyName": "Depth",
+    "Visible": true,
+    "Variable": "Depth",
+    "UnitName": "ft",
+    "FormatType": 2,
+    "IsFrozen": false,
+    "ColumnWidth": 120,
+    "columnKey": "Depth",
+    "showSortIcon": true,
+    "RequiresUnitConversion": true
+  },
+  {
+    "Order": 1,
+    "FriendlyName": "Inclination",
+    "Visible": true,
+    "Variable": "MWDInclination",
+    "UnitName": "°",
+    "FormatType": 2,
+    "IsFrozen": false,
+    "ColumnWidth": 120,
+    "columnKey": "MWDInclination",
+    "showSortIcon": true,
+    "RequiresUnitConversion": false
+  },
+  {
+    "Order": 2,
+    "FriendlyName": "Azimuth <Magnetic>",
+    "Visible": true,
+    "Variable": "MWDShortCollar",
+    "UnitName": "°",
+    "FormatType": 2,
+    "IsFrozen": false,
+    "ColumnWidth": 200,
+    "columnKey": "MWDShortCollar",
+    "showSortIcon": true,
+    "RequiresUnitConversion": false
+  },
+  {
+    "Order": 3,
+    "FriendlyName": "Nom Dec",
+    "Visible": true,
+    "Variable": "NomDeclination",
+    "UnitName": "°",
+    "FormatType": 3,
+    "IsFrozen": false,
+    "ColumnWidth": 120,
+    "columnKey": "NomDeclination",
+    "showSortIcon": true,
+    "RequiresUnitConversion": false
+  },
+  {
+    "Order": 4,
+    "FriendlyName": "Nom Bt",
+    "Visible": true,
+    "Variable": "NomBt",
+    "UnitName": "nT",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 120,
+    "columnKey": "NomBt",
+    "showSortIcon": true,
+    "RequiresUnitConversion": false
+  },
+  {
+    "Order": 5,
+    "FriendlyName": "Nom Dip",
+    "Visible": true,
+    "Variable": "NomDip",
+    "UnitName": "°",
+    "FormatType": 3,
+    "IsFrozen": false,
+    "ColumnWidth": 120,
+    "columnKey": "NomDip",
+    "showSortIcon": true,
+    "RequiresUnitConversion": false
+  },
+  {
+    "Order": 6,
+    "FriendlyName": "Nom Grid",
+    "Visible": true,
+    "Variable": "NomGrid",
+    "UnitName": "°",
+    "FormatType": 3,
+    "IsFrozen": false,
+    "ColumnWidth": 120,
+    "columnKey": "NomGrid",
+    "showSortIcon": true,
+    "RequiresUnitConversion": false
+  }
+]

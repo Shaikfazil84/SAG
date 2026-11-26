@@ -1,0 +1,82 @@
+﻿<Window x:Class="Sperry.TempMgr.App.Dialogs.LogonAPI"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:behaviors="clr-namespace:MaxSurvey.Client.Infrastructure.Behaviors;assembly=MaxSurvey.Client.Infrastructure"
+        xmlns:converter="clr-namespace:MaxSurvey.Client.Infrastructure.Converter;assembly=MaxSurvey.Client.Infrastructure"
+        xmlns:boundPasswordBox="clr-namespace:MaxSurvey.Client.Infrastructure.Controls.BoundPasswordBox;assembly=MaxSurvey.Client.Infrastructure"
+        xmlns:customComboBoxes="clr-namespace:MaxSurvey.Client.Infrastructure.Controls.CustomComboBoxes;assembly=MaxSurvey.Client.Infrastructure"
+        Title="Logon" Width="260" Height="Auto" SizeToContent="Height" Background="{DynamicResource BackgroundBrush}"
+        Topmost="True"
+        WindowStartupLocation="Manual" WindowStyle="ToolWindow" ResizeMode="NoResize">
+    <Window.Resources>
+        <converter:EnumRadioButtonConverter x:Key="enumRadioButtonConverter" />
+        <converter:NetworkIdToDisplayNameConverter x:Key="NetworkIdToDisplayNameConverter" />
+
+    </Window.Resources>
+    <Window.InputBindings>
+        <KeyBinding Modifiers="Ctrl+Shift" Key="M" Command="{Binding OpenSpecialListCommand}" />
+    </Window.InputBindings>
+    <Grid>
+        <StackPanel>
+            <DockPanel >
+                <Label VerticalAlignment="Bottom">User name:</Label>
+                <Button Height="18" Width="18"  Command="{Binding AddBackupServerCommand, Mode=OneTime}" HorizontalAlignment="Right" Margin="0,5,5,0">
+                    <Button.Style>
+                        <Style TargetType="{x:Type Button}">
+                            <!--<Setter Property="Background">
+                                --><!--<Setter.Value>
+                                    <ImageBrush ImageSource="/MaxSurvey;component/Images/Settings.png" />
+                                </Setter.Value>--><!--
+                            </Setter>-->
+                        </Style>
+                    </Button.Style>
+                    <Button.Template>
+                        <ControlTemplate>
+                            <Grid>
+                                <Ellipse Name="Ellipse" Fill="{TemplateBinding Background}">
+                                </Ellipse>
+                            </Grid>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+            </DockPanel>
+            <Label Margin="10 0 0 0" Content="{Binding UserName, Converter={StaticResource NetworkIdToDisplayNameConverter}}"/>
+            <Label>Mode:</Label>
+            <Grid Margin="10 0 0 0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <RadioButton GroupName="ModeGroup" Grid.Column="0" Content="Online"
+                             IsChecked="{Binding Mode, Mode=TwoWay, ConverterParameter=OnlineMode, 
+                             Converter= {StaticResource enumRadioButtonConverter}}" />
+                <RadioButton GroupName="ModeGroup" Grid.Column="1" Content="Offline"
+                             IsChecked="{Binding Mode, Mode=TwoWay, ConverterParameter=OfflineMode, 
+                             Converter= {StaticResource enumRadioButtonConverter}}" />
+            </Grid>
+            <Label>Server:</Label>
+            <customComboBoxes:ImageComboBoxControl Name="cboServer" Margin="10 0 5 0" ItemsSource="{Binding Servers}"
+                                    Text="{Binding SelectedServer,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
+                                    IsEditable="False" IsEnabled="{Binding CanSelectServer}">
+                <!--<events:Interaction.Triggers>
+                    <events:EventTrigger EventName="KeyDown">
+                        <behaviors:InvokeDelegateCommandAction Command="{Binding DisableOkCommand}"
+                                                               CommandParameter="{Binding RelativeSource={RelativeSource Self}, Path=InvokeParameter}" />
+                    </events:EventTrigger>
+                </events:Interaction.Triggers>-->
+            </customComboBoxes:ImageComboBoxControl>
+            <Label Margin="0,10,0,0" Content="Required Server Version:" />
+            <Label Margin="10 0 0 0" Content="{Binding RequiredServerVersion}"/>
+            <Label>Server Version:</Label>
+            <Label Margin="10 0 0 0" Content="{Binding ServerVersion}" />
+            <Label ToolTip="{Binding Status}" Margin="0 10 0 0">Server Status:</Label>
+            <TextBox IsEnabled="False" Margin="5 0 5 0" Text="{Binding Status}" TextWrapping="NoWrap" />
+            <Button Width="120" Margin="0 8" IsEnabled="{Binding OkEnabled}" Command="{Binding OkCommand}"
+                    IsDefault="{Binding OkEnabled}"
+                    CommandParameter="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}">
+                Ok
+            </Button>
+        </StackPanel>
+    </Grid>
+</Window>

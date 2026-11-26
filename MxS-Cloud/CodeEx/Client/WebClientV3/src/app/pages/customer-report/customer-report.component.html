@@ -1,0 +1,152 @@
+<div class="menu-container">
+    <div nz-row class="customer-data flex right-header">
+        <nz-form-item class="well-select-item">
+            <nz-form-label [nzSpan]="6">Select Well: </nz-form-label>
+            <nz-form-control [nzSpan]="18">
+                <nz-select [(ngModel)]="selectedWellId" (ngModelChange)="onWellIdChanges($event)" 
+                    nzShowSearch [nzPlaceHolder]="'Search Well'" class="wide-select">
+                    <nz-option *ngFor="let item of wellNameList" [nzValue]="item" [nzLabel]="item">
+                    </nz-option>
+                </nz-select>
+            </nz-form-control>
+        </nz-form-item>
+        <form [formGroup]="customerForm" class="template-form">
+            <nz-form-item class="template-select-item">
+                <nz-form-label [nzSpan]="6">Template: </nz-form-label>
+                <nz-form-control [nzSpan]="18">
+                    <nz-select formControlName="Template" (ngModelChange)="onTemplateChange($event)" class="wide-selects">
+                        <nz-option *ngFor="let option of templateListArr" [nzValue]="option.Id"
+                            [nzLabel]="option.TemplateName">
+                        </nz-option>
+                    </nz-select>
+                </nz-form-control>
+            </nz-form-item>
+        </form>
+        <nz-form-item>
+            <nz-form-control>
+                <label nz-checkbox [(ngModel)]="checked" style="margin-left: 50px;">Only Show Definitive Surveys</label>
+            </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+            <nz-form-control [nzSpan]="24">
+                <button nz-button nzType="primary" [disabled]="isGenerateReportDisabled()"
+                    (click)="getGenerateReportTemplates()">Generate Report</button>
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+
+    <div *ngIf="imageSettingsArr?.length > 0" class="customer-data">
+        <nz-collapse>
+            <nz-collapse-panel nzHeader="Image Settings" nzActive="true" [nzDisabled]="imageSettingsVisible">
+                <nz-table #basicTable [nzData]="" nzShowPagination="false" [nzNoResult]="noResultTemplate" 
+                    nzSize="small" nzTableLayout="fixed">
+                    <tbody>
+                        <ng-container *ngFor="let imageData of imageSettingsArr; let i = index">
+                            <tr>
+                                <td class="table td-width">Image :</td>
+                                <td class="table td-width">{{imageData.FileName}}</td>
+                                <td>
+                                    <img *ngIf="imageUrls[i]" [src]="imageUrls[i]" alt="" class="customerImage-width">
+                                    <img *ngIf="!imageUrls[i]" src="danger-logo.png" alt="" class="customerImage-width">
+                                </td>
+                                <td style="text-align: left;">
+                                    <input type="file" id="imageInput{{ i }}" accept="image/*" style="display: none;" (change)="handleImageChange($event, i)">
+                                    <button nz-button nzType="primary" nz-tooltip="Add image" (click)="selectImage(i)">Select Image</button>
+                                </td>
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                    <ng-template #noResultTemplate>
+                        <!-- <nz-empty nzNotFoundImage="simple"></nz-empty> -->
+                    </ng-template>
+                </nz-table>
+            </nz-collapse-panel>
+        </nz-collapse>
+    </div>
+
+    <div>
+        <nz-collapse>
+            <ng-container>
+                <nz-collapse-panel nzHeader="Chart Settings" nzActive="true" [nzDisabled]="chartSettingsVisible">
+                    <nz-table #basicTable [nzData]="reportChartData" nzShowPagination="false" nzSize="small"
+                        nzNoResult="No Data!!!" nzTableLayout="fixed">
+                        <tbody>
+                            <ng-container *ngFor="let chartData of reportChartData | keyvalue; let i = index">
+                                <tr><td><tr>
+                                    <td class="table td-width">Chart Name :</td>
+                                    <td class="table td-width">{{ chartData.key }}</td>
+                                    <td class="table td-width">
+                                        <label class="align-label">X Min</label>
+                                        <input nz-input type="number" class="align-input" [(ngModel)]="chartData.value['XAxisMin']"
+                                               [disabled]="!chartData.value['IsChartSettingsOverride']" nzSize="small" />
+                                        <div *ngIf="chartData.value['IsChartSettingsOverride']">
+                                            <div *ngIf="(chartData.value['XAxisMin'] == null || chartData.value['XAxisMin'] === '')"
+                                                class="err-message"> X Min value is required.
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="table td-width">
+                                        <label class="align-label">Y Min</label>
+                                        <input nz-input type="number" class="align-input" [(ngModel)]="chartData.value['YAxisMin']"
+                                                [disabled]="!chartData.value['IsChartSettingsOverride']" nzSize="small" />
+                                        <div *ngIf="chartData.value['IsChartSettingsOverride']">
+                                            <div *ngIf="(chartData.value['YAxisMin'] == null || chartData.value['YAxisMin'] === '')"
+                                                class="err-message">
+                                                Y Min value is required.
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="table td-width">
+                                        <label class="align-label">Interval</label>
+                                        <input nz-input type="number" class="align-input" [(ngModel)]="chartData.value['XAxisInterval']"
+                                                [disabled]="!chartData.value['IsChartSettingsOverride']" nzSize="small" />
+                                    </td>
+                                    <td class="table customerLabel-width">
+                                        <label nz-checkbox [(ngModel)]="chartData.value['IsChartSettingsOverride']">
+                                            Override chart axis properties</label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="td-width">Template Name :</td>
+                                    <td class="td-width">{{getTemplateName(chartData.value)}}</td>
+                                    <td class="td-width">
+                                        <label class="align-label">X Max</label>
+                                        <input nz-input type="number" class="align-input" [(ngModel)]="chartData.value['XAxisMax']"
+                                                [disabled]="!chartData.value['IsChartSettingsOverride']" nzSize="small" />
+                                        <div *ngIf="chartData.value['IsChartSettingsOverride']">
+                                            <div *ngIf="(chartData.value['XAxisMax'] == null || chartData.value['XAxisMax'] === '')"
+                                                class="err-message">X Max value is required.
+                                            </div>
+                                        </div>
+                                        <div *ngIf="(chartData.value['XAxisMin'] != null && chartData.value['XAxisMax'] != null) && 
+                                                    chartData.value['XAxisMin'] >= chartData.value['XAxisMax']" class="err-message">
+                                            X Max should be greater than X Min.
+                                        </div>
+                                    </td>
+                                    <td class="td-width">
+                                        <label class="align-label">Y Max</label>
+                                        <input nz-input type="number" class="align-input" [(ngModel)]="chartData.value['YAxisMax']"
+                                                [disabled]="!chartData.value['IsChartSettingsOverride']" nzSize="small" />
+                                        <div *ngIf="chartData.value['IsChartSettingsOverride']">
+                                            <div *ngIf="(chartData.value['YAxisMax'] == null || chartData.value['YAxisMax'] === '')"
+                                                class="err-message"> Y Max value is required.
+                                            </div>
+                                        </div>
+                                        <div *ngIf="(chartData.value['YAxisMin'] != null && chartData.value['YAxisMax'] != null) && 
+                                            chartData.value['YAxisMin'] >= chartData.value['YAxisMax']" class="err-message">
+                                            Y Max should be greater than Y Min.
+                                        </div>
+                                    </td>
+                                    <td class="td-width"></td>
+                                </tr></td></tr>
+                            </ng-container>
+                        </tbody>
+                        <!-- <ng-template #noResultTemplate>
+                            <nz-empty nzNotFoundImage="simple"></nz-empty>
+                        </ng-template> -->
+                    </nz-table>
+                </nz-collapse-panel>
+            </ng-container>
+        </nz-collapse>
+    </div>
+</div>

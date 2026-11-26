@@ -1,0 +1,62 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Resources\ASAEquationsData.json" />
+    <None Remove="Resources\CorrectedSurveyColumnOptions.json" />
+    <None Remove="Resources\DefaultChartConfiguration.json" />
+    <None Remove="Resources\DynamicQCParameters.xml" />
+    <None Remove="Resources\EnglishSystem.json" />
+    <None Remove="Resources\ExcelImportAllowedValues.json" />
+    <None Remove="Resources\ExcelImportValidation.json" />
+    <None Remove="Resources\FormatType.xml" />
+    <None Remove="Resources\Measurements.json" />
+    <None Remove="Resources\MetricSystem.json" />
+    <None Remove="Resources\UnitSets.xml" />
+    <None Remove="Resources\UnitVariableRealtion.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\ASAEquationsData.json">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\CorrectedSurveyColumnOptions.json" />
+    <EmbeddedResource Include="Resources\DefaultChartConfiguration.json" />
+    <EmbeddedResource Include="Resources\DynamicQCParameters.xml" />
+    <EmbeddedResource Include="Resources\EnglishSystem.json" />
+    <EmbeddedResource Include="Resources\ExcelImportAllowedValues.json" />
+    <EmbeddedResource Include="Resources\ExcelImportValidation.json" />
+    <EmbeddedResource Include="Resources\FormatType.xml" />
+    <EmbeddedResource Include="Resources\Measurements.json" />
+    <EmbeddedResource Include="Resources\MetricSystem.json" />
+    <EmbeddedResource Include="Resources\UnitSets.xml" />
+    <EmbeddedResource Include="Resources\UnitVariableRealtion.json" />
+  </ItemGroup>
+
+   <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+   </ItemGroup>
+   
+
+    <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="12.0.0" />
+    <PackageReference Include="CoreCLR-NCalc" Version="2.2.113" />
+    <PackageReference Include="DocumentFormat.OpenXml" Version="2.19.0" />
+    <PackageReference Include="Mapster" Version="7.3.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="7.0.5" />
+    <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.2.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Abstractions" Version="2.2.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.2" />
+    <PackageReference Include="Newtonsoft.Json.Bson" Version="1.0.2" />
+    <PackageReference Include="System.ComponentModel.Composition" Version="7.0.0" />
+    <PackageReference Include="System.Composition.AttributedModel" Version="7.0.0" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="7.0.0" />
+  </ItemGroup>
+
+</Project>

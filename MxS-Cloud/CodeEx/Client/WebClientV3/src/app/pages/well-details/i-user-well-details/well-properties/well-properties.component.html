@@ -1,0 +1,55 @@
+<nz-collapse>
+    <!-- <nz-collapse-panel nzHeader="InSite Connection Info" nzActive="true">
+        <app-insite-connection-info></app-insite-connection-info>
+    </nz-collapse-panel> -->
+
+    <nz-collapse-panel nzHeader="3rd Party and Templates" nzActive="true">
+        <app-third-party-users-template></app-third-party-users-template>
+    </nz-collapse-panel>
+
+    <nz-collapse-panel nzActive="true"
+        [nzHeader]="'ASA : ' + _internalUserCommonService.selectedWellDataForInternalUser?.ASASessionCount + ', ' + asaModeEnum[_internalUserCommonService.selectedWellDataForInternalUser?.ASAMode]">
+        <app-asa></app-asa>
+    </nz-collapse-panel>
+
+    <nz-collapse-panel nzHeader="Position & DC" nzActive="true">
+        <app-position-and-dc></app-position-and-dc>
+    </nz-collapse-panel>
+
+    <nz-collapse-panel nzHeader="Well Info" nzActive="true">
+        <app-well-info></app-well-info>
+    </nz-collapse-panel>
+
+    <nz-collapse-panel nzHeader="Location" nzActive="true">
+        <app-location></app-location>
+    </nz-collapse-panel>
+
+    <nz-collapse-panel nzHeader="Grid Coordinate System" nzActive="true">
+        <app-grid-coordinate-system></app-grid-coordinate-system>
+    </nz-collapse-panel>
+
+    <nz-collapse-panel nzHeader="Magnetic Reference" nzActive="true">
+        <app-magnetic-reference></app-magnetic-reference>
+    </nz-collapse-panel>
+
+    <nz-collapse-panel nzHeader="Calculated Gravitational Reference Values" nzActive="true">
+        <app-gravitational-reference></app-gravitational-reference>
+    </nz-collapse-panel>
+
+    <nz-collapse-panel [nzHeader]="'Tie In : ' + getFormattedMeasuredDepth() + ' (' + unitLabel() + ') MD'" nzActive="true">
+       <app-tie-in></app-tie-in>
+    </nz-collapse-panel>
+
+
+    <nz-collapse-panel nzHeader="QC Limits" nzActive="true">
+        <app-qc-limits></app-qc-limits>
+    </nz-collapse-panel>
+
+    <nz-collapse-panel nzHeader="Customer Report" nzActive="true">
+        <app-customer-report></app-customer-report>
+    </nz-collapse-panel>
+
+    <nz-collapse-panel nzHeader="Comments" nzActive="true">
+        <app-comments></app-comments>
+    </nz-collapse-panel>
+</nz-collapse>

@@ -1,0 +1,64 @@
+<div class="container workbench" style="padding: 2px 5px; " *ngIf="loadWorkBenchPage">
+    <nz-layout class="ant-layout-has-sider">
+        <nz-content>
+            <h2>{{_workbenchService.selectedWellData?.Name}}</h2>
+            <div>
+                <nz-tabset [nzSelectedIndex]="currTab" (nzSelectedIndexChange)="onTabChange($event)" class="tabset"
+                    [nzTabBarExtraContent]="extraPumpStatus">
+                    <nz-tab nzTitle="Icarus" [nzDisabled]="isTabDisabled(0)">
+                        <ng-template nz-tab>
+                            <app-icarus [activeSidebar]="activeSidebar"></app-icarus>
+                        </ng-template>
+                    </nz-tab>
+                    <nz-tab nzTitle="Caz1" [nzDisabled]="isTabDisabled(1)">
+                        <ng-template nz-tab>
+                            <app-caz-one [activeSidebar]="activeSidebar"></app-caz-one>
+                        </ng-template>
+                    </nz-tab>
+                    <nz-tab nzTitle="Caz2" [nzDisabled]="isTabDisabled(2)">
+                        <ng-template nz-tab>
+                            <app-caz-two [activeSidebar]="activeSidebar"></app-caz-two>
+                        </ng-template>
+                    </nz-tab>
+                    <nz-tab nzTitle="AziError" [nzDisabled]="isTabDisabled(3)">
+                        <ng-template nz-tab>
+                            <app-azi-error [activeSidebar]="activeSidebar"></app-azi-error>
+                        </ng-template>
+                    </nz-tab>
+                </nz-tabset>
+                <ng-template #extraPumpStatus>
+                    <nz-row nzGutter="8" style="width: 400px;">
+                        <nz-col nzSpan="15">
+                            <nz-form-item style="margin-bottom: 0">
+                                <nz-form-label>Pumps Status</nz-form-label>
+                                <nz-form-control>
+                                    <nz-select (ngModelChange)="onPumpStatusChange($event)"
+                                        [(ngModel)]="this._workbenchService.pumpStatus">
+                                        <nz-option *ngFor="let item of pumpsEnum | enumKeyValueList"
+                                            [nzValue]="item.index" [nzLabel]="item.name"></nz-option>
+                                    </nz-select>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </nz-col>
+                        <nz-col nzSpan="9">
+                            <nz-form-item style="margin-bottom: 0">
+                                <nz-form-control>
+                                    <label [(ngModel)]="deferProcessing"
+                                        (ngModelChange)="onDeferProcessingChange($event)" name="deferProcessing"
+                                        nz-checkbox>Defer Processing</label>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </nz-col>
+                    </nz-row>
+                </ng-template>
+            </div>
+            <app-chart [activeSidebar]="activeSidebar"></app-chart>
+        </nz-content>
+        <app-input-sidebar [deferProcessing]="deferProcessing" [activeSidebar]="activeSidebar"></app-input-sidebar>
+    </nz-layout>
+</div>
+
+<!-- <div *ngIf="!loadWorkBenchPage" class="loading">
+    <nz-spin nzSimple nzSize="large"></nz-spin>
+    <h2>Loading Workbench Data</h2>
+</div> -->

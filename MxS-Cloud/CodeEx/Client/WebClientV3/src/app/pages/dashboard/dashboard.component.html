@@ -1,0 +1,2 @@
+<app-i-user-dashboard *ngIf="this._commonService.isInternalUser && _internalUserCommonService.isWebpageLoaded"></app-i-user-dashboard>
+<app-e-user-dashboard *ngIf="this._commonService.isExternalUser && _commonService.userInfo !== null"></app-e-user-dashboard>

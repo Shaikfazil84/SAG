@@ -1,0 +1,250 @@
+<nz-tabset>
+  <!-- X Axis Tab -->
+  <nz-tab nzTitle="X Axis">
+    <ng-template nz-tab>
+      <div class="axis-settings">
+        <div nz-row [nzGutter]="16">
+          <div nz-col nzSpan="12">
+            <nz-divider nzText="Scale" nzOrientation="left"></nz-divider>
+          </div>
+          <div nz-col nzSpan="12">
+            <nz-divider nzText="Gridlines" nzOrientation="left"></nz-divider>
+          </div>
+        </div>
+
+        <div nz-row [nzGutter]="16">
+          <div nz-col nzSpan="12">
+            <div class="form-row">
+              <label>Minimum</label>
+              <input nz-input nzSize="small" type="number" [(ngModel)]="xAxisConfig.min" placeholder="Auto">
+            </div>
+          </div>
+          <div nz-col nzSpan="12">
+            <div class="form-row">
+              <label nz-checkbox [(ngModel)]="xAxisConfig.showGridlines">Show Gridlines</label>
+            </div>
+          </div>
+        </div>
+
+        <div nz-row [nzGutter]="16">
+          <div nz-col nzSpan="12">
+            <div class="form-row">
+              <label>Maximum</label>
+              <input nz-input nzSize="small" type="number" [(ngModel)]="xAxisConfig.max" placeholder="Auto">
+            </div>
+          </div>
+          <div nz-col nzSpan="12">
+            <div class="form-row">
+              <label>Color</label>
+              <nz-color-picker nzShowText nzSize="small" [(ngModel)]="xAxisConfig.gridlineColor"></nz-color-picker>
+            </div>
+          </div>
+        </div>
+
+        <div nz-row [nzGutter]="16">
+          <div nz-col nzSpan="12">
+            <div class="form-row">
+              <label>Step</label>
+              <input nz-input nzSize="small" type="number" [(ngModel)]="xAxisConfig.interval" placeholder="Auto">
+            </div>
+          </div>
+          <div nz-col nzSpan="12">
+            <div class="form-row">
+              <label>Style</label>
+              <nz-select [(ngModel)]="xAxisConfig.gridlineStyle" nzSize="small">
+                <nz-option *ngFor="let style of gridlineStyles" [nzValue]="style.value" [nzLabel]="style.label"></nz-option>
+              </nz-select>
+            </div>
+          </div>
+        </div>
+
+        <div nz-row [nzGutter]="16">
+          <div nz-col nzSpan="12">
+            <div class="form-row">
+              <label>Decimals</label>
+              <nz-input-number [(ngModel)]="xAxisConfig.decimals" [nzMin]="2" [nzMax]="10" nzSize="small"></nz-input-number>
+            </div>
+          </div>
+          <div nz-col nzSpan="12">
+            <div class="form-row">
+              <label>Weight</label>
+              <nz-input-number [(ngModel)]="xAxisConfig.gridlineWeight" [nzMin]="0.1" [nzMax]="5" [nzStep]="0.5" nzSize="small"></nz-input-number>
+            </div>
+          </div>
+        </div>
+
+        <div nz-row style="margin-top: 12px;">
+          <div nz-col nzSpan="24" style="text-align: right;">
+            <button nz-button nzSize="small" (click)="resetXAxis()">Default</button>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </nz-tab>
+
+  <!-- Y Axis Tab -->
+  <nz-tab [nzTitle]="yAxisTitle">
+    <ng-template nz-tab>
+      <div class="axis-settings">
+        <div nz-row [nzGutter]="16">
+          <div nz-col nzSpan="12">
+            <nz-divider nzText="Scale" nzOrientation="left"></nz-divider>
+          </div>
+          <div nz-col nzSpan="12">
+            <nz-divider nzText="Gridlines" nzOrientation="left"></nz-divider>
+          </div>
+        </div>
+
+        <div nz-row [nzGutter]="16">
+          <div nz-col nzSpan="12">
+            <div class="form-row">
+              <label>Minimum</label>
+              <input nz-input nzSize="small" type="number" [(ngModel)]="yAxisConfig.min" placeholder="Auto">
+            </div>
+          </div>
+          <div nz-col nzSpan="12">
+            <div class="form-row">
+              <label nz-checkbox [(ngModel)]="yAxisConfig.showGridlines">Show Gridlines</label>
+            </div>
+          </div>
+        </div>
+
+        <div nz-row [nzGutter]="16">
+          <div nz-col nzSpan="12">
+            <div class="form-row">
+              <label>Maximum</label>
+              <input nz-input nzSize="small" type="number" [(ngModel)]="yAxisConfig.max" placeholder="Auto">
+            </div>
+          </div>
+          <div nz-col nzSpan="12">
+            <div class="form-row">
+              <label>Color</label>
+              <nz-color-picker nzShowText nzSize="small" [(ngModel)]="yAxisConfig.gridlineColor"></nz-color-picker>
+            </div>
+          </div>
+        </div>
+
+        <div nz-row [nzGutter]="16">
+          <div nz-col nzSpan="12">
+            <div class="form-row">
+              <label>Step</label>
+              <input nz-input nzSize="small" type="number" [(ngModel)]="yAxisConfig.interval" placeholder="Auto">
+            </div>
+          </div>
+          <div nz-col nzSpan="12">
+            <div class="form-row">
+              <label>Style</label>
+              <nz-select [(ngModel)]="yAxisConfig.gridlineStyle" nzSize="small">
+                <nz-option *ngFor="let style of gridlineStyles" [nzValue]="style.value" [nzLabel]="style.label"></nz-option>
+              </nz-select>
+            </div>
+          </div>
+        </div>
+
+        <div nz-row [nzGutter]="16">
+          <div nz-col nzSpan="12">
+            <div class="form-row">
+              <label>Decimals</label>
+              <nz-input-number [(ngModel)]="yAxisConfig.decimals" [nzMin]="2" [nzMax]="10" nzSize="small"></nz-input-number>
+            </div>
+          </div>
+          <div nz-col nzSpan="12">
+            <div class="form-row">
+              <label>Weight</label>
+              <nz-input-number [(ngModel)]="yAxisConfig.gridlineWeight" [nzMin]="0.1" [nzMax]="5" [nzStep]="0.5" nzSize="small"></nz-input-number>
+            </div>
+          </div>
+        </div>
+
+        <div nz-row style="margin-top: 12px;">
+          <div nz-col nzSpan="24" style="text-align: right;">
+            <button nz-button nzSize="small" (click)="resetYAxis()">Default</button>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </nz-tab>
+
+  <!-- Second Y Axis Tab (only for dual-axis charts) -->
+  <nz-tab *ngIf="y2AxisConfig" [nzTitle]="y2AxisTitle">
+    <ng-template nz-tab>
+      <div class="axis-settings">
+        <div nz-row [nzGutter]="16">
+          <div nz-col nzSpan="12">
+            <nz-divider nzText="Scale" nzOrientation="left"></nz-divider>
+          </div>
+          <div nz-col nzSpan="12">
+            <nz-divider nzText="Gridlines" nzOrientation="left"></nz-divider>
+          </div>
+        </div>
+
+        <div nz-row [nzGutter]="16">
+          <div nz-col nzSpan="12">
+            <div class="form-row">
+              <label>Minimum</label>
+              <input nz-input nzSize="small" type="number" [(ngModel)]="y2AxisConfig!.min" placeholder="Auto">
+            </div>
+          </div>
+          <div nz-col nzSpan="12">
+            <div class="form-row">
+              <label nz-checkbox [(ngModel)]="y2AxisConfig!.showGridlines">Show Gridlines</label>
+            </div>
+          </div>
+        </div>
+
+        <div nz-row [nzGutter]="16">
+          <div nz-col nzSpan="12">
+            <div class="form-row">
+              <label>Maximum</label>
+              <input nz-input nzSize="small" type="number" [(ngModel)]="y2AxisConfig!.max" placeholder="Auto">
+            </div>
+          </div>
+          <div nz-col nzSpan="12">
+            <div class="form-row">
+              <label>Color</label>
+              <nz-color-picker nzShowText nzSize="small" [(ngModel)]="y2AxisConfig!.gridlineColor"></nz-color-picker>
+            </div>
+          </div>
+        </div>
+
+        <div nz-row [nzGutter]="16">
+          <div nz-col nzSpan="12">
+            <div class="form-row">
+              <label>Step</label>
+              <input nz-input nzSize="small" type="number" [(ngModel)]="y2AxisConfig!.interval" placeholder="Auto">
+            </div>
+          </div>
+          <div nz-col nzSpan="12">
+            <div class="form-row">
+              <label>Style</label>
+              <nz-select [(ngModel)]="y2AxisConfig!.gridlineStyle" nzSize="small">
+                <nz-option *ngFor="let style of gridlineStyles" [nzValue]="style.value" [nzLabel]="style.label"></nz-option>
+              </nz-select>
+            </div>
+          </div>
+        </div>
+
+        <div nz-row [nzGutter]="16">
+          <div nz-col nzSpan="12">
+            <div class="form-row">
+              <label>Decimals</label>
+              <nz-input-number [(ngModel)]="y2AxisConfig!.decimals" [nzMin]="2" [nzMax]="10" nzSize="small"></nz-input-number>
+            </div>
+          </div>
+          <div nz-col nzSpan="12">
+            <div class="form-row">
+              <label>Weight</label>
+              <nz-input-number [(ngModel)]="y2AxisConfig!.gridlineWeight" [nzMin]="0.1" [nzMax]="5" [nzStep]="0.5" nzSize="small"></nz-input-number>
+            </div>
+          </div>
+        </div>
+
+        <div nz-row style="margin-top: 12px;">
+          <div nz-col nzSpan="24" style="text-align: right;">
+            <button nz-button nzSize="small" (click)="resetY2Axis()">Default</button>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </nz-tab>
+</nz-tabset>

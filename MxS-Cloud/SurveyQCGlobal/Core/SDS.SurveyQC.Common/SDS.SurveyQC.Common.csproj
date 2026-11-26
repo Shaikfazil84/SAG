@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<RootNamespace>SDS.SurveyQC.Common</RootNamespace>
+		<GenerateDocumentationFile>True</GenerateDocumentationFile>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.Core" Version="2.3.0" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+		<PackageReference Include="Microsoft.AspNet.WebApi.Client" Version="6.0.0" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Reference Include="Halliburton.Core.Units">
+	    <HintPath>..\..\3rdParty\Halliburton.Core.Units.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Halliburton.User.Units">
+	    <HintPath>..\..\3rdParty\Halliburton.User.Units.dll</HintPath>
+	  </Reference>
+	</ItemGroup>
+</Project>

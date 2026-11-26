@@ -1,0 +1,146 @@
+<div class="dashboard-table" *ngIf="_commonService.selectedDashboardLayout == 'Grid'">
+    <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="0" [nzData]="_commonService.filteredWellBoreArr"
+    [nzWidthConfig]="['200px', '200px', '180px', '120px', '120px', '120px', '600px', '120px', 'auto']"
+        [nzVirtualForTrackBy]="trackByIndex" [nzFrontPagination]="false" [nzShowPagination]="false" nzSize="small"
+        [nzScroll]="{ x: '100%', y: 'calc(100vh - 90px)' }" nzTableLayout="fixed">
+        <thead>
+            <tr>
+                <th>Well ID</th>
+                <th>Service Company</th>
+                <th>Last Survey Received</th>
+                <th>Latitude</th>
+                <th>Longitude</th>
+                <th>Total Surveys</th>
+                <th>Survey Summary</th>
+                <th>Actions</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-template nz-virtual-scroll let-well let-index="index">
+                <tr>
+                    <td>{{ well.wellboreInfo?.wellboreId?.value }}</td>
+                    <td>
+                        <div class="icon-info">
+                            <div class="service-list" nz-tooltip
+                            [nzTooltipTitle]="getAllServiceCompanyNames(well.wellboreInfo?.serviceCompanyInfos)" style="color: #fff;">
+                                <span *ngIf="well.wellboreInfo.serviceCompanyInfos.length === 1">
+                                    {{ _commonService.formatName(well.wellboreInfo.serviceCompanyInfos[0]?.name) }}
+                                  </span>
+                                  <span *ngIf="well.wellboreInfo.serviceCompanyInfos.length > 1" class="truncate-text">
+                                    {{ _commonService.formatName(well.wellboreInfo.serviceCompanyInfos[0]?.name) }} +
+                                    {{ well.wellboreInfo.serviceCompanyInfos.length - 1 }} others
+                                  </span>
+                            </div>
+                        </div>
+                    </td>
+                    
+                    <td>{{ _commonService.getFormattedDate(well.lastSurveyReceivedTime) | date: 'dd/MM/yy HH:mm:ss' }}
+                    </td>
+                    <td>{{ _commonService.formatLatitude(well.wellboreInfo.latitude.value) }}</td>
+                    <td>{{ _commonService.formatLongitude(well.wellboreInfo.longitude.value) }}</td>
+                    <td>{{ well.totalSurveys }}</td>
+                    <td>
+                        <div class="card-footer" *ngFor="let survey of well.processSummary">
+                            <div class="chart-labels-for-table">
+                                <div>
+                                    <h4 class="survey-name">{{survey.name}}</h4>
+                                </div>
+
+                                <div class="total-bar">
+                                    <span nz-tooltip nzTooltipTitle="Total Surveys: {{ survey.totalSurveys }}" class="survey-count">
+                                      <!-- <i nz-icon nzType="check" nzTheme="outline"></i> -->
+                                      <span class="icon">  
+                                        <img src="outline/check.png" alt="">
+                                      </span>
+                                      <span class="toolbar-text">{{ survey.totalSurveys }}</span>
+                                    </span>
+                                </div>
+                                  
+                                <div class="label-column auto-approved-bar">
+                                    <span nz-tooltip
+                                        nzTooltipTitle="Auto Approved: {{ survey.totalAutoApprovedSurveys }}">
+                                        <!-- <i nz-icon nzType="check" nzTheme="outline"></i> -->
+                                        <span class="icon">  
+                                            <img src="outline/check.png" alt="">
+                                          </span>
+                                        <span class="toolbar-text"> {{ survey.totalAutoApprovedSurveys }}</span>
+                                    </span>
+                                </div>
+                                <div class="label-column user-approved-bar">
+                                    <span nz-tooltip
+                                        nzTooltipTitle="User Approved: {{ survey.totalUserApprovedSurveys }}">
+                                        <!-- <i nz-icon nzType="user" nzTheme="outline"></i> -->
+                                        <span class="icon">  
+                                            <img src="outline/user.png" alt="">
+                                          </span>
+                                         <span class="toolbar-text">{{ survey.totalUserApprovedSurveys }}</span>
+                                    </span>
+                                </div>
+                                <div class="label-column auto-reject-bar">
+                                    <span nz-tooltip
+                                        nzTooltipTitle="Auto Rejected: {{ survey.totalAutoRejectedSurveys }}">
+                                        <!-- <i nz-icon nzType="close" nzTheme="outline"></i> -->
+                                        <span class="icon">  
+                                            <img src="outline/close.png" alt="">
+                                        </span>
+                                        <span class="toolbar-text"> {{ survey.totalAutoRejectedSurveys }}</span>
+                                    </span>
+                                </div>
+                                <div class="label-column total-user-rejected-surveys-bar">
+                                    <span nz-tooltip
+                                        nzTooltipTitle="Total User Rejected: {{ survey.totalUserRejectedSurveys }}">
+                                        <!-- <i nz-icon nzType="stop" nzTheme="outline"></i> -->
+                                        <span class="icon">  
+                                            <img src="outline/stop.png" alt="">
+                                        </span>
+                                         <span class="toolbar-text">{{ survey.totalUserRejectedSurveys }}</span>
+                                    </span>
+                                </div>
+                                <div class="label-column unknown-surveys-bar">
+                                    <span nz-tooltip nzTooltipTitle="Unknown: {{ survey.totalUnknownSurveys }}">
+                                        <!-- <i nz-icon nzType="question-circle" nzTheme="outline"></i> -->
+                                        <span class="icon">  
+                                            <img src="outline/question-circle.png" alt="">
+                                        </span>
+                                        <span class="toolbar-text">{{ survey.totalUnknownSurveys }}</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="table-actions">
+                            <button nz-button nzSize="small" nz-tooltip nzTooltipTitle="Run MSA" (click)="InitiateRunMSA(well)" class="msa-btn">
+                              MSA
+                            </button>
+
+                            <!-- <span nz-icon nzType="file-pdf" nzTheme="outline" title="View Report"
+                            (click)="_commonService.viewWellboreReport(well)"></span> -->
+    
+                            <span class="icon" (click)="_commonService.viewWellboreReport(well)">  
+                                <img src="outline/file-pdf.png" alt="" title="View Report">
+                            </span>
+                            
+                        <!-- <span nz-icon nzType="area-chart" nzTheme="outline" title="View Chart"
+                        (click)="_commonService.viewWellboreCharts(well.wellboreInfo.wellboreId.value)"></span> -->
+                        <span class="icon" (click)="_commonService.viewWellboreCharts(well.wellboreInfo.wellboreId.value)">  
+                            <img src="outline/area-chart.png" alt="" title="View Chart">
+                        </span>
+
+                        <!-- <span nz-icon nzType="eye" nzTheme="outline" title="View Surveys"
+                        (click)="_commonService.viewWellboreSurveys(well.wellboreInfo.wellboreId.value)"></span> -->
+                        <span class="icon" (click)="_commonService.viewWellboreSurveys(well.wellboreInfo.wellboreId.value)">  
+                            <img src="outline/eye.png" alt="" title="View Surveys">
+                        </span>
+            </div>
+
+                    </td>
+                    <td></td>
+                </tr>
+            </ng-template>
+        </tbody>
+    </nz-table>
+
+
+</div>

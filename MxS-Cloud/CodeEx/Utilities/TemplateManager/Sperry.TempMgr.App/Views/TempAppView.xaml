@@ -1,0 +1,144 @@
+﻿<Window
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:tkControls="clr-namespace:Microsoft.Windows.Controls;assembly=WPFToolkit"
+    xmlns:cgGrid="clr-namespace:Hal.Core.Presentation.Infrastructure.Grid;assembly=Hal.Core.Presentation.Infrastructure"
+    xmlns:infrastructure="clr-namespace:MaxSurvey.Client.Infrastructure;assembly=MaxSurvey.Client.Infrastructure"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    x:Class="Sperry.TempMgr.App.Views.TempAppView"
+	xmlns:Ribbon="clr-namespace:Microsoft.Windows.Controls.Ribbon;assembly=RibbonControlsLibrary"
+    xmlns:local="clr-namespace:Sperry.TempMgr.App.Views"
+    xmlns:converter="clr-namespace:MaxSurvey.Client.Infrastructure.Converter;assembly=MaxSurvey.Client.Infrastructure"
+    mc:Ignorable="d"
+    Title="Template Application Manager"
+    Width="1200" MinWidth="550"
+    MinHeight="500" Background="SlateGray"
+    ShowInTaskbar="True" WindowStartupLocation="CenterScreen"
+    Foreground="White"
+    >
+    
+    <Window.Resources>
+        <FrameworkElement x:Key="ProxyElement" DataContext="{Binding ''}" />
+        <converter:NetworkIdToDisplayNameConverter x:Key="NetworkIdToDisplayNameConverter" />
+    </Window.Resources>
+
+    <!--<Ribbon:RibbonGroup Header="Templates" Background="Gray">
+        <Ribbon:RibbonButton Label="Export Template Manager"
+                          SmallImageSource="/MaxSurvey.Client.Modules.PrimaryWorkArea;component/Resources/OpenTemplateManager-16.png"
+                          Command="{Binding ExportTemplateManagerCommand}" />
+        <Ribbon:RibbonButton Label="Import Template Manager"
+                          SmallImageSource="/MaxSurvey.Client.Modules.PrimaryWorkArea;component/Resources/OpenTemplateManager-16.png"
+                          Command="{Binding ImportTemplateManagerCommand}"/>
+    </Ribbon:RibbonGroup>
+
+    <Ribbon:RibbonGroup Header="Templates" Background="Gray">
+        <Ribbon:RibbonButton Label="Export Template Manager"
+                         SmallImageSource="/MaxSurvey.Client.Modules.PrimaryWorkArea;component/Resources/OpenTemplateManager-16.png"
+                         Command="{Binding ExportTemplateManagerCommand}"
+                         Margin="0,0,10,0" />
+      
+
+        <Ribbon:RibbonButton Label="Import Template Manager"
+                         SmallImageSource="/MaxSurvey.Client.Modules.PrimaryWorkArea;component/Resources/OpenTemplateManager-16.png"
+                         Command="{Binding ImportTemplateManagerCommand}" />
+    </Ribbon:RibbonGroup> -->
+
+    <!--<Grid Background="{DynamicResource BackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+      
+        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Button Content="Export Template Manager"
+                    Width="200"
+                    Margin="0,0,0,10"
+                    Command="{Binding ExportTemplateManagerCommand}" />
+
+            <Button Content="Import Template Manager"
+                    Width="200"
+                    Command="{Binding ImportTemplateManagerCommand}" />
+        </StackPanel>
+    </Grid>-->
+
+    <!--<Grid>
+        <StackPanel HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Width="250"
+                    Margin="0,20">
+            <TextBlock Text="Template Manager"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       Foreground="LightGray"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,20" />
+
+            <Button Content="Export Template Manager"
+                    Margin="0,0,0,10"
+                    Padding="10"
+                    FontWeight="SemiBold"
+                    Foreground="White"
+                    Background="DimGray"
+                    BorderBrush="Gray"
+                    Command="{Binding ExportTemplateManagerCommand}" />
+
+            <Button Content="Import Template Manager"
+                    Padding="10"
+                    FontWeight="SemiBold"
+                    Foreground="White"
+                    Background="DimGray"
+                    BorderBrush="Gray"
+                    Command="{Binding ImportTemplateManagerCommand}" />
+        </StackPanel>
+    </Grid>-->
+
+    <Grid Background="{DynamicResource BackgroundBrush}">
+        <StackPanel HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                    Width="400"
+                Margin="0,30">
+            <!-- Add top margin -->
+
+            <!-- Heading with padding to prevent clipping -->
+            <TextBlock Text="Export/Import Template Application"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       Foreground="White"
+                       HorizontalAlignment="Center"
+                       TextAlignment="Center"
+                       TextWrapping="NoWrap"
+                       TextTrimming="None"
+                       Margin="0,0,0,30"
+                       Padding="0" />
+            <!-- Helps prevent text clipping -->
+
+            <!-- Export Button -->
+            <Button Content="Export Template Manager"
+                Margin="0,0,0,15"
+                Padding="10"
+                FontWeight="SemiBold"
+                Foreground="White"
+                Background="DimGray"
+                BorderBrush="Gray"
+                Command="{Binding ExportTemplateManagerCommand}" />
+
+            <!-- Import Button -->
+            <Button Content="Import Template Manager"
+                Padding="10"
+                FontWeight="SemiBold"
+                Foreground="White"
+                Background="DimGray"
+                BorderBrush="Gray"
+                Command="{Binding ImportTemplateManagerCommand}" />
+        </StackPanel>
+    </Grid>
+</Window>

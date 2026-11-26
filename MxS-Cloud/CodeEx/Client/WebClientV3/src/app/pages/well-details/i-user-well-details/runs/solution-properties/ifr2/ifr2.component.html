@@ -1,0 +1,204 @@
+<div class="soluntion-properties" [ngClass]="{'ifr2Disabled': isIfr2Disabled}">
+    <form nz-form [formGroup]="ifr2PropertiesForm">
+        <div class="sol-IFR2">
+            <div nz-row [nzGutter]="24">
+                <div nz-col [nzSpan]="12">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="8" nzLabelAlign="left">Observatory</nz-form-label>
+                        <nz-form-control [nzSpan]="16" nzErrorTip="Input Value is required" nzHasFeedback
+                            nzValidatingTip="Validating...">
+                            <nz-select nzShowSearch formControlName="ObservatoryStation" nzSize="small"
+                                nzPlaceHolder="Select Observatory Station"
+                                (ngModelChange)="onObserStationChange($event)" [nzDisabled]="!isCanEdit">
+                                <nz-option *ngFor="let observatory of observatoryStations | alphabeticalSort:'name'"
+                                    [nzLabel]="observatory.Description" [nzValue]="observatory.Id">
+                                </nz-option>
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <span nz-icon nzType="sync" nzTheme="outline" nz-tooltip nzTooltipTitle="Refresh Observatory List"
+                    (click)="onResetObservatory()"></span>
+
+                <div nz-col [nzSpan]="4">
+                    <div class="activeCheckbox">
+                        <label nz-checkbox (ngModelChange)="onShowObservatory($event); updateShowActive()"
+                            formControlName="IsSolutionActive">Show Active Only</label>
+                    </div>
+                </div>
+            </div>
+
+            <div nz-row [nzGutter]="24">
+                <div nz-col [nzSpan]="12">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="16" nzLabelAlign="left">Distance From Well Head To Observatory
+                            Station</nz-form-label>
+                        <nz-form-control [nzSpan]="8" nzHasFeedback nzValidatingTip="Validating...">
+                            <nz-input-group [nzAddOnAfter]="distanceUnitLabel" 
+                                [class.distance-warning]="isDistanceGreaterthan5km">
+                                <input nz-input formControlName="DistanceUnit" nzSize="small" [disabled]="true"/>
+                            </nz-input-group>
+
+                        </nz-form-control>
+                    </nz-form-item>
+                    <div class="warning-message" *ngIf="isDistanceGreaterthan5km">
+                        Warning: Verify you have selected correct observatory station and/or entered correct well head location
+                    </div>
+                </div>
+            </div>
+
+            <div nz-row [nzGutter]="24">
+                <div nz-col [nzSpan]="12">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="8" nzLabelAlign="left">Data Type</nz-form-label>
+                        <nz-form-control [nzSpan]="16" nzHasFeedback nzValidatingTip="Validating...">
+                            <nz-select nzShowSearch formControlName="ObsDataType"
+                                (ngModelChange)="updateFormValue('ObsDataType')"
+                                [nzDisabled]="isenablePopulatesitevalues || !isCanEdit"
+                                nzSize="small">
+                                <nz-option *ngFor="let item of enumDescriptions" [nzLabel]="item.name"
+                                    [nzValue]="item.value">
+                                </nz-option>
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+            </div>
+
+            <div nz-row [nzGutter]="24">
+                <div nz-col [nzSpan]="12">
+                    <div class="heading">
+                        Theoretical observatory site values
+                    </div>
+                    <div nz-row [nzGutter]="24">
+                        <div nz-col [nzSpan]="24">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" nzLabelAlign="left">Calculation Date</nz-form-label>
+                                <nz-form-control [nzSpan]="16" nzHasFeedback nzValidatingTip="Validating...">
+                                    <nz-date-picker formControlName="CalculationDate"
+                                        (ngModelChange)="updateFormValue('CalculationDate')"
+                                        (nzOnOpenChange)="onDatePickerOpenChange($event)"
+                                        nzFormat="dd-MMM-yy"></nz-date-picker>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                    </div>
+                    <div nz-row [nzGutter]="24">
+                        <div nz-col [nzSpan]="24">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" nzLabelAlign="left">Magnetic Model</nz-form-label>
+                                <nz-form-control [nzSpan]="16" nzHasFeedback nzValidatingTip="Validating...">
+                                    <nz-select nzShowSearch formControlName="MagneticModel" nzSize="small"
+                                        [nzDisabled]="!isCanEdit"
+                                        (ngModelChange)="onMagneticModelUserChange($event); magneticValuesChangedUpdate()">
+                                        <nz-option
+                                            *ngFor="let data of _jsonService.magneticModelInfo | alphabeticalSort:'Id'"
+                                            [nzLabel]="data.Id" [nzValue]="data.Id">
+                                        </nz-option>
+                                    </nz-select>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                    </div>
+
+                    <div nz-row [nzGutter]="24">
+                        <div nz-col [nzSpan]="24">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" nzLabelAlign="left">Magnetic Field Strength</nz-form-label>
+                                <nz-form-control [nzSpan]="16" nzValidatingTip="Validating..."
+                                    [nzValidateStatus]="ifr2PropertiesForm.controls['ObsSiteBTotal']" [nzErrorTip]="''">
+                                    <nz-input-group nzAddOnAfter="nT">
+                                        <input nz-input formControlName="ObsSiteBTotal"
+                                            (change)="updateFormValue('ObsSiteBTotal')"
+                                            nzSize="small" type="number" />
+                                    </nz-input-group>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                    </div>
+
+                    <div nz-row [nzGutter]="24">
+                        <div nz-col [nzSpan]="24">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" nzLabelAlign="left">Magnetic Dip Angle</nz-form-label>
+                                <nz-form-control [nzSpan]="16" nzValidatingTip="Validating..."
+                                    [nzValidateStatus]="ifr2PropertiesForm.controls['ObsSiteDip']" [nzErrorTip]="''">
+                                    <nz-input-group nzAddOnAfter="°">
+                                        <input nz-input formControlName="ObsSiteDip"
+                                            (change)="updateFormValue('ObsSiteDip')" type="number" />
+                                    </nz-input-group>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                    </div>
+                    <div nz-row [nzGutter]="24">
+                        <div nz-col [nzSpan]="24">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" nzLabelAlign="left">Declination</nz-form-label>
+                                <nz-form-control [nzSpan]="16" nzValidatingTip="Validating..."
+                                    [nzValidateStatus]="ifr2PropertiesForm.controls['ObsSiteDeclination']"
+                                    [nzErrorTip]="''">
+                                    <nz-input-group nzAddOnAfter="°">
+                                        <input nz-input formControlName="ObsSiteDeclination"
+                                            (change)="updateFormValue('ObsSiteDeclination')" type="number" />
+                                    </nz-input-group>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                    </div>
+
+                    <div class="cal-values">
+                        <button nz-button nzType="default"
+                            [disabled]="!(_internalUserCommonService.selectedSolution?.ObservatoryStation?.Description?.includes('JCO') || _internalUserCommonService.selectedSolution?.ObservatoryStation?.Description?.includes('FMC'))"
+                            (click)="populateSiteValues(ifr2PropertiesForm.get('ObservatoryStation').value.Description); _internalUserCommonService.wellModifiedStatus(_internalUserCommonService.selectedWellDataForInternalUser.Id, true)">Populate
+                            Site Values</button>
+                    </div>
+
+                </div>
+            </div>
+            <div nz-row [nzGutter]="24">
+                <div nz-col [nzSpan]="12">
+                    <div class="heading">
+                        Rig to observatory offsets
+                    </div>
+                    <div nz-row [nzGutter]="24">
+                        <div nz-col [nzSpan]="24">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" nzLabelAlign="left">Magnetic Field Strength</nz-form-label>
+                                <nz-form-control [nzSpan]="16" nzHasFeedback nzValidatingTip="Validating...">
+                                    <nz-input-group nzAddOnAfter="nT">
+                                        <input nz-input formControlName="RigToObsOffsetDeclination" nzSize="small"  />
+                                    </nz-input-group>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                    </div>
+                    <div nz-row [nzGutter]="24">
+                        <div nz-col [nzSpan]="24">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" nzLabelAlign="left">Magnetic Dip Angle</nz-form-label>
+                                <nz-form-control [nzSpan]="16" nzHasFeedback nzValidatingTip="Validating...">
+                                    <nz-input-group nzAddOnAfter="°">
+                                        <input nz-input formControlName="IfrMagneticDipAngle" nzSize="small"  />
+                                    </nz-input-group>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                    </div>
+                    <div nz-row [nzGutter]="24">
+                        <div nz-col [nzSpan]="24">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" nzLabelAlign="left">Declination</nz-form-label>
+                                <nz-form-control [nzSpan]="16" nzHasFeedback nzValidatingTip="Validating...">
+                                    <nz-input-group nzAddOnAfter="°">
+                                        <input nz-input formControlName="IfrDeclination" nzSize="small" />
+                                    </nz-input-group>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

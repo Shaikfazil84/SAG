@@ -1,0 +1,407 @@
+<div>
+    <!-- <div class="flex-container">
+        <div class="search-box-group">
+            <div class="flex-item">
+                <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                    <input type="text" (input)="search($event,'RuleName','globalRulesRawData','globalRulesData')"
+                        nz-input placeholder="Search Global Rule" style="width: 100%;" />
+                </nz-input-group>
+                <ng-template #suffixIconButton>
+                    <button nz-button nzType="primary" nzSearch><span nz-icon nzType="search"></span></button>
+                </ng-template>
+            </div>
+        </div>
+        <div class="flex-item">
+            <button (click)="onAddBtn('showGlobalModal')" class="addBtn" nz-button nzType="primary">Add Global
+                Rule</button>
+        </div>
+    </div> -->
+    <div class="site-page-header-ghost-wrapper">
+        <nz-page-header [nzGhost]="false">
+            <nz-page-header-title>
+                <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                    <input type="text" (input)="search($event,'RuleName','globalRulesRawData','globalRulesData')"
+                        nz-input placeholder="Search Global Rule" style="width: 100%;" />
+                </nz-input-group>
+                <ng-template #suffixIconButton>
+                    <button nz-button nzType="primary" nzSearch><span nz-icon nzType="search"></span></button>
+                </ng-template>
+            </nz-page-header-title>
+
+            <nz-page-header-extra>
+                <div class="flex left-header">
+                    <div class="upload-btn-wrapper settings">
+                        <button (click)="onAddBtn('showGlobalModal')" class="addBtn" nz-button nzType="primary">Add
+                            Global
+                            Rule</button>
+                    </div>
+                </div>
+            </nz-page-header-extra>
+        </nz-page-header>
+    </div>
+
+    <div class="original-table">
+        <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="1" [nzFrontPagination]="false"
+            [nzShowPagination]="false" [nzData]="_adminJsonService.globalRulesData"
+            [nzScroll]="{ x: '100%', y:'330px' }" [nzVirtualForTrackBy]="trackByIndex"
+            (nzQueryParams)="sortTableData($event, 'globalRulesData')" nzSize="small" nzTableLayout="fixed">
+            <thead>
+                <tr class="table-row">
+                    <ng-container
+                        *ngFor="let header of _adminJsonService.globalRuleHeaders['globalRule']; let i = index">
+                        <th *ngIf="header.Visible" class="table-column" nz-resizable nzBounds="window" nzPreview
+                            [nzWidth]="header.ColumnWidth"
+                            (nzResizeEnd)="onResizeGlobalRule($event, header.FriendlyName)"
+                            [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                            nzColumnKey="{{header.columnKey}}"
+                            [nzSortFn]="header.Variable === 'SerialNumber' ? undefined: true" nzEllipsis>
+                            {{ header.FriendlyName }}
+                            <span *ngIf="header.UnitName !== '' ">({{ header.UnitName }})</span>
+                            <nz-resize-handle nzDirection="right">
+                                <div class="right-wrap">
+                                    <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                                </div>
+                            </nz-resize-handle>
+                        </th>
+                    </ng-container>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-template nz-virtual-scroll let-well let-index="index">
+                    <tr class="table-row" [class.selected]="isGlobalRuleSelected(well)"
+                        (click)="onSelectGlobalRuleRow($event, well, index)">
+                        <ng-container
+                            *ngFor="let header of _adminJsonService.globalRuleHeaders['globalRule'];let iHeader = index">
+                            <td nzEllipsis class="table-column"
+                                [title]="header.Variable === 'SerialNumber' ? index + 1 : getVariableValue(well, header.Variable, header.EnumName, header.SubName, header.DecimalFormat)|| ''"
+                                [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth">
+                                <ng-container *ngIf="header.Variable === 'SerialNumber'">
+                                    {{index + 1}}
+                                </ng-container>
+
+                                <ng-container
+                                    *ngIf="iHeader === _adminJsonService.globalRuleHeaders['globalRule'].length -1 && header.columnKey == 'action'; else otherContent">
+                                    <div class="action-btns">
+                                        <button (click)="onGlobalEditClick('showGlobalModal', well, 'globalForm')"
+                                            nz-button nzType="primary" nzSize="small" nz-tooltip
+                                            nzTooltipTitle="Edit Global Rule">
+                                            <span nz-icon nzType="edit" nzTheme="outline"></span>
+                                        </button>
+                                        <button nz-popconfirm
+                                            nzPopconfirmTitle="Are you sure you want to delete the Global Rule '{{well.RuleName}}' ?"
+                                            nzPopconfirmPlacement="bottom"
+                                            (nzOnConfirm)="deleteAsaRule(well,index,well.RuleName)" nz-button
+                                            nzType="primary" nzDanger nzSize="small" nz-tooltip
+                                            nzTooltipTitle="Delete Global Rule">
+                                            <span nz-icon nzType="delete" nzTheme="outline"></span>
+                                        </button>
+                                    </div>
+                                </ng-container>
+
+                                <ng-template #otherContent>
+                                    {{ getVariableValue(well, header.Variable, header.EnumName, header.SubName,
+                                    header.DecimalFormat) }}
+                                </ng-template>
+                            </td>
+                        </ng-container>
+                    </tr>
+                </ng-template>
+            </tbody>
+        </nz-table>
+    </div>
+</div>
+
+<div style="margin:15px 0px;">
+    <!-- <div class="flex-container">
+        <div class="search-box-group">
+            <div class="flex-item">
+                <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                    <input type="text"
+                        (input)="searchprec($event,'RuleName','preconditionRawRules','preconditionRules')" nz-input
+                        placeholder="Search PreCondition Rule" style="width: 100%;" />
+                </nz-input-group>
+                <ng-template #suffixIconButton>
+                    <button nz-button nzType="primary" nzSearch><span nz-icon nzType="search"></span></button>
+                </ng-template>
+            </div>
+        </div>
+        <div class="flex-item">
+            <button (click)="onAddBtn('showPreconditionModal')" class="addBtn" nz-button nzType="primary">Add
+                PreCondition Rule</button>
+        </div>
+    </div> -->
+    <div class="site-page-header-ghost-wrapper">
+        <nz-page-header [nzGhost]="false">
+            <nz-page-header-title>
+                <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                    <input type="text"
+                        (input)="searchprec($event,'RuleName','preconditionRawRules','preconditionRules')" nz-input
+                        placeholder="Search PreCondition Rule" style="width: 100%;" />
+                </nz-input-group>
+                <ng-template #suffixIconButton>
+                    <button nz-button nzType="primary" nzSearch><span nz-icon nzType="search"></span></button>
+                </ng-template>
+            </nz-page-header-title>
+
+            <nz-page-header-extra>
+                <div class="flex left-header">
+                    <div class="upload-btn-wrapper settings">
+                        <button (click)="onAddBtn('showPreconditionModal')" class="addBtn" nz-button
+                            nzType="primary">Add
+                            PreCondition Rule</button>
+                    </div>
+                </div>
+            </nz-page-header-extra>
+        </nz-page-header>
+    </div>
+
+    <div class="original-table">
+        <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="1"
+            (nzQueryParams)="sortTableData($event, 'preconditionRules')" [nzFrontPagination]="false"
+            [nzShowPagination]="false" [nzData]="_adminJsonService.preconditionRules"
+            [nzScroll]="{ x: '100%', y:'330px' }" nzSize="small" nzTableLayout="fixed"
+            [nzVirtualForTrackBy]="trackByIndex">
+            <thead>
+                <tr class="table-row">
+                    <ng-container
+                        *ngFor="let header of _adminJsonService.globalRuleHeaders['preConditionRule']; let i = index">
+                        <th *ngIf="header.Visible" class="table-column" nzColumnKey="{{header.columnKey}}"
+                            [nzSortFn]="header.Variable === 'SerialNumber' ? undefined: true" nzEllipsis nz-resizable
+                            nzBounds="window" nzPreview [nzWidth]="header.ColumnWidth"
+                            [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                            (nzResizeEnd)="onResizePreRule($event, header.FriendlyName)">
+                            {{ header.FriendlyName }}
+                            <span *ngIf="header.UnitName !== '' ">({{ header.UnitName }})</span>
+                            <nz-resize-handle nzDirection="right">
+                                <div class="right-wrap">
+                                    <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                                </div>
+                            </nz-resize-handle>
+                        </th>
+                    </ng-container>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-template nz-virtual-scroll let-preconditionData let-index="index">
+                    <tr class="table-row" [class.selected]="isPreConditionRuleSelected(preconditionData)"
+                        (click)="onSelectPreConditionRuleRow($event, preconditionData, index)">
+                        <ng-container
+                            *ngFor="let header of _adminJsonService.globalRuleHeaders['preConditionRule'];let iHeader = index">
+                            <td [title]="header.Variable === 'SerialNumber' ? index + 1 : getPreconditionData(preconditionData,header.Variable, header.EnumName)|| ''"
+                                nzEllipsis class="table-column" [style.width.px]="header.ColumnWidth"
+                                [style.min-width.px]="header.ColumnWidth">
+                                <ng-container *ngIf="header.Variable === 'SerialNumber'">
+                                    {{index + 1}}
+                                </ng-container>
+
+                                <ng-container
+                                    *ngIf="iHeader === _adminJsonService.globalRuleHeaders['preConditionRule'].length -1 && header.columnKey == 'action'; else otherContent">
+                                    <div class="action-btns">
+                                        <button
+                                            (click)="onPreconEditClick('showPreconditionModal', preconditionData, 'preconditionForm')"
+                                            nz-button nzType="primary" nzSize="small" nz-tooltip
+                                            nzTooltipTitle="Edit PreCondition Rule">
+                                            <span nz-icon nzType="edit" nzTheme="outline"></span>
+                                        </button>
+                                        <button nz-popconfirm
+                                            nzPopconfirmTitle="Are you sure you want to delete the  PreCondition Rule '{{preconditionData.RuleName}}' ?"
+                                            nzPopconfirmPlacement="bottom"
+                                            (nzOnConfirm)="deletePreConRule(preconditionData,preconditionData.RuleName)"
+                                            nz-button nzType="primary" nzDanger nzSize="small" nz-tooltip
+                                            nzTooltipTitle="Delete PreCondition Rule">
+                                            <span nz-icon nzType="delete" nzTheme="outline"></span>
+                                        </button>
+                                    </div>
+                                </ng-container>
+
+                                <ng-template #otherContent>
+                                    {{ getPreconditionData(preconditionData, header.Variable, header.EnumName) }}
+                                </ng-template>
+                            </td>
+                        </ng-container>
+                    </tr>
+                </ng-template>
+
+            </tbody>
+        </nz-table>
+    </div>
+
+    <nz-modal appDraggableModal [(nzVisible)]="showGlobalModal" [nzTitle]="GlobalRulesModalTitle"
+        (nzOnCancel)="handleModalCancel('showGlobalModal', 'globalForm')" [nzMaskClosable]="false">
+
+        <ng-container *nzModalContent>
+            <div class="mt-1 model-body">
+                <form nz-form [formGroup]="globalForm">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" nzRequired> Rule Name</nz-form-label>
+                        <nz-form-control nzErrorTip="Please Enter Valid Rule Name" nzHasFeedback [nzSm]="16"
+                            [nzXs]="24">
+                            <input nz-input formControlName="RuleName" pattern="^\s*\S.*$" />
+                        </nz-form-control>
+                    </nz-form-item>
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" nzRequired> Equation1 </nz-form-label>
+                        <nz-form-control nzErrorTip="Please enter valid equation">
+                            <div style="position: relative;" (document:click)="onDocumentClick($event, equationInput)">
+                                <input nz-input #equationInput formControlName="LHS"
+                                    [class.invalid-expression]="globalForm.get('validationResult')?.value === false"
+                                    [class.valid-expression]="globalForm.get('validationResult')?.value === true"
+                                    (focus)="showEquationDropdown = true; filteredOptions = _adminJsonService.listOfOption"
+                                    (click)="showEquationDropdown = true; filteredOptions = _adminJsonService.listOfOption"
+                                    (input)="searchASAEquation(equationInput.value); showEquationDropdown = true"
+                                    (ngModelChange)="updateUnits('globalForm')" />
+                                <div *ngIf="showEquationDropdown && filteredOptions.length"
+                                    style="position: absolute; top: 100%; left: 0; right: 0; background: #0a1820; max-height: 150px; overflow-y: auto; z-index: 1000;">
+                                    <div style="padding: 4px; cursor: pointer;" *ngFor="let option of filteredOptions"
+                                        (mousedown)="selectOption(option.value, equationInput, 'global', 'LHS')">
+                                        {{ option.text }}
+                                    </div>
+                                </div>
+                            </div>
+                        </nz-form-control>
+                    </nz-form-item>
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" nzRequired> Operator</nz-form-label>
+                        <nz-form-control nzErrorTip="This field cannot be blank" nzHasFeedback [nzSm]="16" [nzXs]="24">
+                            <nz-select formControlName="Operator">
+                                <nz-option *ngFor="let item of mxSGlobalOperator | enumKeyValueList"
+                                    [nzValue]="item.index" [nzLabel]="item.name"></nz-option>
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" nzRequired> Equation2 </nz-form-label>
+                        <nz-form-control nzErrorTip="Please enter valid equation">
+                            <div style="position: relative;"
+                                (document:click)="onDocumentClickRHS($event, equationInputRHS)">
+                                <input nz-input #equationInputRHS formControlName="RHS"
+                                    [class.invalid-expression]="globalForm.get('validationResult')?.value === false"
+                                    [class.valid-expression]="globalForm.get('validationResult')?.value === true"
+                                    (focus)="showEquationDropdownRHS = true; filteredOptionsRHS = _adminJsonService.listOfOption"
+                                    (click)="showEquationDropdownRHS = true; filteredOptionsRHS = _adminJsonService.listOfOption"
+                                    (input)="searchASAEquationRHS(equationInputRHS.value); showEquationDropdownRHS = true"
+                                    (ngModelChange)="updateUnits('globalForm')" />
+                                <div *ngIf="showEquationDropdownRHS && filteredOptionsRHS.length"
+                                    style="position: absolute; top: 100%; left: 0; right: 0; background: #0a1820; max-height: 150px; overflow-y: auto; z-index: 1000;">
+                                    <div style="padding: 4px; cursor: pointer;" *ngFor="let option of filteredOptionsRHS"
+                                        (mousedown)="selectOption(option.value, equationInputRHS, 'global', 'RHS')">
+                                        {{ option.text }}
+                                    </div>
+                                </div>
+                            </div>
+                        </nz-form-control>
+                    </nz-form-item>
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24">Unit</nz-form-label>
+                        <nz-form-control [nzSm]="16" [nzXs]="24">
+                            <input nz-input formControlName="UnitSystem" readonly />
+                        </nz-form-control>
+                    </nz-form-item>
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24">Pre Condition</nz-form-label>
+                        <nz-form-control nzErrorTip="This field cannot be blank" nzHasFeedback [nzSm]="16" [nzXs]="24">
+                            <nz-select formControlName="ASAGlobalPreConditionRule">
+                                <nz-option *ngFor="let rule of _adminJsonService.precondarr" [nzValue]="rule.Id"
+                                    [nzLabel]="rule.RuleName"></nz-option>
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+                    <nz-form-item class="form-item-mb">
+                        <nz-form-label [nzSm]="8" [nzXs]="24">Is Mandatory</nz-form-label>
+                        <nz-form-control [nzSm]="16" [nzXs]="24">
+                            <label nz-checkbox formControlName="IsMandatory"></label>
+                        </nz-form-control>
+                    </nz-form-item>
+
+                </form>
+            </div>
+        </ng-container>
+        <div *nzModalFooter>
+            <button [disabled]="!globalForm.valid" nz-button (click)="onSaveGlobalRule('globalForm')"
+                nzType="primary">Save</button>
+            <button nz-button nzType="default"
+                (click)="handleModalCancel('showGlobalModal', 'globalForm')">Cancel</button>
+        </div>
+    </nz-modal>
+
+    <nz-modal appDraggableModal [(nzVisible)]="showPreconditionModal" [nzTitle]="PreConditionRuleModalTitle"
+        (nzOnCancel)="handleModalCancel('showPreconditionModal', 'preconditionForm')" [nzMaskClosable]="false">
+        <ng-container *nzModalContent>
+            <div class="mt-1 model-body">
+                <form nz-form [formGroup]="preconditionForm">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" nzRequired> Rule Name</nz-form-label>
+                        <nz-form-control nzErrorTip="Please Enter Valid Rule Name" nzHasFeedback [nzSm]="16"
+                            [nzXs]="24">
+                            <input formControlName="RuleName" nz-input pattern="^\s*\S.*$" />
+                        </nz-form-control>
+                    </nz-form-item>
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" nzRequired> Equation1 </nz-form-label>
+                        <nz-form-control nzErrorTip="Please enter valid equation">
+                            <div style="position: relative;"
+                                (document:click)="onDocumentClick($event, preEquationInput)">
+                                <input nz-input #preEquationInput formControlName="LHS"
+                                    [class.invalid-expression]="preconditionForm.get('validationResult')?.value === false"
+                                    [class.valid-expression]="preconditionForm.get('validationResult')?.value === true"
+                                    (focus)="showEquationDropdown = true; filteredOptions = _adminJsonService.listOfOption"
+                                    (click)="showEquationDropdown = true; filteredOptions = _adminJsonService.listOfOption"
+                                    (input)="searchASAEquation(preEquationInput.value); showEquationDropdown = true"
+                                    (ngModelChange)="updateUnits('preconditionForm')" />
+                                <div *ngIf="showEquationDropdown && filteredOptions.length"
+                                    style="position: absolute; top: 100%; left: 0; right: 0; background: #0a1820; max-height: 150px; overflow-y: auto; z-index: 1000;">
+                                    <div style="padding: 4px; cursor: pointer;" *ngFor="let option of filteredOptions"
+                                        (mousedown)="selectOption(option.value, preEquationInput, 'precondition', 'LHS')">
+                                        {{ option.text }}
+                                    </div>
+                                </div>
+                            </div>
+                        </nz-form-control>
+                    </nz-form-item>
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" nzRequired> Operator</nz-form-label>
+                        <nz-form-control nzErrorTip="This field cannot be blank" nzHasFeedback [nzSm]="16" [nzXs]="24">
+                            <nz-select formControlName="Operator">
+                                <nz-option *ngFor="let item of mxSGlobalOperator | enumKeyValueList"
+                                    [nzValue]="item.index" [nzLabel]="item.name"></nz-option>
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" nzRequired>Equation2</nz-form-label>
+                        <nz-form-control nzErrorTip="Please enter valid equation">
+                            <div style="position: relative;"
+                                (document:click)="onDocumentClickRHS($event, preEquationInputRHS)">
+                                <input nz-input #preEquationInputRHS formControlName="RHS"
+                                    [class.invalid-expression]="preconditionForm.get('validationResult')?.value === false"
+                                    [class.valid-expression]="preconditionForm.get('validationResult')?.value === true"
+                                    (focus)="showEquationDropdownRHS = true; filteredOptionsRHS = _adminJsonService.listOfOption"
+                                    (click)="showEquationDropdownRHS = true; filteredOptionsRHS = _adminJsonService.listOfOption"
+                                    (input)="searchASAEquationRHS(preEquationInputRHS.value); showEquationDropdownRHS = true"
+                                    (ngModelChange)="updateUnits('preconditionForm')" />
+                                <div *ngIf="showEquationDropdownRHS && filteredOptionsRHS.length"
+                                    style="position: absolute; top: 100%; left: 0; right: 0; background: #0a1820; max-height: 150px; overflow-y: auto; z-index: 1000;">
+                                    <div style="padding: 4px; cursor: pointer;" *ngFor="let option of filteredOptionsRHS"
+                                        (mousedown)="selectOption(option.value, preEquationInputRHS, 'precondition', 'RHS')">
+                                        {{ option.text }}
+                                    </div>
+                                </div>
+                            </div>
+                        </nz-form-control>
+                    </nz-form-item>
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24">Unit</nz-form-label>
+                        <nz-form-control [nzSm]="16" [nzXs]="24">
+                            <input nz-input formControlName="UnitSystem" readonly />
+                        </nz-form-control>
+                    </nz-form-item>
+                </form>
+            </div>
+        </ng-container>
+        <div *nzModalFooter>
+            <button nz-button [disabled]="!preconditionForm.valid" (click)="onSavePrecondition('preconditionForm')"
+                nzType="primary">Save</button>
+            <button nz-button nzType="default"
+                (click)="handleModalCancel('showPreconditionModal', 'preconditionForm')">Cancel</button>
+        </div>
+    </nz-modal>

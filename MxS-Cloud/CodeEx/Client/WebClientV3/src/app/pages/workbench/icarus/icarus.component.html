@@ -1,0 +1,691 @@
+<div class="icarus-container" [ngClass]="{'fullscreen': isFullscreen}">
+<nz-tabset class="tabset" [nzTabBarExtraContent]="extraTemplate" (nzSelectedIndexChange)="onTabChange($event)">
+  <nz-tab nzTitle="Input">
+    <ng-template nz-tab>
+      <ng-container *ngIf="currentTabIndex === 0">
+      <div nz-resizable nzBounds="window" [nzMinHeight]="26" [nzMaxHeight]="maxTableHeight" [style.height.px]="tableHeight"
+        (nzResize)="onTableResize($event)" class="resizable-table-container">
+        <nz-resize-handle nzDirection="bottom">
+          <div class="table-resize-handle"></div>
+        </nz-resize-handle>
+        <nz-table nzSize="small" #virtualTable [nzBordered]="true" [nzVirtualItemSize]="24"
+          [nzVirtualMinBufferPx]="720" [nzVirtualMaxBufferPx]="1440"
+          [nzScroll]="{ x: '100%', y: tableHeight + 'px' }" (nzQueryParams)="sortTableData($event)"
+          [nzData]="this._workbenchService.icarusFilteredData?.InputSurveys" [nzFrontPagination]="false"
+          [nzShowPagination]="false" [nzVirtualForTrackBy]="trackByIndex" (keydown)="onKeyDown($event)">
+          <thead>
+            <tr cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="dropInputColumn($event)">
+              <th nzWidth="45px" nzEllipsis [style.cursor]="'pointer'" (click)="selectAllRows()">Sl No</th>
+              <ng-container *ngFor="let header of headers.get('input'); let i = index">
+                <th *ngIf="header.Visible && i === 0" nz-resizable nzBounds="window" nzPreview
+                  [nzWidth]="header.ColumnWidth" (nzResizeEnd)="onResizeInputColumn($event, header.FriendlyName)"
+                  [nzSortFn]="true" nzColumnKey="{{header.Variable}}"
+                  [nzWidth]="header.ColumnWidth">
+                  <div class="drag-header-content">
+                    {{ header.FriendlyName }}
+                    <span *ngIf="getUnitLabel(header) !== ''">({{ getUnitLabel(header) }})</span>
+                  </div>
+                  <nz-resize-handle nzDirection="right">
+                    <div class="resize-trigger"></div>
+                  </nz-resize-handle>
+                </th>
+                <th *ngIf="header.Visible && i > 0" cdkDrag nz-resizable nzBounds="window" nzPreview
+                  [nzWidth]="header.ColumnWidth" (nzResizeEnd)="onResizeInputColumn($event, header.FriendlyName)"
+                  [nzSortFn]="true" nzColumnKey="{{header.Variable}}"
+                  [nzWidth]="header.ColumnWidth" [style.cursor]="'move'">
+                  <div class="drag-header-content">
+                    {{ header.FriendlyName }}
+                    <span *ngIf="getUnitLabel(header) !== ''">({{ getUnitLabel(header) }})</span>
+                  </div>
+                  <div class="drag-placeholder" *cdkDragPlaceholder></div>
+                  <nz-resize-handle nzDirection="right">
+                    <div class="resize-trigger"></div>
+                  </nz-resize-handle>
+                </th>
+              </ng-container>
+              <th nzWidth="auto"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-template nz-virtual-scroll let-data let-index="index">
+              <tr [class.selected]="isSelected(data, 'input')"
+                (mousedown)="onRowMouseDown($event, data, index, 'input', _workbenchService.icarusFilteredData?.InputSurveys)"
+                (mouseenter)="onRowMouseEnter($event, data, index, 'input', _workbenchService.icarusFilteredData?.InputSurveys)"
+                (click)="onSelectRow($event, data, index, 'input', _workbenchService.icarusFilteredData?.InputSurveys)"
+                (contextmenu)="onRightClick($event, data)">
+                <td class="center" nzEllipsis>
+                  {{ index + 1 }}
+                </td>
+                <td *ngIf="headers.get('input')?.[0]?.Visible" nzEllipsis (contextmenu)="onMsaRightClick($event, data, 'input')">
+                  <nz-select class="msa-select" [(ngModel)]="data.MsaState"
+                    (ngModelChange)="onInputMSAChange($event, data)">
+                    <nz-option *ngFor="let item of MsaState | enumKeyValueList" [nzValue]="item.index"
+                      [nzLabel]="item.name"></nz-option>
+                  </nz-select>
+                </td>
+                <ng-container *ngFor="let header of this.headers.get('input'); let i = index">
+                  <td *ngIf="i >= 1 && header.Visible" nzEllipsis>
+                    <ng-container>
+                      <span *ngIf="!header.RequiresUnitConversion">
+                        {{ getVariableValue(data, header.Variable, header.DecPlaces)}}
+                      </span>
+                      <span *ngIf="header.RequiresUnitConversion">
+                        <span>
+                          {{ formatValueNoCommas(
+                          (getRawVariableValue(data, header.Variable)
+                          | unitFromat:header.Variable:
+                          ((_workbenchService.selectedWellData.UnitSystem === 1) ? 'Metric' : 'English')
+                          | async),
+                          header
+                          ) }}
+                        </span>
+                      </span>
+                    </ng-container>
+                  </td>
+                </ng-container>
+              </tr>
+            </ng-template>
+          </tbody>
+        </nz-table>
+      </div>
+      </ng-container>
+    </ng-template>
+  </nz-tab>
+
+  <nz-tab nzTitle="Raw Data">
+    <ng-template nz-tab>
+      <ng-container *ngIf="currentTabIndex === 1">
+      <div nz-resizable nzBounds="window" [nzMinHeight]="26" [nzMaxHeight]="maxTableHeight" [style.height.px]="rawDataTableHeight"
+        (nzResize)="onRawDataTableResize($event)" class="resizable-table-container">
+        <nz-resize-handle nzDirection="bottom">
+          <div class="table-resize-handle"></div>
+        </nz-resize-handle>
+        <nz-table #virtualTable nzSize="small" [nzBordered]="true" [nzVirtualItemSize]="24"
+          [nzVirtualMinBufferPx]="480" [nzVirtualMaxBufferPx]="960"
+          [nzVirtualForTrackBy]="trackByIndex" [nzData]="this._workbenchService.icarusFilteredData?.RawDatas"
+          [nzFrontPagination]="false" [nzShowPagination]="false" nzTableLayout="fixed"
+          [nzScroll]="{ x: '100%', y: rawDataTableHeight + 'px' }" (keydown)="onKeyDown($event)">
+          <thead>
+            <tr cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="dropRawDataColumn($event)">
+              <th nzLeft="0px" nzWidth="45px" nzEllipsis [style.cursor]="'pointer'" (click)="selectAllRows()">Sl No</th>
+              <ng-container *ngFor="let header of this.headers.get('raw'); let i = index">
+                <th *ngIf="header.Visible && i === 0" nz-resizable nzBounds="window" nzPreview
+                  [nzWidth]="header.ColumnWidth" (nzResizeEnd)="onResizeRawColumn($event, header.FriendlyName)"
+                  [nzLeft]="'45px'"
+                  [nzWidth]="header.ColumnWidth" nzEllipsis>
+                  <div class="drag-header-content">
+                    {{ header.FriendlyName }}
+                    <span *ngIf="getUnitLabel(header) !== ''">({{ getUnitLabel(header) }})</span>
+                  </div>
+                  <nz-resize-handle nzDirection="right">
+                    <div class="resize-trigger"></div>
+                  </nz-resize-handle>
+                </th>
+                <th *ngIf="header.Visible && i > 0" cdkDrag nz-resizable nzBounds="window" nzPreview
+                  [nzWidth]="header.ColumnWidth" (nzResizeEnd)="onResizeRawColumn($event, header.FriendlyName)"
+                  [nzLeft]="i === 1 ? (headers.get('raw')?.[0]?.Visible ? '145px' : '45px') : (header.IsFrozen ? true : false)"
+                  [nzWidth]="header.ColumnWidth" nzEllipsis [style.cursor]="'move'">
+                  <div class="drag-header-content">
+                    {{ header.FriendlyName }}
+                    <span *ngIf="getUnitLabel(header) !== ''">({{ getUnitLabel(header) }})</span>
+                  </div>
+                  <div class="drag-placeholder" *cdkDragPlaceholder></div>
+                  <nz-resize-handle nzDirection="right">
+                    <div class="resize-trigger"></div>
+                  </nz-resize-handle>
+                </th>
+              </ng-container>
+              <th nzWidth="auto"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-template nz-virtual-scroll let-rawData let-index="index">
+              <tr [class.selected]="isSelected(rawData, 'raw')"
+                (mousedown)="onRowMouseDown($event, rawData, index, 'raw', _workbenchService.icarusFilteredData?.RawDatas)"
+                (mouseenter)="onRowMouseEnter($event, rawData, index, 'raw', _workbenchService.icarusFilteredData?.RawDatas)"
+                (click)="onSelectRow($event, rawData, index, 'raw', _workbenchService.icarusFilteredData?.RawDatas)"
+                (contextmenu)="onRightClick($event, rawData)">
+                <td nzLeft="0px" nzEllipsis class="center">
+                  {{ index + 1 }}
+                </td>
+                <td *ngIf="headers.get('raw')?.[0]?.Visible" nzLeft="45px" nzEllipsis (contextmenu)="onMsaRightClick($event, rawData, 'raw')">
+                  <ng-container
+                    *ngIf="rawData.msaStaticState !== 'Mean All' && rawData.msaStaticState !== 'SD All' && rawData.depth">
+                    <nz-select class="msa-select" [(ngModel)]="rawData.msaState"
+                      (ngModelChange)="onRawMSAChange($event, rawData)">
+                      <nz-option *ngFor="let item of MsaState | enumKeyValueList" [nzValue]="item.index"
+                        [nzLabel]="item.name"></nz-option>
+                    </nz-select>
+                  </ng-container>
+                  <div
+                    *ngIf="!rawData.msaStaticState || rawData.msaStaticState === 'Mean All' || rawData.msaStaticState === 'SD All'">
+                    {{ rawData.msaStaticState }}
+                  </div>
+                </td>
+                <ng-container *ngFor="let header of headers.get('raw'); let i = index">
+                  <td *ngIf="i >= 1 && header.Visible" [nzLeft]="i === 1 ? (headers.get('raw')?.[0]?.Visible ? '145px' : '45px') : (header.IsFrozen ? true : false)"
+                    [ngClass]="setColorCode(rawData, header)" nzEllipsis>
+                    <ng-container *ngIf="rawData.depth || rawData.Depth || rawData.msaStaticState">
+                      <span *ngIf="!header.RequiresUnitConversion">
+                        {{ getVariableValue(rawData, header.Variable, header.DecPlaces) }}
+                      </span>
+                      <span *ngIf="header.RequiresUnitConversion">
+                        <span>
+                          {{ formatValueNoCommas(
+                          (getRawVariableValue(rawData, header.Variable)
+                          | unitFromat:header.Variable:
+                          ((_workbenchService.selectedWellData.UnitSystem === 1) ? 'Metric' : 'English')
+                          | async),
+                          header
+                          ) }}
+                        </span>
+                      </span>
+                    </ng-container>
+                  </td>
+                </ng-container>
+              </tr>
+            </ng-template>
+          </tbody>
+        </nz-table>
+      </div>
+      </ng-container>
+    </ng-template>
+  </nz-tab>
+
+  <nz-tab nzTitle="TFC">
+    <ng-template nz-tab>
+      <ng-container *ngIf="currentTabIndex === 2">
+      <div nz-resizable nzBounds="window" [nzMinHeight]="26" [nzMaxHeight]="maxTableHeight" [style.height.px]="tfcTableHeight"
+        (nzResize)="onTfcTableResize($event)" class="resizable-table-container">
+        <nz-resize-handle nzDirection="bottom">
+          <div class="table-resize-handle"></div>
+        </nz-resize-handle>
+        <nz-table #virtualTable nzSize="small" [nzBordered]="true" [nzVirtualItemSize]="24"
+          [nzVirtualMinBufferPx]="480" [nzVirtualMaxBufferPx]="960"
+          [nzScroll]="{ x: '100%', y: tfcTableHeight + 'px' }"
+          [nzData]="this._workbenchService.icarusFilteredData?.TfcDatas" [nzFrontPagination]="false"
+          [nzShowPagination]="false" nzTableLayout="fixed" [nzVirtualForTrackBy]="trackByIndex" (keydown)="onKeyDown($event)">
+          <thead>
+            <tr cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="dropTFCColumn($event)">
+              <th nzLeft="0px" nzWidth="45px" nzEllipsis [style.cursor]="'pointer'" (click)="selectAllRows()">Sl No</th>
+              <ng-container *ngFor="let header of this.headers.get('TFC'); let i = index">
+                <th *ngIf="header.Visible && i === 0" nz-resizable nzBounds="window" nzPreview
+                  [nzWidth]="header.ColumnWidth" (nzResizeEnd)="onResizeTFCColumn($event, header.FriendlyName)"
+                  [nzLeft]="'45px'"
+                  [nzWidth]="header.ColumnWidth" nzEllipsis>
+                  <div class="drag-header-content">
+                    {{ header.FriendlyName }}
+                    <span *ngIf="getUnitLabel(header) !== ''">({{ getUnitLabel(header) }})</span>
+                  </div>
+                  <nz-resize-handle nzDirection="right">
+                    <div class="resize-trigger"></div>
+                  </nz-resize-handle>
+                </th>
+                <th *ngIf="header.Visible && i > 0" cdkDrag nz-resizable nzBounds="window" nzPreview
+                  [nzWidth]="header.ColumnWidth" (nzResizeEnd)="onResizeTFCColumn($event, header.FriendlyName)"
+                  [nzLeft]="i === 1 ? (headers.get('TFC')?.[0]?.Visible ? '145px' : '45px') : (header.IsFrozen ? true : false)"
+                  [nzWidth]="header.ColumnWidth" nzEllipsis [style.cursor]="'move'">
+                  <div class="drag-header-content">
+                    {{ header.FriendlyName }}
+                    <span *ngIf="getUnitLabel(header) !== ''">({{ getUnitLabel(header) }})</span>
+                  </div>
+                  <div class="drag-placeholder" *cdkDragPlaceholder></div>
+                  <nz-resize-handle nzDirection="right">
+                    <div class="resize-trigger"></div>
+                  </nz-resize-handle>
+                </th>
+              </ng-container>
+              <th nzWidth="auto"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-template nz-virtual-scroll let-tfcData let-index="index">
+              <tr [class.selected]="isSelected(tfcData, 'TFC')"
+                (mousedown)="onRowMouseDown($event, tfcData, index, 'TFC', _workbenchService.icarusFilteredData?.TfcDatas)"
+                (mouseenter)="onRowMouseEnter($event, tfcData, index, 'TFC', _workbenchService.icarusFilteredData?.TfcDatas)"
+                (click)="onSelectRow($event, tfcData, index, 'TFC', _workbenchService.icarusFilteredData?.TfcDatas)"
+                (contextmenu)="onRightClick($event, tfcData)">
+                <td nzLeft="0px" class="center" nzEllipsis>
+                  {{ index + 1 }}
+                </td>
+                <td *ngIf="headers.get('TFC')?.[0]?.Visible" nzLeft="45px" nzEllipsis (contextmenu)="onMsaRightClick($event, tfcData, 'TFC')">
+                  <ng-container *ngIf="
+                    tfcData.msaStaticState !== 'Mean All' &&
+                    tfcData.msaStaticState !== 'SD All' &&
+                    tfcData.msaStaticState !== 'SD Accept' &&
+                    tfcData.msaStaticState !== 'Mean Accept' &&
+                    tfcData.depth">
+                    <nz-select class="msa-select" [(ngModel)]="tfcData.msaState"
+                      (ngModelChange)="onTFSMSAChange($event, tfcData)">
+                      <nz-option *ngFor="let item of MsaState | enumKeyValueList" [nzValue]="item.index"
+                        [nzLabel]="item.name"></nz-option>
+                    </nz-select>
+                  </ng-container>
+                  <div *ngIf="
+                    !tfcData.msaStaticState ||
+                    tfcData.msaStaticState === 'Mean All' ||
+                    tfcData.msaStaticState === 'SD All' ||
+                    tfcData.msaStaticState === 'SD Accept' ||
+                    tfcData.msaStaticState === 'Mean Accept'">
+                    {{ tfcData.msaStaticState }}
+                  </div>
+                </td>
+                <ng-container *ngFor="let header of headers.get('TFC'); let i = index">
+                  <td *ngIf="i >= 1 && header.Visible" [nzLeft]="i === 1 ? (headers.get('TFC')?.[0]?.Visible ? '145px' : '45px') : (header.IsFrozen ? true : false)"
+                    [ngClass]="setColorCode(tfcData, header)" nzEllipsis>
+                    <ng-container *ngIf="tfcData.depth || tfcData.Depth || tfcData.msaStaticState">
+                      <span *ngIf="!header.RequiresUnitConversion">
+                        {{ getVariableValue(tfcData, header.Variable, header.DecPlaces) }}
+                      </span>
+                      <span *ngIf="header.RequiresUnitConversion">
+                        <span>
+                          {{ formatValueNoCommas(
+                          (getRawVariableValue(tfcData, header.Variable)
+                          | unitFromat:header.Variable:
+                          ((_workbenchService.selectedWellData.UnitSystem === 1) ? 'Metric' : 'English')
+                          | async),
+                          header
+                          ) }}
+                        </span>
+                      </span>
+                    </ng-container>
+                  </td>
+                </ng-container>
+              </tr>
+            </ng-template>
+          </tbody>
+        </nz-table>
+      </div>
+      </ng-container>
+    </ng-template>
+  </nz-tab>
+
+  <nz-tab nzTitle="Trans XY">
+    <ng-template nz-tab>
+      <ng-container *ngIf="currentTabIndex === 3">
+      <div nz-resizable nzBounds="window" [nzMinHeight]="26" [nzMaxHeight]="maxTableHeight" [style.height.px]="transXYTableHeight"
+        (nzResize)="onTransXYTableResize($event)" class="resizable-table-container">
+        <nz-resize-handle nzDirection="bottom">
+          <div class="table-resize-handle"></div>
+        </nz-resize-handle>
+        <nz-table #virtualTable nzSize="small" [nzBordered]="true" [nzVirtualItemSize]="24"
+          [nzVirtualMinBufferPx]="480" [nzVirtualMaxBufferPx]="960"
+          [nzScroll]="{ x: '100%', y: transXYTableHeight + 'px' }"
+          [nzData]="this._workbenchService.icarusFilteredData?.TxyDatas" [nzFrontPagination]="false"
+          [nzShowPagination]="false" nzTableLayout="fixed" [nzVirtualForTrackBy]="trackByIndex" (keydown)="onKeyDown($event)">
+          <thead>
+            <tr cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="dropTransXYColumn($event)">
+              <th nzLeft="0px" nzWidth="45px" nzEllipsis [style.cursor]="'pointer'" (click)="selectAllRows()">Sl No</th>
+              <ng-container *ngFor="let header of this.headers.get('TransXY'); let i = index">
+                <th *ngIf="header.Visible && i === 0" nz-resizable nzBounds="window" nzPreview
+                  [nzWidth]="header.ColumnWidth" (nzResizeEnd)="onResizeTransXYColumn($event, header.FriendlyName)"
+                  [nzLeft]="'45px'"
+                  [nzWidth]="header.ColumnWidth" nzEllipsis>
+                  <div class="drag-header-content">
+                    {{ header.FriendlyName }}
+                    <span *ngIf="getUnitLabel(header) !== ''">({{ getUnitLabel(header) }})</span>
+                  </div>
+                  <nz-resize-handle nzDirection="right">
+                    <div class="resize-trigger"></div>
+                  </nz-resize-handle>
+                </th>
+                <th *ngIf="header.Visible && i > 0" cdkDrag nz-resizable nzBounds="window" nzPreview
+                  [nzWidth]="header.ColumnWidth" (nzResizeEnd)="onResizeTransXYColumn($event, header.FriendlyName)"
+                  [nzLeft]="i === 1 ? (headers.get('TransXY')?.[0]?.Visible ? '145px' : '45px') : (header.IsFrozen ? true : false)"
+                  [nzWidth]="header.ColumnWidth" nzEllipsis [style.cursor]="'move'">
+                  <div class="drag-header-content">
+                    {{ header.FriendlyName }}
+                    <span *ngIf="getUnitLabel(header) !== ''">({{ getUnitLabel(header) }})</span>
+                  </div>
+                  <div class="drag-placeholder" *cdkDragPlaceholder></div>
+                  <nz-resize-handle nzDirection="right">
+                    <div class="resize-trigger"></div>
+                  </nz-resize-handle>
+                </th>
+              </ng-container>
+              <th nzWidth="auto"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-template nz-virtual-scroll let-transData let-index="index">
+              <tr [class.selected]="isSelected(transData, 'Trans')"
+                (mousedown)="onRowMouseDown($event, transData, index, 'Trans', _workbenchService.icarusFilteredData?.TxyDatas)"
+                (mouseenter)="onRowMouseEnter($event, transData, index, 'Trans', _workbenchService.icarusFilteredData?.TxyDatas)"
+                (click)="onSelectRow($event, transData, index, 'Trans', _workbenchService.icarusFilteredData?.TxyDatas)"
+                (contextmenu)="onRightClick($event, transData)">
+                <td nzLeft="0px" class="center" nzEllipsis>
+                  {{ index + 1 }}
+                </td>
+                <td *ngIf="headers.get('TransXY')?.[0]?.Visible" nzLeft="45px" nzEllipsis (contextmenu)="onMsaRightClick($event, transData, 'Trans')">
+                  <ng-container
+                    *ngIf="transData.msaStaticState !== 'Mean All' && transData.msaStaticState !== 'SD All' && transData.depth && transData.msaStaticState !== 'SD Accept' && transData.msaStaticState !== 'Mean Accept'">
+                    <nz-select class="msa-select" [(ngModel)]="transData.msaState"
+                      (ngModelChange)="onTransMSAChange($event, transData)">
+                      <nz-option *ngFor="let item of MsaState | enumKeyValueList" [nzValue]="item.index"
+                        [nzLabel]="item.name"></nz-option>
+                    </nz-select>
+                  </ng-container>
+                  <div
+                    *ngIf="!transData.msaStaticState || transData.msaStaticState === 'Mean All' || transData.msaStaticState === 'SD All' || transData.msaStaticState === 'SD Accept' || transData.msaStaticState === 'Mean Accept'">
+                    {{ transData.msaStaticState }}
+                  </div>
+                </td>
+                <ng-container *ngFor="let header of headers.get('TransXY'); let i = index">
+                  <td *ngIf="i >= 1 && header.Visible" [nzLeft]="i === 1 ? (headers.get('TransXY')?.[0]?.Visible ? '145px' : '45px') : (header.IsFrozen ? true : false)"
+                    [ngClass]="setColorCode(transData, header)" nzEllipsis>
+                    <ng-container *ngIf="transData.depth || transData.Depth || transData.msaStaticState">
+                      <span *ngIf="!header.RequiresUnitConversion">
+                        {{ getVariableValue(transData, header.Variable, header.DecPlaces) }}
+                      </span>
+                      <span *ngIf="header.RequiresUnitConversion">
+                        <span>
+                          {{ formatValueNoCommas(
+                          (getRawVariableValue(transData, header.Variable)
+                          | unitFromat:header.Variable:
+                          ((_workbenchService.selectedWellData.UnitSystem === 1) ? 'Metric' : 'English')
+                          | async),
+                          header
+                          ) }}
+                        </span>
+                      </span>
+                    </ng-container>
+                  </td>
+                </ng-container>
+              </tr>
+            </ng-template>
+          </tbody>
+        </nz-table>
+      </div>
+      </ng-container>
+    </ng-template>
+  </nz-tab>
+
+  <nz-tab nzTitle="SFE">
+    <ng-template nz-tab>
+      <ng-container *ngIf="currentTabIndex === 4">
+      <div nz-resizable nzBounds="window" [nzMinHeight]="26" [nzMaxHeight]="maxTableHeight" [style.height.px]="sfeTableHeight"
+        (nzResize)="onSfeTableResize($event)" class="resizable-table-container">
+        <nz-resize-handle nzDirection="bottom">
+          <div class="table-resize-handle"></div>
+        </nz-resize-handle>
+        <nz-table #virtualTable nzSize="small" [nzBordered]="true" [nzVirtualItemSize]="24"
+          [nzVirtualMinBufferPx]="480" [nzVirtualMaxBufferPx]="960"
+          [nzScroll]="{ x: '100%', y: sfeTableHeight + 'px' }"
+          [nzData]="this._workbenchService.icarusFilteredData?.SfeDatas" [nzFrontPagination]="false"
+          [nzShowPagination]="false" nzTableLayout="fixed" [nzVirtualForTrackBy]="trackByIndex" (keydown)="onKeyDown($event)">
+          <thead>
+            <tr cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="dropSFEColumn($event)">
+              <th nzLeft="0px" nzWidth="45px" nzEllipsis [style.cursor]="'pointer'" (click)="selectAllRows()">Sl No</th>
+              <ng-container *ngFor="let header of headers.get('SFE'); let i = index">
+                <th *ngIf="header.Visible && i === 0" nz-resizable nzBounds="window" nzPreview
+                  [nzWidth]="header.ColumnWidth" (nzResizeEnd)="onResizeSFEColumn($event, header.FriendlyName)"
+                  [nzLeft]="'45px'"
+                  [nzWidth]="header.ColumnWidth" nzEllipsis>
+                  <div class="drag-header-content">
+                    {{ header.FriendlyName }}
+                    <span *ngIf="getUnitLabel(header) !== ''">({{ getUnitLabel(header) }})</span>
+                  </div>
+                  <nz-resize-handle nzDirection="right">
+                    <div class="resize-trigger"></div>
+                  </nz-resize-handle>
+                </th>
+                <th *ngIf="header.Visible && i > 0" cdkDrag nz-resizable nzBounds="window" nzPreview
+                  [nzWidth]="header.ColumnWidth" (nzResizeEnd)="onResizeSFEColumn($event, header.FriendlyName)"
+                  [nzLeft]="i === 1 ? (headers.get('SFE')?.[0]?.Visible ? '145px' : '45px') : (header.IsFrozen ? true : false)"
+                  [nzWidth]="header.ColumnWidth" nzEllipsis [style.cursor]="'move'">
+                  <div class="drag-header-content">
+                    {{ header.FriendlyName }}
+                    <span *ngIf="getUnitLabel(header) !== ''">({{ getUnitLabel(header) }})</span>
+                  </div>
+                  <div class="drag-placeholder" *cdkDragPlaceholder></div>
+                  <nz-resize-handle nzDirection="right">
+                    <div class="resize-trigger"></div>
+                  </nz-resize-handle>
+                </th>
+              </ng-container>
+              <th nzWidth="auto"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-template nz-virtual-scroll let-sfeData let-index="index">
+              <tr [class.selected]="isSelected(sfeData, 'SFE')"
+                (mousedown)="onRowMouseDown($event, sfeData, index, 'SFE', _workbenchService.icarusFilteredData?.SfeDatas)"
+                (mouseenter)="onRowMouseEnter($event, sfeData, index, 'SFE', _workbenchService.icarusFilteredData?.SfeDatas)"
+                (click)="onSelectRow($event, sfeData, index, 'SFE', _workbenchService.icarusFilteredData?.SfeDatas)"
+                (contextmenu)="onRightClick($event, sfeData)">
+                <td nzLeft="0px" class="center" nzEllipsis>
+                  {{ index + 1 }}
+                </td>
+                <td *ngIf="headers.get('SFE')?.[0]?.Visible" nzLeft="45px" nzEllipsis (contextmenu)="onMsaRightClick($event, sfeData, 'SFE')">
+                  <ng-container
+                    *ngIf="sfeData.msaStaticState !== 'Mean All' && sfeData.msaStaticState !== 'SD All' && sfeData.depth && sfeData.msaStaticState !== 'SD Accept' && sfeData.msaStaticState !== 'Mean Accept'">
+                    <nz-select class="msa-select" [(ngModel)]="sfeData.msaState"
+                      (ngModelChange)="onSFEMSAChange($event, sfeData)">
+                      <nz-option *ngFor="let item of MsaState | enumKeyValueList" [nzValue]="item.index"
+                        [nzLabel]="item.name"></nz-option>
+                    </nz-select>
+                  </ng-container>
+                  <div
+                    *ngIf="!sfeData.msaStaticState || sfeData.msaStaticState === 'Mean All' || sfeData.msaStaticState === 'SD All' || sfeData.msaStaticState === 'SD Accept' || sfeData.msaStaticState === 'Mean Accept'">
+                    {{ sfeData.msaStaticState }}
+                  </div>
+                </td>
+                <ng-container *ngFor="let header of headers.get('SFE'); let i = index">
+                  <td *ngIf="i >= 1 && header.Visible" [nzLeft]="i === 1 ? (headers.get('SFE')?.[0]?.Visible ? '145px' : '45px') : (header.IsFrozen ? true : false)"
+                    [ngClass]="setColorCode(sfeData, header)" nzEllipsis>
+                    <ng-container *ngIf="sfeData.depth || sfeData.Depth || sfeData.msaStaticState">
+                      <span *ngIf="!header.RequiresUnitConversion">
+                        {{ getVariableValue(sfeData, header.Variable, header.DecPlaces) }}
+                      </span>
+                      <span *ngIf="header.RequiresUnitConversion">
+                        <span>
+                          {{ formatValueNoCommas(
+                          (getRawVariableValue(sfeData, header.Variable)
+                          | unitFromat:header.Variable:
+                          ((_workbenchService.selectedWellData.UnitSystem === 1) ? 'Metric' : 'English')
+                          | async),
+                          header
+                          ) }}
+                        </span>
+                      </span>
+                    </ng-container>
+                  </td>
+                </ng-container>
+              </tr>
+            </ng-template>
+          </tbody>
+        </nz-table>
+      </div>
+      </ng-container>
+    </ng-template>
+  </nz-tab>
+
+  <nz-tab nzTitle="OSS">
+    <ng-template nz-tab>
+      <ng-container *ngIf="currentTabIndex === 5">
+      <div nz-resizable nzBounds="window" [nzMinHeight]="26" [nzMaxHeight]="maxTableHeight" [style.height.px]="ossTableHeight"
+        (nzResize)="onOssTableResize($event)" class="resizable-table-container">
+        <nz-resize-handle nzDirection="bottom">
+          <div class="table-resize-handle"></div>
+        </nz-resize-handle>
+        <nz-table #virtualTable nzSize="small" [nzBordered]="true" [nzVirtualItemSize]="24"
+          [nzVirtualMinBufferPx]="480" [nzVirtualMaxBufferPx]="960"
+          [nzScroll]="{ x: '100%', y: ossTableHeight + 'px' }"
+          [nzData]="this._workbenchService.icarusFilteredData?.DiyDatas" [nzFrontPagination]="false"
+          [nzShowPagination]="false" nzTableLayout="fixed" [nzVirtualForTrackBy]="trackByIndex" (keydown)="onKeyDown($event)">
+          <thead>
+            <tr cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="dropOSSColumn($event)">
+              <th nzLeft="0px" nzWidth="45px" nzEllipsis [style.cursor]="'pointer'" (click)="selectAllRows()">Sl No</th>
+              <ng-container *ngFor="let header of headers.get('OSS'); let i = index">
+                <th *ngIf="header.Visible && i === 0" nz-resizable nzBounds="window" nzPreview
+                  [nzWidth]="header.ColumnWidth" (nzResizeEnd)="onResizeOSSColumn($event, header.FriendlyName)"
+                  [nzLeft]="'45px'"
+                  [nzWidth]="header.ColumnWidth" nzEllipsis>
+                  <div class="drag-header-content">
+                    {{ header.FriendlyName }}
+                    <span *ngIf="getUnitLabel(header) !== ''">({{ getUnitLabel(header) }})</span>
+                  </div>
+                  <nz-resize-handle nzDirection="right">
+                    <div class="resize-trigger"></div>
+                  </nz-resize-handle>
+                </th>
+                <th *ngIf="header.Visible && i > 0" cdkDrag nz-resizable nzBounds="window" nzPreview
+                  [nzWidth]="header.ColumnWidth" (nzResizeEnd)="onResizeOSSColumn($event, header.FriendlyName)"
+                  [nzLeft]="i === 1 ? (headers.get('OSS')?.[0]?.Visible ? '145px' : '45px') : (header.IsFrozen ? true : false)"
+                  [nzWidth]="header.ColumnWidth" nzEllipsis [style.cursor]="'move'">
+                  <div class="drag-header-content">
+                    {{ header.FriendlyName }}
+                    <span *ngIf="getUnitLabel(header) !== ''">({{ getUnitLabel(header) }})</span>
+                  </div>
+                  <div class="drag-placeholder" *cdkDragPlaceholder></div>
+                  <nz-resize-handle nzDirection="right">
+                    <div class="resize-trigger"></div>
+                  </nz-resize-handle>
+                </th>
+              </ng-container>
+              <th nzWidth="auto"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-template nz-virtual-scroll let-ossData let-index="index">
+              <tr [class.selected]="isSelected(ossData, 'OSS')"
+                (mousedown)="onRowMouseDown($event, ossData, index, 'OSS', _workbenchService.icarusFilteredData?.DiyDatas)"
+                (mouseenter)="onRowMouseEnter($event, ossData, index, 'OSS', _workbenchService.icarusFilteredData?.DiyDatas)"
+                (click)="onSelectRow($event, ossData, index, 'OSS', _workbenchService.icarusFilteredData?.DiyDatas)"
+                (contextmenu)="onRightClick($event, ossData)">
+                <td nzLeft="0px" class="center" nzEllipsis>
+                  {{ index + 1 }}
+                </td>
+                <td *ngIf="headers.get('OSS')?.[0]?.Visible" nzLeft="45px" nzEllipsis (contextmenu)="onMsaRightClick($event, ossData, 'OSS')">
+                  <ng-container
+                    *ngIf="ossData.msaStaticState !== 'Mean All' && ossData.msaStaticState !== 'SD All' && ossData.depth && ossData.msaStaticState !== 'SD Accept' && ossData.msaStaticState !== 'Mean Accept'">
+                    <nz-select class="msa-select" [(ngModel)]="ossData.msaState"
+                      (ngModelChange)="onoSSMSAChange($event, ossData)">
+                      <nz-option *ngFor="let item of MsaState | enumKeyValueList" [nzValue]="item.index"
+                        [nzLabel]="item.name"></nz-option>
+                    </nz-select>
+                  </ng-container>
+                  <div
+                    *ngIf="!ossData.msaStaticState || ossData.msaStaticState === 'Mean All' || ossData.msaStaticState === 'SD All' || ossData.msaStaticState === 'SD Accept' || ossData.msaStaticState === 'Mean Accept'">
+                    {{ ossData.msaStaticState }}
+                  </div>
+                </td>
+                <ng-container *ngFor="let header of headers.get('OSS'); let i = index">
+                  <td *ngIf="i >= 1 && header.Visible" [nzLeft]="i === 1 ? (headers.get('OSS')?.[0]?.Visible ? '145px' : '45px') : (header.IsFrozen ? true : false)"
+                    [ngClass]="setColorCode(ossData, header)" nzEllipsis>
+                    <ng-container *ngIf="ossData.depth || ossData.Depth || ossData.msaStaticState">
+                      <span *ngIf="!header.RequiresUnitConversion">
+                        {{ getVariableValue(ossData, header.Variable, header.DecPlaces) }}
+                      </span>
+                      <span *ngIf="header.RequiresUnitConversion">
+                        <span>
+                          {{ formatValueNoCommas(
+                          (getRawVariableValue(ossData, header.Variable)
+                          | unitFromat:header.Variable:
+                          ((_workbenchService.selectedWellData.UnitSystem === 1) ? 'Metric' : 'English')
+                          | async),
+                          header
+                          ) }}
+                        </span>
+                      </span>
+                    </ng-container>
+                  </td>
+                </ng-container>
+              </tr>
+            </ng-template>
+          </tbody>
+        </nz-table>
+      </div>
+      </ng-container>
+    </ng-template>
+  </nz-tab>
+
+</nz-tabset>
+</div>
+
+<ng-template #extraTemplate>
+  <div style="margin-right: 15px; display: flex; gap: 8px;">
+    <button nz-button nzType="primary" [nzSize]="'small'" (click)="toggleFullscreen()" [title]="isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'">
+      <span nz-icon [nzType]="isFullscreen ? 'compress' : 'expand'" nzTheme="outline"></span>
+    </button>
+    <button nz-button nzType="primary" [nzSize]="'small'" title="Column Options" (click)="onSettingsColumns()"><span
+        nz-icon nzType="setting" nzTheme="outline"></span></button>
+  </div>
+</ng-template>
+
+
+<!-- Virtual buffer setting
+ 
+ [nzVirtualMinBufferPx]="200"
+    [nzVirtualMaxBufferPx]="400"
+    -->
+
+<!-- MSA State Context Menu -->
+<ul nz-menu *ngIf="showMsaMenu && selectedData[currentTab]?.length > 0" [style.left.px]="menuPosition.x"
+  [style.top.px]="menuPosition.y" [style.position]="'fixed'" [style.z-index]="9999">
+  <li nz-submenu nzTitle="Set State to...">
+    <ul class="right-menusub">
+      <li nz-menu-item *ngFor="let item of MsaState | enumKeyValueList" (click)="setMsaStateForSelected(item.index)">{{ item.name }}</li>
+    </ul>
+  </li>
+</ul>
+
+<ul nz-menu *ngIf="showMenu && selectedData['input'].length > 0" [style.left.px]="menuPosition.x"
+  [style.top.px]="menuPosition.y" style="position: absolute;" class="right-menu">
+  <li nz-menu-item (click)="onCopy(selectedData['input'])">Copy</li>
+  <li nz-menu-item (click)="onCopyPrecision(selectedData['input'])">Full Precision Copy</li>
+  <li nz-menu-item [nzDisabled]="!hasMeanAllInSelection('input')" (click)="hasMeanAllInSelection('input') && onCopyMeanAllValues(selectedData['input'])">Copy Mean All Values</li>
+</ul>
+<ul nz-menu *ngIf="showMenu && selectedData['raw'].length > 0" [style.left.px]="menuPosition.x"
+  [style.top.px]="menuPosition.y" style="position: absolute;" class="right-menu">
+  <li nz-menu-item (click)="onCopy(selectedData['raw'])">Copy</li>
+  <li nz-menu-item (click)="onCopyPrecision(selectedData['raw'])">Full Precision Copy</li>
+  <li nz-menu-item [nzDisabled]="!hasMeanAllInSelection('raw')" (click)="hasMeanAllInSelection('raw') && onCopyMeanAllValues(selectedData['raw'])">Copy Mean All Values</li>
+</ul>
+<ul nz-menu *ngIf="showMenu && selectedData['TFC'].length > 0" [style.left.px]="menuPosition.x"
+  [style.top.px]="menuPosition.y" style="position: absolute;" class="right-menu">
+  <li nz-menu-item (click)="onCopy(selectedData['TFC'])">Copy</li>
+  <li nz-menu-item (click)="onCopyPrecision(selectedData['TFC'])">Full Precision Copy</li>
+  <li nz-menu-item [nzDisabled]="!hasMeanAllInSelection('TFC')" (click)="hasMeanAllInSelection('TFC') && onCopyMeanAllValues(selectedData['TFC'])">Copy Mean All Values</li>
+</ul>
+<ul nz-menu *ngIf="showMenu && selectedData['Trans'].length > 0" [style.left.px]="menuPosition.x"
+  [style.top.px]="menuPosition.y" style="position: absolute;" class="right-menu">
+  <li nz-menu-item (click)="onCopy(selectedData['Trans'])">Copy</li>
+  <li nz-menu-item (click)="onCopyPrecision(selectedData['Trans'])">Full Precision Copy</li>
+  <li nz-menu-item [nzDisabled]="!hasMeanAllInSelection('Trans')" (click)="hasMeanAllInSelection('Trans') && onCopyMeanAllValues(selectedData['Trans'])">Copy Mean All Values</li>
+</ul>
+<ul nz-menu *ngIf="showMenu && selectedData['SFE'].length > 0" [style.left.px]="menuPosition.x"
+  [style.top.px]="menuPosition.y" style="position: absolute;" class="right-menu">
+  <li nz-menu-item (click)="onCopy(selectedData['SFE'])">Copy</li>
+  <li nz-menu-item (click)="onCopyPrecision(selectedData['SFE'])">Full Precision Copy</li>
+  <li nz-menu-item [nzDisabled]="!hasMeanAllInSelection('SFE')" (click)="hasMeanAllInSelection('SFE') && onCopyMeanAllValues(selectedData['SFE'])">Copy Mean All Values</li>
+</ul>
+<ul nz-menu *ngIf="showMenu && selectedData['OSS'].length > 0" [style.left.px]="menuPosition.x"
+  [style.top.px]="menuPosition.y" style="position: absolute;" class="right-menu">
+  <li nz-menu-item (click)="onCopy(selectedData['OSS'])">Copy</li>
+  <li nz-menu-item (click)="onCopyPrecision(selectedData['OSS'])">Full Precision Copy</li>
+  <li nz-menu-item [nzDisabled]="!hasMeanAllInSelection('OSS')" (click)="hasMeanAllInSelection('OSS') && onCopyMeanAllValues(selectedData['OSS'])">Copy Mean All Values</li>
+</ul>
+
+<!-- Column Options Modal -->
+<nz-modal appDraggableModal [(nzVisible)]="isonColumnOptionVissible" nzTitle="Column Options" nzMask="false"
+  (nzOnCancel)="onColumnOptionCancel()">
+  <div *nzModalContent class="transfer-check">
+    <nz-transfer *ngIf="usersList?.length > 0" [nzDataSource]="usersList" [nzTitles]="['Available', 'Selected']"
+      [nzDisabled]="disabled" [nzShowSearch]="showSearch" (nzChange)="change($event)" class="transfer-check"
+      nzSearchPlaceholder="Search Here" [nzFilterOption]="filterOption">
+    </nz-transfer>
+
+    <div style="margin-top: 8px;">
+      <nz-switch [(ngModel)]="showSearch" (ngModelChange)="onSearchToggleChange($event)" nzCheckedChildren="Show Search"
+        nzUnCheckedChildren="Show Search"></nz-switch>
+    </div>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="default" class="default" [disabled]="!isMainTransferListModified()"
+      [class.disabled-red]="!isMainTransferListModified()"
+      (click)="isMainTransferListModified() && defaultColumnOptions()">Default</button>
+    <button nz-button nzType="primary" (click)="onSubmitColumOptions()">Ok</button>
+    <button nz-button nzType="default" (click)="onColumnOptionCancel()">Cancel</button>
+  </div>
+</nz-modal>

@@ -1,0 +1,138 @@
+// Draggable Modal Styles
+// ULTRA-SMOOTH dragging - zero lag, zero stuttering
+// Constrained to current browser window - prevents cross-monitor dragging
+
+// Modal being dragged - base class
+.nz-modal-draggable {
+  // KILL ALL transitions/animations immediately
+  transition: none !important;
+  animation: none !important;
+  
+  // Force hardware acceleration without blur
+  will-change: transform;
+  
+  // Stay within current viewport
+  z-index: 1050 !important;
+  
+  // Drag handle header
+  .ant-modal-header {
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    
+    // No delays whatsoever
+    transition: none !important;
+    animation: none !important;
+    
+    * {
+      user-select: none;
+      -webkit-user-select: none;
+      pointer-events: none;
+    }
+  }
+  
+  // Drag handle footer - same as header
+  .ant-modal-footer {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    
+    // No delays whatsoever
+    transition: none !important;
+    animation: none !important;
+    
+    // Allow button clicks in footer
+    button {
+      pointer-events: auto !important;
+      user-select: auto;
+      cursor: pointer;
+    }
+  }
+  
+  // Force GPU on all children
+  .ant-modal-content,
+  .ant-modal-body,
+  .ant-modal-footer,
+  .ant-modal-header,
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+// Active dragging - ultra-performance mode
+.nz-modal-dragging {
+  // Disable ALL interactions during drag
+  * {
+    pointer-events: none !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+  }
+  
+  .ant-modal-header {
+    cursor: grabbing !important;
+  }
+
+}
+
+// Modal wrapper - constrain to current browser window
+.ant-modal-wrap {
+  &:has(.nz-modal-draggable) {
+    // Constrain modal to current viewport - prevent multi-monitor dragging
+    overflow: hidden !important;
+    pointer-events: none !important;
+    
+    // Clip to viewport bounds
+    clip: auto !important;
+    clip-path: none !important;
+    -webkit-clip-path: none !important;
+    
+    // Full screen coverage with flex centering maintained
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    
+    // CRITICAL: Maintain flex centering for default position
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    
+    // GPU acceleration for wrapper
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+}
+
+// Re-enable interactions when not dragging
+.nz-modal-draggable:not(.nz-modal-dragging) {
+  will-change: auto;
+  
+  .ant-modal-body,
+  .ant-modal-footer,
+  .ant-modal-content,
+  button,
+  input,
+  select,
+  textarea,
+  a,
+  .ant-select,
+  .ant-input,
+  .ant-checkbox,
+  .ant-radio {
+    pointer-events: auto !important;
+  }
+  
+  // Ensure footer buttons are clickable
+  .ant-modal-footer button {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+  }
+}

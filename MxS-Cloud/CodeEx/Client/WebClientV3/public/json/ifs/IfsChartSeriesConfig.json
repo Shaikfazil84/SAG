@@ -1,0 +1,442 @@
+{
+  "0": {
+    "title": "Inc Sm",
+    "yAxis": { "name": "Inc (°)", "formatType": 4, "variableName": "Inc" },
+    "tooltipFormatType": 4,
+    "tooltipVariableName": "Inc",
+    "tooltipUnit": "°",
+    "series": [
+      {
+        "seriesKey": "FilteredInc",
+        "name": "Filtered Inc",
+        "type": "line",
+        "smooth": true,
+        "symbol": "none",
+        "symbolSize": 0,
+        "colorIndex": 0,
+        "lineWidth": 2,
+        "yAxisIndex": 0
+      },
+      {
+        "seriesKey": "SmoothedInc",
+        "name": "Smoothed Inc",
+        "type": "line",
+        "smooth": true,
+        "symbol": "none",
+        "symbolSize": 0,
+        "colorIndex": 1,
+        "lineWidth": 2,
+        "yAxisIndex": 0
+      }
+    ]
+  },
+  "1": {
+    "title": "Inc Comp",
+    "yAxis": { "name": "Inc (°)", "formatType": 4, "variableName": "Inc" },
+    "tooltipFormatType": 4,
+    "tooltipVariableName": "Inc",
+    "tooltipUnit": "°",
+    "series": [
+      {
+        "seriesKey": "Smoothed",
+        "name": "Smoothed",
+        "type": "line",
+        "smooth": true,
+        "symbol": "none",
+        "symbolSize": 0,
+        "colorIndex": 0,
+        "lineWidth": 2,
+        "yAxisIndex": 0
+      },
+      {
+        "seriesKey": "TiedToMWD",
+        "name": "Tied to MWD",
+        "type": "line",
+        "smooth": true,
+        "symbol": "none",
+        "symbolSize": 0,
+        "colorIndex": 1,
+        "lineWidth": 2,
+        "yAxisIndex": 0
+      },
+      {
+        "seriesKey": "MWDRawData",
+        "name": "MWD raw data",
+        "type": "scatter",
+        "smooth": false,
+        "symbol": "rect",
+        "symbolSize": 5,
+        "colorIndex": 2,
+        "lineWidth": 0,
+        "yAxisIndex": 0
+      }
+    ]
+  },
+  "2": {
+    "title": "NMeas",
+    "yAxis": { "name": "No. of Measurements", "formatType": 0, "variableName": "", "nameGap": 55, "integerFormat": true },
+    "tooltipFormatType": 0,
+    "tooltipVariableName": "",
+    "tooltipUnit": "",
+    "tooltipIntegerFormat": true,
+    "series": [
+      {
+        "seriesKey": "NMeasurements",
+        "name": "N Measurements",
+        "type": "line",
+        "smooth": true,
+        "symbol": "diamond",
+        "symbolSize": 6,
+        "colorIndex": 0,
+        "lineWidth": 2,
+        "yAxisIndex": 0
+      }
+    ]
+  },
+  "3": {
+    "title": "Inc Res",
+    "yAxis": { "name": "Inc (°)", "formatType": 4, "variableName": "Inc" },
+    "tooltipFormatType": 4,
+    "tooltipVariableName": "Inc",
+    "tooltipUnit": "°",
+    "series": [
+      {
+        "seriesKey": "FinalInc",
+        "name": "Final Inc",
+        "type": "line",
+        "smooth": true,
+        "symbol": "none",
+        "symbolSize": 0,
+        "colorIndex": 0,
+        "lineWidth": 2,
+        "yAxisIndex": 0
+      },
+      {
+        "seriesKey": "MWDInc",
+        "name": "MWD Inc",
+        "type": "scatter",
+        "smooth": false,
+        "symbol": "rect",
+        "symbolSize": 5,
+        "colorIndex": 1,
+        "lineWidth": 0,
+        "yAxisIndex": 0
+      }
+    ]
+  },
+  "4": {
+    "title": "TVD Comp",
+    "dualAxis": true,
+    "yAxis": { "name": "TVD ({unit})", "formatType": 3, "variableName": "TVD", "nameGap": 55 },
+    "rightYAxis": { "name": "Delta TVD ({unit})", "formatType": 3, "variableName": "TVD", "nameGap": 75 },
+    "tooltipFormatType": 3,
+    "tooltipVariableName": "TVD",
+    "tooltipUnit": "{depthUnit}",
+    "grid": { "left": "110px", "right": "90px", "top": "50px", "bottom": "70px" },
+    "series": [
+      {
+        "seriesKey": "TVDFinal",
+        "name": "TVD(Final)",
+        "type": "line",
+        "smooth": true,
+        "symbol": "none",
+        "symbolSize": 0,
+        "colorIndex": 0,
+        "lineWidth": 2,
+        "yAxisIndex": 0
+      },
+      {
+        "seriesKey": "TVDMWD",
+        "name": "TVD(MWD)",
+        "type": "line",
+        "smooth": true,
+        "symbol": "none",
+        "symbolSize": 0,
+        "colorIndex": 1,
+        "lineWidth": 2,
+        "yAxisIndex": 0
+      },
+      {
+        "seriesKey": "DeltaTVD",
+        "name": "Delta TVD",
+        "type": "line",
+        "smooth": true,
+        "symbol": "diamond",
+        "symbolSize": 5,
+        "colorIndex": 2,
+        "lineWidth": 2,
+        "yAxisIndex": 1
+      }
+    ]
+  },
+  "5": {
+    "title": "North Comp",
+    "dualAxis": true,
+    "yAxis": { "name": "North ({unit})", "formatType": 3, "variableName": "North", "nameGap": 55 },
+    "rightYAxis": { "name": "Delta North ({unit})", "formatType": 3, "variableName": "North", "nameGap": 75 },
+    "tooltipFormatType": 3,
+    "tooltipVariableName": "North",
+    "tooltipUnit": "{depthUnit}",
+    "grid": { "left": "110px", "right": "90px", "top": "50px", "bottom": "70px" },
+    "series": [
+      {
+        "seriesKey": "NorthFinal",
+        "name": "North(Final)",
+        "type": "line",
+        "smooth": true,
+        "symbol": "none",
+        "symbolSize": 0,
+        "colorIndex": 0,
+        "lineWidth": 2,
+        "yAxisIndex": 0
+      },
+      {
+        "seriesKey": "NorthMWD",
+        "name": "North(MWD)",
+        "type": "line",
+        "smooth": true,
+        "symbol": "none",
+        "symbolSize": 0,
+        "colorIndex": 1,
+        "lineWidth": 2,
+        "yAxisIndex": 0
+      },
+      {
+        "seriesKey": "DeltaNorth",
+        "name": "Delta North",
+        "type": "line",
+        "smooth": true,
+        "symbol": "diamond",
+        "symbolSize": 5,
+        "colorIndex": 2,
+        "lineWidth": 2,
+        "yAxisIndex": 1
+      }
+    ]
+  },
+  "6": {
+    "title": "East Comp",
+    "dualAxis": true,
+    "yAxis": { "name": "East ({unit})", "formatType": 3, "variableName": "East", "nameGap": 55 },
+    "rightYAxis": { "name": "Delta East ({unit})", "formatType": 3, "variableName": "East", "nameGap": 75 },
+    "tooltipFormatType": 3,
+    "tooltipVariableName": "East",
+    "tooltipUnit": "{depthUnit}",
+    "grid": { "left": "110px", "right": "90px", "top": "50px", "bottom": "70px" },
+    "series": [
+      {
+        "seriesKey": "EastFinal",
+        "name": "East(Final)",
+        "type": "line",
+        "smooth": true,
+        "symbol": "none",
+        "symbolSize": 0,
+        "colorIndex": 0,
+        "lineWidth": 2,
+        "yAxisIndex": 0
+      },
+      {
+        "seriesKey": "EastMWD",
+        "name": "East(MWD)",
+        "type": "line",
+        "smooth": true,
+        "symbol": "none",
+        "symbolSize": 0,
+        "colorIndex": 1,
+        "lineWidth": 2,
+        "yAxisIndex": 0
+      },
+      {
+        "seriesKey": "DeltaEast",
+        "name": "Delta East",
+        "type": "line",
+        "smooth": true,
+        "symbol": "diamond",
+        "symbolSize": 5,
+        "colorIndex": 2,
+        "lineWidth": 2,
+        "yAxisIndex": 1
+      }
+    ]
+  },
+  "7": {
+    "title": "Azi Sm",
+    "yAxis": { "name": "Azi (°)", "formatType": 4, "variableName": "Azi" },
+    "tooltipFormatType": 4,
+    "tooltipVariableName": "Azi",
+    "tooltipUnit": "°",
+    "series": [
+      {
+        "seriesKey": "FilteredAzi",
+        "name": "Filtered Azi",
+        "type": "line",
+        "smooth": true,
+        "symbol": "none",
+        "symbolSize": 0,
+        "colorIndex": 0,
+        "lineWidth": 2,
+        "yAxisIndex": 0
+      },
+      {
+        "seriesKey": "SmoothedAzi",
+        "name": "Smoothed Azi",
+        "type": "line",
+        "smooth": true,
+        "symbol": "none",
+        "symbolSize": 0,
+        "colorIndex": 1,
+        "lineWidth": 2,
+        "yAxisIndex": 0
+      }
+    ]
+  },
+  "8": {
+    "title": "Azi Comp",
+    "yAxis": { "name": "Azi (°)", "formatType": 4, "variableName": "Azi" },
+    "tooltipFormatType": 4,
+    "tooltipVariableName": "Azi",
+    "tooltipUnit": "°",
+    "series": [
+      {
+        "seriesKey": "Smoothed",
+        "name": "Smoothed",
+        "type": "line",
+        "smooth": true,
+        "symbol": "none",
+        "symbolSize": 0,
+        "colorIndex": 0,
+        "lineWidth": 2,
+        "yAxisIndex": 0
+      },
+      {
+        "seriesKey": "TiedToMWD",
+        "name": "Tied to MWD",
+        "type": "line",
+        "smooth": true,
+        "symbol": "none",
+        "symbolSize": 0,
+        "colorIndex": 1,
+        "lineWidth": 2,
+        "yAxisIndex": 0
+      },
+      {
+        "seriesKey": "MWDRawData",
+        "name": "MWD raw data",
+        "type": "scatter",
+        "smooth": false,
+        "symbol": "rect",
+        "symbolSize": 5,
+        "colorIndex": 2,
+        "lineWidth": 0,
+        "yAxisIndex": 0
+      }
+    ]
+  },
+  "9": {
+    "title": "Azi Res",
+    "yAxis": { "name": "Azi (°)", "formatType": 4, "variableName": "Azi" },
+    "tooltipFormatType": 4,
+    "tooltipVariableName": "Azi",
+    "tooltipUnit": "°",
+    "series": [
+      {
+        "seriesKey": "FinalAzi",
+        "name": "Final Azi",
+        "type": "line",
+        "smooth": true,
+        "symbol": "none",
+        "symbolSize": 0,
+        "colorIndex": 0,
+        "lineWidth": 2,
+        "yAxisIndex": 0
+      },
+      {
+        "seriesKey": "MWDAzi",
+        "name": "MWD Azi",
+        "type": "scatter",
+        "smooth": false,
+        "symbol": "rect",
+        "symbolSize": 5,
+        "colorIndex": 1,
+        "lineWidth": 0,
+        "yAxisIndex": 0
+      }
+    ]
+  },
+  "10": {
+    "title": "dPosition",
+    "dualAxis": true,
+    "yAxis": { "name": "Delta Position ({unit})", "formatType": 3, "variableName": "Depth", "nameGap": 55 },
+    "rightYAxis": { "name": "dTVD ({unit})", "formatType": 3, "variableName": "Depth", "nameGap": 75 },
+    "tooltipFormatType": 3,
+    "tooltipVariableName": "Depth",
+    "tooltipUnit": "{depthUnit}",
+    "grid": { "left": "110px", "right": "90px", "top": "50px", "bottom": "70px" },
+    "series": [
+      {
+        "seriesKey": "dNorth",
+        "name": "dNorth",
+        "type": "line",
+        "smooth": true,
+        "symbol": "none",
+        "symbolSize": 0,
+        "colorIndex": 0,
+        "lineWidth": 2,
+        "yAxisIndex": 0
+      },
+      {
+        "seriesKey": "dEast",
+        "name": "dEast",
+        "type": "line",
+        "smooth": true,
+        "symbol": "none",
+        "symbolSize": 0,
+        "colorIndex": 1,
+        "lineWidth": 2,
+        "yAxisIndex": 0
+      },
+      {
+        "seriesKey": "dTVD",
+        "name": "dTVD",
+        "type": "line",
+        "smooth": true,
+        "symbol": "diamond",
+        "symbolSize": 5,
+        "colorIndex": 2,
+        "lineWidth": 2,
+        "yAxisIndex": 1
+      }
+    ]
+  },
+  "11": {
+    "title": "Displacement",
+    "yAxis": { "name": "Displacement ({unit})", "formatType": 3, "variableName": "Depth" },
+    "tooltipFormatType": 3,
+    "tooltipVariableName": "Depth",
+    "tooltipUnit": "{depthUnit}",
+    "series": [
+      {
+        "seriesKey": "DeltaHorizontal",
+        "name": "ΔNE (Horizontal)",
+        "type": "line",
+        "smooth": true,
+        "symbol": "none",
+        "symbolSize": 0,
+        "colorIndex": 0,
+        "lineWidth": 2,
+        "yAxisIndex": 0
+      },
+      {
+        "seriesKey": "DeltaTotal",
+        "name": "ΔNEV (Total)",
+        "type": "line",
+        "smooth": true,
+        "symbol": "none",
+        "symbolSize": 0,
+        "colorIndex": 1,
+        "lineWidth": 2,
+        "yAxisIndex": 0
+      }
+    ]
+  }
+}

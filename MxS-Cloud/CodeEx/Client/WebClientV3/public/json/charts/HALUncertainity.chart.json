@@ -1,0 +1,59 @@
+[
+    {
+        "seriesName": "UncertaintySigmaH",
+        "name": "SigmaH",
+        "type": "line",
+        "yAxisIndex": 0,
+        "symbol": "circle",
+        "symbolSize": 10.0,
+        "data": [],
+        "smooth": true,
+        "connectNulls": true,
+        "SolutionServiceGroup": 0,
+        "Hidden": false,
+        "ExcludeFromAutoScale": false,
+        "lineStyle": {
+            "color": "#00D8F8",
+            "width": 3.0,
+            "type": "solid"
+        }
+    },
+    {
+        "seriesName": "UncertaintySigmaL",
+        "name": "SigmaL",
+        "type": "line",
+        "yAxisIndex": 0,
+        "symbol": "diamond",
+        "symbolSize": 10.0,
+        "data": [],
+        "smooth": true,
+        "connectNulls": true,
+        "SolutionServiceGroup": 0,
+        "Hidden": false,
+        "ExcludeFromAutoScale": false,
+        "lineStyle": {
+            "color": "#F7AFEC",
+            "width": 3.0,
+            "type": "solid"
+        }
+    },
+    {
+        "seriesName": "UncertaintySigmaA",
+        "name": "SigmaA",
+        "type": "line",
+        "yAxisIndex": 0,
+        "symbol": "square",
+        "symbolSize": 10.0,
+        "data": [],
+        "smooth": true,
+        "connectNulls": true,
+        "SolutionServiceGroup": 0,
+        "Hidden": false,
+        "ExcludeFromAutoScale": false,
+        "lineStyle": {
+            "color": "#00E7AA",
+            "width": 3.0,
+            "type": "solid"
+        }
+    }
+]

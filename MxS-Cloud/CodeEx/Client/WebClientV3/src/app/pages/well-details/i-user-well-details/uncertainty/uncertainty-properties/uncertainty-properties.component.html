@@ -1,0 +1,70 @@
+      <ul *ngIf="contextMenuVisible"  
+    class="custom-context-menu"
+    [ngStyle]="{ top: contextMenuPosition.y + 'px', left: contextMenuPosition.x + 'px' }">
+  <li (click)="cutText()">Cut <span>Ctrl+X</span></li>
+  <li (click)="copyText()">Copy <span>Ctrl+C</span></li>
+  <li (click)="pasteText()">Paste <span>Ctrl+V</span></li>
+</ul>
+<div>
+    <form nz-form [formGroup]="propertiesform">
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">End Of Data</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+                <label nz-checkbox formControlName="ShowEnd" (input)="onEndOfDataBlur($event)" [nzDisabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() != _commonService.userInfo?.email?.toLowerCase()"></label>
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Name</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+                <input nz-input formControlName="Name"  (input)="onNameBlur()" nz-placeholder="Name" (contextmenu)="onRightClick($event)"/>
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Start Depth</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+                <nz-input-group [nzAddOnAfter]="unitLabel()">
+                    <input nz-input formControlName="StartDepth" (input)="onStartDepthBlur()" (blur)="FormateDecimals('StartDepth', $event)"
+                        nz-placeholder="startDepth" (contextmenu)="onRightClick($event)"/>
+                </nz-input-group>
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">End Depth</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+                <nz-input-group [nzAddOnAfter]="unitLabel()">
+                    <input nz-input formControlName="EndDepth" (input)="onEndDepthBlur()" (blur)="FormateDecimals('EndDepth', $event)"
+                        nz-placeholder="endDepth" (contextmenu)="onRightClick($event)"/>
+                </nz-input-group>
+            </nz-form-control>
+        </nz-form-item>
+
+        <!-- <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Tool Code</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+              <nz-select formControlName="ToolCodeName" placeholder="ToolCodeName" (ngModelChange)="onFormValueChange()">
+                <nz-option *ngFor="let item of _internalUserCommonService.toolCodeParams?.Data | alphabeticalSort:'name'" [nzValue]="item.ToolCodeName" [nzLabel]="item.ToolCodeName" (change)= "_internalUserCommonService.updateEditedWellStatus()" [nzDisabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() != _commonService.userInfo?.email?.toLowerCase()">
+                </nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item> -->
+           <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Tool Code</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+                <nz-select formControlName="ToolCodeName"
+                    placeholder="ToolCodeName" 
+                    (ngModelChange)="onToolCodeChange($event)" 
+                    (click)="markUserInteraction()">
+                    <nz-option *ngFor="let item of uniqueToolCodes | alphabeticalSort: 'name'" 
+                        [nzValue]="item.ToolCodeName"
+                        [nzLabel]="item.ToolCodeName"
+                        [nzDisabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()">
+                    </nz-option>
+                </nz-select>
+            </nz-form-control>
+        </nz-form-item>
+ 
+        </form>
+</div>

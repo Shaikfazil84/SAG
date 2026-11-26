@@ -1,0 +1,34 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    >
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalWindow.xaml"/>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalButton.xaml"/>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalComboBox.xaml"/>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/ColorPickerStyle.xaml"/>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalProgressBar.xaml"/>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalListView.xaml"/>   
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalGroupBox.xaml"/>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalText.xaml"/>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalBorder.xaml"/>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalMenu.xaml"/>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalStatusBar.xaml"/>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalTab.xaml"/>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalRadioButton.xaml"/>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalToolTip.xaml"/>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalExpander.xaml"/>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalLabel.xaml"/>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalScrollBar.xaml"/>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalTreeView.xaml"/>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalCheckBox.xaml"/>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalToolBar.xaml"/>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalDataGrid.xaml"/>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalHyperlink.xaml"/>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalListBox.xaml"/>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalDateTimePicker.xaml"/>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalNumericUpDown.xaml"/>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalDateTimeUpDown.xaml"/>
+        <ResourceDictionary Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Resources/HalBusyIndicatorContentControl.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

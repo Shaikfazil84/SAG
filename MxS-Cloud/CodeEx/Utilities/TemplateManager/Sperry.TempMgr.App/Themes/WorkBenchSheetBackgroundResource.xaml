@@ -1,0 +1,20 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="http://schemas.microsoft.com/wpf/2008/toolkit">
+    <Style x:Key="NonMAvBackgroundStyle" TargetType="{x:Type controls:DataGridCell}"
+           BasedOn="{StaticResource {x:Type controls:DataGridCell}}">
+        <Setter Property="Background" Value="{DynamicResource NonMAvValuesBackgroundBrush}" />
+    </Style>
+    <Style x:Key="MAvBackgroundStyle" TargetType="{x:Type controls:DataGridCell}"
+           BasedOn="{StaticResource {x:Type controls:DataGridCell}}">
+        <Setter Property="Background" Value="{DynamicResource MAvValuesBackgroundBrush}" />
+    </Style>
+    <Style x:Key="NorthReferenceAppliedBackgroundStyle" TargetType="{x:Type controls:DataGridCell}"
+           BasedOn="{StaticResource {x:Type controls:DataGridCell}}">
+        <Setter Property="Background" Value="{DynamicResource NorthReferenceAppliedBackgroundBrush}" />
+    </Style>
+    <Style x:Key="LastColumnsBackgroundStyle" TargetType="{x:Type controls:DataGridCell}"
+           BasedOn="{StaticResource {x:Type controls:DataGridCell}}">
+        <Setter Property="Background" Value="{DynamicResource LastColumnsBackgroundBrush}" />
+    </Style>
+</ResourceDictionary>

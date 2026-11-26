@@ -1,0 +1,56 @@
+{
+  "finalSurveyHeaders": [
+    { "key": "slNo", "name": "Sl.No", "width": "50px", "isSortable": false, "sortOrder": null, "sortDirections": [] },
+    { "key": "Depth", "name": "Depth", "width": "100px", "isSortable": true, "unitName": "ft", "requiresUnitConversion": true, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] },
+    { "key": "IncFinal", "name": "Inc", "width": "100px", "isSortable": true, "unitName": "°", "requiresUnitConversion": false, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] },
+    { "key": "AzFinal", "name": "Azi", "width": "100px", "isSortable": true, "unitName": "°", "requiresUnitConversion": false, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] },
+    { "key": "North", "name": "North", "width": "100px", "isSortable": true, "conditionalKey": "showNorth", "unitName": "ft", "requiresUnitConversion": true, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] },
+    { "key": "East", "name": "East", "width": "100px", "isSortable": true, "conditionalKey": "showEast", "unitName": "ft", "requiresUnitConversion": true, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] },
+    { "key": "TVD", "name": "TVD", "width": "100px", "isSortable": true, "conditionalKey": "showTVD", "unitName": "ft", "requiresUnitConversion": true, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] },
+    { "key": "DL", "name": "DL", "width": "100px", "isSortable": true, "unitName": "°", "requiresUnitConversion": false, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] }
+  ],
+  "mwdSurveyHeaders": [
+    { "key": "slNo", "name": "Sl.No", "width": "50px", "isSortable": false, "sortOrder": null, "sortDirections": [] },
+    { "key": "Depth", "name": "Depth", "width": "100px", "isSortable": true, "unitName": "ft", "requiresUnitConversion": true, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] },
+    { "key": "Inc", "name": "Inc", "width": "100px", "isSortable": true, "unitName": "°", "requiresUnitConversion": false, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] },
+    { "key": "Az", "name": "Azi", "width": "100px", "isSortable": true, "unitName": "°", "requiresUnitConversion": false, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] },
+    { "key": "North", "name": "North", "width": "100px", "isSortable": true, "conditionalKey": "showNorth", "unitName": "ft", "requiresUnitConversion": true, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] },
+    { "key": "East", "name": "East", "width": "100px", "isSortable": true, "conditionalKey": "showEast", "unitName": "ft", "requiresUnitConversion": true, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] },
+    { "key": "TVD", "name": "TVD", "width": "100px", "isSortable": true, "conditionalKey": "showTVD", "unitName": "ft", "requiresUnitConversion": true, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] },
+    { "key": "DL", "name": "DL", "width": "100px", "isSortable": true, "unitName": "°", "requiresUnitConversion": false, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] }
+  ],
+  "inputsHeaders": [
+    { "key": "slNo", "name": "Sl.No", "width": "60px", "isSortable": false, "sortOrder": null, "sortDirections": [] },
+    { "key": "Enabled", "name": "Enabled", "width": "80px", "isSortable": false, "sortOrder": null, "sortDirections": [] },
+    { "key": "DateTime", "name": "Time & Date", "width": "170px", "isSortable": true, "sortOrder": null, "sortDirections": ["ascend", "descend", null] },
+    { "key": "Depth", "name": "Depth", "width": "150px", "isSortable": true, "unitName": "ft", "requiresUnitConversion": true, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] },
+    { "key": "Inc", "name": "Inc", "width": "150px", "isSortable": true, "unitName": "°", "requiresUnitConversion": false, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] },
+    { "key": "Az", "name": "Azi", "width": "", "isSortable": true, "unitName": "°", "requiresUnitConversion": false, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] }
+  ],
+  "filteredCiHeaders": [
+    { "key": "slNo", "name": "Sl.No", "width": "60px", "isSortable": false, "sortOrder": null, "sortDirections": [] },
+    { "key": "Depth", "name": "Depth", "width": "150px", "isSortable": true, "unitName": "ft", "requiresUnitConversion": true, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] },
+    { "key": "Inc", "name": "Inc", "width": "150px", "isSortable": true, "unitName": "°", "requiresUnitConversion": false, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] },
+    { "key": "Az", "name": "Azi", "width": "", "isSortable": true, "unitName": "°", "requiresUnitConversion": false, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] }
+  ],
+  "smoothedCiHeaders": [
+    { "key": "slNo", "name": "Sl.No", "width": "50px", "isSortable": false, "sortOrder": null, "sortDirections": [] },
+    { "key": "Depth", "name": "Depth", "width": "100px", "isSortable": true, "unitName": "ft", "requiresUnitConversion": true, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] },
+    { "key": "IncSm", "name": "IncSm", "width": "100px", "isSortable": true, "unitName": "°", "requiresUnitConversion": false, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] },
+    { "key": "NMeas", "name": "NMeas", "width": "100px", "isSortable": true, "requiresUnitConversion": false, "FormatType": 0, "sortOrder": null, "sortDirections": ["ascend", "descend", null] },
+    { "key": "AzSm", "name": "AzSm", "width": "100px", "isSortable": true, "conditionalKey": "showAzColumns", "unitName": "°", "requiresUnitConversion": false, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] },
+    { "key": "NMeasAz", "name": "NMeasAz", "width": "100px", "isSortable": true, "conditionalKey": "showAzColumns", "requiresUnitConversion": false, "FormatType": 0, "sortOrder": null, "sortDirections": ["ascend", "descend", null] }
+  ],
+  "interpolatedMwdHeaders": [
+    { "key": "slNo", "name": "Sl.No", "width": "60px", "isSortable": false, "sortOrder": null, "sortDirections": [] },
+    { "key": "Depth", "name": "Depth", "width": "120px", "isSortable": true, "unitName": "ft", "requiresUnitConversion": true, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] },
+    { "key": "IncInterp", "name": "IncInterp", "width": "120px", "isSortable": true, "unitName": "°", "requiresUnitConversion": false, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] },
+    { "key": "AzInterp", "name": "AzInterp", "width": "120px", "isSortable": true, "unitName": "°", "requiresUnitConversion": false, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] }
+  ],
+  "tiedIncHeaders": [
+    { "key": "slNo", "name": "Sl.No", "width": "60px", "isSortable": false, "sortOrder": null, "sortDirections": [] },
+    { "key": "Depth", "name": "Depth", "width": "120px", "isSortable": true, "unitName": "ft", "requiresUnitConversion": true, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] },
+    { "key": "IncSmTie", "name": "IncSmTie", "width": "120px", "isSortable": true, "unitName": "°", "requiresUnitConversion": false, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] },
+    { "key": "AzSmTie", "name": "AzSmTie", "width": "120px", "isSortable": true, "conditionalKey": "showAzColumns", "unitName": "°", "requiresUnitConversion": false, "FormatType": 3, "sortOrder": null, "sortDirections": ["ascend", "descend", null] }
+  ]
+}

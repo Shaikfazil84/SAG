@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  labels:
+    app: frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+      # One image for every environment; config.json below supplies the per-environment values.
+      - image: sdscmndevcr.azurecr.io/maxsurvey/frontend:latest
+        imagePullPolicy: Always
+        name: frontend
+        resources: 
+          limits:
+            cpu: 2
+            memory: 4Gi
+          requests:
+            cpu: 200m
+            memory: 500Mi
+        volumeMounts:
+        - name: runtime-config
+          mountPath: /usr/share/nginx/html/config.json
+          subPath: config.json
+      volumes:
+      - name: runtime-config
+        configMap:
+          name: mxs-frontend-config
+      nodeSelector:
+          kubernetes.azure.com/agentpool: system
+      restartPolicy: Always
+      imagePullSecrets:
+      - name: ips

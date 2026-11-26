@@ -1,0 +1,135 @@
+[
+  {
+    "Order": 0,
+    "FriendlyName": "MSA State",
+    "Visible": true,
+    "Variable": "msaState",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "DecPlaces":1,
+    "ColumnWidth": "100px",
+    "EnumName": "MsaState"
+  },
+  {
+    "Order": 1,
+    "FriendlyName": "Depth",
+    "Visible": true,
+    "Variable": "Depth",
+    "UnitName": "ft",
+    "FormatType": null,
+    "IsFrozen": false,
+    "DecPlaces":2,
+    "ColumnWidth": "80px"
+  },
+  {
+    "Order": 3,
+    "FriendlyName": "Gx",
+    "Visible": false,
+    "Variable": "Gx",
+    "UnitName": "g",
+    "FormatType": null,
+    "IsFrozen": false,
+    "DecPlaces":5,
+    "ColumnWidth": "65px"
+  },
+  {
+    "Order": 4,
+    "FriendlyName": "Gy",
+    "Visible": false,
+    "Variable": "Gy",
+    "UnitName": "g",
+    "FormatType": null,
+    "IsFrozen": false,
+    "DecPlaces":5,
+    "ColumnWidth": "66px"
+  },
+  {
+    "Order": 5,
+    "FriendlyName": "Gz",
+    "Visible": false,
+    "Variable": "Gz",
+    "UnitName": "g",
+    "FormatType": null,
+    "IsFrozen": false,
+    "DecPlaces":5,
+    "ColumnWidth": "66px"
+  },
+  {
+    "Order": 6,
+    "FriendlyName": "Bx",
+    "Visible": false,
+    "Variable": "Bx",
+    "UnitName": "nT",
+    "FormatType": null,
+    "IsFrozen": false,
+    "DecPlaces":0,
+    "ColumnWidth": "60px"
+  },
+  {
+    "Order": 7,
+    "FriendlyName": "By",
+    "Visible": false,
+    "Variable": "By",
+    "UnitName": "nT",
+    "FormatType": null,
+    "IsFrozen": false,
+    "DecPlaces":0,
+    "ColumnWidth": "60px"
+  },
+  {
+    "Order": 8,
+    "FriendlyName": "Bz",
+    "Visible": false,
+    "Variable": "Bz",
+    "UnitName": "nT",
+    "FormatType": null,
+    "IsFrozen": false,
+    "DecPlaces":0,
+    "ColumnWidth": "60px"
+  },
+  {
+    "Order": 9,
+    "FriendlyName": "Dipe",
+    "Visible": false,
+    "Variable": "nomDip",
+    "UnitName": "°",
+    "FormatType": null,
+    "IsFrozen": false,
+    "DecPlaces":3,
+    "ColumnWidth": "60px"
+  },
+  {
+    "Order": 10,
+    "FriendlyName": "Be",
+    "Visible": false,
+    "Variable": "",
+    "UnitName": "nT",
+    "FormatType": null,
+    "IsFrozen": false,
+    "DecPlaces":0,
+    "ColumnWidth": "60px"
+  },
+  {
+    "Order": 11,
+    "FriendlyName": "Decle",
+    "Visible": false,
+    "Variable": "nomDeclination",
+    "UnitName": "°",
+    "FormatType": null,
+    "IsFrozen": false,
+    "DecPlaces":3,
+    "ColumnWidth": "90px"
+  },
+  {
+    "Order": 11,
+    "FriendlyName": "Nom Grid",
+    "Visible": false,
+    "Variable": "nomGrid",
+    "UnitName": "°",
+    "FormatType": null,
+    "IsFrozen": false,
+    "DecPlaces":3,
+    "ColumnWidth": "90px"
+  }
+]

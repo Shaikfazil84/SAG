@@ -1,0 +1,1211 @@
+@base-color: #337476; // Dark teal background
+@darker-shade-1: #2C5C60; // Slightly darker shade
+@darker-shade-2: #25515A; // Even darker shade
+@lighter-shade-1: #53817b; // Lighter teal shade
+@lighter-shade-2: #4F9EA5; // Slightly lighter shade
+@accent-color-1: #639C72; // Accent green
+@accent-color-2: #3EA18F; // Accent turquoise
+@sidebar-color: #3EA18F; // Teal sidebar color
+@primary-text-color: #ffffff; // White text on dark background
+@primary-color: #639C72; // Dark green primary color
+@error-color: #FF6868; // Error color
+@darker-text: darken(@primary-text-color, 10%); // Darker text for contrast
+@lighter-text: lighten(@primary-text-color, 10%); // Lighter text for contrast
+@disabled-color: #1a3a3c; // Much darker shade for disabled elements - clearly distinct from enabled @darker-shade-2
+@mask-bg: rgba(0, 0, 0, 0.55); // Semi-transparent dark background for modal overlay
+@height-base: 24px; // Base height for elements
+@height-lg: 40px; // Larger height for certain elements
+@height-sm: 24px; // Smaller height for certain elements
+@input-bg-lighter: @darker-shade-2; // Dark teal for input background - consistent with dropdowns
+@input-border-lighter: @lighter-shade-1; // Visible border for input
+@background-color-light: #4F9EA5; // Lighter teal background
+
+
+// Scroll Bar Colors
+@scroll-bar-bg: #2c2f32; // Darker shade, similar to your table background
+@scroll-bar-thumb-bg: #4a4a4a; // Slightly lighter shade for the thumb
+@scroll-bar-thumb-hover-bg: #666666; // Thumb color on hover
+@scroll-bar-thumb-active-bg: #666666; // Thumb color on active
+@scroll-bar-track-bg: #1e1e1e; // Track color
+@font-size-base: 13px; // Match blue theme for consistent form layout
+
+
+@popover-customize-border-color: @background-color-light;
+@body-background: @lighter-shade-1;
+@component-background: @lighter-shade-1;
+@text-color: fade(@primary-text-color, 85%);
+@text-color-secondary: fade(@primary-text-color, 45%);
+@text-color-inverse: @primary-text-color;
+@icon-color: inherit;
+@icon-color-hover: fade(@primary-text-color, 75%);
+@heading-color: fade(@primary-text-color, 85%);
+@text-color-dark: fade(@primary-text-color, 85%);
+@text-color-secondary-dark: fade(@primary-text-color, 65%);
+@text-selection-bg: @primary-text-color;
+@btn-primary-bg: @primary-color;
+@padding-xss: 10px; // more small
+
+
+// Layout 
+@layout-body-background: @lighter-shade-1;
+@layout-header-background: @darker-shade-1;
+@layout-footer-background: @lighter-shade-2;
+@layout-sider-background: @darker-shade-1;
+@layout-trigger-background: @darker-shade-2;
+@layout-footer-padding: 5px 10px;
+@layout-footer-background: @darker-shade-1;
+@layout-header-padding: 0 10px;
+@layout-header-height: 55px;
+
+
+// Link 
+
+// LINK
+@link-color: @primary-text-color;
+@link-hover-color: @primary-color;
+@link-active-color: @lighter-shade-1;
+@link-decoration: none;
+@link-hover-decoration: none;
+@link-focus-decoration: none;
+@link-focus-outline: 0;
+
+// Menu theme
+@menu-dark-color: @lighter-text;
+@menu-dark-danger-color: @error-color;
+@menu-dark-bg: @layout-header-background;
+@menu-dark-arrow-color: @primary-text-color;
+@menu-dark-inline-submenu-bg: @darker-shade-2;
+@menu-dark-highlight-color: @primary-color;
+@menu-dark-item-active-bg: @primary-color;
+@menu-dark-item-active-danger-bg: @error-color;
+@menu-dark-selected-item-icon-color: #ffffff;
+@menu-dark-selected-item-text-color: #ffffff;
+@menu-dark-item-hover-bg: @darker-shade-2;
+@menu-highlight-color: @primary-text-color;
+@dropdown-menu-hover-bg: darken(@lighter-shade-1, 5%);
+@dropdown-menu-hover-color: @lighter-shade-1;
+
+
+// Table // 
+@table-padding-vertical: 8px;
+@table-padding-horizontal: 5px;
+@table-bg: @darker-shade-1;
+@table-header-bg: @darker-shade-2;
+@table-header-color: @primary-text-color;
+@table-header-sort-bg: @lighter-shade-1;
+@table-body-sort-bg: @lighter-shade-2;
+@table-selected-row-hover-bg: @lighter-shade-1;
+@table-filter-dropdown-bg: @lighter-shade-1;
+@table-selected-row-color: inherit;
+@table-selected-row-bg: @darker-shade-2;
+@table-body-selected-sort-bg: @darker-shade-1;
+@table-selected-row-hover-bg: @darker-shade-2;
+@table-row-hover-bg: @darker-shade-2;
+@table-padding-horizontal-sm: 2px;
+@table-padding-vertical-sm: 1px;
+
+// Select // ---
+@select-border-color: @lighter-shade-1;
+@select-item-selected-color: @primary-text-color;
+@select-dropdown-bg: @lighter-shade-1;
+@select-item-selected-bg: @darker-shade-1;
+@select-item-active-bg: @darker-shade-1;
+
+// Input // ---
+@input-placeholder-color: fade(@primary-text-color, 50%);
+@input-color: @primary-text-color;
+@input-icon-color: @primary-text-color;
+@input-border-color: @input-border-lighter;
+@input-bg: @input-bg-lighter;
+@input-disabled-bg: @disabled-color;
+@input-disabled-color: fade(@primary-text-color, 55%);
+@control-padding-horizontal: 5px;
+@select-dropdown-height: 20px;
+@form-item-margin-bottom: 5px;
+@form-item-trailing-colon: false;
+@checkbox-color: @darker-shade-2;
+@radio-solid-checked-color: @lighter-shade-2;
+
+
+// Border color
+@border-color-base: hsv(0, 0, 85%); // base border outline a component
+@border-color-split: @lighter-shade-1; // split border inside a component
+@border-color-inverse: @lighter-shade-1;
+@border-width-base: 1px; // width of the border for a component
+@border-style-base: solid; // style of a components border
+
+// Tabs 
+@tabs-card-head-background: @lighter-shade-2;
+@tabs-card-tab-active-border-top: 2px solid transparent;
+
+// Modal
+@modal-header-padding-horizontal: 10px;
+@modal-header-padding-vertical : 5px;
+@modal-body-padding: 5px 10px;
+@modal-header-bg: @darker-shade-1;
+@modal-header-padding: @modal-header-padding-vertical @modal-header-padding-horizontal;
+@modal-header-border-width: @border-width-base;
+@modal-header-border-style: @border-style-base;
+@modal-header-title-line-height: 22px;
+@modal-header-border-color-split: @border-color-split;
+@modal-header-close-size: 30px;
+@modal-content-bg: @component-background;
+@modal-heading-color: @primary-text-color;
+@modal-close-color: @input-border-lighter;
+@modal-footer-bg: @darker-shade-1;
+@modal-mask-bg: @darker-shade-2;
+
+
+
+@table-sticky-scroll-bar-bg: @scroll-bar-bg;
+@table-sticky-scroll-bar-radius: 4px;
+@dropdown-menu-scrollbar-bg: @scroll-bar-bg;
+@dropdown-menu-scrollbar-thumb-bg: @scroll-bar-thumb-bg;
+@modal-scrollbar-bg: @scroll-bar-bg;
+@modal-scrollbar-thumb-bg: @scroll-bar-thumb-bg;
+@transfer-scrollbar-bg: @scroll-bar-bg;
+@transfer-scrollbar-thumb-bg: @scroll-bar-thumb-bg;
+@scroll-bar-width: 6px; 
+@scroll-bar-height: 6px;
+@table-sticky-scroll-bar-width: @scroll-bar-width;
+@table-sticky-scroll-bar-height: @scroll-bar-height;
+@dropdown-menu-scrollbar-width: @scroll-bar-width;
+@dropdown-menu-scrollbar-height: @scroll-bar-height;
+@modal-scrollbar-width: @scroll-bar-width;
+@modal-scrollbar-height: @scroll-bar-height;
+@transfer-scrollbar-width: @scroll-bar-width;
+@transfer-scrollbar-height: @scroll-bar-height;
+@menu-item-vertical-margin: 0px;
+@menu-item-padding-horizontal: 10px;
+@menu-inline-toplevel-item-height: 45px;
+@avatar-bg: @lighter-shade-1;
+@layout-trigger-height: 32px;
+@input-addon-bg: @darker-shade-2;
+
+// Collapse //
+@collapse-header-padding: 5px;
+@collapse-header-padding-extra: 40px;
+@collapse-header-bg: @darker-shade-2;
+@collapse-content-padding: 10px;
+@collapse-content-bg: @lighter-shade-1;
+@collapse-header-arrow-left: 16px;
+
+// Transfer // 
+@transfer-item-padding-vertical: 2px;
+@transfer-header-height: 30px;
+@transfer-list-search-icon-top: 6px;
+@transfer-item-hover-bg: @lighter-shade-2;
+@checkbox-check-bg: @lighter-shade-1;
+@btn-group-border: @input-border-color;
+
+// All CSS rules must be scoped under html.green to avoid leaking into other themes
+html.green {
+
+.ant-tabs {
+  border: 1px solid @input-border-lighter !important;
+}
+
+.ant-tabs-nav {
+  background-color: @darker-shade-1;
+}
+
+.ant-tabs-nav-wrap,
+.ant-tabs-tabpane {
+  padding: 0px 10px;
+}
+
+.cdk-global-overlay-wrapper {
+  background-color: transparent !important;
+}
+
+.ant-transfer-list-body-search-wrapper {
+  .ant-input-prefix {
+    padding-left: 4px;
+  }
+
+}
+
+
+.ant-radio-inner {
+  background-color: @darker-shade-2;
+  border-color: @input-border-color;
+}
+
+.ant-radio-wrapper,
+.ant-checkbox-wrapper {
+  color: @primary-text-color !important;
+}
+
+.ant-transfer-list-header {
+  background-color: @darker-shade-1;
+}
+
+.ant-transfer-list-body-search-wrapper {
+  padding: 5px 6px;
+}
+
+.ant-transfer-list {
+  width: 50%;
+}
+
+.ant-radio-input:focus+.ant-radio-inner {
+  box-shadow: none;
+}
+
+
+::-webkit-scrollbar {
+  width: @scroll-bar-width;
+  height: @scroll-bar-height;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background-color: @scroll-bar-track-bg;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background-color: @scroll-bar-thumb-bg;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background-color: @scroll-bar-thumb-hover-bg;
+}
+
+/* Handle on active */
+::-webkit-scrollbar-thumb:active {
+  background-color: @scroll-bar-thumb-active-bg;
+}
+
+/* Adjusted Table Scroll Bar Styles */
+.ant-table-sticky .ant-table-scroll .ant-table-body::-webkit-scrollbar {
+  width: @table-sticky-scroll-bar-width;
+  height: @table-sticky-scroll-bar-height;
+}
+
+/* Adjusted Dropdown Scroll Bar Styles */
+.ant-dropdown-menu::-webkit-scrollbar {
+  width: @dropdown-menu-scrollbar-width;
+  height: @dropdown-menu-scrollbar-height;
+}
+
+/* Adjusted Modal Scroll Bar Styles */
+.ant-modal-content::-webkit-scrollbar {
+  width: @modal-scrollbar-width;
+  height: @modal-scrollbar-height;
+}
+
+/* Adjusted Transfer Scroll Bar Styles */
+.ant-transfer-list-content::-webkit-scrollbar {
+  width: @transfer-scrollbar-width;
+  height: @transfer-scrollbar-height;
+}
+
+.ant-menu-inline.ant-menu-root .ant-menu-item,
+.ant-menu-inline.ant-menu-root .ant-menu-submenu-title {
+  border-top: 1px solid @input-border-color;
+}
+
+.ant-menu-dark.ant-menu-inline .ant-menu-item {
+  margin-bottom: 0px;
+}
+
+.ant-menu-dark.ant-menu-inline .ant-menu-item-selected {
+  background-color: @primary-color !important;
+  color: #ffffff !important;
+}
+
+.ant-menu-dark.ant-menu-inline .ant-menu-item-selected a {
+  color: #ffffff !important;
+}
+
+.ant-menu-dark.ant-menu-submenu-popup .ant-menu-item-selected {
+  background-color: @primary-color !important;
+  color: #ffffff !important;
+}
+
+.ant-menu-dark.ant-menu-submenu-popup .ant-menu-item-selected a {
+  color: #ffffff !important;
+}
+
+.ant-menu-dark.ant-menu-vertical .ant-menu-item-selected {
+  background-color: @primary-color !important;
+  color: #ffffff !important;
+}
+
+.ant-menu-dark.ant-menu-horizontal>.ant-menu-item:hover {
+  color: @primary-text-color;
+  background-color: @lighter-shade-2;
+}
+
+.ant-dropdown-menu-item:hover {
+  background-color: @darker-shade-2;
+  color: @primary-text-color;
+}
+
+.ant-dropdown-menu-item-selected,
+.ant-dropdown-menu-submenu-title-selected {
+  background-color: @darker-shade-1;
+}
+
+.ant-select:not(.ant-select-customize-input) .ant-select-selector {
+  background-color: @darker-shade-2;
+}
+
+
+.ant-btn {
+  border-color: @input-border-lighter
+}
+
+.ant-btn-primary[disabled],
+.ant-btn-primary[disabled]:hover,
+.ant-btn-primary[disabled]:focus,
+.ant-btn-primary[disabled]:active {
+  background-color: @disabled-color;
+  border-color: @input-border-lighter;
+  color: darken(@primary-text-color, 60%);
+}
+
+// Override disabled styling specifically for save button
+.save-btn button[disabled].ant-btn-primary {
+  background-color: rgba(3, 172, 3, 0.699) !important;
+  border-color: rgba(20, 221, 20, 0.788) !important;
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.ant-collapse,
+.ant-collapse-content,
+.ant-collapse>.ant-collapse-item,
+.ant-transfer-list,
+.ant-transfer-list-content,
+.ant-checkbox-inner {
+  border-color: @input-border-lighter !important;
+}
+
+
+.label{
+  color: @accent-color-1;
+}
+
+.ant-empty-description {
+  color: @primary-text-color;
+}
+
+.ant-checkbox-inner {
+  background-color: @darker-shade-2 !important;
+}
+
+.ant-checkbox-checked .ant-checkbox-inner {
+  background-color: @primary-color !important;
+  border-color: @primary-color !important;
+}
+
+} // end html.green scope for pre-first-block rules
+
+// dashboard 
+@card-head-color: @primary-text-color;
+@card-head-background: @darker-shade-1;
+@card-head-padding: 15px;
+@card-head-height: 35px;
+@card-padding-base: 10px;
+@card-background: @darker-shade-2;
+@card-shadow: 0 1px 2px -2px rgba(73, 73, 73, 0.16), 0 3px 6pxrgba(58, 58, 58, 0.12),
+  0 5px 12px 4px rgba(44, 43, 43, 0.09);
+@card-radius: 6px;
+
+html.green {
+
+.ant-card-head-wrapper{
+  height:@card-head-height !important;
+}
+
+.tab-heading {
+  background: @darker-shade-1;
+}
+
+} // end html.green scope for card/tab rules
+
+// Green theme specific styles - only apply when green theme is active
+html.green {
+  
+  // Ensure all inputs have consistent dark teal background with white text
+  .ant-input,
+  .ant-input-number,
+  .ant-input-affix-wrapper,
+  textarea.ant-input {
+    background-color: @darker-shade-2 !important;
+    color: fade(@primary-text-color, 85%) !important; // Match blue theme - 85% opacity
+    border-color: @input-border-color !important;
+  }
+
+  .ant-input-number-input {
+    background-color: transparent !important;
+    color: fade(@primary-text-color, 85%) !important; // Match blue theme - 85% opacity
+  }
+
+  .ant-input-affix-wrapper > input.ant-input {
+    background-color: transparent !important;
+    color: fade(@primary-text-color, 85%) !important; // Match blue theme - 85% opacity
+  }
+
+  // Ensure select dropdowns match
+  .ant-select:not(.ant-select-customize-input) .ant-select-selector {
+    background-color: @darker-shade-2 !important;
+    color: fade(@primary-text-color, 85%) !important; // Match blue theme - 85% opacity
+  }
+
+  // Disabled selects must override the above
+  .ant-select-disabled.ant-select:not(.ant-select-customize-input) .ant-select-selector {
+    background-color: @disabled-color !important;
+    color: fade(@primary-text-color, 55%) !important;
+    border-color: fade(@input-border-lighter, 30%) !important;
+    cursor: not-allowed !important;
+  }
+
+  .ant-select-selection-item,
+  .ant-select-selection-placeholder {
+    color: fade(@primary-text-color, 85%) !important; // Match blue theme - 85% opacity
+  }
+
+  // Disabled select text should be dimmer
+  .ant-select-disabled .ant-select-selection-item {
+    color: fade(@primary-text-color, 55%) !important;
+  }
+
+  .ant-select-arrow,
+  .ant-select-clear {
+    color: fade(@primary-text-color, 85%) !important; // Match blue theme - 85% opacity
+  }
+
+  // Date picker consistency
+  .ant-picker {
+    background-color: @darker-shade-2 !important;
+    border-color: @input-border-color !important;
+  }
+
+  // Disabled date picker must override the above
+  .ant-picker-disabled {
+    background-color: @disabled-color !important;
+    border-color: fade(@input-border-lighter, 30%) !important;
+    cursor: not-allowed !important;
+    
+    input {
+      color: fade(@primary-text-color, 55%) !important;
+    }
+  }
+
+  .ant-picker-input > input {
+    color: fade(@primary-text-color, 85%) !important; // Match blue theme - 85% opacity
+  }
+
+  .ant-picker-suffix,
+  .ant-picker-clear,
+  .ant-picker-separator {
+    color: fade(@primary-text-color, 85%) !important; // Match blue theme - 85% opacity
+  }
+
+  // Labels should use same opacity as blue theme
+  label,
+  .ant-form-item-label > label {
+    color: fade(@primary-text-color, 85%) !important; // Match blue theme - 85% opacity
+  }
+
+  // Fix label display in modal forms - match blue theme layout
+  .ant-modal .ant-row.ant-form-item {
+    margin-bottom: 5px !important;
+  }
+  
+  .ant-modal .ant-form-item-label {
+    padding: 0 4px 0 0 !important;
+    
+    > label {
+      white-space: nowrap;
+      font-size: 12px;
+    }
+  }
+  
+  .ant-modal .ant-form-item-control {
+    padding: 0 !important;
+  }
+
+  // Radio and checkbox text
+  .ant-radio-wrapper,
+  .ant-checkbox-wrapper {
+    color: fade(@primary-text-color, 85%) !important; // Match blue theme - 85% opacity
+  }
+
+  // Additional styling matching blue theme
+  .ant-empty-description {
+    color: @primary-text-color;
+  }
+
+  .cdk-global-overlay-wrapper {
+    background-color: transparent !important;
+  }
+
+  .ant-page-header {
+    background-color: @darker-shade-1 !important;
+  }
+
+  .ant-picker {
+    background-color: @input-bg !important;
+  }
+
+  // Disabled date picker override
+  .ant-picker-disabled {
+    background-color: @disabled-color !important;
+    border-color: fade(@input-border-lighter, 30%) !important;
+    
+    input {
+      color: fade(@primary-text-color, 55%) !important;
+    }
+  }
+
+  .ant-checkbox-wrapper.ant-checkbox-wrapper-in-form-item input[type=checkbox] {
+    background-color: @input-bg !important;
+  }
+
+  .ant-collapse, .ant-collapse-content, .ant-collapse > .ant-collapse-item, 
+  .ant-transfer-list, .ant-transfer-list-content, .ant-checkbox-inner {
+    background-color: @input-bg !important;
+  }
+
+  .ant-select-disabled.ant-select:not(.ant-select-customize-input) .ant-select-selector {
+    color: fade(@primary-text-color, 55%) !important;
+    background-color: @disabled-color !important;
+    border-color: fade(@input-border-lighter, 30%) !important;
+    cursor: not-allowed !important;
+  }
+
+  // Disabled input styling for green theme
+  .ant-input-disabled,
+  .ant-input[disabled],
+  .ant-input-number-disabled,
+  .ant-input-number[disabled],
+  .ant-input-affix-wrapper-disabled,
+  .ant-input-affix-wrapper[disabled] {
+    background-color: @disabled-color !important;
+    color: fade(@primary-text-color, 55%) !important;
+    cursor: not-allowed !important;
+    border-color: fade(@input-border-lighter, 30%) !important;
+  }
+
+  // Also handle inputs inside disabled input-groups
+  .ant-input-group .ant-input[disabled],
+  .ant-input-group-wrapper .ant-input[disabled] {
+    background-color: @disabled-color !important;
+    color: fade(@primary-text-color, 55%) !important;
+  }
+
+  // Disabled checkbox styling
+  .ant-checkbox-disabled .ant-checkbox-inner {
+    background-color: @disabled-color !important;
+    border-color: fade(@input-border-lighter, 30%) !important;
+  }
+
+  // Disabled date picker styling
+  .ant-picker-disabled {
+    background-color: @disabled-color !important;
+    border-color: fade(@input-border-lighter, 30%) !important;
+    cursor: not-allowed !important;
+    
+    .ant-picker-input > input {
+      color: fade(@primary-text-color, 55%) !important;
+    }
+  }
+
+  // Disabled input-group addon styling 
+  .ant-input-group-addon {
+    .ant-input-disabled,
+    .ant-input[disabled] {
+      background-color: @disabled-color !important;
+    }
+  }
+
+  // Disabled nz-input-group containing disabled inputs
+  .ant-input-group {
+    .ant-input[disabled] {
+      background-color: @disabled-color !important;
+      color: fade(@primary-text-color, 55%) !important;
+    }
+    
+    // Also style the addon (unit labels like nT, °) when input is disabled 
+    &:has(.ant-input[disabled]) .ant-input-group-addon {
+      background-color: @disabled-color !important;
+      color: fade(@primary-text-color, 40%) !important;
+      border-color: fade(@input-border-lighter, 30%) !important;
+    }
+  }
+
+  .solution-properties {
+    .ant-collapse, .ant-collapse-content, .ant-collapse > .ant-collapse-item, 
+    .ant-transfer-list, .ant-transfer-list-content, .ant-checkbox-inner {
+      background-color: transparent !important;
+    }
+
+    .ant-collapse-header {
+      background-color: @input-bg !important;
+    }
+  }
+
+  .ant-picker, select {
+    background-color: @input-bg !important;
+  }
+
+  // MUST come after the general .ant-picker rule above to win in cascade
+  .ant-picker-disabled {
+    background-color: @disabled-color !important;
+    border-color: fade(@input-border-lighter, 30%) !important;
+    cursor: not-allowed !important;
+    
+    .ant-picker-input > input,
+    input {
+      color: fade(@primary-text-color, 55%) !important;
+      cursor: not-allowed !important;
+    }
+
+    .ant-picker-suffix {
+      color: fade(@primary-text-color, 40%) !important;
+    }
+  }
+
+  .save-btn {
+    button {
+      background-color: rgba(3, 172, 3, 0.699);
+      border: 1px solid rgba(20, 221, 20, 0.788);
+      margin-right: 8px;
+    }
+
+    button:hover:not([disabled]) {
+      background-color: rgba(3, 136, 3, 0.699);
+      border: 1px solid rgba(9, 172, 9, 0.788);
+      margin-right: 8px;
+      color: #fff;
+    }
+
+    button[disabled] {
+      background-color: rgba(3, 172, 3, 0.699) !important;
+      border: 1px solid rgba(20, 221, 20, 0.788) !important;
+      opacity: 0.4 !important;
+      filter: blur(0.5px) !important;
+      cursor: not-allowed !important;
+      color: rgba(255, 255, 255, 0.6) !important;
+    }
+  }
+
+  // Override disabled styling specifically for save button
+  .save-btn button[disabled].ant-btn-primary {
+    background-color: rgba(3, 172, 3, 0.699) !important;
+    border-color: rgba(20, 221, 20, 0.788) !important;
+    color: rgba(255, 255, 255, 0.6) !important;
+  }
+
+  // Custom tabs styling
+  .tab-button {
+    background: @darker-shade-1;
+    color: white;
+    box-shadow: inset 0 0 0 0 rgba(0, 0, 0, 0);
+    border: 1px solid @lighter-shade-1;
+  }
+
+  .tab-button.active {
+    background: @accent-color-1;
+    border: 1px solid @accent-color-2;
+    color: white;
+    box-shadow: 0 4px 8px rgba(128, 126, 126, 0.4), inset 0 5px 5px rgba(255, 255, 255, 0.2);
+  }
+
+  .tab-content {
+    border-left: 1px solid @lighter-shade-1;
+    background: transparent;
+  }
+
+  .selected-heading {
+    border-bottom: 1px solid @lighter-shade-1;
+    background: @darker-shade-2;
+  }
+
+  .heading {
+    background-color: @lighter-shade-1;
+  }
+
+  select {
+    border: 1px solid @input-border-color;
+    background-color: @input-bg-lighter;
+    outline: 0px;
+  }
+
+  select:hover, select:focus, select:active {
+    outline: 0px;
+  }
+
+  .sub-heading {
+    background: @base-color;
+  }
+
+  .siderbar-header, .chart .header {
+    background: @darker-shade-2;
+  }
+
+  .ngx-chart-container, .chart .nav {
+    background: @base-color;
+  }
+
+  // Normal (non-fullscreen) chart styling - match fullscreen look
+  .chart-container-wrapper {
+    background-color: @darker-shade-1 !important;
+
+    nz-page-header {
+      background-color: @darker-shade-1 !important;
+    }
+
+    .chart-wrapper {
+      background-color: @darker-shade-1 !important;
+    }
+
+    .chart-container {
+      background-color: @darker-shade-1 !important;
+    }
+
+    .legends {
+      background-color: @darker-shade-1 !important;
+      color: @primary-text-color !important;
+    }
+
+    canvas {
+      background-color: @darker-shade-1 !important;
+      filter: contrast(1.2) brightness(1.15);
+    }
+
+    // Chart axis and labels - ensure visibility on dark teal background
+    text {
+      fill: @primary-text-color !important;
+    }
+  }
+
+  // Workbench chart normal mode
+  .chart {
+    background-color: @darker-shade-1 !important;
+
+    .ngxChartWrapper {
+      background-color: @darker-shade-1 !important;
+    }
+
+    canvas {
+      background-color: @darker-shade-1 !important;
+      filter: contrast(1.2) brightness(1.15);
+    }
+
+    // Chart axis and labels - ensure visibility on dark teal background
+    text {
+      fill: @primary-text-color !important;
+    }
+  }
+
+  // Tabs styling - override blue colors with green theme
+  .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+    color: @primary-color !important; // Use green primary color
+  }
+
+  .ant-tabs-tab:hover {
+    color: @accent-color-1 !important;
+  }
+
+  .ant-tabs-ink-bar {
+    background: @primary-color !important; // Green active indicator
+  }
+
+  .ant-tabs-tab-active {
+    border-color: @primary-color !important;
+  }
+
+  // Navigation buttons (Runs, Mag Settings, etc.)
+  button.ant-btn-primary,
+  .ant-btn-primary {
+    background-color: @primary-color !important;
+    border-color: @primary-color !important;
+    
+    &:hover, &:focus {
+      background-color: @accent-color-1 !important;
+      border-color: @accent-color-1 !important;
+    }
+  }
+
+  // Selected/Active states
+  .ant-menu-item-selected,
+  .ant-menu-item-active {
+    background-color: @primary-color !important;
+    color: #ffffff !important;
+  }
+
+  .ant-menu-horizontal > .ant-menu-item-selected,
+  .ant-menu-horizontal > .ant-menu-item-active {
+    border-bottom-color: @primary-color !important;
+    color: #ffffff !important;
+  }
+  
+  // Table selected row
+  .ant-table-tbody > tr.ant-table-row-selected > td {
+    background-color: fade(@primary-color, 20%) !important;
+  }
+
+  // Default (non-primary) buttons - green theme
+  .ant-btn-default,
+  .ant-btn[nztype="default"] {
+    background-color: @darker-shade-2 !important;
+    border-color: @lighter-shade-1 !important;
+    color: @primary-text-color !important;
+
+    &:hover, &:focus {
+      border-color: @primary-color !important;
+      color: @primary-color !important;
+    }
+  }
+
+  // Modal close (X) button
+  .ant-modal-close-x {
+    color: @primary-text-color !important;
+
+    &:hover {
+      color: @primary-color !important;
+    }
+  }
+
+  // Divider text (e.g. "MaxSurvey Calculated Magnetic Reference Values")
+  .ant-divider-inner-text {
+    color: @primary-text-color !important;
+  }
+
+  .ant-divider {
+    border-top-color: @lighter-shade-1 !important;
+  }
+
+  // Modal footer border
+  .ant-modal-footer {
+    border-top-color: @lighter-shade-1 !important;
+  }
+
+  // Form labels in modals
+  .ant-form-item-label > label {
+    color: @primary-text-color !important;
+  }
+
+  // Checkbox checked state
+  .ant-checkbox-checked .ant-checkbox-inner {
+    background-color: @primary-color !important;
+    border-color: @primary-color !important;
+  }
+
+  // Radio checked state
+  .ant-radio-checked .ant-radio-inner {
+    border-color: @primary-color !important;
+    
+    &::after {
+      background-color: @primary-color !important;
+    }
+  }
+
+  // Switch checked state
+  .ant-switch-checked {
+    background-color: @primary-color !important;
+  }
+
+  // Scrollbar styling for green theme
+  ::-webkit-scrollbar {
+    width: @scroll-bar-width;
+    height: @scroll-bar-height;
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: @darker-shade-2; // Dark teal background
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: @lighter-shade-1; // Lighter teal thumb
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: @accent-color-1; // Green accent on hover
+  }
+
+  ::-webkit-scrollbar-thumb:active {
+    background-color: @accent-color-2; // Turquoise on active
+  }
+
+  // Table scrollbar
+  .ant-table-body::-webkit-scrollbar-thumb {
+    background-color: @lighter-shade-1 !important;
+  }
+
+  .ant-table-body::-webkit-scrollbar-track {
+    background-color: @darker-shade-2 !important;
+  }
+
+  // ==========================================
+  // InSite Query / Import popups - green theme
+  // ==========================================
+
+  // Well list items in Import surveys from InSite modal
+  .well-list-item {
+    background-color: #1c3e40 !important; // Much darker than modal body (@lighter-shade-1) for clear contrast
+    color: @primary-text-color !important;
+    border-bottom: 1px solid @darker-shade-1 !important; // Subtle separator line
+    
+    &.selected-well {
+      background-color: @accent-color-1 !important;
+      border-bottom-color: darken(@accent-color-1, 10%) !important;
+    }
+
+    &:hover:not(.selected-well) {
+      background-color: @darker-shade-2 !important;
+    }
+  }
+
+  // Table row selection in InSite modals (run list, values grid)
+  .run-list-container,
+  .values-section {
+    nz-table {
+      tbody tr {
+        &.selected {
+          background-color: @primary-color !important;
+          color: #fff;
+          
+          td {
+            color: #fff !important;
+          }
+        }
+        
+        &:hover:not(.selected) {
+          background-color: fade(@primary-color, 15%);
+        }
+      }
+    }
+  }
+
+  // Originals table - selected row override for green theme
+  .selected td {
+    background-color: @primary-color !important; // Bright green (#639C72) matching InSite selected style
+    color: #fff !important;
+  }
+
+  // Database compare modal collapse header
+  .database-compare-modal {
+    .ant-collapse {
+      .ant-collapse-item {
+        .ant-collapse-header {
+          background-color: @darker-shade-2 !important;
+        }
+      }
+    }
+  }
+
+  // Fullscreen chart styling for green (teal) theme
+  .fullscreen {
+    background-color: @darker-shade-1 !important; // Dark teal background for green theme
+    
+    .chart {
+      background-color: @darker-shade-1 !important;
+    }
+    
+    .header, .nav {
+      background-color: @darker-shade-2 !important;
+      color: @primary-text-color !important;
+    }
+    
+    .ngx-chart-container,
+    .ngxChartWrapper {
+      background-color: @darker-shade-1 !important;
+    }
+    
+    // Chart axis and labels in fullscreen
+    .ngx-charts {
+      .tick line,
+      .domain {
+        stroke: rgba(255, 255, 255, 0.5) !important;
+      }
+      
+      .tick text,
+      .axis text,
+      text {
+        fill: @primary-text-color !important;
+      }
+    }
+    
+    canvas {
+      background-color: @darker-shade-1 !important;
+      filter: contrast(1.2) brightness(1.15);
+    }
+  }
+
+  // i-user well-details charts fullscreen (chart-container-wrapper)
+  .chart-container-wrapper.fullscreen {
+    background-color: @darker-shade-1 !important;
+
+    nz-page-header {
+      background-color: @darker-shade-1 !important;
+    }
+
+    .chart-wrapper {
+      background-color: @darker-shade-1 !important;
+    }
+
+    .chart-container {
+      background-color: @darker-shade-1 !important;
+    }
+
+    .legends {
+      background-color: @darker-shade-1 !important;
+      color: @primary-text-color !important;
+    }
+  }
+}
+
+html.green {
+  // Native HTML checkboxes (e.g. originals table <input type="checkbox">)
+  input[type="checkbox"] {
+    accent-color: @primary-color; // #639C72 green instead of browser-default blue
+  }
+
+  .ant-checkbox-checked .ant-checkbox-inner {
+    background-color: @primary-color !important;
+    border-color: @primary-color !important;
+  }
+
+  // Checkbox hover border - green instead of blue
+  .ant-checkbox-wrapper:hover .ant-checkbox-inner,
+  .ant-checkbox:hover .ant-checkbox-inner,
+  .ant-checkbox-input:focus + .ant-checkbox-inner {
+    border-color: @primary-color !important;
+  }
+
+  // Indeterminate checkbox (half-checked)
+  .ant-checkbox-indeterminate .ant-checkbox-inner::after {
+    background-color: @primary-color !important;
+  }
+
+  // Tree checkbox styling
+  .ant-tree-checkbox-checked .ant-tree-checkbox-inner {
+    background-color: @primary-color !important;
+    border-color: @primary-color !important;
+  }
+
+  .ant-tree-checkbox-indeterminate .ant-tree-checkbox-inner::after {
+    background-color: @primary-color !important;
+  }
+
+  .ant-input,
+  .ant-select-single:not(.ant-select-customize-input) .ant-select-selector {
+    padding: 0px 8px;
+  }
+}
+
+// dashboard 
+@card-head-color: @primary-text-color;
+@card-head-background: @darker-shade-1;
+@card-head-padding: 15px;
+@card-head-height: 35px;
+@card-padding-base: 10px;
+@card-background: @darker-shade-2;
+@card-shadow: 0 1px 2px -2px rgba(73, 73, 73, 0.16), 0 3px 6pxrgba(58, 58, 58, 0.12),
+  0 5px 12px 4px rgba(44, 43, 43, 0.09);
+@card-radius: 6px;
+
+html.green {
+  .ant-card-head-wrapper{
+    height:@card-head-height !important;
+  }
+
+  .tab-heading {
+    background: @darker-shade-1;
+  }
+}
+
+// Green theme specific styles - only apply when green theme is active
+html.green {
+  
+  // Ensure all inputs have consistent dark teal background with white text
+  .ant-input,
+  .ant-input-number,
+  .ant-input-affix-wrapper,
+  textarea.ant-input {
+    background-color: @darker-shade-2 !important;
+    color: fade(@primary-text-color, 85%) !important; // Match blue theme - 85% opacity
+    border-color: @input-border-color !important;
+  }
+
+  // Override: disabled inputs must look different from enabled
+  .ant-input-disabled,
+  .ant-input[disabled],
+  .ant-input-number-disabled,
+  .ant-input-number[disabled],
+  .ant-input-affix-wrapper-disabled {
+    background-color: @disabled-color !important;
+    color: fade(@primary-text-color, 55%) !important;
+    border-color: fade(@input-border-lighter, 30%) !important;
+  }
+
+  .ant-input-group .ant-input[disabled] {
+    background-color: @disabled-color !important;
+    color: fade(@primary-text-color, 55%) !important;
+  }
+
+  // Override: disabled selects must look different from enabled
+  .ant-select-disabled.ant-select:not(.ant-select-customize-input) .ant-select-selector {
+    background-color: @disabled-color !important;
+    color: fade(@primary-text-color, 55%) !important;
+    border-color: fade(@input-border-lighter, 30%) !important;
+    cursor: not-allowed !important;
+  }
+
+  .ant-select-disabled .ant-select-selection-item {
+    color: fade(@primary-text-color, 55%) !important;
+  }
+
+  // Override: disabled date picker must look different from enabled
+  .ant-picker-disabled {
+    background-color: @disabled-color !important;
+    border-color: fade(@input-border-lighter, 30%) !important;
+    cursor: not-allowed !important;
+    
+    .ant-picker-input > input,
+    input {
+      color: fade(@primary-text-color, 55%) !important;
+      cursor: not-allowed !important;
+    }
+
+    .ant-picker-suffix {
+      color: fade(@primary-text-color, 40%) !important;
+    }
+  }
+
+  // Override: disabled input-group addon styling
+  .ant-input-group {
+    &:has(.ant-input[disabled]) .ant-input-group-addon {
+      background-color: @disabled-color !important;
+      color: fade(@primary-text-color, 40%) !important;
+      border-color: fade(@input-border-lighter, 30%) !important;
+    }
+  }
+
+  // ==========================================
+  // User State Management page - green theme
+  // ==========================================
+  .user-state-management-container {
+    --usm-accent: #639C72;
+    --usm-accent-icon: #639C72;
+    --usm-accent-05: rgba(99, 156, 114, 0.08);
+    --usm-accent-10: rgba(99, 156, 114, 0.15);
+    --usm-accent-20: rgba(99, 156, 114, 0.25);
+    --usm-accent-50: rgba(99, 156, 114, 0.5);
+    --usm-surface-1: rgba(255, 255, 255, 0.03);
+    --usm-surface-2: rgba(255, 255, 255, 0.04);
+    --usm-surface-3: rgba(255, 255, 255, 0.06);
+    --usm-surface-hover: rgba(255, 255, 255, 0.08);
+    --usm-surface-focus: rgba(255, 255, 255, 0.1);
+    --usm-border-2: rgba(255, 255, 255, 0.1);
+    --usm-border-3: rgba(255, 255, 255, 0.12);
+    --usm-border-4: rgba(255, 255, 255, 0.18);
+  }
+}

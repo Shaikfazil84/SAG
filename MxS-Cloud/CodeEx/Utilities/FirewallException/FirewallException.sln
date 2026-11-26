@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.6.33829.357
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FirewallException", "FirewallException.csproj", "{FA378B00-45BC-48DB-BF69-BE60DCDA874F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FA378B00-45BC-48DB-BF69-BE60DCDA874F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FA378B00-45BC-48DB-BF69-BE60DCDA874F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FA378B00-45BC-48DB-BF69-BE60DCDA874F}.Debug|x86.ActiveCfg = Debug|x86
+		{FA378B00-45BC-48DB-BF69-BE60DCDA874F}.Debug|x86.Build.0 = Debug|x86
+		{FA378B00-45BC-48DB-BF69-BE60DCDA874F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FA378B00-45BC-48DB-BF69-BE60DCDA874F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FA378B00-45BC-48DB-BF69-BE60DCDA874F}.Release|x86.ActiveCfg = Release|x86
+		{FA378B00-45BC-48DB-BF69-BE60DCDA874F}.Release|x86.Build.0 = Release|x86
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D4791E68-724C-4361-A5C1-947A98F9372C}
+	EndGlobalSection
+EndGlobal

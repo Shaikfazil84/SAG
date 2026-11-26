@@ -1,0 +1,22 @@
+﻿{
+  "$schema": "http://json.schemastore.org/launchsettings.json",
+  "iisSettings": {
+    "windowsAuthentication": false, 
+    "anonymousAuthentication": true, 
+    "iisExpress": {
+      "applicationUrl": "http://localhost:38387",
+      "sslPort": 44365
+    }
+  },
+  "profiles": {
+    "http": {
+        "commandName": "Project",
+        "launchBrowser": false,
+        "launchUrl": "api/v1/version",
+        "applicationUrl": "http://localhost:64101",
+        "environmentVariables": {
+            "ASPNETCORE_ENVIRONMENT": "Development"
+        }
+    }
+  }
+}

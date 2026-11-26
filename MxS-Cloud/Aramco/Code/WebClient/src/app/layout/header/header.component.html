@@ -1,0 +1,587 @@
+<div class="header">
+  <div class="left-header">
+    <div class="collapse-icon logo">
+      <span class="header-trigger" (click)="updateSidebar()">
+        <i class="trigger" nz-icon [nzType]="_commonService.isSidebarCollapsed ? 'menu-unfold' : 'menu-fold'"
+          [title]="_commonService.isSidebarCollapsed ? 'Expand' : 'Collapse'"></i>
+      </span>
+
+      <img src="halliburton-logo.png" />
+    </div>
+  </div>
+
+  <div class="right-header">
+    <div style="display: flex; gap: 5px; align-items: center;width: 100%;">
+
+      <div *ngIf="_commonService.selectedDashboardLayout == 'Map'">
+        <label nz-checkbox [(ngModel)]="_commonService.isAutoRefreshEnable">Auto Refresh</label>
+      </div>
+
+      <span class="survey-queue">
+        <span>Total Wells </span>
+        <b class="bold">{{_commonService.wellBoreArr?.length}}</b>
+      </span>
+
+
+      <span class="survey-queue">
+        <span>Survey Queue </span>
+        <b class="bold">{{surveyQueue}}</b></span>
+
+        <button nz-button nzType="primary" nz-dropdown nzTrigger="click" [nzDropdownMenu]="emailConfig"
+        class="message" [nzVisible]="isEmailConfigurationDropdownVisible"
+        (nzVisibleChange)="toggleDropdown('email', $event)">
+        <span nz-icon nzType="mail" nzTheme="outline" title="Email Configuration"></span>
+      </button>
+      
+      <button nz-button nzType="primary" nz-dropdown nzTrigger="click" [nzDropdownMenu]="witsmlDropdownMenu"
+        [nzVisible]="isWitsmlDropdownVisible"
+        (nzVisibleChange)="toggleDropdown('witsml', $event)">
+        <span nz-icon nzType="setting" nzTheme="outline" title="WITSML Settings"></span>
+      </button>
+      
+
+      <button nz-button nzType="primary" nz-dropdown nzTrigger="click" (click)="routeToVendorCharts()" class="chart">
+        <span nz-icon [nzType]="!_commonService.pieChartStatus ? 'area-chart' : 'eye-invisible'" nzTheme="outline"
+          [title]="!_commonService.pieChartStatus ? 'Show Vendors Survey Chart' : 'Hide Vendors Survey Charts'"></span>
+      </button>
+
+
+      <button nz-button nzType="primary" nz-dropdown nzTrigger="click" (click)="routeToErrorSummary()" class="summary-chart">
+        <span nz-icon [nzType]="!_commonService.pieChartStatus ? 'pie-chart' : 'eye-invisible'" nzTheme="outline"
+          [title]="!_commonService.pieChartStatus ? 'Show Summary Error' : 'Hide Summary Error'"></span>
+      </button>
+
+      <button nz-button nzType="primary" nz-dropdown nzTrigger="click" [nzDropdownMenu]="facLimitsDropdown"
+      [nzVisible]="isFacLimitsDropdownVisible"
+      (nzVisibleChange)="toggleDropdown('fac', $event)">
+      FAC Limits
+    </button>
+    
+    <button nz-button nzType="primary" nz-dropdown nzTrigger="click" [nzDropdownMenu]="processConfigDropdown"
+      [nzVisible]="isProcessConfigDropdownVisible"
+      (nzVisibleChange)="toggleDropdown('process', $event)">
+      Process Configuration
+    </button>
+
+    <button nz-button nzType="primary" nzSize="small" style="margin-right: 10px;" *ngIf="_commonService.selectedDashboardLayout === 'Grid'"
+      (click)="_commonService.exportToExcel('Wellbores Summary')">Export</button>
+
+      <nz-select [(ngModel)]="_commonService.selectedDashboardLayout"
+        placeholder="Dashboard Layout" [disabled]="_commonService.pieChartStatus" (ngModelChange)="onDashboardViewChange()">
+        <nz-option *ngFor="let layout of _commonService.dashboardLayout" [nzLabel]="layout" [nzValue]="layout">
+        </nz-option>
+      </nz-select>
+
+      <!-- <div >
+      <nz-select [(ngModel)]="selectedTheme" (ngModelChange)="submitThemeSettings()">
+        <nz-option *ngFor="let theme of themeOptions" [nzLabel]="theme.label" [nzValue]="theme.value"></nz-option>
+      </nz-select>
+    </div> -->
+
+    </div>
+
+
+
+
+  </div>
+</div>
+
+
+<nz-dropdown-menu #witsmlDropdownMenu="nzDropdownMenu">
+  <div class="witsml-form">
+    <form nz-form [formGroup]="witsmlAuthForm">
+      <nz-form-item>
+        <nz-form-label [nzSpan]="8" nzRequired>URL</nz-form-label>
+        <nz-form-control [nzSpan]="16" nzHasFeedback nzErrorTip="Please enter a valid URL!">
+          <input nz-input formControlName="url" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="8" nzRequired>Username</nz-form-label>
+        <nz-form-control [nzSpan]="16" nzHasFeedback nzValidatingTip="Validating..." nzErrorTip="Please enter username">
+          <input nz-input formControlName="userName" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="8" nzRequired>Password</nz-form-label>
+        <nz-form-control [nzSpan]="16" nzHasFeedback nzErrorTip="Please enter password">
+          <input nz-input type="password" formControlName="password" autocomplete="new-password" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <div *ngIf="showAdvancedSettings" class="advance-settings">
+        <nz-form-item>
+          <nz-form-label [nzSpan]="8">Timeout (ms)</nz-form-label>
+          <nz-form-control [nzSpan]="16">
+            <input nz-input formControlName="timeout" type="number" />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label [nzSpan]="8">Version</nz-form-label>
+          <nz-form-control [nzSpan]="16">
+            <input nz-input formControlName="version" type="number" />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label [nzSpan]="8">Accept Invalid Certificate</nz-form-label>
+          <nz-form-control [nzSpan]="16">
+            <label nz-checkbox formControlName="acceptInvalidCertificate"></label>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label [nzSpan]="8">Proxy Address</nz-form-label>
+          <nz-form-control [nzSpan]="16">
+            <input nz-input formControlName="proxyAddress" />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label [nzSpan]="8">Proxy Port</nz-form-label>
+          <nz-form-control [nzSpan]="16">
+            <input nz-input type="number" formControlName="proxyPort" />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label [nzSpan]="8">Proxy Username</nz-form-label>
+          <nz-form-control [nzSpan]="16">
+            <input nz-input formControlName="proxyUserName" />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label [nzSpan]="8">Proxy Password</nz-form-label>
+          <nz-form-control [nzSpan]="16">
+            <input nz-input type="password" formControlName="proxyPassword" autocomplete="new-password" />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label [nzSpan]="8">Pre-Authenticate</nz-form-label>
+          <nz-form-control [nzSpan]="16">
+            <label nz-checkbox formControlName="preAuthenticate"></label>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label [nzSpan]="8">Basic Authentication</nz-form-label>
+          <nz-form-control [nzSpan]="16">
+            <label nz-checkbox formControlName="isAuthenticationBasic"></label>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+
+      <div class="flex">
+
+        <button nz-button nzType="link" (click)="toggleAdvancedSettings()">
+          {{ showAdvancedSettings ? 'Hide Advanced Settings' : 'Show Advanced Settings' }}
+        </button>
+
+        <div class="flex">
+          <button nz-button (click)="resetForm()">Reset</button>
+          <button nz-button (click)="testConnection()" [disabled]="!witsmlAuthForm.valid">Test Connection</button>
+          <button nz-button nzType="primary" (click)="submitForm()" [disabled]="!witsmlAuthForm.valid">Submit</button>
+        </div>
+
+
+      </div>
+    </form>
+  </div>
+</nz-dropdown-menu>
+
+
+<nz-dropdown-menu #witsmlDropdownMenu="nzDropdownMenu">
+  <div class="witsml-form">
+    <form nz-form [formGroup]="witsmlAuthForm">
+      <nz-form-item>
+        <nz-form-label [nzSpan]="8" nzRequired>URL</nz-form-label>
+        <nz-form-control [nzSpan]="16" nzHasFeedback nzErrorTip="Please enter a valid URL!">
+          <input nz-input formControlName="url" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="8" nzRequired>Username</nz-form-label>
+        <nz-form-control [nzSpan]="16" nzHasFeedback nzValidatingTip="Validating..." nzErrorTip="Please enter username">
+          <input nz-input formControlName="userName" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="8" nzRequired>Password</nz-form-label>
+        <nz-form-control [nzSpan]="16" nzHasFeedback nzErrorTip="Please enter password">
+          <input nz-input type="password" formControlName="password" autocomplete="new-password" />
+        </nz-form-control>
+      </nz-form-item>
+
+
+
+
+      <div class="flex">
+        <button nz-button (click)="resetForm()">Reset</button>
+        <button nz-button (click)="testConnection()" [disabled]="!witsmlAuthForm.valid">Test Connection</button>
+        <button nz-button nzType="primary" (click)="submitForm()" [disabled]="!witsmlAuthForm.valid">Submit</button>
+      </div>
+
+    </form>
+  </div>
+</nz-dropdown-menu>
+
+
+<nz-dropdown-menu #facLimitsDropdown="nzDropdownMenu">
+  <div class="witsml-form">
+    <form nz-form [formGroup]="facLimitsForm">
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="8" nzRequired>Azimuth QC Limit</nz-form-label>
+        <nz-form-control [nzSpan]="16" nzHasFeedback nzValidatingTip="Validating..."
+          nzErrorTip="Please enter Azimuth QC Limit">
+          <nz-input-group  [nzAddOnAfter]="_commonService.facConfiguration?.azimuthQCLimits?.unit">
+          <input nz-input formControlName="azimuthQCLimits" (keypress)="allowOnlyNumbers($event)" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="8" nzRequired>Inclination QC Limit</nz-form-label>
+        <nz-form-control [nzSpan]="16" nzHasFeedback nzErrorTip="Please enter Inclination QC Limit">
+          <nz-input-group  [nzAddOnAfter]="_commonService.facConfiguration?.inclinationQCLimits?.unit">
+          <input nz-input formControlName="inclinationQCLimits" (keypress)="allowOnlyNumbers($event)"/>
+        </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="8" nzRequired>Btotal QC Limit</nz-form-label>
+        <nz-form-control [nzSpan]="16" nzHasFeedback nzErrorTip="Please enter Btotal QC Limit">
+          <nz-input-group  [nzAddOnAfter]="_commonService.facConfiguration?.bTotalQCLimits?.unit">
+          <input nz-input formControlName="bTotalQCLimits" (keypress)="allowOnlyNumbers($event)"/>
+        </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="8" nzRequired>Gtotal QC Limit</nz-form-label>
+        <nz-form-control [nzSpan]="16" nzHasFeedback nzErrorTip="Please enter Gtotal QC Limit">
+          <nz-input-group  [nzAddOnAfter]="_commonService.facConfiguration?.gTotalQCLimits?.unit">
+          <input nz-input formControlName="gTotalQCLimits" (keypress)="allowOnlyNumbers($event)"/>
+        </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="8" nzRequired>Dip  QC Limit</nz-form-label>
+        <nz-form-control [nzSpan]="16" nzHasFeedback nzErrorTip="Please enter Dip QC Limit">
+          <nz-input-group  [nzAddOnAfter]="_commonService.facConfiguration?.dipQCLimits?.unit">
+          <input nz-input formControlName="dipQCLimits" (keypress)="allowOnlyNumbers($event)"/>
+        </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+
+
+
+      <!-- <nz-form-item>
+        <nz-form-control [nzSpan]="16" nzHasFeedback>
+          <label nz-checkbox formControlName="autoRejectSurveys">
+            <span>Auto Reject Surveys</span>
+          </label>
+        </nz-form-control>
+      </nz-form-item> -->
+
+      <div class="flex">
+        <button nz-button (click)="resetfacLimitsForm()">Reset</button>
+         <button nz-button nzType="primary" (click)="submitFacLimits()"
+          [disabled]="!facLimitsForm.valid">Submit</button>
+      </div>
+
+    </form>
+  </div>
+</nz-dropdown-menu>
+
+<nz-dropdown-menu #emailConfig="nzDropdownMenu">
+  <div class="witsml-form">
+    <form nz-form [formGroup]="emailConfigForm">
+      <nz-form-item>
+        <nz-form-label [nzSpan]="8" nzRequired>From</nz-form-label>
+        <nz-form-control [nzSpan]="16" nzHasFeedback nzErrorTip="Please enter a valid email!">
+          <input nz-input formControlName="from" type="email" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="8" nzRequired>SMTP Server</nz-form-label>
+        <nz-form-control [nzSpan]="16" nzHasFeedback nzErrorTip="Please enter SMTP server">
+          <input nz-input formControlName="smtpServer" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="8" nzRequired>Port</nz-form-label>
+        <nz-form-control [nzSpan]="16" nzHasFeedback nzErrorTip="Please enter a valid port number">
+          <input nz-input formControlName="port" type="number" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="8" nzRequired>Username</nz-form-label>
+        <nz-form-control [nzSpan]="16" nzHasFeedback nzErrorTip="Please enter username">
+          <input nz-input formControlName="userName" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="8" nzRequired>Password</nz-form-label>
+        <nz-form-control [nzSpan]="16" nzHasFeedback nzErrorTip="Please enter password">
+          <input nz-input type="password" formControlName="password" autocomplete="new-password" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <div class="flex">
+        <button nz-button (click)="resetForm()">Reset</button>
+        <button nz-button nzType="primary" (click)="submitEmailConfigForm()"
+          [disabled]="!emailConfigForm.valid">Submit</button>
+      </div>
+    </form>
+
+  </div>
+</nz-dropdown-menu>
+
+
+<nz-dropdown-menu #processConfigDropdown="nzDropdownMenu">
+
+  <div class="process-form scrollable-container">
+    <form nz-form [formGroup]="processConfigForm">
+   
+      <div class="section">
+          <div class="heading">
+            <h4> <label nz-checkbox formControlName="autoRejectSurveys"></label> Auto Reject Surveys </h4>
+          </div>
+        </div>
+    <div class="section">
+          <div class="heading">
+            <h4> <label nz-checkbox formControlName="allowAllWellbores"></label> Allow All Wellbores </h4>
+          </div>
+        </div>
+        <div class="section">
+          <div class="heading">
+            <h4> <label nz-checkbox formControlName="rejectSurveysMissingRawGB"></label> Auto Reject Surveys Missing Raw G/B </h4>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="heading">
+            <h4>  <label nz-checkbox formControlName="usedMagneticReference"> Magnetic Reference</label></h4>
+          </div>
+          <div class="section-form">
+            <nz-form-item>
+             <nz-form-label [nzSpan]="10">Threshold</nz-form-label>
+             <nz-form-control [nzSpan]="16" nzHasFeedback nzValidatingTip="Validating..."
+             nzErrorTip="Please enter Threshold">
+             <nz-input-group  [nzAddOnAfter]="_commonService.processConfigData?.usedMagneticReference.unit">
+             <input nz-input formControlName="usedMagneticReferenceThreshold" (keypress)="allowOnlyNumbers($event)" />
+             </nz-input-group>
+           </nz-form-control>
+           </nz-form-item>
+         </div>
+        </div>
+      
+        <div class="section">
+          <div class="heading">
+            <h4>   <label nz-checkbox formControlName="usedDipReference"> Dip Reference</label></h4>
+          </div>
+          <div class="section-form">
+            <nz-form-item>
+             <nz-form-label [nzSpan]="10">Threshold</nz-form-label>
+             <nz-form-control [nzSpan]="16" nzHasFeedback nzValidatingTip="Validating..."
+             nzErrorTip="Please enter Threshold">
+             <nz-input-group  [nzAddOnAfter]="_commonService.processConfigData?.usedDipReference.unit">
+             <input nz-input formControlName="usedDipReferenceThreshold" (keypress)="allowOnlyNumbers($event)"/>
+             </nz-input-group>
+           </nz-form-control>
+           </nz-form-item>
+         </div>
+        </div>
+
+        <div class="section">
+          <div class="heading">
+            <h4> <label nz-checkbox formControlName="usedDeclinationReference"> Declination Reference</label></h4>
+          </div>
+          <div class="section-form">
+            <nz-form-item>
+             <nz-form-label [nzSpan]="10">Threshold</nz-form-label>
+             <nz-form-control [nzSpan]="16" nzHasFeedback nzValidatingTip="Validating..."
+             nzErrorTip="Please enter Threshold">
+             <nz-input-group  [nzAddOnAfter]="_commonService.processConfigData?.usedDeclinationReference.unit">
+             <input nz-input formControlName="usedDeclinationReferenceThreshold" (keypress)="allowOnlyNumbers($event)" />
+             </nz-input-group>
+           </nz-form-control>
+           </nz-form-item>
+         </div>
+        </div>
+
+          <!-- <div class="section">
+            <div class="heading">
+              <h4> Survey ResolutionDepth </h4>
+            </div>
+    
+            <div class="section-form">
+              <div class="checkbox">
+                <label nz-checkbox formControlName="usedDeclinationReference"> Check GravityRange</label>
+              </div>
+              <div class="checkbox">
+                <label nz-checkbox formControlName="magneticReference"> Magnetic Reference</label>
+              </div>
+              <div class="checkbox">
+                <label nz-checkbox formControlName="dipReference"> Dip Reference</label>
+              </div>
+            </div>
+          </div> -->
+
+      <div class="section">
+        <div class="heading">
+          <h4><label nz-checkbox formControlName="surveyResolutionDepthCheckThreshold"></label> Survey Resolution Depth </h4>
+        </div>
+
+        <div class="section-form">
+           <nz-form-item>
+            <nz-form-label [nzSpan]="10">Threshold</nz-form-label>
+            <nz-form-control [nzSpan]="16" nzHasFeedback nzValidatingTip="Validating..."
+            nzErrorTip="Please enter Threshold">
+            <nz-input-group  [nzAddOnAfter]="_commonService.processConfigData?.surveyResolutionDepth.unit">
+            <input nz-input formControlName="surveyResolutionThreshold" (keypress)="allowOnlyNumbers($event)"/>
+            </nz-input-group>
+          </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="heading">
+          <h4><label nz-checkbox formControlName="checkGravityRangeCheckLimits"></label>
+             Check Gravity Range </h4>
+        </div>
+
+        <div class="section-form">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="10">Low Limit</nz-form-label>
+            <nz-form-control [nzSpan]="16" nzHasFeedback nzValidatingTip="Validating..."
+            nzErrorTip="Please enter Low Limit">
+            <nz-input-group   [nzAddOnAfter]="_commonService.processConfigData?.checkGravityRange.unit">
+            <input nz-input formControlName="checkGravityRangeLowLimit" (keypress)="allowOnlyNumbers($event)"/>
+            </nz-input-group>
+          </nz-form-control>
+          </nz-form-item>G/B
+
+          <nz-form-item>
+            <nz-form-label [nzSpan]="10">High Limit</nz-form-label>
+            <nz-form-control [nzSpan]="16" nzHasFeedback nzValidatingTip="Validating..."
+            nzErrorTip="Please enter High Limit">
+            <nz-input-group  [nzAddOnAfter]="_commonService.processConfigData?.checkGravityRange.unit">
+            <input nz-input formControlName="checkGravityRangeHighLimit" (keypress)="allowOnlyNumbers($event)"/>
+            </nz-input-group>
+          </nz-form-control>
+          </nz-form-item>
+
+        </div>
+      </div>
+      
+      <div class="section">
+        <div class="heading">
+          <h4> <label nz-checkbox formControlName="checkGravityReferenceRangeCheckLimits"></label>
+             Check Gravity Reference Range</h4>
+        </div>
+      
+        <div class="section-form">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="10">Low Limit</nz-form-label>
+            <nz-form-control [nzSpan]="16" nzHasFeedback nzValidatingTip="Validating..."
+              nzErrorTip="Please enter Low Limit">
+              <nz-input-group [nzAddOnAfter]="_commonService.processConfigData?.checkGravityReferenceRange.unit">
+                <input nz-input formControlName="checkGravityReferenceRangeLowLimit" (keypress)="allowOnlyNumbers($event)" />
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+      
+          <nz-form-item>
+            <nz-form-label [nzSpan]="10">High Limit</nz-form-label>
+            <nz-form-control [nzSpan]="16" nzHasFeedback nzValidatingTip="Validating..."
+              nzErrorTip="Please enter High Limit">
+              <nz-input-group [nzAddOnAfter]="_commonService.processConfigData?.checkGravityReferenceRange.unit">
+                <input nz-input formControlName="checkGravityReferenceRangeHighLimit" (keypress)="allowOnlyNumbers($event)"/>
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      
+      <div class="section">
+        <div class="heading">
+          <h4> <label nz-checkbox formControlName="checkMagneticRangeCheckLimits"></label> Check Magnetic Range</h4>
+        </div>
+      
+        <div class="section-form">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="10">Low Limit</nz-form-label>
+            <nz-form-control [nzSpan]="16" nzHasFeedback nzValidatingTip="Validating..."
+              nzErrorTip="Please enter Low Limit">
+              <nz-input-group [nzAddOnAfter]="_commonService.processConfigData?.checkMagneticRange.unit">
+                <input nz-input formControlName="checkMagneticRangeLowLimit" (keypress)="allowOnlyNumbers($event)"/>
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+      
+          <nz-form-item>
+            <nz-form-label [nzSpan]="10">High Limit</nz-form-label>
+            <nz-form-control [nzSpan]="16" nzHasFeedback nzValidatingTip="Validating..."
+              nzErrorTip="Please enter High Limit">
+              <nz-input-group [nzAddOnAfter]="_commonService.processConfigData?.checkMagneticRange.unit">
+                <input nz-input formControlName="checkMagneticRangeHighLimit" (keypress)="allowOnlyNumbers($event)" />
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      
+      <div class="section">
+        <div class="heading">
+          <h4><label nz-checkbox formControlName="checkMagneticReferenceRangeCheckLimits"></label> Check Magnetic Reference Range</h4>
+        </div>
+      
+        <div class="section-form">     
+          <nz-form-item>
+            <nz-form-label [nzSpan]="10">Low Limit</nz-form-label>
+            <nz-form-control [nzSpan]="16" nzHasFeedback nzValidatingTip="Validating..."
+              nzErrorTip="Please enter Low Limit">
+              <nz-input-group [nzAddOnAfter]="_commonService.processConfigData?.checkMagneticReferenceRange.unit">
+                <input nz-input formControlName="checkMagneticReferenceRangeLowLimit" (keypress)="allowOnlyNumbers($event)"/>
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+      
+          <nz-form-item>
+            <nz-form-label [nzSpan]="10">High Limit</nz-form-label>
+            <nz-form-control [nzSpan]="16" nzHasFeedback nzValidatingTip="Validating..."
+              nzErrorTip="Please enter High Limit">
+              <nz-input-group [nzAddOnAfter]="_commonService.processConfigData?.checkMagneticReferenceRange.unit">
+                <input nz-input formControlName="checkMagneticReferenceRangeHighLimit" (keypress)="allowOnlyNumbers($event)"/>
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      
+
+      <div class="flex">
+        <button nz-button (click)="resetProcessConfigForm()">Reset</button>
+        <button nz-button nzType="primary" (click)="submitProcessConfigForm()" [disabled]="!processConfigForm.valid">Submit</button>
+      </div>
+  
+    </form>
+  </div>
+  
+</nz-dropdown-menu>

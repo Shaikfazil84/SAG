@@ -1,0 +1,12 @@
+<app-i-user-well-details
+  *ngIf="!isLoading && !errorMessage && (_commonService.isInternalUser || !environment.userauthentication)">
+</app-i-user-well-details>
+
+<div *ngIf="isLoading" class="page-loader">
+  <nz-spin nzSimple [nzSize]="'large'"></nz-spin>
+  <h2>Loading Well...</h2>
+</div>
+
+<div *ngIf="errorMessage" class="error-message">
+  <h2>{{ errorMessage }}</h2>
+</div>

@@ -1,0 +1,105 @@
+#-------------------------------------------------------------------------------
+# MicroDLS.Txt
+#-------------------------------------------------------------------------------
+:Version
+6
+
+:Measurement Classes
+#-------------------------------------------------------------------------------
+# Format:
+#
+# Measurement Class;   OptionLongName; OptionShortName
+#                      OptionLongName; OptionShortName; Function_type; Arg1; Arg2
+#                      OptionLongName; OptionShortName; Function_type; Arg1; Arg2
+#                      ...
+#
+# The option listed on the UnitGroup line is the default
+# There are 0 or more option lines after the UnitGroup line.
+#
+# Funtion types:
+#   0:   no conversion
+#   1:   Alt = Std * Arg1
+#   2:   Alt = Std + Arg1
+#   3:   Alt = Std * Arg1 + Arg2
+#
+# Fill unused args with 0
+#-------------------------------------------------------------------------------
+
+:Unit Types
+#-------------------------------------------------------------------------------
+# Format:
+#
+#    Measurement Class; Unit Type; Unit Type; ...
+#-------------------------------------------------------------------------------
+
+
+:Variables
+#-------------------------------------------------------------------------------
+# Internal Name:  1-15 char
+#      Mnemonic:  1-4 char
+#   Curve Label:  1-25 char
+#     Unit Type:  1-15 char must match an existing unit type
+#     Data Type:  I1, I2, I4, U1, U2, U4, F4, F8, C#, P4, B# (simple types)
+#                 I1[n], I2[n], I4[n], U1[n], U2[n], U4[n], F4[n], F8[n] (array types)
+#                     where n is the number of Elementsin the array
+#       Special: C = calculated
+#                O = option list
+#                T = present in Time & Date format
+#                D = depth index variable
+#                - = nothing
+# Number of decimal places for default Unit Option
+#-------------------------------------------------------------------------------
+
+CourseLength; 	; 	CourseLength; 			Depth; 			F8; 	-; 	2;
+PrevIncl; 		; 	Previous Inclination; 	Hole angle; 	F4; 	-; 	2;
+PrevAzi; 		; 	Previous Azimuth; 		Hole angle; 	F4; 	-; 	2;
+
+:Option Lists
+#-----------------------------------------------------------------------------
+#  OptionVariableName; Option1; Option2; ...; \
+#                      Optionx; ...
+#
+#
+# Option Variable names must be 1-15 char and must match the variable name
+#
+# The options can be up to 64 characters.
+#
+# There must be at least one option for each option variable.
+#-------------------------------------------------------------------------------
+
+:Records
+#-------------------------------------------------------------------------------
+# Record Name; Record Type; Index Types; Well PK; Run PK; Desc PK
+#		Variable Name; Stored Flag; Mnemonic; Curve Label
+#		Variable Name; Stored Flag; Mnemonic; Curve Label
+#		...
+#		<blank line>
+#
+# Record Name:   1-15 char
+# Record Type:   1-15 char
+# Index Types:   'S' or '-' or a combination of T,D and A
+# Primary keys:  0=N/A, 2=required
+# Variable Name:   1-15 char (must match variable IName above)
+# Stored Flag:   0=variable stored in record, 1=calculated
+# Mnemonic:      0-4 char
+# Curve Label:   0-25 char
+#-------------------------------------------------------------------------------
+MicroDLSConfig; ADI_REC_NO_INDEX; ; None; 2; 2; 2; 8; 0; 0
+
+MicroDLS; ADI_REC_TDA; TDA; None; 2; 2; 2; 8; 0; 0
+	Time & Date;	0; 		;           Time & Date;
+	Depth;  		0; 		;           Depth;
+	T/D Activity; 	0; 		;           T/D Activity;
+	Inclination; 	0; 		;           Inclination;
+	Azimuth; 	 	0; 		;           Azimuth;
+	Gtotal; 	 	0; 		;           Gtotal;
+	Prev Depth; 	0; 		;           Previous Depth;
+	PrevIncl; 	 	0; 		;           Previous Inclination;
+	PrevAzi; 	 	0; 		;           Previous Azimuth;
+	CourseLength; 	0; 		;           Course Length;
+	DogLeg Sev; 	0; 		;           Dogleg Severity;
+	Build Rate; 	0; 		;           Build Rate;
+	Rate of Walk; 	0; 		;           Rate of Walk;
+	TVD; 			1;     	;        	True Vert Depth;
+	TVDss; 			1;     	; 			True Vert Depth subsea;
+	Vertical Sec; 	1;     	;  			Vertical Section;

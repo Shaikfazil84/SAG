@@ -1,0 +1,14 @@
+﻿<customHalControls:HalWindow x:Class="Halliburton.Visualization.Dialogs.Hal_HelpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Hal_HelpWindow" Height="300" Width="600"
+         xmlns:customHalControls="clr-namespace:Halliburton.Visualization" HelpButton="Collapsed">
+    <customHalControls:HalWindow.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Help" Executed="CommandBind_Executed"/>
+    </customHalControls:HalWindow.CommandBindings>
+    <Grid>
+        
+    </Grid>
+</customHalControls:HalWindow>
+
+  

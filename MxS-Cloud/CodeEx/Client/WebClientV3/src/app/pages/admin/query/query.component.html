@@ -1,0 +1,81 @@
+<div class="container maximized">
+  <h2>Query Tab</h2>
+  <form nz-form [formGroup]="queryForm">
+    <nz-form-item>
+      <nz-form-control [nzSpan]="24" [nzErrorTip]="passwordErrorTpl">
+        <textarea style="resize:none;" rows="4" formControlName="query" nz-input></textarea>
+        <ng-template #passwordErrorTpl let-control>
+          <ng-container *ngIf="control.hasError('required')">Value is required</ng-container>
+          <ng-container *ngIf="control.hasError('confirm')"> Query Not Allowed ..</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <div class="action-btns">
+      <div class="flex" style="gap: 10px; align-items: center;">
+        <nz-select [(ngModel)]="selectedDatabase" [ngModelOptions]="{standalone: true}" style="width: 150px;">
+          <nz-option *ngFor="let option of databaseOptions" [nzValue]="option.value" [nzLabel]="option.label"></nz-option>
+        </nz-select>
+        
+        <button (click)="submitQuery()" nz-button nzType="primary" [disabled]="!canRunQuery">Run Query</button>
+          
+        <button (click)="downloadFile()" nz-button nzType="primary" [disabled]="queryResultArr.length === 0">Export To
+          File</button>
+      </div>
+      <div style="font-weight: 600;" *ngIf="queryResultArr.length > 0">Total Records Found : {{queryResultArr.length}}
+      </div>
+    </div>
+
+    <div *ngIf="errorMessage" style="color: #a94442; font-weight: 600; margin-top: 8px;">
+      {{ errorMessage }}
+    </div>
+
+    <div class="original-table" *ngIf="filteredQueryResultArr.length > 0">
+      <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="24" [nzData]="filteredQueryResultArr"
+        (nzQueryParams)="sortTableData($event)" [nzVirtualForTrackBy]="trackByIndex" [nzFrontPagination]="false"
+        [nzShowPagination]="false" [nzScroll]="{ x: '1600px', y: '650px' }" nzSize="small" nzTableLayout="fixed">
+        <thead>
+          <tr class="table-row">
+            <ng-container *ngFor="let header of queryHeaders; let i = index;">
+              <th *ngIf="header.Visible" nz-resizable nzBounds="window" nzPreview [nzWidth]="header.ColumnWidth"
+                (nzResizeEnd)="onResizeQueryHeaders($event, header.FriendlyName)" [style.width.px]="header.ColumnWidth"
+                [style.min-width.px]="header.ColumnWidth" nzColumnKey="{{header.columnKey}}"
+                [nzSortFn]="header.Variable === 'serialNumber'? undefined: true "
+                [nzFilterFn]="header.isFilterIconVisible" [nzFilters]="this[header.filterVariable]"
+                [nzFilterMultiple]="false" nzEllipsis class="table-column">
+                {{header.FriendlyName}}
+                <span *ngIf="header.UnitName !== ''">( {{header.UnitName}} )</span>
+                <nz-resize-handle nzDirection="right">
+                  <div class="resize-trigger"></div>
+                </nz-resize-handle>
+              </th>
+            </ng-container>
+            <th nzWidth="auto"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-template nz-virtual-scroll let-well let-index="index">
+            <tr class="table-row" [class.selected]="isSelected(well)" (click)="onSelectRow($event, well, index)">
+              <ng-container *ngFor="let header of queryHeaders">
+                <td *ngIf="header.Visible" nzEllipsis [style.width.px]="header.ColumnWidth"
+                  [style.min-width.px]="header.ColumnWidth" class="table-column">
+                  <ng-container [ngSwitch]="header.Variable">
+                    <ng-container *ngSwitchCase="'serialNumber'">
+                      {{ index + 1 }}
+                    </ng-container>
+                    <ng-container *ngIf="isBoolean(well,header.Variable)">
+                      <input type="checkbox" [checked]="isChecked(well, header.Variable)"
+                        (click)="$event.preventDefault()">
+                    </ng-container>
+                    <ng-container *ngIf="!isBoolean(well,header.Variable)">
+                      {{ getVariableValue(well, header.Variable, header.EnumName) }}
+                    </ng-container>
+                  </ng-container>
+                </td>
+              </ng-container>
+            </tr>
+          </ng-template>
+        </tbody>
+      </nz-table>
+    </div>
+  </form>

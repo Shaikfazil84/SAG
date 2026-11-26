@@ -1,0 +1,73 @@
+      <ul *ngIf="contextMenuVisible"  
+    class="custom-context-menu"
+    [ngStyle]="{ top: contextMenuPosition.y + 'px', left: contextMenuPosition.x + 'px' }">
+  <li (click)="cutText()">Cut <span>Ctrl+X</span></li>
+  <li (click)="copyText()">Copy <span>Ctrl+C</span></li>
+  <li (click)="pasteText()">Paste <span>Ctrl+V</span></li>
+</ul>
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">Measured Depths</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <nz-input-group [nzAddOnAfter]="unitLabel()">
+      <input [(ngModel)]="MeasuredDepth"
+        (input)="onMeasuredDepthInput()"
+        (blur)="onMeasuredDepthBlur();" (input)="_internalUserCommonService.updateEditedWellStatus()" nz-input nzSize="small" 
+        [disabled]="_internalUserCommonService.isWellPropertiesLocked()"(contextmenu)="onRightClick($event)"/>
+    </nz-input-group>
+  </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">Inclination</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <nz-input-group nzAddOnAfter="°">
+      <input [(ngModel)]="Inclination"
+        (blur)="onInclinationBlur();" (input)="_internalUserCommonService.updateEditedWellStatus()"
+        nz-input nzSize="small" [disabled]="_internalUserCommonService.isWellPropertiesLocked()"(contextmenu)="onRightClick($event)"/>
+    </nz-input-group>
+  </nz-form-control>
+</nz-form-item>
+  
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">Azimuth</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <nz-input-group nzAddOnAfter="°">
+      <input [(ngModel)]="Azimuth"
+        (blur)="onAzimuthBlur();" (input)="_internalUserCommonService.updateEditedWellStatus()"
+        nz-input nzSize="small" [disabled]="_internalUserCommonService.isWellPropertiesLocked()"(contextmenu)="onRightClick($event)"/>
+    </nz-input-group>
+  </nz-form-control>
+</nz-form-item>
+  
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">TVD</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <nz-input-group [nzAddOnAfter]="unitLabel()">
+     <input [(ngModel)]="TVD"
+  (blur)="onTVDBlur();" (input)="_internalUserCommonService.updateEditedWellStatus()" nz-input nzSize="small"
+  [disabled]="_internalUserCommonService.isWellPropertiesLocked()"(contextmenu)="onRightClick($event)"/>
+    </nz-input-group>
+  </nz-form-control>
+</nz-form-item>
+  
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">N/S Departure</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <nz-input-group [nzAddOnAfter]="unitLabel()">
+      <input [(ngModel)]="NSDeparture"
+         (blur)="onNSDepartureBlur();" (input)="_internalUserCommonService.updateEditedWellStatus()" nz-input nzSize="small"
+        [disabled]="_internalUserCommonService.isWellPropertiesLocked()"(contextmenu)="onRightClick($event)"/>
+    </nz-input-group>
+  </nz-form-control>
+</nz-form-item>
+  
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">E/W Departure</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <nz-input-group [nzAddOnAfter]="unitLabel()">
+      <input [(ngModel)]="EWDeparture"
+       (blur)="onEWDepartureBlur();" (input)="_internalUserCommonService.updateEditedWellStatus()" nz-input nzSize="small"
+        [disabled]="_internalUserCommonService.isWellPropertiesLocked()"(contextmenu)="onRightClick($event)" />
+    </nz-input-group>
+  </nz-form-control>
+</nz-form-item>

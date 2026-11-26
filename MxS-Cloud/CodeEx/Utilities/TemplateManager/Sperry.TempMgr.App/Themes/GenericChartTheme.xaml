@@ -1,0 +1,38 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:clr="clr-namespace:System;assembly=mscorlib"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style x:Key="CellLabelStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="SnapsToDevicePixels" Value="true" />
+        <Setter Property="OverridesDefaultStyle" Value="true" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <!--<Setter Property="TextAlignment" Value="Left"/>-->
+        <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}" />
+        <Setter Property="Background" Value="{DynamicResource BackgroundBrush}" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Path=IsHighlight}" Value="true">
+                <Setter Property="Background" Value="{DynamicResource CellSelectedBackgroundBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}" />
+            </DataTrigger>
+            <Trigger Property="IsMouseOver" Value="true">
+                <Setter Property="Background" Value="{DynamicResource CellSelectedBackgroundBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="NullCellLabelStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="SnapsToDevicePixels" Value="true" />
+        <Setter Property="OverridesDefaultStyle" Value="true" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="Foreground" Value="Transparent" />
+        <Setter Property="Background" Value="{DynamicResource BackgroundBrush}" />
+        <!--<Style.Triggers>
+            <DataTrigger Binding="{Binding Path=IsHighlight}" Value="true">
+                <Setter Property="Background" Value="{DynamicResource CellSelectedBackgroundBrush}"/>
+            </DataTrigger>
+            <Trigger Property="IsMouseOver" Value="true">
+                <Setter Property="Background" Value="{DynamicResource CellSelectedBackgroundBrush}"/>
+            </Trigger>
+        </Style.Triggers>-->
+    </Style>
+</ResourceDictionary>

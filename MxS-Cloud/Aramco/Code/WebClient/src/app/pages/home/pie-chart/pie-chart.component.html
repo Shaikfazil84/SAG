@@ -1,0 +1,10 @@
+<nz-page-header nzBackIcon [nzGhost]="false">
+    <nz-page-header-title>Vendors Chart</nz-page-header-title>
+</nz-page-header>
+
+<div class="pie-chart">
+<div *ngFor="let data of pieChartData; let i = index" class="pie">
+    <h3 class="chart-heading">{{ _commonService.formatName(data.serviceCompany) }} - ( Total Surveys - {{ data.totalSurveys }} )</h3>
+    <div echarts [options]="_allPieChartOption[i]" class="chart"></div>
+</div>
+</div>

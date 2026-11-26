@@ -1,0 +1,88 @@
+<div class="observatory-container">
+  <div class="form-container">
+    <form nz-form [formGroup]="_adminJsonService.observatoryForm" style="width: 45%;">
+      <nz-form-item>
+        <nz-form-label [nzSpan]="7">Sites</nz-form-label>
+        <nz-form-control [nzSpan]="17">
+          <nz-select formControlName="BgsWebsiteId">
+            <nz-option *ngFor="let option of _adminJsonService.bgsWebsiteData" [nzValue]="option.Id"
+              [nzLabel]="option.Websitename"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+      <div nz-row nzGutter="14">
+        <div nz-col nzSpan="17">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="10">Observatory Station </nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <ng-container>
+              </ng-container>
+              <nz-select formControlName="ObservatoryId" (ngModelChange)="onObserStationChange($event)">
+                <nz-option *ngFor="let option of _adminJsonService.observatoryStations" [nzValue]="option.Id"
+                  [nzLabel]="option.Description"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzSpan="1" class="refres_icon">
+          <span nz-icon nzType="sync" nzTheme="outline" nz-tooltip nzTooltipTitle="Refresh Observatories"
+            (click)="onResetObservatory()"></span>
+        </div>
+        <div nz-col nzSpan="6">
+            <label nz-checkbox (ngModelChange)="onShowObservatory($event)"
+              formControlName="showActiveObservatory">Show Active Only</label></div>
+        </div>
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="7">UTC Start Time </nz-form-label>
+        <nz-form-control [nzSpan]="17">
+          <div nz-row nzGutter="3">
+            <div nz-col nzSpan="12">
+              <nz-date-picker class="w-full" formControlName="StartDate" nzFormat="dd-MMM-yy"></nz-date-picker>
+            </div>
+            <div nz-col nzSpan="12">
+              <input nz-input formControlName="UTCStartTime" type="text" />
+            </div>
+          </div>
+
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="7">UTC End Time </nz-form-label>
+        <nz-form-control [nzSpan]="17">
+          <div nz-row nzGutter="3">
+            <div nz-col nzSpan="12">
+                <nz-date-picker class="w-full" formControlName="EndDate"  nzFormat="dd-MMM-yy"></nz-date-picker>
+            </div>
+            <div nz-col nzSpan="12">
+              <input nz-input formControlName="UTCEndTime" type="text" />
+            </div>
+          </div>
+        </nz-form-control>
+      </nz-form-item>
+      <!-- <button [disabled]="!_adminJsonService.observatoryForm.valid ||!_adminJsonService.observatoryForm.get('ObservatoryId').value" (click)="onUpdateObservatory()" style="float:right;" nz-button
+          nzType="primary">Update</button> -->
+      <button [disabled]="
+    !_adminJsonService.observatoryForm.valid || !_adminJsonService.observatoryForm.get('ObservatoryId').value ||!_adminJsonService.observatoryForm.get('BgsWebsiteId').value" (click)="onUpdateObservatory()" style="float:right;" nz-button nzType="primary">
+        Update
+      </button>
+
+    </form>
+  </div>
+</div>
+
+
+<nz-modal appDraggableModal [(nzVisible)]="isObsMessageModal" nzTitle="MaxSurvey" (nzOnCancel)="closeObsMessageModal()"
+  (nzOnOk)="closeObsMessageModal()" nzClassName="observatory-modal" [nzMaskClosable]="false">
+  <ng-container *nzModalContent>
+    <div class="modal-content">
+      <ul>
+        <ng-container *ngFor="let message of obsMessage">
+          <ng-container *ngIf="message && message.trim() !== ''">
+            <li>{{ formatMessage(message) }}</li>
+          </ng-container>
+        </ng-container>
+      </ul>
+    </div>
+  </ng-container>
+</nz-modal>

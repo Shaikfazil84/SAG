@@ -1,0 +1,139 @@
+{
+      "UnitSet": [
+        {
+          "type": "1",
+          "Unit": [
+            {"name": "ft", "unitSystem": "English"},
+            {"name": "m", "unitSystem": "Metric"}
+          ]
+        },
+        {
+          "type": "2",
+          "Unit": [
+            {"name": "ft", "unitSystem": "English"},
+            {"name": "m", "unitSystem": "Metric"}
+          ]
+        },
+        {
+          "type": "3",
+          "Unit": [{"name": "nT","unitSystem": "English"}]
+        },
+        {
+          "type": "4",
+          "Unit": [{"name": "°","unitSystem": "English"}]
+        },
+        {
+          "type": "5",
+          "Unit": [{"name": "g","unitSystem": "English"}]
+        },
+        {
+          "type": "6",
+          "Unit": [{"name": "g","unitSystem": "English"}]
+        },
+        {
+          "type": "7",
+          "Unit": [
+            {"name": "°F", "unitSystem": "English"},
+            {"name": "°C", "unitSystem": "Metric"}
+          ]
+        },
+        {
+          "type": "8",
+          "Unit": [{"name": "°","unitSystem": "English"}]
+        },
+        {
+          "type": "9",
+          "Unit": [
+            {"name": "nT/ft^2", "unitSystem": "English"},
+            {"name": "nT/m^2", "unitSystem": "Metric"}
+          ]
+        },
+        {
+          "type": "10",
+          "Unit": [
+            {"name": "1/ft", "unitSystem": "English"},
+            {"name": "1/m", "unitSystem": "Metric"}
+          ]
+        },
+        {
+          "type": "11",
+          "Unit": [
+            {"name": "ft^2", "unitSystem": "English"},
+            {"name": "m^2", "unitSystem": "Metric"}
+          ]
+        },
+        {
+          "type": "12",
+          "Unit": [
+            {"name": "inches", "unitSystem": "English"},
+            {"name": "cm", "unitSystem": "Metric"}
+          ]
+        },
+        {
+          "type": "13",
+          "Unit": [
+            {"name": "lb/ft^3", "unitSystem": "English"},
+            {"name": "kg/m^3", "unitSystem": "Metric"}
+          ]
+        },
+        {
+          "type": "14",
+          "Unit": [{"name": "milliG","unitSystem": "English"}]
+        },
+        {
+          "type": "15",
+          "Unit": [{"name": "mg","unitSystem": "English"}]
+        },
+        {
+          "type": "16",
+          "Unit": [{"name": "%","unitSystem": "English"}]
+        },
+        {
+          "type": "17",
+          "Unit": [{"name": "%","unitSystem": "English"}]
+        },
+        {
+          "type": "18",
+          "Unit": [{"name": "nT","unitSystem": "English"}]
+        },
+        {
+          "type": "19",
+          "Unit": [{"name": "g","unitSystem": "English"}]
+        },
+        {
+          "type": "19",
+          "Unit": [{"name": "g","unitSystem": "English"}]
+        },
+        {
+          "type": "26",
+          "Unit": [{"name": "m","unitSystem": "English"}]
+        },
+        {
+          "type": "27",
+          "Unit": [
+            {"name": "ft", "unitSystem": "English"},
+            {"name": "m", "unitSystem": "Metric"}
+          ]
+        },
+        {
+          "type": "29",
+          "Unit": [{"name": "unitlessNoPrecision", "unitSystem": "English"}]
+        },
+        {
+          "type": "30",
+          "Unit": [{"name": "unitlessTwoPrecision","unitSystem": "English"}]
+        },
+        {
+          "type": "31",
+          "Unit": [{"name": "unitlessFourPrecision","unitSystem": "English"}]
+        },
+        {
+          "type": "32",
+          "Unit": [
+            {"name": "mile", "unitSystem": "English"},
+            {"name": "kilometer", "unitSystem": "Metric"}
+          ]
+        }
+      ]
+    }
+  

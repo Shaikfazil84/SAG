@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?> 
+<project 
+outputDir="C:\Installer\MxS\Sperry.MxS\Conf\out" 
+baseDir="C:\Installer\MxS\Sperry.MxS\Processor\win-x64\publish" xmlns="http://confuser.codeplex.com">
+ <!-- Apply maximum protection by default --> 
+ <rule pattern="true" preset="maximum" inherit="true" />
+ <!-- Assemblies to protect --> 
+ <module path="Sperry.MxS.Processor.Common.dll" /> 
+ <module path="Sperry.MxS.Processor.Services.dll" /> 
+ <module path="Sperry.MxS.Processor.WorkBench.dll" />
+ <module path="Sperry.MxS.Processor.RulesEngine.dll" />
+ <module path="Sperry.MxS.Processor.Odisseus.dll" />
+ <module path="Sperry.MxS.Processor.ASA.dll" />
+ <module path="Icarus.dll" /> 
+ <module path="Cazandra.dll" /> 
+</project>

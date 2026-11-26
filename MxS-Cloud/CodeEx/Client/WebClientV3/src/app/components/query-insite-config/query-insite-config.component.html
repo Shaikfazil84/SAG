@@ -1,0 +1,52 @@
+<nz-modal appDraggableModal [(nzVisible)]="visible" nzTitle="Browse Database Server"
+  nzClassName="browse-database-server-modal" (nzOnCancel)="onCancel()" nzWidth="400px"
+  [nzMaskClosable]="false" [nzFooter]="null">
+  <div *nzModalContent>
+    <div style="display: flex; gap: 8px; align-items: flex-start;">
+      <!-- Left side: Radio buttons and form -->
+      <div style="flex: 1;">
+        <!-- Manual radio -->
+        <div style="margin-bottom: 8px;">
+          <label nz-radio [(ngModel)]="manulServerMode" [nzValue]="true" (ngModelChange)="recentAccessServerMode = false" style="margin: 0;">Manual</label>
+        </div>
+
+        <!-- Input field below Manual -->
+        <div style="margin-bottom: 16px;">
+          <input nz-input [(ngModel)]="browseManualInput" placeholder="" style="width: 100%;" [disabled]="!manulServerMode" />
+        </div>
+
+        <!-- Recent Access radio -->
+        <div style="margin-bottom: 16px;">
+          <label nz-radio [(ngModel)]="recentAccessServerMode" [nzValue]="true" (ngModelChange)="manulServerMode = false">{{ secondModeLabel }}</label>
+        </div>
+
+        <div>
+          <div style="margin-bottom: 16px;">
+            <label style="display: block; margin-bottom: 8px;">Domain:</label>
+            <nz-select [(ngModel)]="browseDomainValue" nzShowSearch style="width: 100%;" nzPlaceHolder="Select domain" [nzDisabled]="!recentAccessServerMode">
+              <nz-option *ngFor="let domain of domainOptions" [nzValue]="domain" [nzLabel]="domain"></nz-option>
+            </nz-select>
+          </div>
+
+          <div style="margin-bottom: 16px;">
+            <label style="display: block; margin-bottom: 8px;">Server:</label>
+            <nz-select [(ngModel)]="browseServerValue" nzShowSearch style="width: 100%;" nzPlaceHolder="Select server" [nzDisabled]="!recentAccessServerMode">
+              <nz-option *ngFor="let server of serverOptions" [nzValue]="server" [nzLabel]="server"></nz-option>
+            </nz-select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side: Buttons -->
+      <div style="display: flex; flex-direction: column; gap: 4px; min-width: 80px;">
+        <button nz-button nzType="primary" (click)="onOk()" style="width: 100%;">OK</button>
+        <button nz-button nzType="default" (click)="onCancel()" style="width: 100%;">Cancel</button>
+        <button nz-button nzType="default" (click)="onBrowse()" style="width: 100%;" [disabled]="!recentAccessServerMode">Browse</button>
+        <button nz-button nzType="default" (click)="onConnect()" style="width: 100%;">Connect</button>
+        <button nz-button nzType="default" (click)="onLogout()" style="width: 100%;">LogOut</button>
+        <button nz-button nzType="default" (click)="onAbout()" style="width: 100%;">About</button>
+        <button nz-button nzType="default" (click)="onHelp()" style="width: 100%;">Help</button>
+      </div>
+    </div>
+  </div>
+</nz-modal>

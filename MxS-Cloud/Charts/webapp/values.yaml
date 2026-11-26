@@ -1,0 +1,39 @@
+appName: webapp
+poolname: mxslin
+image:
+  name: sdscmndevcr.azurecr.io/maxsurvey/webapp
+  tag: latest
+resources:
+  limits:
+    cpu: 3
+    memory: 4Gi
+  requests:
+    cpu: 1
+    memory: 2Gi
+restartPolicy: Always
+imagePullSecrets_name: ips
+imagePullPolicy: Always
+replicas: 1
+service:
+  port: 80
+  targetPort: 52302
+internalTrafficPolicy: Cluster
+host: dev02.maxsurvey-api.ienergy.halliburton.com
+configmap:
+  data:
+    MxSWebAppServer__MxSServerInfo__IsCloudDeployment: "True"
+    MxSWebAppServer__MxSServerInfo__NetworkInfo__Address: "http://localhost"
+    MxSWebAppServer__MxSServerInfo__NetworkInfo__Port: "80"
+    MxSWebAppServer__MxSServerInfo__HubName: "ServerRealtimeService"
+    DataProvider__Address: "http://dataprovider/api/v1/"
+    Processor__Address: "http://processor/api/v1/"
+    Reporting__Address: "http://reporting/api/v1/"
+    CoordSys__Address: "http://coordsys/api/v1/"
+    Archive__Address: "http://archives/api/v1/"
+    AngularClient__OldScheme__Audience: "api://default"
+    FUNCTIONS_WORKER_RUNTIME: "dotnet-isolated"
+    AllowedHosts: "*"
+    ResStudioWebAppServer__ResStudioServerInfo__IsCloudDeployment: "true"
+    ResStudioWebAppServer__ResStudioServerInfo__NetworkInfo__Address: "http://webapp"
+    ResStudioWebAppServer__ResStudioServerInfo__NetworkInfo__Port: "80"
+    HubName: "Broadcast"

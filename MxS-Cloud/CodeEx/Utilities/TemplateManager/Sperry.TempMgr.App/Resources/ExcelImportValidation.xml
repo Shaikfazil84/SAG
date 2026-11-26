@@ -1,0 +1,267 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<PreviewTemplateValidationModel xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                                xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <RangeValidation>
+    <RangeCellValueValidation>
+      <HeaderName>Gx Raw</HeaderName>
+      <ErrorMessage>The valid range for "Gx Raw" is -1.6 to 1.6</ErrorMessage>
+      <BackgroundColor>RangeValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>RangeValidationForegroundBrush</ForegroundColor>
+      <StartValue>-1.6</StartValue>
+      <EndValue>1.6</EndValue>
+    </RangeCellValueValidation>
+    <RangeCellValueValidation>
+      <HeaderName>Gy Raw</HeaderName>
+      <ErrorMessage>The valid range for "Gy Raw" is -1.6 to 1.6</ErrorMessage>
+      <BackgroundColor>RangeValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>RangeValidationForegroundBrush</ForegroundColor>
+      <StartValue>-1.6</StartValue>
+      <EndValue>1.6</EndValue>
+    </RangeCellValueValidation>
+    <RangeCellValueValidation>
+      <HeaderName>Gz Raw</HeaderName>
+      <ErrorMessage>The valid range for "Gz Raw" is -1.6 to 1.6</ErrorMessage>
+      <BackgroundColor>RangeValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>RangeValidationForegroundBrush</ForegroundColor>
+      <StartValue>-1.6</StartValue>
+      <EndValue>1.6</EndValue>
+    </RangeCellValueValidation>
+    <RangeCellValueValidation>
+      <HeaderName>Bx Raw</HeaderName>
+      <ErrorMessage>The valid range for "Bx Raw" is -68000 to 68000</ErrorMessage>
+      <BackgroundColor>RangeValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>RangeValidationForegroundBrush</ForegroundColor>
+      <StartValue>-68000</StartValue>
+      <EndValue>68000</EndValue>
+    </RangeCellValueValidation>
+    <RangeCellValueValidation>
+      <HeaderName>By Raw</HeaderName>
+      <ErrorMessage>The valid range for "By Raw" is -68000 to 68000</ErrorMessage>
+      <BackgroundColor>RangeValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>RangeValidationForegroundBrush</ForegroundColor>
+      <StartValue>-68000</StartValue>
+      <EndValue>68000</EndValue>
+    </RangeCellValueValidation>
+    <RangeCellValueValidation>
+      <HeaderName>Bz Raw</HeaderName>
+      <ErrorMessage>The valid range for "Bz Raw" is -68000 to 68000</ErrorMessage>
+      <BackgroundColor>RangeValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>RangeValidationForegroundBrush</ForegroundColor>
+      <StartValue>-68000</StartValue>
+      <EndValue>68000</EndValue>
+    </RangeCellValueValidation>
+    <RangeCellValueValidation>
+      <HeaderName>Sag Inc</HeaderName>
+      <ErrorMessage>The valid range for "Sag Inc" is 0 to 180</ErrorMessage>
+      <BackgroundColor>RangeValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>RangeValidationForegroundBrush</ForegroundColor>
+      <StartValue>0</StartValue>
+      <EndValue>180</EndValue>
+    </RangeCellValueValidation>
+    <RangeCellValueValidation>
+      <HeaderName>MWD Inc</HeaderName>
+      <ErrorMessage>The valid range for "MWD Inc" is 0 to 180</ErrorMessage>
+      <BackgroundColor>RangeValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>RangeValidationForegroundBrush</ForegroundColor>
+      <StartValue>0</StartValue>
+      <EndValue>180</EndValue>
+    </RangeCellValueValidation>
+    <RangeCellValueValidation>
+      <HeaderName>MWD SC</HeaderName>
+      <ErrorMessage>The valid range for "MWD SC" is 0 to 360</ErrorMessage>
+      <BackgroundColor>RangeValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>RangeValidationForegroundBrush</ForegroundColor>
+      <StartValue>0</StartValue>
+      <EndValue>360</EndValue>
+    </RangeCellValueValidation>
+    <RangeCellValueValidation>
+      <HeaderName>MWD LC</HeaderName>
+      <ErrorMessage>The valid range for "MWD LC" is 0 to 360</ErrorMessage>
+      <BackgroundColor>RangeValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>RangeValidationForegroundBrush</ForegroundColor>
+      <StartValue>0</StartValue>
+      <EndValue>360</EndValue>
+    </RangeCellValueValidation>
+  </RangeValidation>
+  <OptionListValidation>
+    <OptionListCellValueValidation>
+      <HeaderName>Azimuth Type</HeaderName>
+      <ErrorMessage>Illegal value for "Azimuth Type"</ErrorMessage>
+      <BackgroundColor>OptionListValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>OptionListValidationForegroundBrush</ForegroundColor>
+      <ListOptions>
+        <string>LC</string>
+        <string>SC</string>
+        <string>Long Collar</string>
+        <string>Short Collar</string>
+        <string>LongCollar</string>
+        <string>ShortCollar</string>
+        <string>0</string>
+        <string>1</string>
+        <string>NA</string>
+      </ListOptions>
+    </OptionListCellValueValidation>
+    <OptionListCellValueValidation>
+      <HeaderName>Enabled</HeaderName>
+      <ErrorMessage>Illegal value for "Enabled"</ErrorMessage>
+      <BackgroundColor>OptionListValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>OptionListValidationForegroundBrush</ForegroundColor>
+      <ListOptions>
+        <string>Yes</string>
+        <string>No</string>
+        <string>True</string>
+        <string>False</string>
+        <string>1</string>
+        <string>0</string>
+      </ListOptions>
+    </OptionListCellValueValidation>
+    <OptionListCellValueValidation>
+      <HeaderName>Pump Status</HeaderName>
+      <ErrorMessage>Illegal value for "Pump Status"</ErrorMessage>
+      <BackgroundColor>OptionListValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>OptionListValidationForegroundBrush</ForegroundColor>
+      <ListOptions>
+        <string>On</string>
+        <string>Yes</string>
+        <string>Up</string>
+        <string>1</string>
+        <string>Off</string>
+        <string>No</string>
+        <string>Down</string>
+        <string>0</string>
+        <string>NA</string>
+      </ListOptions>
+    </OptionListCellValueValidation>
+  </OptionListValidation>
+  <DuplicateValidation>
+    <DuplicateCellValueValidation>
+      <HeaderName>Date&amp;Time</HeaderName>
+      <ErrorMessage>Duplicate "DateTime" value</ErrorMessage>
+      <BackgroundColor>DuplicateValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>DuplicateValidationForegroundBrush</ForegroundColor>
+    </DuplicateCellValueValidation>
+  </DuplicateValidation>
+  <TypeCheckValidation>
+    <TypeCheckCellValueValidation>
+      <HeaderName>Date&amp;Time</HeaderName>
+      <ErrorMessage>Illegal value for "DateTime"</ErrorMessage>
+      <BackgroundColor>TypeCheckValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>TypeCheckValidationForegroundBrush</ForegroundColor>
+      <ValueDataType>System.DateTime</ValueDataType>
+    </TypeCheckCellValueValidation>
+    <TypeCheckCellValueValidation>
+      <HeaderName>Gx Raw</HeaderName>
+      <ErrorMessage>Illegal value for "Gx Raw"</ErrorMessage>
+      <BackgroundColor>TypeCheckValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>TypeCheckValidationForegroundBrush</ForegroundColor>
+      <ValueDataType>System.Double</ValueDataType>
+    </TypeCheckCellValueValidation>
+    <TypeCheckCellValueValidation>
+      <HeaderName>Gy Raw</HeaderName>
+      <ErrorMessage>Illegal value for "Gy Raw"</ErrorMessage>
+      <BackgroundColor>TypeCheckValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>TypeCheckValidationForegroundBrush</ForegroundColor>
+      <ValueDataType>System.Double</ValueDataType>
+    </TypeCheckCellValueValidation>
+    <TypeCheckCellValueValidation>
+      <HeaderName>Gz Raw</HeaderName>
+      <ErrorMessage>Illegal value for "Gz Raw"</ErrorMessage>
+      <BackgroundColor>TypeCheckValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>TypeCheckValidationForegroundBrush</ForegroundColor>
+      <ValueDataType>System.Double</ValueDataType>
+    </TypeCheckCellValueValidation>
+    <TypeCheckCellValueValidation>
+      <HeaderName>Bx Raw</HeaderName>
+      <ErrorMessage>Illegal value for "Bx Raw"</ErrorMessage>
+      <BackgroundColor>TypeCheckValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>TypeCheckValidationForegroundBrush</ForegroundColor>
+      <ValueDataType>System.Double</ValueDataType>
+    </TypeCheckCellValueValidation>
+    <TypeCheckCellValueValidation>
+      <HeaderName>By Raw</HeaderName>
+      <ErrorMessage>Illegal value for "By Raw"</ErrorMessage>
+      <BackgroundColor>TypeCheckValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>TypeCheckValidationForegroundBrush</ForegroundColor>
+      <ValueDataType>System.Double</ValueDataType>
+    </TypeCheckCellValueValidation>
+    <TypeCheckCellValueValidation>
+      <HeaderName>Bz Raw</HeaderName>
+      <ErrorMessage>Illegal value for "Bz Raw"</ErrorMessage>
+      <BackgroundColor>TypeCheckValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>TypeCheckValidationForegroundBrush</ForegroundColor>
+      <ValueDataType>System.Double</ValueDataType>
+    </TypeCheckCellValueValidation>
+    <TypeCheckCellValueValidation>
+      <HeaderName>Sag Inc</HeaderName>
+      <ErrorMessage>Illegal value for "Sag Inc."</ErrorMessage>
+      <BackgroundColor>TypeCheckValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>TypeCheckValidationForegroundBrush</ForegroundColor>
+      <ValueDataType>System.Double</ValueDataType>
+    </TypeCheckCellValueValidation>
+    <TypeCheckCellValueValidation>
+      <HeaderName>MWD Inc</HeaderName>
+      <ErrorMessage>Illegal value for "MWD Inc."</ErrorMessage>
+      <BackgroundColor>TypeCheckValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>TypeCheckValidationForegroundBrush</ForegroundColor>
+      <ValueDataType>System.Double</ValueDataType>
+    </TypeCheckCellValueValidation>
+    <TypeCheckCellValueValidation>
+      <HeaderName>MWD SC</HeaderName>
+      <ErrorMessage>Illegal value for "MWD SC"</ErrorMessage>
+      <BackgroundColor>TypeCheckValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>TypeCheckValidationForegroundBrush</ForegroundColor>
+      <ValueDataType>System.Double</ValueDataType>
+    </TypeCheckCellValueValidation>
+    <TypeCheckCellValueValidation>
+      <HeaderName>MWD LC</HeaderName>
+      <ErrorMessage>Illegal value for "MWD LC"</ErrorMessage>
+      <BackgroundColor>TypeCheckValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>TypeCheckValidationForegroundBrush</ForegroundColor>
+      <ValueDataType>System.Double</ValueDataType>
+    </TypeCheckCellValueValidation>
+    <TypeCheckCellValueValidation>
+      <HeaderName>Depth</HeaderName>
+      <ErrorMessage>Illegal value for "Depth"</ErrorMessage>
+      <BackgroundColor>TypeCheckValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>TypeCheckValidationForegroundBrush</ForegroundColor>
+      <ValueDataType>System.Double</ValueDataType>
+    </TypeCheckCellValueValidation>
+    <TypeCheckCellValueValidation>
+      <HeaderName>Temperature</HeaderName>
+      <ErrorMessage>Illegal value for "Temperature"</ErrorMessage>
+      <BackgroundColor>TypeCheckValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>TypeCheckValidationForegroundBrush</ForegroundColor>
+      <ValueDataType>System.Double</ValueDataType>
+    </TypeCheckCellValueValidation>
+    <TypeCheckCellValueValidation>
+      <HeaderName>Survey Time Offset</HeaderName>
+      <ErrorMessage>Illegal value for "Survey Time Offset"</ErrorMessage>
+      <BackgroundColor>TypeCheckValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>TypeCheckValidationForegroundBrush</ForegroundColor>
+      <ValueDataType>System.long</ValueDataType>
+    </TypeCheckCellValueValidation>
+    <TypeCheckCellValueValidation>
+      <HeaderName>Run</HeaderName>
+      <ErrorMessage>Illegal value for "Run"</ErrorMessage>
+      <BackgroundColor>TypeCheckValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>TypeCheckValidationForegroundBrush</ForegroundColor>
+      <ValueDataType>System.String</ValueDataType>
+    </TypeCheckCellValueValidation>
+    <TypeCheckCellValueValidation>
+      <HeaderName>Serial Number</HeaderName>
+      <ErrorMessage>Illegal value for "Serial Number"</ErrorMessage>
+      <BackgroundColor>TypeCheckValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>TypeCheckValidationForegroundBrush</ForegroundColor>
+      <ValueDataType>System.String</ValueDataType>
+    </TypeCheckCellValueValidation>
+  </TypeCheckValidation>
+  <ValueChangedValidation>
+    <CellValueChangedValidation>
+      <HeaderName>ALL</HeaderName>
+      <ErrorMessage>Current database is value {0}, this will be changed to {1}</ErrorMessage>
+      <BackgroundColor>CellValueChangedValidationBackgroundBrush</BackgroundColor>
+      <ForegroundColor>CellValueChangedValidationForegroundBrush</ForegroundColor>
+    </CellValueChangedValidation>
+  </ValueChangedValidation>
+</PreviewTemplateValidationModel>

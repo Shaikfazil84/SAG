@@ -1,0 +1,279 @@
+<div class="webhook-admin-container">
+
+  <div class="sidebar">
+    <div class="sidebar-head">
+      <span>Providers</span>
+      <button nz-button nzType="primary" nzSize="small" nz-tooltip nzTooltipTitle="New provider"
+              (click)="onAddNewProvider()">
+        <i nz-icon nzType="plus"></i>
+      </button>
+    </div>
+
+    <div class="provider-item"
+         *ngFor="let p of providers"
+         [class.active]="p.Id === selectedProviderId"
+         (click)="onSelectProvider(p.Id)">
+      <div class="provider-name">{{ p.Name }}</div>
+      <div class="provider-sub">{{ p.Code }}</div>
+    </div>
+
+    <div class="sidebar-empty" *ngIf="!providers.length">No providers yet</div>
+  </div>
+
+  <div class="content">
+
+    <div class="provider-header">
+      <h2>{{ providerForm.get('Name')?.value || 'New Provider' }}</h2>
+
+      <span class="status-chip" *ngIf="selectedProviderId">
+        <span class="health-dot" [ngClass]="healthStatus"></span>
+        {{ healthText }} &middot; last event {{ lastEventAgo }}
+      </span>
+
+      <span class="url-pill" *ngIf="receiveWebhookUrl">
+        {{ receiveWebhookUrl }}
+        <a (click)="copyWebhookUrl()">copy</a>
+      </span>
+
+      <div class="header-actions">
+        <button nz-button nzType="primary" (click)="saveProvider()">Save</button>
+        <button nz-button nzType="default" nzDanger *ngIf="selectedProviderId"
+                nz-popconfirm nzPopconfirmTitle="Delete this provider?"
+                (nzOnConfirm)="deleteProvider(selectedProviderId)">
+          Delete
+        </button>
+      </div>
+    </div>
+
+    <nz-tabset nzType="line" [nzTabBarStyle]="{ 'padding': '0 16px', 'margin': '0' }">
+
+      <nz-tab nzTitle="Configuration">
+        <div class="tab-body">
+          <form nz-form [formGroup]="providerForm" class="form-grid">
+            <div class="field">
+              <label>Name <span class="req">*</span></label>
+              <input nz-input formControlName="Name" placeholder="e.g. Erdos ToolHub" />
+            </div>
+
+            <div class="field">
+              <label>Code <span class="req">*</span></label>
+              <input nz-input formControlName="Code" placeholder="e.g. toolhub" />
+              <span class="hint">Used in the webhook URL path</span>
+            </div>
+
+            <div class="field">
+              <label>Base API Url <span class="req">*</span></label>
+              <input nz-input formControlName="BaseApiUrl" placeholder="https://toolhub.erdosmiller.com/api/v1" />
+            </div>
+
+            <div class="field">
+              <label>
+                Api Key <span class="req" *ngIf="!selectedProviderId">*</span>
+                <span class="secret-state" *ngIf="selectedProviderId"
+                      [class.set]="selectedProvider?.HasApiKey">
+                  {{ selectedProvider?.HasApiKey ? 'Configured' : 'Not set' }}
+                </span>
+              </label>
+              <nz-input-group [nzSuffix]="apiKeyToggle">
+                <input nz-input [type]="showApiKey ? 'text' : 'password'" formControlName="ApiKey"
+                       autocomplete="new-password" [placeholder]="apiKeyPlaceholder" />
+              </nz-input-group>
+              <span class="hint" *ngIf="selectedProviderId">Leave blank to keep the current key</span>
+            </div>
+
+            <div class="field">
+              <label>
+                Signing Secret <span class="req" *ngIf="!selectedProviderId">*</span>
+                <span class="secret-state" *ngIf="selectedProviderId"
+                      [class.set]="selectedProvider?.HasSigningSecret">
+                  {{ selectedProvider?.HasSigningSecret ? 'Configured' : 'Not set' }}
+                </span>
+              </label>
+              <nz-input-group [nzSuffix]="signingSecretToggle">
+                <input nz-input [type]="showSigningSecret ? 'text' : 'password'" formControlName="SigningSecret"
+                       autocomplete="new-password" [placeholder]="signingSecretPlaceholder" />
+              </nz-input-group>
+              <span class="hint" *ngIf="selectedProviderId">Leave blank to keep the current secret</span>
+            </div>
+
+            <div class="field full">
+              <label>Correction Endpoint Pattern</label>
+              <input nz-input formControlName="CorrectionEndpointPattern"
+                     placeholder="/wells/{wellId}/surveys/{surveyId}/corrections" />
+            </div>
+          </form>
+
+          <div class="stat-row" *ngIf="selectedProviderId">
+            <div class="stat">
+              <div class="n">{{ summary24h.received }}</div>
+              <div class="l">Events / 24h</div>
+            </div>
+            <div class="stat">
+              <div class="n" [class.red]="summary24h.failed > 0">{{ summary24h.failed }}</div>
+              <div class="l">Failed / 24h</div>
+            </div>
+            <div class="stat">
+              <div class="n" [class.yellow]="summary24h.skipped > 0">{{ summary24h.skipped }}</div>
+              <div class="l">Skipped / 24h</div>
+            </div>
+            <div class="stat">
+              <div class="n">{{ wellMappings.length }}</div>
+              <div class="l">Wells mapped</div>
+            </div>
+          </div>
+        </div>
+      </nz-tab>
+
+      <nz-tab [nzTitle]="mappingTitle" [nzDisabled]="!selectedProviderId">
+        <div class="tab-body">
+          <div class="toolbar">
+            <nz-select nzPlaceHolder="Provider well" [(ngModel)]="newMappingExternalWellId"
+                       [ngModelOptions]="{standalone: true}" nzShowSearch>
+              <nz-option *ngFor="let w of providerWells" [nzValue]="w.ExternalId" [nzLabel]="w.Name"></nz-option>
+            </nz-select>
+
+            <nz-select nzPlaceHolder="MaxSurvey well" [(ngModel)]="newMappingInternalWellId"
+                       [ngModelOptions]="{standalone: true}" nzShowSearch>
+              <nz-option *ngFor="let w of internalWells" [nzValue]="w.Id" [nzLabel]="w.Name"></nz-option>
+            </nz-select>
+
+            <input nz-input style="width:90px" [(ngModel)]="newMappingDepthUnit"
+                   [ngModelOptions]="{standalone: true}" placeholder="Unit" />
+
+            <button nz-button nzType="primary" (click)="addWellMapping()">Add Mapping</button>
+
+            <span class="spacer"></span>
+
+            <button nz-button nzType="default" [nzLoading]="isLoadingProviderWells" (click)="loadProviderWells()">
+              Load {{ providerForm.get('Name')?.value }} Wells
+            </button>
+          </div>
+
+          <div class="toolbar reconcile-row">
+            <span>Reconcile</span>
+            <nz-select style="min-width:240px" [(ngModel)]="reconcileMappingId" [ngModelOptions]="{standalone: true}"
+                       nzAllowClear nzPlaceHolder="All mapped wells">
+              <nz-option *ngFor="let m of wellMappings" [nzValue]="m.Id"
+                         [nzLabel]="getInternalWellName(m.InternalWellId)"></nz-option>
+            </nz-select>
+            <span>since</span>
+            <input type="datetime-local" nz-input style="width:220px" [(ngModel)]="reconcileSinceLocal"
+                   [ngModelOptions]="{standalone: true}" />
+            <button nz-button nzType="default" [nzLoading]="isReconciling"
+                    nz-popconfirm
+                    [nzPopconfirmTitle]="reconcileMappingId
+                      ? 'Pull surveys and continuous measurements for this well directly from the provider API since this time?'
+                      : 'Pull surveys and continuous measurements for ALL mapped wells since this time? This can take a while on providers with many wells.'"
+                    (nzOnConfirm)="reconcileProvider()">
+              {{ reconcileMappingId ? 'Reconcile Selected Well' : 'Reconcile All Mapped Wells' }}
+            </button>
+          </div>
+
+          <nz-table #mappingTable [nzData]="wellMappings" [nzShowPagination]="false" nzSize="small">
+            <thead>
+              <tr>
+                <th>Provider Well</th>
+                <th>MaxSurvey Well</th>
+                <th style="width:120px">Depth Unit</th>
+                <th style="width:120px"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let m of mappingTable.data">
+                <td>{{ getProviderWellName(m.ExternalWellId) }}</td>
+                <td>{{ getInternalWellName(m.InternalWellId) }}</td>
+                <td>{{ m.DepthUnit }}</td>
+                <td>
+                  <button nz-button nzType="text" [nzLoading]="isReconciling"
+                          nz-tooltip nzTooltipTitle="Reconcile only this well, using the date above"
+                          nz-popconfirm
+                          nzPopconfirmTitle="Pull surveys and continuous measurements for this well since the date above?"
+                          (nzOnConfirm)="reconcileProvider(m.Id)">
+                    <i nz-icon nzType="cloud-download"></i>
+                  </button>
+                  <button nz-button nzType="text" nzDanger
+                          nz-popconfirm nzPopconfirmTitle="Remove this mapping?"
+                          (nzOnConfirm)="deleteWellMapping(m.Id)">
+                    <i nz-icon nzType="delete"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </div>
+      </nz-tab>
+
+      <nz-tab [nzTitle]="activityTitle" [nzDisabled]="!selectedProviderId">
+        <div class="tab-body">
+          <div class="health-strip">
+            <span class="health-dot" [ngClass]="healthStatus"></span>
+            <span class="health-text">{{ healthText }}</span>
+            <span class="health-sep">|</span>
+            <span>Last event received: {{ lastEventAgo }}</span>
+            <span class="health-sep">|</span>
+            <span>Last 24h: {{ summary24h.received }} received, {{ summary24h.failed }} failed, {{ summary24h.skipped }} skipped</span>
+
+            <span class="spacer"></span>
+
+            <nz-select style="width:150px" [(ngModel)]="activityFilter" [ngModelOptions]="{standalone: true}">
+              <nz-option nzValue="All" nzLabel="All events"></nz-option>
+              <nz-option nzValue="Failed" nzLabel="Failed only"></nz-option>
+              <nz-option nzValue="Skipped" nzLabel="Skipped only"></nz-option>
+            </nz-select>
+
+            <button nz-button nzType="default" [nzLoading]="isLoadingActivity" (click)="loadActivity()">
+              <i nz-icon nzType="reload"></i> Refresh
+            </button>
+          </div>
+
+          <nz-table #activityTable [nzData]="filteredActivityEvents" [nzLoading]="isLoadingActivity"
+                    nzSize="small" [nzPageSize]="20">
+            <thead>
+              <tr>
+                <th style="width:170px">Time Received</th>
+                <th style="width:200px">Well</th>
+                <th style="width:220px">Event Type</th>
+                <th style="width:140px">Status</th>
+                <th>Error Message</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let e of activityTable.data">
+                <td>{{ e.ReceivedAt | date:'yyyy-MM-dd HH:mm:ss' }}</td>
+                <td>{{ e.InternalWellId ? getInternalWellName(e.InternalWellId) : (e.ExternalWellId || '-') }}</td>
+                <td>{{ e.EventType }}</td>
+                <td>
+                  <span class="status-tag" [ngClass]="getStatusLabel(e.Status).toLowerCase()">{{ getStatusLabel(e.Status) }}</span>
+                </td>
+                <td class="error-cell" nz-tooltip [nzTooltipTitle]="e.ErrorMessage">{{ e.ErrorMessage || '-' }}</td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </div>
+      </nz-tab>
+
+    </nz-tabset>
+  </div>
+</div>
+
+<ng-template #apiKeyToggle>
+  <i nz-icon class="secret-toggle" *ngIf="providerForm.get('ApiKey')?.value"
+     [nzType]="showApiKey ? 'eye-invisible' : 'eye'"
+     nz-tooltip [nzTooltipTitle]="showApiKey ? 'Hide' : 'Show what you typed'"
+     (click)="showApiKey = !showApiKey"></i>
+</ng-template>
+
+<ng-template #signingSecretToggle>
+  <i nz-icon class="secret-toggle" *ngIf="providerForm.get('SigningSecret')?.value"
+     [nzType]="showSigningSecret ? 'eye-invisible' : 'eye'"
+     nz-tooltip [nzTooltipTitle]="showSigningSecret ? 'Hide' : 'Show what you typed'"
+     (click)="showSigningSecret = !showSigningSecret"></i>
+</ng-template>
+
+<ng-template #mappingTitle>
+  Well Mapping <span class="tab-count" *ngIf="wellMappings.length">{{ wellMappings.length }}</span>
+</ng-template>
+
+<ng-template #activityTitle>
+  Activity <span class="tab-count" *ngIf="activityEvents.length">{{ activityEvents.length }}</span>
+</ng-template>

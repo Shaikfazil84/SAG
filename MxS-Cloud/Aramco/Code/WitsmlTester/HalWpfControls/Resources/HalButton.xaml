@@ -1,0 +1,181 @@
+﻿<ResourceDictionary 
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+   xmlns:local="clr-namespace:Halliburton.Visualization" >
+    
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Shared.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style x:Key="HalButtonBase" TargetType="ButtonBase">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontSize" Value="11px"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Background" Value="{DynamicResource ButtonBackground}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ButtonBase">
+                    <ControlTemplate.Resources>
+                        <Storyboard x:Key="Timeline1">
+                            <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="glow" Storyboard.TargetProperty="(UIElement.Opacity)">
+                                <SplineDoubleKeyFrame KeyTime="00:00:00.3000000" Value="1"/>
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                        <Storyboard x:Key="Timeline2">
+                            <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="glow" Storyboard.TargetProperty="(UIElement.Opacity)">
+                                <SplineDoubleKeyFrame KeyTime="00:00:00.3000000" Value="0"/>
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </ControlTemplate.Resources>
+                    <Border Name="border" BorderThickness="1" BorderBrush="{DynamicResource ButtonBorder}" CornerRadius="3" 
+                            Background="{TemplateBinding Background}" RenderTransformOrigin="0.5,0.5">
+                        <Grid Width="Auto">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="0.35*"/>
+                                <RowDefinition Height="0.65*"/>
+                            </Grid.RowDefinitions>
+                            <Border x:Name="glow" Opacity="0" HorizontalAlignment="Stretch"  Width="Auto" Margin="-2"
+                                    Grid.RowSpan="2" CornerRadius="3" Background="{DynamicResource GlowButton}"/>
+                            <!--<Border x:Name="shine" CornerRadius="3,3,0,0" Background="{StaticResource ShineButton}"  HorizontalAlignment="Stretch" Margin="-1" Width="Auto"/>-->
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Name="content" Grid.RowSpan="2"/>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource HighlightSkin}" />                  
+                            <Trigger.EnterActions>
+                                <BeginStoryboard Storyboard="{StaticResource Timeline1}"/>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard x:Name="Timeline2_BeginStoryboard" Storyboard="{StaticResource Timeline2}"/>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">                           
+                            <Setter Property="RenderTransform" TargetName="border">
+                                <Setter.Value>
+                                    <TransformGroup>
+                                        <ScaleTransform ScaleX="0.9" ScaleY="0.9"/>
+                                    </TransformGroup>
+                                </Setter.Value>
+                            </Setter>                           
+
+                        </Trigger>
+                        <Trigger Property="IsFocused" Value="True">
+                            <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource HighlightSkin}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.6"/>
+                            <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource DisabledButtonBorder}"/>
+                            <Setter Property="Foreground" Value="DarkGray" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    
+    <!--Button Style-->
+    <Style x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type local:HalWpfControls}, ResourceId=HalButton}" TargetType="Button"
+            BasedOn="{StaticResource HalButtonBase}">
+    </Style>
+  
+    <Style x:Key="LooklessButtonWithHover" TargetType="{x:Type Button}">     
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid x:Name="RootGrid"   Background="Transparent" Cursor="Hand" Opacity="1.0">
+                        <ContentPresenter VerticalAlignment="{TemplateBinding Property=VerticalContentAlignment}" HorizontalAlignment="{TemplateBinding Property=HorizontalContentAlignment}" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Opacity" Value="1" TargetName="RootGrid" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+       
+    <!--Tab Button Style-->
+    <Style TargetType="{x:Type Button}"  BasedOn="{StaticResource LooklessButtonWithHover}"
+         x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type local:HalWpfControls}, ResourceId=HalTabButtonStyle}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+    </Style>
+
+
+    <!--ToggleButton Style-->
+    <Style x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type local:HalWpfControls}, ResourceId=HalToggleButton}" TargetType="ToggleButton"
+            BasedOn="{StaticResource HalButtonBase}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <ControlTemplate.Resources>
+                        <Storyboard x:Key="Timeline1">
+                            <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="glow" Storyboard.TargetProperty="(UIElement.Opacity)">
+                                <SplineDoubleKeyFrame KeyTime="00:00:00.3000000" Value="1"/>
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                        <Storyboard x:Key="Timeline2">
+                            <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="glow" Storyboard.TargetProperty="(UIElement.Opacity)">
+                                <SplineDoubleKeyFrame KeyTime="00:00:00.3000000" Value="0"/>
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </ControlTemplate.Resources>
+                    <Border Name="border" BorderThickness="1" BorderBrush="{DynamicResource ButtonBorder}" CornerRadius="3" 
+                            Background="{TemplateBinding Background}" RenderTransformOrigin="0.5,0.5">
+                        <Grid Width="Auto">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="0.35*"/>
+                                <RowDefinition Height="0.65*"/>
+                            </Grid.RowDefinitions>
+                            <Border x:Name="glow" Opacity="0" HorizontalAlignment="Stretch"  Width="Auto" Margin="-2"
+                                    Grid.RowSpan="2" CornerRadius="3" Background="{DynamicResource GlowButton}"/>
+                            <!--<Border x:Name="shine" CornerRadius="3,3,0,0" Background="{StaticResource ShineButton}"  HorizontalAlignment="Stretch" Margin="-1" Width="Auto"/>-->
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Name="content" Grid.RowSpan="2"/>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource HighlightSkin}" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard Storyboard="{StaticResource Timeline1}"/>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard x:Name="Timeline2_BeginStoryboard" Storyboard="{StaticResource Timeline2}"/>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter Property="RenderTransform" TargetName="border">
+                                <Setter.Value>
+                                    <TransformGroup>
+                                        <ScaleTransform ScaleX="0.9" ScaleY="0.9"/>
+                                    </TransformGroup>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsFocused" Value="True">
+                            <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource HighlightSkin}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.6"/>
+                            <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource DisabledButtonBorder}"/>
+                            <Setter Property="Foreground" Value="DarkGray" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource HighlightSkin}" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard Storyboard="{StaticResource Timeline1}"/>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard Storyboard="{StaticResource Timeline2}"/>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

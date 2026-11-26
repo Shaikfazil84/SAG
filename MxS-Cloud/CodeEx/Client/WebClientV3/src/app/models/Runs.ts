@@ -1,0 +1,40 @@
+import { MxSPrimaryOrSecondary } from "../enums/MxSPrimaryOrSecondary";
+import { MxSSagCorrectionLevel } from "../enums/MxSSagCorrectionLevel";
+import { MxSToolTypeOptions } from "../enums/MxSToolTypeOptions";
+import { DataModelBase } from "./DataModelBase";
+import { RawSurvey } from "./RawSurvey ";
+import { ShortSurvey } from "./ShortSurvey ";
+import { Solution } from "./Solutions";
+import { Well } from "./Well";
+
+export class Run extends DataModelBase {
+  AzimuthLongCollarTolerance: number = 0.01;
+  DistanceToBit: number = 0.00;
+  EndDepth: number | any = 0.00;
+  EndTime: Date = new Date();
+  InclinationTolerance: number = 0.01;
+  IsPending: boolean;
+  NonMagAboveSensor: number = 0.00;
+  NonMagBelowSensor: number = 0.00;
+  PrimaryOrSecondary: MxSPrimaryOrSecondary = MxSPrimaryOrSecondary.Primary;
+  RunNumber: string = '';
+  SerialNumber: string = '';
+  ShowEnd: boolean = false;
+  AverageReturnTimeForRun: string | null = null;
+  Solutions: Solution[];
+  StartDepth: number = 0.00;
+  StartTime: Date = new Date();
+  SurveyDescription: string;
+  ToolfaceOffset: number | null;
+  ToolType: MxSToolTypeOptions = MxSToolTypeOptions.DM;
+  Well: Well;
+  WellId: string;
+  Deleted: boolean;
+  SagCorrectionLevel: MxSSagCorrectionLevel = MxSSagCorrectionLevel.None;
+  Comments: string = '';
+  RawSurveys: RawSurvey[];
+  ShortSurveys: ShortSurvey[];
+  isEndChecked : boolean = false;
+  previousEndDepth : any | null;
+  displayEndDepth: number | any = 0.00;
+}

@@ -1,0 +1,51 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.33627.172
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sperry.MxS.WellTransfer.App", "Sperry.MxS.WellTransfer.App\Sperry.MxS.WellTransfer.App.csproj", "{418556B9-8448-4BB2-957E-393ED2E1FC01}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sperry.MxS.WellTransfer.Common", "Sperry.MxS.WellTransfer.Common\Sperry.MxS.WellTransfer.Common.csproj", "{E6A47E18-6037-4D71-A006-A78B628D24DD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sperry.RTS.DataWriter.HalWpfControls", "HalWpfControls\Sperry.RTS.DataWriter.HalWpfControls.csproj", "{99E90579-62FC-4898-B168-24F7DBD3A34D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{418556B9-8448-4BB2-957E-393ED2E1FC01}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{418556B9-8448-4BB2-957E-393ED2E1FC01}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{418556B9-8448-4BB2-957E-393ED2E1FC01}.Debug|x86.ActiveCfg = Debug|Win32
+		{418556B9-8448-4BB2-957E-393ED2E1FC01}.Debug|x86.Build.0 = Debug|Win32
+		{418556B9-8448-4BB2-957E-393ED2E1FC01}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{418556B9-8448-4BB2-957E-393ED2E1FC01}.Release|Any CPU.Build.0 = Release|Any CPU
+		{418556B9-8448-4BB2-957E-393ED2E1FC01}.Release|x86.ActiveCfg = Release|Win32
+		{418556B9-8448-4BB2-957E-393ED2E1FC01}.Release|x86.Build.0 = Release|Win32
+		{E6A47E18-6037-4D71-A006-A78B628D24DD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E6A47E18-6037-4D71-A006-A78B628D24DD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E6A47E18-6037-4D71-A006-A78B628D24DD}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{E6A47E18-6037-4D71-A006-A78B628D24DD}.Debug|x86.Build.0 = Debug|Any CPU
+		{E6A47E18-6037-4D71-A006-A78B628D24DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E6A47E18-6037-4D71-A006-A78B628D24DD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E6A47E18-6037-4D71-A006-A78B628D24DD}.Release|x86.ActiveCfg = Release|Any CPU
+		{E6A47E18-6037-4D71-A006-A78B628D24DD}.Release|x86.Build.0 = Release|Any CPU
+		{99E90579-62FC-4898-B168-24F7DBD3A34D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{99E90579-62FC-4898-B168-24F7DBD3A34D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{99E90579-62FC-4898-B168-24F7DBD3A34D}.Debug|x86.ActiveCfg = Debug|x86
+		{99E90579-62FC-4898-B168-24F7DBD3A34D}.Debug|x86.Build.0 = Debug|x86
+		{99E90579-62FC-4898-B168-24F7DBD3A34D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{99E90579-62FC-4898-B168-24F7DBD3A34D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{99E90579-62FC-4898-B168-24F7DBD3A34D}.Release|x86.ActiveCfg = Release|x86
+		{99E90579-62FC-4898-B168-24F7DBD3A34D}.Release|x86.Build.0 = Release|x86
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {BCBEF178-BF5F-465C-963F-5E94CE9652FE}
+	EndGlobalSection
+EndGlobal

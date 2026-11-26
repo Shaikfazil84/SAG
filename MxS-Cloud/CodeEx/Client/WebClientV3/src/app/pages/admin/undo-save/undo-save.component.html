@@ -1,0 +1,76 @@
+<div class="site-page-header-ghost-wrapper">
+  <nz-page-header [nzGhost]="false">
+    <nz-page-header-title>
+      <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+        <input type="text" [(ngModel)]="searchTerm" (input)="filterWellBackups()" nz-input
+          placeholder="Search Undo save Well" />
+      </nz-input-group>
+      <ng-template #suffixIconButton>
+        <button nz-button nzType="primary" nzSearch><span nz-icon nzType="search"></span></button>
+      </ng-template>
+    </nz-page-header-title>
+  </nz-page-header>
+</div>
+<!-- <div class="search">
+  <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+    <input type="text" [(ngModel)]="searchTerm" (input)="filterWellBackups()" nz-input
+      placeholder="Search Undo save Well" />
+  </nz-input-group>
+</div> -->
+<!-- <ng-template #suffixIconButton>
+  <button nz-button nzType="primary" nzSearch><span nz-icon nzType="search"></span></button>
+</ng-template> -->
+
+<div class="main-container">
+  <nz-collapse>
+    <ng-container *ngFor="let panel of filteredWellBackups; let i = index">
+      <nz-collapse-panel [nzActive]="panel.isActive" (nzActiveChange)="onPanelActiveChange(panel)" [nzExtra]="extraTpl">
+        <!-- Panel Header -->
+        <ng-template #extraTpl>
+          <div class="panel-heading">
+            <div class="serial-number">
+              <h4>Sl No: <span>{{i + 1}}</span></h4>
+            </div>
+
+            <h4 class="well-name">Well Name: <span class="well-id">{{panel.WellName}}</span></h4>
+            <div class="Insitewellid" *ngIf="panel.InsiteWellId">
+              <h4 class="insite-well-name">Insite Well Name: <span class="well-id">{{panel.InsiteWellId}}</span></h4>
+            </div>
+          </div>
+        </ng-template>
+
+        <!-- Table Content for Well Backup Details -->
+        <div *ngIf="panel.isActive && panel.details?.length > 0">
+          <nz-table #virtualTable [nzBordered]="true" [nzFrontPagination]="false" [nzShowPagination]="false"
+            [nzScroll]="{ x: '100%', y:'150px' }" nzSize="small" nzTableLayout="fixed" [nzVirtualItemSize]="24"
+            [nzVirtualMinBufferPx]="750" [nzVirtualMaxBufferPx]="1600" [nzData]="panel.details"
+            [nzVirtualForTrackBy]="trackByIndex">
+            <thead>
+              <tr>
+                <th>Sl No</th>
+                <th>Last Updated</th>
+                <th>Last Updated By</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-template nz-virtual-scroll let-data let-index="index">
+                <tr>
+                  <td>{{index + 1}}</td>
+                  <td>{{_internalUserCommonService.formatDateToDDMMMYY(data.LastUpdated)}}</td>
+                  <td>{{ data.LastUpdatedBy }}</td>
+                  <td>
+                    <button nz-button nzType="primary" title="Undo Save" nz-tooltip nzTooltipTitle="Undo Save"
+                      (click)="openUndoPopup(data)">
+                      <span nz-icon nzType="undo" nzTheme="outline"></span>
+                    </button>
+                  </td>
+                </tr>
+              </ng-template>
+            </tbody>
+          </nz-table>
+        </div>
+      </nz-collapse-panel>
+    </ng-container>
+  </nz-collapse>
+</div>

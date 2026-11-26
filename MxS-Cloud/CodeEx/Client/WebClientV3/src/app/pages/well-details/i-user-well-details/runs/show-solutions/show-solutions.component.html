@@ -1,0 +1,132 @@
+<div class="original-table">
+    <div nz-resizable nzBounds="window" [nzMinHeight]="26" [nzMaxHeight]="maxTableHeight" 
+        [style.height.px]="solutionTableHeight"
+        (nzResize)="onSolutionTableResize($event)" class="resizable-solution-table-container">
+        <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="24" [nzVirtualMinBufferPx]="750"
+            [nzVirtualMaxBufferPx]="1600" [nzData]="filteredSolutionList" (nzQueryParams)="sortTableData($event)"
+            [nzVirtualForTrackBy]="trackByIndex" [nzFrontPagination]="false" [nzShowPagination]="false"
+            [nzScroll]="solutionTableScroll" nzSize="small" nzTableLayout="fixed"
+            (contextmenu)="onSolutionRightClick($event)">
+        <thead>
+            <tr class="table-row" cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="dropSolutionColumn($event)">
+                <ng-container *ngFor="let header of _runSolutionJsonService.solutionsHeaders; let i = index;">
+                    <th *ngIf="header.Visible" [cdkDragDisabled]="header.Variable === 'SLNumber'" cdkDrag class="table-column" nz-resizable nzBounds="window" nzPreview
+                        [nzLeft]="header.Variable === 'SLNumber'"
+                        [nzWidth]="header.ColumnWidth" (nzResizeEnd)="onResize($event, header.FriendlyName)"
+                        [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                        (contextmenu)="columnOptionRightClick($event)" nzColumnKey="{{header.ColumnKey}}"
+                        [nzSortFn]="header.showSortIcon" nzEllipsis>
+                        <div class="drag-header-content">
+                            {{header.FriendlyName}}
+                            <ng-container
+                                *ngIf="(header.RequiresUnitConversion ? (_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem | unitLabel) : header.UnitName)">
+                                ( {{
+                                header.RequiresUnitConversion
+                                ? (_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem | unitLabel)
+                                : header.UnitName
+                                }} )
+                            </ng-container>
+                        </div>
+                        <div class="drag-placeholder" *cdkDragPlaceholder></div>
+                        <nz-resize-handle nzDirection="right" (click)="$event.stopPropagation()" (mousedown)="$event.stopPropagation()">
+                            <div class="right-wrap">
+                                <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                            </div>
+                        </nz-resize-handle>
+                    </th>
+                </ng-container>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-template nz-virtual-scroll let-well let-index="index">
+                <tr class="table-row" [class.selected]="isSolutionSelected(well)" (dblclick)="onSolutionDoubleClick()"
+                    (click)="onSolutionSelectRow($event, well, index)">
+                    <ng-container *ngFor="let header of _runSolutionJsonService.solutionsHeaders">
+                        <td *ngIf="header.Visible" nzEllipsis [style.width.px]="header.ColumnWidth" class="table-column"
+                            [nzLeft]="header.Variable === 'SLNumber'"
+                            [style.min-width.px]="header.ColumnWidth"
+                            [ngStyle]="{'background-color': getBackgroundColor(header.Variable, well)}">
+                            <ng-container *ngIf="header.Variable === 'SLNumber'; else otherContent">
+                                {{ index + 1 }}
+                            </ng-container>
+                            <ng-template #otherContent>
+                                <ng-container *ngIf="header.RequiresUnitConversion; else noConversion">
+                                    {{
+                                    well.ShowEnd && getVariableValue(well, header.Variable, header.EnumName,
+                                    header.DecimalFormat, header.IsDateFormat) === 'End'
+                                    ? 'End'
+                                    : formatValueNoCommas(
+                                    (getVariableValue(well, header.Variable, header.EnumName, header.DecimalFormat,
+                                    header.IsDateFormat)
+                                    | unitFromat: header.Variable:
+                                    (_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 1 ?
+                                    'Metric' : 'English')
+                                    | async),
+                                    header
+                                    )
+                                    }}
+                                </ng-container>
+
+
+                                <ng-template #noConversion>
+                                    {{ getVariableValue(well, header.Variable, header.EnumName, header.DecimalFormat,
+                                    header.IsDateFormat) }}
+                                </ng-template>
+                            </ng-template>
+                        </td>
+                    </ng-container>
+                </tr>
+            </ng-template>
+            <!-- <td></td> -->
+        </tbody>
+    </nz-table>
+    <nz-resize-handle nzDirection="bottom">
+        <div class="table-resize-handle">
+            <span nz-icon nzType="holder" nzTheme="outline"></span>
+        </div>
+    </nz-resize-handle>
+    </div>
+</div>
+
+<ul nz-menu *ngIf="showSolutionMenubar" [style.left.px]="solutionMenuPosition.x" [style.top.px]="solutionMenuPosition.y"
+    class="right-menu">
+    <li nz-menu-item
+        (click)="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() === _commonService.userInfo?.email?.toLowerCase() && _runService.showAddorEditSolutionModal(false)"
+        [nzDisabled]="_internalUserCommonService.selectedWellDataForInternalUser.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()">
+        Add Solution</li>
+    <li nz-menu-item
+        (click)="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() === _commonService.userInfo?.email?.toLowerCase() && !isDisabledSolutions() ? _runService.showAddorEditSolutionModal(true) : null"
+        [nzDisabled]="isDisabledSolutions()">Copy Solution</li>
+    <li nz-menu-item
+        (click)="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() === _commonService.userInfo?.email?.toLowerCase() && !isDisabledSolutions() ? deleteSolution() : null"
+        [nzDisabled]="isDisabledSolutions()">Remove Solution</li>
+</ul>
+
+<!-- <ul nz-menu *ngIf="showColumnMenu" [style.left.px]="solutionMenuPosition.x" [style.top.px]="solutionMenuPosition.y"  class="right-menu">
+    <li nz-menu-item (click)="onSettingsColumns()"> Column Options... </li>
+</ul> -->
+
+
+<nz-modal appDraggableModal [(nzVisible)]="_runSolutionJsonService.isSolutionColumnOptionVissible" nzTitle="Column Options" nzMask="false"
+    (nzOnCancel)="onColumnOptionCancel()">
+    <div *nzModalContent class="transfer-check column-options-content">
+        <div class="transfer-wrapper">
+            <nz-transfer *ngIf="_runSolutionJsonService.solutionsHeadersList?.length > 0"
+                [nzDataSource]="_runSolutionJsonService.solutionsHeadersList" [nzTitles]="['Available', 'Selected']"
+                (nzChange)="change($event)" class="transfer-check" nzSearchPlaceholder="Search Here"
+                [nzFilterOption]="filterOption">
+            </nz-transfer>
+            <div class="transfer-ud-actions">
+                <button nz-button class="ud-btn" [disabled]="!exactlyOneSelectedSolutionColumn" (click)="moveSolutionColumnUp()">U</button>
+                <button nz-button class="ud-btn" [disabled]="!exactlyOneSelectedSolutionColumn" (click)="moveSolutionColumnDown()">D</button>
+            </div>
+        </div>
+    </div>
+    <div *nzModalFooter>
+        <button nz-button nzType="default" class="default" [disabled]="!isTransferListModified()"
+            [class.disabled-red]="!isTransferListModified()"
+            (click)="isTransferListModified() && defaultColumnOptions()">Default</button>
+        <button nz-button nzType="primary" (click)="onSubmitColumOptions()">Ok</button>
+        <button nz-button nzType="default" (click)="onColumnOptionCancel()">Cancel</button>
+    </div>
+</nz-modal>

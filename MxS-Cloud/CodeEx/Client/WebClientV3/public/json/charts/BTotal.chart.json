@@ -1,0 +1,419 @@
+[
+  {
+    "seriesName": "MMBTotalNom",
+    "name": "MFM Bt",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": false,
+    "connectNulls": true,
+    "SolutionServiceGroup":1,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#D9D9D9",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "MMBTotalBzC",
+    "name": "MFM Btotal BzC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "square",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":1,
+    "Hidden": false,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#D9D9D9",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "BTotalMeasured",
+    "name": "Btotal Measured",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "diamond",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":0,
+    "Hidden": false,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#00CC66",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "IFRBTotalNom",
+    "name": "IFR1 Bt",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 1.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":2,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#00B0F0",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "IFRBTotalBzC",
+    "name": "IFR1 Btotal BzC",
+    "type": "line",
+    "symbol": "square",
+    "symbolSize": 6,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":2,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#00B0F0",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "IIFRBTotalBzC",
+    "name": "IFR2 Btotal BzC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "square",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":3,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#EE6ED6",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "CazBTotal",
+    "name": "Caz Bt",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "star",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":0,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#61D6FF",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "IIFRBTotalNom",
+    "name": "IFR2 Bt",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 1.0,
+    "data": [],
+    "smooth": false,
+    "connectNulls": true,
+    "SolutionServiceGroup":3,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#EE6ED6",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "BTotalGxyzInc",
+    "name": "Gxyz Inc",
+    "type": "line",
+    "yAxisIndex": 1,
+    "symbol": "square",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":0,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#FCD5B4",
+      "width": 3.0,
+      "type": "dashed"
+    }
+  },
+  {
+    "seriesName": "BTotalMMSC",
+    "name": "MFM SC",
+    "type": "line",
+    "yAxisIndex": 2,
+    "symbol": "square",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":0,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#EEECE1",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "BTotalMMLC",
+    "name": "MFM LC",
+    "type": "line",
+    "yAxisIndex": 2,
+    "symbol": "circle",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":0,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#00CC66",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "BTotalTemperature",
+    "name": "Temp",
+    "type": "line",
+    "yAxisIndex": 3,
+    "symbol": "diamond",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":0,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#FFC000",
+      "width": 3.0,
+      "type": "dashed"
+    }
+  },
+  {
+    "seriesName": "BTotalNomBt",
+    "name": "Nom Bt",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "none",
+    "symbolSize": 0.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":0,
+    "Hidden": false,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#FFC000",
+      "width": 2.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "BTotalSolutionBt",
+    "name": "Solution Bt",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":0,
+    "Hidden": false,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#FFC000",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "BTotalNomBtQCMin",
+    "name": "Nom Bt _QC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 0.0,
+    "data": [],
+    "smooth": false,
+    "connectNulls": true,
+    "SolutionServiceGroup":0,
+    "Hidden": false,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#FF0000",
+      "width": 3.0,
+      "type": "dotted"
+    }
+  },
+  {
+    "seriesName": "BTotalNomBtQCMax",
+    "name": "Nom Bt +QC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 0.0,
+    "data": [],
+    "smooth": false,
+    "connectNulls": true,
+    "SolutionServiceGroup":0,
+    "Hidden": false,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#FF0000",
+      "width": 3.0,
+      "type": "dotted"
+    }
+  },
+  {
+    "seriesName": "MMBTotalQCMin",
+    "name": "MFM Bt _QC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 0.0,
+    "data": [],
+    "smooth": false,
+    "connectNulls": true,
+    "SolutionServiceGroup":0,
+    "Hidden": true,
+    "ExcludeFromAutoScale":true,
+    "lineStyle": {
+      "color": "#FF0000",
+      "width": 3.0,
+      "type": "dotted"
+    }
+  },
+  {
+    "seriesName": "MMBTotalQCMax",
+    "name": "MFM Bt +QC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 0.0,
+    "data": [],
+    "smooth": false,
+    "connectNulls": true,
+    "SolutionServiceGroup":0,
+    "Hidden": true,
+    "ExcludeFromAutoScale":true,
+    "lineStyle": {
+      "color": "#FF0000",
+      "width": 3.0,
+      "type": "dotted"
+    }
+  },
+  {
+    "seriesName": "IFRBTotalQCMin",
+    "name": "IFR1 Bt _QC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 0.0,
+    "data": [],
+    "smooth": false,
+    "connectNulls": true,
+    "SolutionServiceGroup":0,
+    "Hidden": true,
+    "ExcludeFromAutoScale":true,
+    "lineStyle": {
+      "color": "#FF0000",
+      "width": 3.0,
+      "type": "dotted"
+    }
+  },
+  {
+    "seriesName": "IFRBTotalQCMax",
+    "name": "IFR1 Bt +QC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 0.0,
+    "data": [],
+    "smooth": false,
+    "connectNulls": true,
+    "SolutionServiceGroup":0,
+    "Hidden": true,
+    "ExcludeFromAutoScale":true,
+    "lineStyle": {
+      "color": "#FF0000",
+      "width": 3.0,
+      "type": "dotted"
+    }
+  },
+  {
+    "seriesName": "IIFRBTotalQCMin",
+    "name": "IFR2 Bt _QC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 0.0,
+    "data": [],
+    "smooth": false,
+    "connectNulls": true,
+    "SolutionServiceGroup":3,
+    "ExcludeFromAutoScale": false,
+    "Hidden": true,
+    "lineStyle": {
+      "color": "#FF0000",
+      "width": 3.0,
+      "type": "dotted"
+    }
+  },
+  {
+    "seriesName": "IIFRBTotalQCMax",
+    "name": "IFR2 Bt +QC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 0.0,
+    "data": [],
+    "smooth": false,
+    "connectNulls": true,
+    "SolutionServiceGroup":3,
+    "ExcludeFromAutoScale": false,
+    "Hidden": true,
+    "lineStyle": {
+      "color": "#FF0000",
+      "width": 3.0,
+      "type": "dotted"
+    }
+  }
+]

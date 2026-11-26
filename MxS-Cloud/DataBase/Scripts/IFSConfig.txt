@@ -1,0 +1,105 @@
+#-------------------------------------------------------------------------------
+# IFSConfig.Txt
+# ADI record table definition for the IFS Configuration record only.
+#
+# Purpose:
+#   After IFS processing, the MaxSurvey Agent writes the resolved IFS
+#   configuration parameters back to InSite using WriteBagData.
+#   This file registers only the IFSConfig bag record — the CI input record
+#   (IFS) is defined separately in IFS.txt and is not included here.
+#
+# Data flow (write-back):
+#   1. Processor completes IFS calculation and returns resolved config.
+#   2. Agent calls WriteBagData with key:
+#        WellID|RunNumber|IFSConfig|<Description>
+#   3. Parameters are stored per description in the IFSConfig bag.
+#
+# Defines:
+#   IFSConfig   - No-index bag record for IFS parameters (per description).
+#                 Pattern mirrors SurveyQCConfig (ADI_REC_NO_INDEX).
+#
+# Key format for Agent access:
+#   WellID|RunNumber|IFSConfig|<Description>  → parameters
+#
+# Deployment: Copy this file into the INSITE ADI tables directory (same folder
+# as MicroDLS.txt, SurveyQC.txt, IFS.txt) and restart INSITE to register
+# the schema.
+#-------------------------------------------------------------------------------
+
+:Version
+6
+
+:Measurement Classes
+
+:Unit Types
+
+:Variables
+#-------------------------------------------------------------------------------
+# Variables specific to the IFSConfig record.
+#
+# Format:
+#   InternalName; Mnemonic; CurveLabel; UnitType; DataType; Special; DecimalPlaces;
+#-------------------------------------------------------------------------------
+
+# IFS IncDifLim — Maximum allowable inclination difference between
+# consecutive CI readings. Readings exceeding this threshold are flagged
+# as spikes and excluded from smoothing.
+# IName ≤15: "IFS IncDifLim" = 13 chars ✓   Mnemonic ≤4: "IIDL" ✓
+IFS IncDifLim;		IIDL;	IFS IncDiffLimit;	Hole angle;	F8;	-;	4;
+
+# IFS DepthInc — Depth window size for the sliding-median smoothing pass.
+# IName ≤15: "IFS DepthInc" = 12 chars ✓   Mnemonic ≤4: "IFDI" ✓
+IFS DepthInc;		IFDI;	IFS DepthInc;		Length;	F8;	-;	4;
+
+# IFS MinNMeas — Minimum number of CI readings required within a smoothing
+# window for the median to be computed.
+# F8 type required for WriteBagData compatibility.
+# IName ≤15: "IFS MinNMeas" = 12 chars ✓   Mnemonic ≤4: "IFNM" ✓
+IFS MinNMeas;		IFNM;	IFS MinNMeas;		None;	F8;	-;	0;
+
+# IFS StartDepth — Measured depth at which smoothing/filtering begins.
+# CI readings shallower than this depth are passed through unmodified.
+# IName ≤15: "IFS StartDepth" = 14 chars ✓   Mnemonic ≤4: "IFSD" ✓
+IFS StartDepth;		IFSD;	IFS StartDepth;		Length;	F8;	-;	4;
+
+# IFS TieMWD — Flag controlling whether piecewise-linear bias correction
+# (MWD tie-in) is applied after smoothing.
+# Values: 0 = No tie  /  1 = Tie to MWD
+# F8 type required for WriteBagData compatibility.
+# IName ≤15: "IFS TieMWD" = 10 chars ✓   Mnemonic ≤4: "IFTM" ✓
+IFS TieMWD;		IFTM;	IFS TieMWD;		None;	F8;	-;	0;
+
+# IFS UseAngDif — Flag controlling whether both Inc AND Az differences
+# are checked against IncDiffLimit during spike filtering.
+# Values: 0 = Inc-only filter  /  1 = AngDiff filter
+# F8 type required for WriteBagData compatibility.
+# IName ≤15: "IFS UseAngDif" = 13 chars ✓   Mnemonic ≤4: "IFAD" ✓
+IFS UseAngDif;		IFAD;	IFS UseAngDiff;		None;	F8;	-;	0;
+
+
+:Option Lists
+
+:Records
+#-------------------------------------------------------------------------------
+# IFSConfig
+# No-index bag record — used as a private parameter anchor per description.
+# Pattern mirrors SurveyQCConfig (ADI_REC_NO_INDEX) from SurveyQC.txt.
+#
+# One bag per description (e.g., "Realtime", "Gyro_Run1").
+# Key: WellID|RunNumber|IFSConfig|<Description>
+#
+# Parameters stored:
+#   IFS IncDiffLimit   — spike-filter threshold       (SQL: IncDiffLimit   FLOAT)
+#   IFS DepthIncrement — smoothing window size         (SQL: DepthIncrement FLOAT)
+#   IFS MinNMeas       — min readings per window       (SQL: MinNMeas       INT)
+#   IFS StartDepth     — depth to begin smoothing      (SQL: StartDepth     FLOAT)
+#   IFS TieMWD         — apply MWD bias correction     (SQL: TieMWD         BIT)
+#   IFS UseAngDiff     — angular diff filter enable    (SQL: UseAngDiffFilter BIT)
+#-------------------------------------------------------------------------------
+IFSConfig;	ADI_REC_NO_INDEX;	;	None;	2;	2;	2;	8;	0;	0
+	IFS IncDifLim;		0;	;	IFS IncDiffLimit;
+	IFS DepthInc;		0;	;	IFS DepthInc;
+	IFS MinNMeas;		0;	;	IFS MinNMeas;
+	IFS StartDepth;		0;	;	IFS StartDepth;
+	IFS TieMWD;		0;	;	IFS TieMWD;
+	IFS UseAngDif;		0;	;	IFS UseAngDiff;

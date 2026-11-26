@@ -1,0 +1,64 @@
+.gravitational-reference-container {
+  padding: 16px;
+
+  nz-form-item {
+    margin-bottom: 16px;
+  }
+
+  nz-form-label {
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  nz-input-number {
+    width: 100%;
+  }
+
+  .user-input-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background-color: rgba(24, 144, 255, 0.1);
+    border-left: 3px solid #1890ff;
+    border-radius: 2px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 12px;
+
+    span[nz-icon] {
+      color: #1890ff;
+      font-size: 14px;
+    }
+  }
+
+  button[nz-button] {
+    min-width: 150px;
+    height: 28px;
+    font-size: 12px;
+  }
+}
+
+// Validation styles
+::ng-deep {
+  .ant-form-item-has-warning {
+    .ant-input-number {
+      border-color: #faad14;
+      
+      &:focus,
+      &:hover {
+        border-color: #faad14;
+      }
+    }
+  }
+
+  // Ensure disabled input shows the value
+  .gravitational-reference-container {
+    .ant-input-number-disabled {
+      .ant-input-number-input {
+        color: rgba(255, 255, 255, 0.65) !important;
+        -webkit-text-fill-color: rgba(255, 255, 255, 0.65) !important;
+        cursor: not-allowed;
+      }
+    }
+  }
+}

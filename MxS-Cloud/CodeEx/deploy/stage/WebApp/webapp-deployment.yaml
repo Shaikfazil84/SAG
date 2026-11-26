@@ -1,0 +1,67 @@
+# apiVersion: apps/v1
+# kind: Deployment
+# metadata:
+#   name: webapp
+#   labels:
+#     app: webapp
+# spec:
+#   replicas: 1
+#   selector:
+#     matchLabels:
+#       app: webapp
+#   template:
+#     metadata:
+#       labels:
+#         app: webapp
+#     spec:
+#       containers:
+#       - image: sdscmndevcr.azurecr.io/maxsurvey/webapp:latest
+#         imagePullPolicy: Always
+#         name: webapp
+#         #resources: {}
+#         envFrom:
+#         - configMapRef:
+#             name: mxs-config
+#       nodeSelector:
+#          app: maxc
+#       restartPolicy: Always
+#       imagePullSecrets:
+#       - name: ips
+# ---
+
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: webapp
+  labels:
+    app: webapp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: webapp
+  serviceName: webapp
+  template:
+    metadata:
+      labels:
+        app: webapp
+    spec:
+      containers:
+      - image: sdscmndevcr.azurecr.io/maxsurvey/webapp:latest
+        imagePullPolicy: Always
+        name: webapp
+        resources: 
+          limits:
+            cpu: 2
+            memory: 4Gi
+          requests:
+            cpu: 2
+            memory: 4Gi
+        envFrom:
+        - configMapRef:
+            name: mxs-stg-config
+      nodeSelector:
+          kubernetes.azure.com/agentpool: system
+      restartPolicy: Always
+      imagePullSecrets:
+      - name: ips

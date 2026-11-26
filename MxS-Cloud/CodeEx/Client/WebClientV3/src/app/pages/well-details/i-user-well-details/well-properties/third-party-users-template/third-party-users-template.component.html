@@ -1,0 +1,130 @@
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">Import Template</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <a 
+      *ngIf="_internalUserCommonService?.selectedWellDataForInternalUser" 
+      (click)="!isDisabled ? showImportTemplateManagerModal() : $event.preventDefault()" 
+      [class.disabled]="checkUIDisable()">
+      {{ _internalUserCommonService?.selectedWellDataForInternalUser?.ImportTemplateName || 'None' }}
+    </a>
+  </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">Export Template</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <a 
+      *ngIf="_internalUserCommonService?.selectedWellDataForInternalUser" 
+      (click)="!isDisabled ? showExportTemplateManagerModal() : $event.preventDefault()" 
+      [class.disabled]="isDisabled">
+      {{ _internalUserCommonService?.selectedWellDataForInternalUser?.ExportTemplateName || 'None' }}
+    </a>
+  </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">IFS Import Template</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <a 
+      *ngIf="_internalUserCommonService?.selectedWellDataForInternalUser" 
+      (click)="!isDisabled ? showIFSImportTemplateManagerModal() : $event.preventDefault()" 
+      [class.disabled]="checkUIDisable()">
+      {{ _internalUserCommonService?.selectedWellDataForInternalUser?.IFSImportTemplateName || 'None' }}
+    </a>
+  </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">IFS Export Template</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <a 
+      *ngIf="_internalUserCommonService?.selectedWellDataForInternalUser" 
+      (click)="!isDisabled ? showIFSExportTemplateManagerModal() : $event.preventDefault()" 
+      [class.disabled]="isDisabled">
+      {{ _internalUserCommonService?.selectedWellDataForInternalUser?.IFSExportTemplateName || 'None' }}
+    </a>
+  </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">3MWD User</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <a 
+      *ngIf="_internalUserCommonService?.selectedWellDataForInternalUser" 
+      (click)="!isDisabled ? showUserListModal() : $event.preventDefault()" 
+      [class.disabled]="isDisabled">
+      <span *ngIf="_internalUserCommonService?.selectedWellDataForInternalUser?.MappedAppUsers?.length === 1">
+        {{ _internalUserCommonService?.selectedWellDataForInternalUser?.MappedAppUsers[0]?.FirstName }}
+      </span>
+      <span *ngIf="_internalUserCommonService?.selectedWellDataForInternalUser?.MappedAppUsers?.length > 1">
+        Multiple Users available
+      </span>
+      <span *ngIf="!_internalUserCommonService?.selectedWellDataForInternalUser?.MappedAppUsers">None</span>
+    </a>
+  </nz-form-control>
+</nz-form-item>
+
+<div class="temp-btn">
+  <button nz-button nzType="primary" (click)="confirmRemoveUserAssociation()" [disabled]="!this._internalUserCommonService.selectedWellDataForInternalUser.MappedAppUsers">Remove 3MWD
+    Association</button>
+</div>
+
+<nz-modal appDraggableModal [(nzVisible)]="isImportTemplateManagerModalVisible" nzTitle="Import Template Selector"
+  (nzOnCancel)="closeImportTemplateManagerModal()" nzWidth="1400px" nzMask="false" >
+  <div *nzModalContent>
+    <app-import-template></app-import-template>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="default" (click)="assignSelectedImportTemplate()" 
+      [disabled]="_internalUserCommonService.disabledAssignImportTemplateBtn">Assign Template</button>
+    <button nz-button nzType="primary" (click)="closeImportTemplateManagerModal()">Cancel</button>
+  </div>
+</nz-modal>
+
+<nz-modal appDraggableModal [(nzVisible)]="isExportTemplateManagerModalVisible" nzTitle="Export Template Selector"
+  (nzOnCancel)="closeExportTemplateManagerModal()" nzWidth="1400px" nzMask="false">
+  <div *nzModalContent>
+    <app-export-template></app-export-template>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="default" (click)="assignSelectedExportTemplate()"
+      [disabled]="_internalUserCommonService.disabledAssignExportTemplateBtn">Assign Template</button>
+    <button nz-button nzType="primary" (click)="closeExportTemplateManagerModal()">Cancel</button>
+  </div>
+</nz-modal>
+
+<nz-modal appDraggableModal [(nzVisible)]="isIFSImportTemplateManagerModalVisible" nzTitle="IFS Import Template Selector"
+  (nzOnCancel)="closeIFSImportTemplateManagerModal()" nzWidth="1400px" nzMask="false">
+  <div *nzModalContent>
+    <app-import-template [isIfsMode]="true"></app-import-template>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="default" (click)="assignSelectedIFSImportTemplate()"
+      [disabled]="_internalUserCommonService.disabledAssignImportTemplateBtn">Assign Template</button>
+    <button nz-button nzType="primary" (click)="closeIFSImportTemplateManagerModal()">Cancel</button>
+  </div>
+</nz-modal>
+
+<nz-modal appDraggableModal [(nzVisible)]="isIFSExportTemplateManagerModalVisible" nzTitle="IFS Export Template Selector"
+  (nzOnCancel)="closeIFSExportTemplateManagerModal()" nzWidth="1400px" nzMask="false">
+  <div *nzModalContent>
+    <app-export-template [isIfsMode]="true"></app-export-template>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="default" (click)="assignSelectedIFSExportTemplate()"
+      [disabled]="_internalUserCommonService.disabledAssignExportTemplateBtn">Assign Template</button>
+    <button nz-button nzType="primary" (click)="closeIFSExportTemplateManagerModal()">Cancel</button>
+  </div>
+</nz-modal>
+
+<nz-modal appDraggableModal [(nzVisible)]="isUserListModalVisible" nzTitle="Assign 3MWD User" (nzOnCancel)="closeUserListModal()" 
+  nzWidth="1400px" nzMask="false">
+  <div *nzModalContent>
+    <app-user-list-template [modalVisible]="isUserListModalVisible"></app-user-list-template>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="primary" [disabled]="!isTransferValid" (click)="submitAssociateUserFor3MWD()">Ok</button>
+
+    <button nz-button nzType="primary" (click)="closeUserListModal()">Cancel</button>
+  </div>
+</nz-modal>

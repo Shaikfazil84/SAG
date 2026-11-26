@@ -1,0 +1,112 @@
+﻿<HalControls:SperryWindow x:Class="Sperry.Witsml.Tester.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:HalControls="clr-namespace:Halliburton.Visualization;assembly=MaxSurvey.Agent.HalWpfControls"
+        xmlns:Behavior="clr-namespace:Sperry.Witsml.Tester.Behavior" 
+        xmlns:local="clr-namespace:Sperry.Witsml.Tester"
+        mc:Ignorable="d" HelpButton="Collapsed" MaxButton="Collapsed" HalImage="Collapsed"
+        Title="Witsml Tester" Height="700" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" Margin="5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30" />
+                <RowDefinition Height="30" />
+                <RowDefinition Height="30" />
+                <RowDefinition Height="30" />
+                <RowDefinition Height="40" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <DockPanel Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" LastChildFill="True" Margin="5,0,0,0">
+                <TextBlock Text="URL" Width="70" Height="25" DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0,10,0,0"/>
+                <TextBox Height="25" Text="{Binding Path=WitsmlUrl}" IsEnabled="{Binding Path=IsUIEnabled}" DockPanel.Dock="Right"/>
+            </DockPanel>
+            <DockPanel Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" LastChildFill="True" Margin="5,0,0,0">
+                <TextBlock Text="Username" Width="70" Height="25" DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0,10,0,0"/>
+                <TextBox Height="25" Text="{Binding Path=WitsmlUsername}" IsEnabled="{Binding Path=IsUIEnabled}" DockPanel.Dock="Right"/>
+            </DockPanel>
+            <DockPanel Grid.Row="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" LastChildFill="True" Margin="5,0,0,0">
+                <TextBlock Text="Password" Width="70" Height="25" DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0,10,0,0"/>
+                <PasswordBox Height="25" IsEnabled="{Binding Path=IsUIEnabled}" DockPanel.Dock="Right" PasswordChanged="PasswordBox_PasswordChanged"/>
+            </DockPanel>
+            <DockPanel Grid.Row="3" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" LastChildFill="True" Margin="5,0,0,0">
+                <TextBlock Text="Protocol" Width="70" Height="25" DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0,10,0,0"/>
+                <ComboBox Height="25" SelectedValue="{Binding SelectedProtocol}" IsEnabled="{Binding Path=IsUIEnabled}" DockPanel.Dock="Left">
+                    <ComboBoxItem Content="SOAP" />
+                    <ComboBoxItem Content="ETP" />
+                </ComboBox>
+            </DockPanel>
+            <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="5,5,0,0">
+                <Button Content="Download Logs" Command="{Binding DownloadLogsCommand}" IsEnabled="{Binding Path=IsUIEnabled}" Width="110" Height="30" Margin="5,0,5,0"/>
+                <Button Content="Basic Test" Command="{Binding BasicTestCommand}" IsEnabled="{Binding Path=IsUIEnabled}" Width="110" Height="30" Margin="5,0,5,0"/>
+                <Button Content="Full Test" Command="{Binding FullTestCommand}" IsEnabled="{Binding Path=IsUIEnabled}" Width="110" Height="30" Margin="5,0,0,0"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Left" Margin="5,5,0,0">
+                <Button Content="{Binding ShowAdvancedSettingsButtonText, Mode=OneWay}"
+           Click= "HideDockPanel_Click"
+            IsEnabled="{Binding IsUIEnabled}"
+            Width="160" Height="30" 
+            Margin="5,0,5,0" />
+            </StackPanel>
+
+
+            <DockPanel x:Name="AdvancedSettings" Grid.Row="5" HorizontalAlignment="Stretch" Margin="5,0,0,0" Visibility="Collapsed">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="500"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Timeout (ms)" Margin="0,10,0,0"/>
+                    <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Timeout}" Margin="10,10,0,0"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Version"  Margin="0,10,0,0"/>
+                    <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding WMLSVersions}" SelectedItem="{Binding SelectedVersion, Mode=TwoWay}" Margin="10,10,0,0"/>
+                    <TextBlock  Grid.Row="2" Grid.Column="0" Text="Accept Invalid Certificate" Margin="0,10,0,0" />
+                    <CheckBox Grid.Row="2" Grid.Column="1" IsChecked="{Binding AcceptInvalidCertificate}" Margin="10,10,0,0"/>
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Proxy Address" Margin="0,10,0,0" />
+                    <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding ProxyAddress}" Margin="10,10,0,0"/>
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Proxy Port"  Margin="0,10,0,0"/>
+                    <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding ProxyPort}"  Margin="10,10,0,0"/>
+
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Proxy Username" Margin="0,10,0,0"/>
+                    <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding ProxyUserName}" Margin="10,10,0,0"/>
+
+                    <TextBlock Grid.Row="6" Grid.Column="0" Text="Proxy Password" Margin="0,10,0,0" />
+                    <PasswordBox Grid.Row="6" Grid.Column="1" Name="PasswordBox" PasswordChanged="PasswordBox_PasswordChanged1" Margin="10,10,0,0" />
+
+                    <TextBlock Grid.Row="7" Grid.Column="0" Text="Pre-Authenticate" Margin="0,10,0,0" />
+                    <CheckBox Grid.Row="7" Grid.Column="1" IsChecked="{Binding PreAuthenticate}" Margin="10,10,0,0"/>
+
+                    <TextBlock Grid.Row="8" Grid.Column="0" Text="Basic Authentication" Margin="0,10,0,0" />
+                    <CheckBox  Grid.Row="8" Grid.Column="1" IsChecked="{Binding IsAuthenticationBasic}" Margin="10,10,0,0"/>
+
+                </Grid>
+            </DockPanel>
+        </Grid>
+
+        <DockPanel LastChildFill="True" Margin="5" Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+            <ListBox ItemsSource="{Binding Logs}" VerticalAlignment="Stretch" VerticalContentAlignment="Stretch" DockPanel.Dock="Bottom" Behavior:ListBoxBehavior.ScrollOnNewItem="true" Margin="0,0,0,0" ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+        </DockPanel>
+    </Grid>
+</HalControls:SperryWindow>

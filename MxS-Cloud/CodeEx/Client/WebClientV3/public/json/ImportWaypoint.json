@@ -1,0 +1,248 @@
+[
+   
+    {
+        "Order": 0,
+        "FriendlyName":"",
+        "Visible": true,
+        "Variable": null,
+        "UnitName": "",
+        "FormatType": null,
+        "IsFrozen": false,
+        "ColumnWidth": 40,
+        "RequiresUnitConversion": false
+        
+    },
+    {
+        "Order": 1,
+        "FriendlyName": "WP Name/ID",
+        "Visible": true,
+        "Variable": "Name",
+        "UnitName": "",
+        "FormatType": null,
+        "IsFrozen": false,
+        "ColumnWidth": 100,
+        "RequiresUnitConversion": false
+    },
+    {
+        "Order": 2,
+        "FriendlyName": "MFM",
+        "Visible": true,
+        "Variable": "MagneticModel",
+        "UnitName": "",
+        "FormatType": null,
+        "IsFrozen": false,
+        "ColumnWidth": 80,
+        "RequiresUnitConversion": false
+    },
+    {
+        "Order": 3,
+        "FriendlyName": "Date",
+        "Visible": true,
+        "Variable": "CalculatedDate",
+        "UnitName": "",
+        "FormatType": null,
+        "IsFrozen": false,
+        "ColumnWidth": 80,
+        "decimalPlaces":null,
+        "RequiresUnitConversion": false
+    },
+    {
+        "Order": 4,
+        "FriendlyName": "From",
+        "Visible": true,
+        "Variable": "StartDepth",
+        "UnitName": "ft",
+        "FormatType": 2,
+        "IsFrozen": false,
+        "ColumnWidth": 80,
+        "decimalPlaces":null,
+        "RequiresUnitConversion": true
+    },
+    {
+        "Order": 5,
+        "FriendlyName": "To",
+        "Visible": true,
+        "Variable": "EndDepth",
+        "UnitName": "ft",
+        "FormatType": 2,
+        "IsFrozen": false,
+        "ColumnWidth": 80,
+        "RequiresUnitConversion": true
+    },
+    {
+        "Order": 6,
+        "FriendlyName": "Latitude",
+        "Visible": true,
+        "Variable": "Latitude",
+        "UnitName": "",
+        "FormatType": 5,
+        "IsFrozen": false,
+        "ColumnWidth": 80,
+        "RequiresUnitConversion": false
+    },
+    {
+        "Order": 7,
+        "FriendlyName": "Longitude",
+        "Visible": true,
+        "Variable": "Longitude",
+        "UnitName": "",
+        "FormatType": 5,
+        "IsFrozen": false,
+        "ColumnWidth": 100,
+        "RequiresUnitConversion": false
+    },
+    {
+        "Order": 8,
+        "FriendlyName": "Vertical Depth TVDss",
+        "Visible": true,
+        "Variable": "VerticalDepth",
+        "UnitName": "ft",
+        "FormatType": 2,
+        "IsFrozen": false,
+        "ColumnWidth": 165,
+        "RequiresUnitConversion": true
+    },
+    {
+        "Order": 9,
+        "FriendlyName": "Grid Conv",
+        "Visible": true,
+        "Variable": "GridConvergence",
+        "UnitName": "°",
+        "FormatType": 3,
+        "IsFrozen": false,
+        "ColumnWidth": 120,
+        "RequiresUnitConversion": false
+    },
+    {
+        "Order": 10,
+        "FriendlyName": "MFM Dec",
+        "Visible": true,
+        "Variable": "BGGMDeclination",
+        "UnitName": "°",
+        "FormatType": 3,
+        "IsFrozen": false,
+        "ColumnWidth": 100,
+        "RequiresUnitConversion": false
+    },
+    {
+        "Order": 11,
+        "FriendlyName": "Crust Dec",
+        "Visible": true,
+        "Variable": "CADecOffset",
+        "UnitName": "°",
+        "FormatType": 3,
+        "IsFrozen": false,
+        "ColumnWidth": 100,
+        "RequiresUnitConversion": false
+    },
+    {
+        "Order": 12,
+        "FriendlyName": "IFR1 Dec",
+        "Visible": true,
+        "Variable": "IFRDeclination",
+        "UnitName": "°",
+        "FormatType": 3,
+        "IsFrozen": false,
+        "ColumnWidth": 100,
+        "RequiresUnitConversion": false
+    },
+    {
+        "Order": 13,
+        "FriendlyName": "MFM Dip",
+        "Visible": true,
+        "Variable": "BGGMDip",
+        "UnitName": "°",
+        "FormatType": 3,
+        "IsFrozen": false,
+        "ColumnWidth": 100,
+        "RequiresUnitConversion": false
+    },
+    {
+        "Order": 14,
+        "FriendlyName": "Crust Dip",
+        "Visible": true,
+        "Variable": "CADipOffset",
+        "UnitName": "°",
+        "FormatType": 3,
+        "IsFrozen": false,
+        "ColumnWidth": 100,
+        "RequiresUnitConversion": false
+    },
+    {
+        "Order": 15,
+        "FriendlyName": "IFR1 Dip",
+        "Visible": true,
+        "Variable": "IFRDip",
+        "UnitName": "°",
+        "FormatType": 3,
+        "IsFrozen": false,
+        "ColumnWidth": 100,
+        "RequiresUnitConversion": false
+    },
+    {
+        "Order": 16,
+        "FriendlyName": "MFM Field",
+        "Visible": true,
+        "Variable": "BGGMBTotal",
+        "UnitName": "nT",
+        "FormatType": null,
+        "IsFrozen": false,
+        "ColumnWidth": 110,
+        "RequiresUnitConversion": false
+    },
+    {
+        "Order": 17,
+        "FriendlyName": "Crust Field",
+        "Visible": true,
+        "Variable": "CABtOffset",
+        "UnitName": "nT",
+        "FormatType": null,
+        "IsFrozen": false,
+        "ColumnWidth": 110,
+        "RequiresUnitConversion": false
+    },
+    {
+        "Order": 18,
+        "FriendlyName": "IFR1 Field",
+        "Visible": true,
+        "Variable": "IFRBTotal",
+        "UnitName": "nT",
+        "FormatType": null,
+        "IsFrozen": false,
+        "ColumnWidth": 110,
+        "RequiresUnitConversion": false
+    },
+    {
+        "Order": 19,
+        "FriendlyName": "Ref Dip",
+        "Visible": true,
+        "Variable": "RefDip",
+        "UnitName": "°",
+        "FormatType": 3,
+        "IsFrozen": false,
+        "ColumnWidth": 100,
+        "RequiresUnitConversion": false
+    },
+    {
+        "Order": 20,
+        "FriendlyName": "Ref Dec",
+        "Visible": true,
+        "Variable": "RefDeclination",
+        "UnitName": "°",
+        "FormatType": 3,
+        "IsFrozen": false,
+        "ColumnWidth": 100,
+        "RequiresUnitConversion": false
+    },
+    {
+        "Order": 21,
+        "FriendlyName": "Ref Field",
+        "Visible": true,
+        "Variable": "RefBTotal",
+        "UnitName": "nT",
+        "FormatType": null,
+        "IsFrozen": false,
+        "ColumnWidth": 100,
+        "RequiresUnitConversion": false
+    }
+]

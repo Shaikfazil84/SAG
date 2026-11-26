@@ -1,0 +1,39 @@
+namespace Spery.MxS.SagCorrection.InsiteReader
+{
+    /// <summary>
+    /// Hard-coded inputs for the INSITE client. Only well / run / server identify the data; tool
+    /// type is derived from the drillstring, and mud / hole config / survey-to-bit / survey &amp;
+    /// toolface descriptions are read from the saved parameter set when <see cref="ParamDesc"/> is
+    /// set. The remaining values are fallbacks used only when no parameter set is available.
+    /// </summary>
+    public sealed class Options
+    {
+        // INSITE source (identifies the data)
+        public string Server { get; set; }                       
+        public string Well { get; set; } 
+        public int Run { get; set; }               
+        public string DrillStringDesc { get; set; } 
+
+        // Saved MaxBHA parameter set NAME (the name you typed in File -> Save Parameters, e.g.
+        // "Test2"). The old app stores these under the drillstring description; the client looks up
+        // that list and selects the set by this name to pull mud, hole config, survey-to-bit, and
+        // the survey/toolface descriptions from INSITE.
+        public string ParamDesc { get; set; } = "";
+
+        // Tool configuration
+        public string DdeMode { get; set; } = "LinearV3";
+
+        // Calculation Option in the old app: false = Basic (simplified BHA, Regulus treated as
+        // rotary), true = Advanced (full BHA, Regulus runs the DDE model).
+        public bool Advanced { get; set; } = false;
+
+        // Fallbacks used only when no saved parameter set is available (INSITE is in Metric units).
+        public string SurveyDesc { get; set; } 
+        public string ToolfaceDesc { get; set; }
+        public double MudWeightPpg { get; set; }
+        public double SurveyToBit { get; set; }
+        public double HoleGaugeInches { get; set; }
+        public double HoleLengthFt { get; set; } 
+       
+    }
+}

@@ -1,0 +1,190 @@
+<nz-page-header nzBackIcon>
+    <nz-page-header-title> Health Status 
+        <span style="cursor:pointer;color: white;" (click)="_adminJsonService.getHealthData()" class="home-reload-icon" nz-icon
+            nzType="reload" nzTheme="outline" nz-tooltip nzTooltipTitle="Refresh"></span>
+    </nz-page-header-title>
+    <nz-page-header-extra>
+        <div style="display: flex; gap:10px">
+            <div style="width:180px" class="total-wells">
+                <nz-alert nzType="success" [nzMessage]="_adminJsonService.serverStatus.NoOfWells + ' Wells'"
+                    [nzIcon]="totalWellIconTemplate" nzShowIcon></nz-alert>
+            </div>
+
+            <div style="width:200px">
+                <nz-alert nzType="success" [nzMessage]="_adminJsonService.serverStatus.NoOfActiveWells + ' Active Wells'"
+                    [nzIcon]="activeWellIconTemplate" nzShowIcon></nz-alert>
+            </div>
+
+            <div style="width:230px" class="archive-wells">
+                <nz-alert nzType="success" [nzMessage]="_adminJsonService.archiveServerStatus.NoOfWells + ' Archive Wells'"
+                    [nzIcon]="archiveTotalWellIconTemplate" nzShowIcon></nz-alert>
+            </div>
+        </div>
+    </nz-page-header-extra>
+
+    <ng-template #totalWellIconTemplate>
+        <span nz-icon nzType="caret-up" nzTheme="outline"></span>
+    </ng-template>
+
+    <ng-template #activeWellIconTemplate>
+        <span nz-icon nzType="rise" nzTheme="outline"></span>
+    </ng-template>
+
+    <ng-template #archiveTotalWellIconTemplate>
+        <span nz-icon nzType="caret-up" nzTheme="outline" class="icon"></span>
+    </ng-template>
+</nz-page-header>
+
+<!-- System Health Summary -->
+<div class="health-summary-banner" *ngIf="_adminJsonService.serverHealth">
+    <div class="summary-content" 
+         [class.status-healthy]="systemHealthSummary.overallStatus === 'healthy'"
+         [class.status-degraded]="systemHealthSummary.overallStatus === 'degraded'"
+         [class.status-down]="systemHealthSummary.overallStatus === 'down'">
+        
+        <div class="summary-status">
+            <span nz-icon 
+                  [nzType]="systemHealthSummary.overallStatus === 'healthy' ? 'check-circle' : systemHealthSummary.overallStatus === 'degraded' ? 'warning' : 'close-circle'" 
+                  nzTheme="fill" 
+                  class="status-icon">
+            </span>
+            <span class="status-text">
+                {{ systemHealthSummary.overallStatus === 'healthy' ? 'All Systems Operational' : 
+                   systemHealthSummary.overallStatus === 'degraded' ? 'System Degraded' : 
+                   'System Issues Detected' }}
+            </span>
+        </div>
+        
+        <div class="summary-details">
+            <span class="detail-item">
+                <strong>{{ systemHealthSummary.healthy }}</strong> / {{ systemHealthSummary.total }} Services Healthy
+            </span>
+            <span class="detail-separator" *ngIf="systemHealthSummary.degraded > 0 || systemHealthSummary.down > 0">•</span>
+            <span class="detail-item warning" *ngIf="systemHealthSummary.degraded > 0">
+                {{ systemHealthSummary.degraded }} Degraded
+            </span>
+            <span class="detail-separator" *ngIf="systemHealthSummary.degraded > 0 && systemHealthSummary.down > 0">•</span>
+            <span class="detail-item error" *ngIf="systemHealthSummary.down > 0">
+                {{ systemHealthSummary.down }} Down
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="home-card-container" *ngIf="_adminJsonService.serverHealth">
+    <nz-card class="nz-card-main" [nzExtra]="extraTemplate1" [nzBordered]="false">
+        <div class="home-card">
+            <nz-timeline>
+                <ng-container *ngFor="let message of _adminJsonService.serverHealth.Message">
+                    <nz-timeline-item nzColor="red" [nzDot]="message.includes('Failed') ? failedTemplate : passedTemplate">
+                        {{message}}
+                    </nz-timeline-item>
+                </ng-container>
+            </nz-timeline>
+        </div>
+
+        <ng-template #extraTemplate1>
+            <div class="header" [ngClass]="_adminJsonService.serverHealth.Status == 0? 'green':_adminJsonService.serverHealth.Status == 1?'red':'yellow'">
+                <div class="header-content">
+                    <div class="service-title">
+                        <span nz-icon [nzType]="getServiceIcon('WebApp')" nzTheme="outline" class="service-icon"></span>
+                        <h3>WebApp</h3>
+                    </div>
+                    <div class="status-badge" 
+                         [class.badge-healthy]="_adminJsonService.serverHealth.Status === 0"
+                         [class.badge-degraded]="_adminJsonService.serverHealth.Status === 2"
+                         [class.badge-down]="_adminJsonService.serverHealth.Status === 1">
+                        {{ getStatusLabel(_adminJsonService.serverHealth.Status) }}
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+
+        <ng-template #failedTemplate>
+            <span nz-icon nzType="close" nzTheme="outline" class="red-text"></span>
+        </ng-template>
+
+        <ng-template #passedTemplate>
+            <span nz-icon nzType="check" nzTheme="outline" class="green-text"></span>
+        </ng-template>
+    </nz-card>
+
+    <nz-card class="nz-card-main" [nzExtra]="extraTemplate" [nzBordered]="false"
+        *ngFor="let healthcard of _adminJsonService.serverHealth.HealthStates">
+        <div class="home-card">
+            <nz-timeline>
+                <ng-container *ngFor="let msg of healthcard.Message">
+                    <nz-timeline-item nzColor="red" [nzDot]="msg.includes('Failed')?failedTemplate : passedTemplate">
+                        {{msg}}
+                    </nz-timeline-item>
+                </ng-container>
+            </nz-timeline>
+        </div>
+
+        <ng-template #failedTemplate>
+            <span nz-icon nzType="close" nzTheme="outline" class="red-text"></span>
+        </ng-template>
+
+        <ng-template #passedTemplate>
+            <span nz-icon nzType="check" nzTheme="outline" class="green-text"></span>
+        </ng-template>
+
+        <ng-template #extraTemplate>
+            <div class="header" [ngClass]="healthcard.Status == 0? 'green':healthcard.Status == 1?'red':'yellow'">
+                <div class="header-content">
+                    <div class="service-title">
+                        <span nz-icon [nzType]="getServiceIcon(healthcard.Name)" nzTheme="outline" class="service-icon"></span>
+                        <h3>{{healthcard.Name}}</h3>
+                    </div>
+                    <div class="status-badge" 
+                         [class.badge-healthy]="healthcard.Status === 0"
+                         [class.badge-degraded]="healthcard.Status === 2"
+                         [class.badge-down]="healthcard.Status === 1">
+                        {{ getStatusLabel(healthcard.Status) }}
+                    </div>
+                </div>
+            </div>
+
+        </ng-template>
+    </nz-card>
+
+    <!-- Local Server Card -->
+    <nz-card class="nz-card-main" [nzExtra]="localServerExtraTemplate" [nzBordered]="false">
+        <div class="home-card">
+            <nz-timeline>
+                <nz-timeline-item 
+                    [nzDot]="_adminJsonService.localServerStatus ? localServerPassedTemplate : localServerFailedTemplate">
+                    {{_adminJsonService.localServerStatus ? 'Local Server Connected' : 'Local Server Disconnected'}}
+                </nz-timeline-item>
+                <nz-timeline-item 
+                    [nzDot]="_adminJsonService.localServerStatus ? localServerPassedTemplate : localServerFailedTemplate">
+                    {{_adminJsonService.localServerStatus ? 'SignalR Connection Active' : 'SignalR Connection Inactive'}}
+                </nz-timeline-item>
+            </nz-timeline>
+        </div>
+
+        <ng-template #localServerExtraTemplate>
+            <div class="header" [ngClass]="_adminJsonService.localServerStatus ? 'green' : 'red'">
+                <div class="header-content">
+                    <div class="service-title">
+                        <span nz-icon [nzType]="getServiceIcon('Local Server')" nzTheme="outline" class="service-icon"></span>
+                        <h3>Local Server</h3>
+                    </div>
+                    <div class="status-badge" 
+                         [class.badge-healthy]="_adminJsonService.localServerStatus"
+                         [class.badge-down]="!_adminJsonService.localServerStatus">
+                        {{ _adminJsonService.localServerStatus ? 'Connected' : 'Disconnected' }}
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+
+        <ng-template #localServerFailedTemplate>
+            <span nz-icon nzType="close" nzTheme="outline" class="red-text"></span>
+        </ng-template>
+
+        <ng-template #localServerPassedTemplate>
+            <span nz-icon nzType="check" nzTheme="outline" class="green-text"></span>
+        </ng-template>
+    </nz-card>
+</div>

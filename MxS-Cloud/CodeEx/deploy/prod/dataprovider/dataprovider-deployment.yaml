@@ -1,0 +1,75 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dataprovider
+  labels:
+    app: dataprovider
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: dataprovider
+  template:
+    metadata:
+      labels:
+        app: dataprovider
+    spec:
+      containers:
+      # Registry and tag are overwritten by the pipeline at deploy time.
+      # Promoted from the dev registry only after the prod approval.
+      - image: sdscmnprdcr.azurecr.io/maxsurvey/dataprovider:IMAGE_TAG_SET_BY_PIPELINE
+        imagePullPolicy: Always
+        name: dataprovider
+        resources: 
+          limits:
+            cpu: 3
+            memory: 8Gi
+          requests:
+            cpu: 1
+            memory: 2Gi
+        envFrom:
+        - configMapRef:
+            name: mxs-prd-config
+      nodeSelector:
+          kubernetes.azure.com/agentpool: mxsd8lin
+      restartPolicy: Always
+      imagePullSecrets:
+      - name: ips
+#---
+#
+# apiVersion: apps/v1
+# kind: StatefulSet
+# metadata:
+#   name: dataprovider
+#   labels:
+#     app: dataprovider
+# spec:
+#   replicas: 1
+#   selector:
+#     matchLabels:
+#       app: dataprovider
+#   serviceName: dataprovider
+#   template:
+#     metadata:
+#       labels:
+#         app: dataprovider
+#     spec:
+#       containers:
+#       - image: sdscmndevcr.azurecr.io/maxsurvey/dataprovider:latest
+#         imagePullPolicy: Always
+#         name: dataprovider
+#         resources: 
+#           limits:
+#             cpu: 500m
+#             memory: 2000Mi
+#           requests:
+#             cpu: 500m
+#             memory: 2000Mi
+#         envFrom:
+#         - configMapRef:
+#             name: mxs-config
+#       nodeSelector:
+#           kubernetes.azure.com/agentpool: mxslinstg
+#       restartPolicy: Always
+#       imagePullSecrets:
+#       - name: ips

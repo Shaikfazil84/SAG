@@ -1,0 +1,287 @@
+[
+  {
+    "seriesName": "MWDShortCollarAzimuth",
+    "name": "MWD SC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "square",
+    "symbolSize": 10.0,
+    "data": [],
+    "connectNulls": true,
+    "smooth": true,
+    "SolutionServiceGroup":0,
+    "Hidden": false,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#EEECE1",
+      "width": 3.0,
+      "type": "dashed"
+    }
+  },
+  {
+    "seriesName": "MWDLongCollarAzimuth",
+    "name": "MWD LC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 10.0,
+    "data": [],
+    "connectNulls": true,
+    "smooth": true,
+    "SolutionServiceGroup":0,
+    "Hidden": false,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#00CC66",
+      "width": 3.0,
+      "type": "dashed"
+    }
+  },
+  {
+    "seriesName": "MMShortCollarAzimuth",
+    "name": "MFM SC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "square",
+    "symbolSize": 10.0,
+    "data": [],
+    "connectNulls": true,
+    "smooth": true,
+    "SolutionServiceGroup": 1,
+    "Hidden": false,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#EEECE1",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "MMLongCollarAzimuth",
+    "name": "MFM LC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 10.0,
+    "data": [],
+    "connectNulls": true,
+    "smooth": false,
+    "SolutionServiceGroup": 1,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#00CC66",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "IFRShortCollarAzimuth",
+    "name": "IFR1 SC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "square",
+    "symbolSize": 10.0,
+    "data": [],
+    "connectNulls": true,
+    "smooth": true,
+    "SolutionServiceGroup": 2,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#00B0F0",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "IFRLongCollarAzimuth",
+    "name": "IFR1 LC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 10.0,
+    "data": [],
+    "connectNulls": true,
+    "smooth": true,
+    "SolutionServiceGroup": 2,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#E26B0A",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "IIFRShortCollarAzimuth",
+    "name": "IFR2 SC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "square",
+    "symbolSize": 10.0,
+    "data": [],
+    "connectNulls": true,
+    "smooth": true,
+    "SolutionServiceGroup": 3,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#EE6ED6",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "IIFRLongCollarAzimuth",
+    "name": "IFR2 LC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 10.0,
+    "data": [],
+    "connectNulls": true,
+    "smooth": true,
+    "SolutionServiceGroup": 3,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#95B3D7",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "CazAzimuth",
+    "name": "Caz Az",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "path://M 0,0 L 0,-8 L 2,-2 L 8,-2 L 3,2 L 5,8 L 0,4 L -5,8 L -3,2 L -8,-2 L -2,-2 Z",
+    "symbolSize": 10.0,
+    "data": [],
+    "connectNulls": true,
+    "smooth": true,
+    "SolutionServiceGroup": 0,
+    "Hidden": false,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#61D6FF",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "MWDIncAzimuth",
+    "name": "MWD Inc",
+    "type": "line",
+    "yAxisIndex": 1,
+    "symbol": "square",
+    "symbolSize": 10.0,
+    "data": [],
+    "connectNulls": true,
+    "smooth": true,
+    "SolutionServiceGroup": 0,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#F79646",
+      "width": 3.0,
+      "type": "dashed"
+    }
+  },
+  {
+    "seriesName": "GxyzIncAzimuth",
+    "name": "Gxyz Inc",
+    "type": "line",
+    "yAxisIndex": 1,
+    "symbol": "square",
+    "symbolSize": 10.0,
+    "data": [],
+    "connectNulls": true,
+    "smooth": true,
+    "SolutionServiceGroup": 0,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#FCD5B4",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "SolutionAzimuth",
+    "name": "Solution Az",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 10.0,
+    "data": [],
+    "connectNulls": true,
+    "smooth": true,
+    "SolutionServiceGroup": 0,
+    "Hidden": false,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#FFC000",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "AzRSSMin",
+    "name": "Az_RSS",
+    "type": "line",
+    "yAxisIndex": 0,
+   "symbol": "circle",
+    "symbolSize": 5.0,
+    "data": [],
+    "connectNulls": true,
+    "smooth": true,
+    "SolutionServiceGroup": 0,
+    "Hidden": false,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#FF0000",
+      "width": 3.0,
+      "type": "dashed"
+    }
+  },
+  {
+    "seriesName": "AzRSSMax",
+    "name": "Az+RSS",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 5.0,
+    "data": [],
+    "connectNulls": true,
+    "smooth": true,
+    "SolutionServiceGroup": 0,
+    "Hidden": false,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#FF0000",
+      "width": 3.0,
+      "type": "dashed"
+    }
+  },
+  {
+    "seriesName": "AziRSSLimit",
+    "name": "Azi RSS Limit",
+    "type": "line",
+    "yAxisIndex": 2,
+    "symbol": "square",
+    "symbolSize": 10.0,
+    "data": [],
+    "connectNulls": true,
+    "smooth": false,
+    "SolutionServiceGroup": 0,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#A0BF61",
+      "width": 3.0,
+      "type": "solid"
+    }
+  }
+]

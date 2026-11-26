@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CsvHelper" Version="33.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="9.0.3" />
+    <PackageReference Include="MimeKit" Version="4.9.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\CodeEx\Server\Core\Sperry.MxS.Core.Common\Sperry.MxS.Core.Common.csproj" />
+    <ProjectReference Include="..\..\Core\Halliburton.Core.Units\Halliburton.Core.Units.csproj" />
+    <ProjectReference Include="..\..\Core\Sperry.Survey.QC.Common\Sperry.Survey.QC.Common.csproj" />
+  </ItemGroup>
+
+</Project>

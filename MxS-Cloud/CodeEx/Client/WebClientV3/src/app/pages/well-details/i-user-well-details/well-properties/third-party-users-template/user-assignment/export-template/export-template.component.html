@@ -1,0 +1,118 @@
+<div class="template-info">
+  <table nzSize="small">
+    <tr>
+      <td>Well Name </td>
+      <td> : &nbsp;&nbsp;{{_internalUserCommonService.selectedWellDataForInternalUser.Name}}</td>
+    </tr>
+
+    <tr>
+      <td>Current Export template </td>
+      <td> : &nbsp;&nbsp;{{ currentExportTemplateName }}</td>
+    </tr>
+
+    <tr>
+      <td>New Export template </td>
+      <!-- <td>{{_internalUserCommonService.selectedExportTemplateData.isTemplateNameChecked == false ?
+        _internalUserCommonService.selectedWellDataForInternalUser.ExportTemplateName :
+        _internalUserCommonService.selectedExportTemplateData.TemplateName}} </td> -->
+      <td> : &nbsp;&nbsp;{{_internalUserCommonService.selectedExportTemplateData.isTemplateNameChecked == false ?
+        currentExportTemplateName :
+        (_internalUserCommonService.selectedExportTemplateData.TemplateName ?
+        _internalUserCommonService.selectedExportTemplateData.TemplateName : 'None') }}</td>
+    </tr>
+
+  </table>
+</div>
+
+<div nz-row>
+  <div nz-col nzSpan="6">
+    <nz-form-item>
+      <nz-form-label [nzSpan]="10" nzLabelAlign="left"> Display templates for: </nz-form-label>
+      <nz-form-control [nzSpan]="12">
+        <nz-select nzSize="small" [(ngModel)]="selectedTemplate" placeholder="Search for All wells"
+          (ngModelChange)="onChangeExportDisplayTemp()">
+          <nz-option *ngFor="let template of displayTemplates" [nzValue]="template" [nzLabel]="template"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+  </div>
+
+  <div nz-col nzSpan="4">
+    <nz-form-item>
+      <nz-form-label [nzSpan]="5" nzLabelAlign="left"> Roc: </nz-form-label>
+      <nz-form-control [nzSpan]="16">
+        <nz-select nzSize="small" [(ngModel)]="selectedRocOptions" placeholder="ROC" [nzAllowClear]="false"
+          (ngModelChange)="onChangeExportROC()">
+          <ng-container *ngFor="let item of rocOptionList | enumKeyValueList | alphabeticalSort:'name' ">
+            <nz-option [nzValue]="item.index" [nzLabel]="item.name"></nz-option>
+          </ng-container>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+  </div>
+
+  <div nz-col nzSpan="4">
+    <div class="search">
+      <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton" nzSize="small">
+        <input type="text" nz-input placeholder="Search All Wells" [(ngModel)]="searchText" (input)="search()"
+          (paste)="onPaste($event)" />
+      </nz-input-group>
+    </div>
+    <ng-template #suffixIconButton>
+      <button nz-button nzType="primary" nzSearch nzSize="small">
+        <span nz-icon nzType="search"></span></button>
+    </ng-template>
+  </div>
+</div>
+
+<div class="template-manager" *ngIf="_internalUserCommonService.exportTemplateDisplayInformation">
+  <div class="display-information">
+    <nz-table #virtualTable [nzBordered]="true" [nzData]="_internalUserCommonService.exportTemplateDisplayInformation"
+      [nzScroll]="{ y: '160px' }" [nzFrontPagination]="false" [nzShowPagination]="false" [nzTableLayout]="'fixed'"
+      nzSize="small" [nzVirtualItemSize]="24" [nzVirtualMinBufferPx]="750" [nzVirtualMaxBufferPx]="1600"
+      [nzVirtualForTrackBy]="trackByIndex">
+      <thead>
+        <tr>
+          <th nzWidth="50px" nzEllipsis>Sl.No</th>
+          <th nzEllipsis>Template Name</th>
+          <th nzEllipsis>Import File Name</th>
+          <th nzEllipsis>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container
+          *ngFor="let templateDisplayInformation of _internalUserCommonService.exportTemplateDisplayInformation | alphabeticalSort: 'TemplateName'; let i = index">
+          <tr [class.selected]="isSelected(templateDisplayInformation)"
+            (click)="onSelectRow($event, templateDisplayInformation, i)">
+            <td>{{i + 1}}</td>
+            <td [title]="templateDisplayInformation.TemplateName">{{ templateDisplayInformation.TemplateName }}</td>
+            <td [title]="templateDisplayInformation.ImportFileName">{{templateDisplayInformation.ImportFileName}}</td>
+            <td class="description" [title]="templateDisplayInformation.Description">
+              {{templateDisplayInformation.Description}}</td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </nz-table>
+  </div>
+
+  <div class="template-information">
+    <nz-table #virtualTable [nzBordered]="true" [nzFrontPagination]="false" [nzShowPagination]="false" nzSize="small"
+      [nzTableLayout]="'fixed'" [nzVirtualItemSize]="24" [nzScroll]="{ y: '160px' }" [nzVirtualMinBufferPx]="750"
+      [nzVirtualMaxBufferPx]="1600" [nzData]="filteredTemplateWellInformation" [nzVirtualForTrackBy]="trackByIndex">
+      <thead>
+        <tr>
+          <th nzEllipsis nzWidth="50px">Sl.No</th>
+          <th nzEllipsis>Well Name</th>
+          <th nzEllipsis>Locked By</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let templateWellInformation of filteredTemplateWellInformation; let i = index">
+          <td nzEllipsis>{{i + 1}}</td>
+          <td nzEllipsis [title]="templateWellInformation.WellName">{{templateWellInformation.WellName}}</td>
+          <td nzEllipsis [title]="templateWellInformation.LockedBy">{{templateWellInformation.LockedBy}}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </div>
+</div>

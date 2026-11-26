@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Webhook Integrations - Layout Mockup</title>
+<style>
+  :root {
+    --bg: #1b2733;
+    --panel: #202e3b;
+    --panel-alt: #18232e;
+    --border: #33455a;
+    --text: #d7e2ec;
+    --muted: #8fa3b6;
+    --accent: #3fa9f5;
+    --green: #52c41a;
+    --yellow: #faad14;
+    --red: #ff4d4f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 13px;
+  }
+
+  .mock-switcher {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 16px;
+    background: #101a24;
+    border-bottom: 1px solid var(--border);
+  }
+  .mock-switcher b { margin-right: 8px; }
+  .mock-switcher button {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 5px 14px;
+    border-radius: 14px;
+    cursor: pointer;
+  }
+  .mock-switcher button.active { border-color: var(--accent); color: var(--accent); }
+  .mock-note { margin-left: auto; color: var(--muted); font-size: 12px; }
+
+  .option { display: none; padding: 16px; }
+  .option.active { display: block; }
+
+  /* ---------- shared pieces ---------- */
+  .workspace {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .sidebar {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+    letter-spacing: .04em;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .sidebar-head button {
+    background: var(--accent);
+    border: none;
+    color: #06202f;
+    width: 22px; height: 22px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1;
+  }
+  .provider-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+  }
+  .provider-item:hover { background: var(--panel-alt); }
+  .provider-item.active {
+    background: var(--panel-alt);
+    border-left-color: var(--accent);
+    color: #fff;
+  }
+  .provider-item small { display: block; color: var(--muted); font-size: 11px; }
+
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #5a6b7c; flex: none;
+  }
+  .dot.green { background: var(--green); }
+  .dot.yellow { background: var(--yellow); }
+  .dot.red { background: var(--red); }
+
+  .content {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  .provider-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .provider-header h2 { margin: 0; font-size: 17px; font-weight: 600; }
+  .url-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .url-pill span { cursor: pointer; color: var(--accent); }
+  .header-actions { margin-left: auto; display: flex; gap: 8px; }
+
+  .btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 5px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #06202f; font-weight: 600; }
+  .btn.danger { color: var(--red); border-color: rgba(255,77,79,.4); }
+
+  .status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab {
+    padding: 10px 16px;
+    cursor: pointer;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+  }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab .count {
+    background: var(--panel-alt);
+    border-radius: 9px;
+    padding: 1px 7px;
+    margin-left: 6px;
+    font-size: 11px;
+  }
+
+  .tab-body { padding: 16px; display: none; }
+  .tab-body.active { display: block; }
+
+  /* form grid */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+    max-width: 1100px;
+  }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { color: var(--muted); font-size: 12px; }
+  .field label .req { color: var(--red); }
+  .field input {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 9px;
+    border-radius: 4px;
+    outline: none;
+  }
+  .field input:focus { border-color: var(--accent); }
+  .field .hint { color: #6c8096; font-size: 11px; }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+    max-width: 1100px;
+  }
+  .stat {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+  .stat .n { font-size: 20px; font-weight: 600; }
+  .stat .l { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+  .stat .n.red { color: var(--red); }
+  .stat .n.yellow { color: var(--yellow); }
+
+  /* toolbars + tables */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .toolbar .spacer { margin-left: auto; }
+  select, .fake-select {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 9px;
+    border-radius: 4px;
+    outline: none;
+  }
+
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    text-align: left;
+    background: var(--panel-alt);
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  td { padding: 8px 10px; border-bottom: 1px solid rgba(51,69,90,.5); }
+  tbody tr:hover { background: var(--panel-alt); }
+  .tag {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    border: 1px solid;
+  }
+  .tag.processed { color: var(--green); border-color: rgba(82,196,26,.5); }
+  .tag.failed { color: var(--red); border-color: rgba(255,77,79,.5); }
+  .tag.skipped { color: var(--yellow); border-color: rgba(250,173,20,.5); }
+  .tag.received { color: var(--accent); border-color: rgba(63,169,245,.5); }
+  .err { color: var(--muted); max-width: 420px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .empty-inline {
+    padding: 14px;
+    text-align: center;
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: 4px;
+    font-size: 12px;
+  }
+
+  .health-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .health-strip .sep { color: #44576c; }
+
+  /* option B: side by side */
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; border-bottom: 1px solid var(--border);
+  }
+  .card-head h3 { margin: 0; font-size: 14px; font-weight: 600; }
+  .card-body { padding: 14px; }
+  .form-grid.single { grid-template-columns: 1fr; }
+</style>
+</head>
+<body>
+
+<div class="mock-switcher">
+  <b>Webhook Integrations &mdash; layout mockup</b>
+  <button class="active" onclick="showOption('a', this)">Option A &middot; Tabbed workspace</button>
+  <button onclick="showOption('b', this)">Option B &middot; Side-by-side</button>
+  <span class="mock-note">Static mockup &mdash; nothing here is wired up</span>
+</div>
+
+<!-- ===================== OPTION A ===================== -->
+<div class="option active" id="opt-a">
+  <div class="workspace">
+
+    <div class="sidebar">
+      <div class="sidebar-head">
+        <span>Providers</span>
+        <button title="New provider">+</button>
+      </div>
+      <div class="provider-item active">
+        <span class="dot green"></span>
+        <div>Erdos Miller<small>3 wells mapped</small></div>
+      </div>
+      <div class="provider-item">
+        <span class="dot yellow"></span>
+        <div>ToolHub Test<small>1 well mapped</small></div>
+      </div>
+      <div class="provider-item">
+        <span class="dot red"></span>
+        <div>Legacy Feed<small>2 wells mapped</small></div>
+      </div>
+      <div class="provider-item">
+        <span class="dot"></span>
+        <div>rerewr<small>No mappings</small></div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="provider-header">
+        <h2>Erdos Miller</h2>
+        <span class="status-chip"><span class="dot green"></span> Healthy &middot; last event 2 min ago</span>
+        <span class="url-pill">http://localhost:52302/api/webhook/erdos <span>copy</span></span>
+        <div class="header-actions">
+          <button class="btn">Reconcile&hellip;</button>
+          <button class="btn primary">Save</button>
+          <button class="btn danger">Delete</button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active" onclick="showTab('cfg', this)">Configuration</div>
+        <div class="tab" onclick="showTab('map', this)">Well Mapping <span class="count">3</span></div>
+        <div class="tab" onclick="showTab('act', this)">Activity <span class="count">12</span></div>
+      </div>
+
+      <!-- Configuration -->
+      <div class="tab-body active" id="tab-cfg">
+        <div class="form-grid">
+          <div class="field">
+            <label>Name <span class="req">*</span></label>
+            <input value="Erdos Miller" />
+          </div>
+          <div class="field">
+            <label>Code <span class="req">*</span></label>
+            <input value="erdos" />
+            <span class="hint">Used in the webhook URL path</span>
+          </div>
+          <div class="field">
+            <label>Base API Url <span class="req">*</span></label>
+            <input value="https://toolhub.erdosmiller.com/api/v1" />
+          </div>
+          <div class="field">
+            <label>Api Key <span class="req">*</span></label>
+            <input type="password" value="thub_live_xxxxxxxxxxxx" />
+          </div>
+          <div class="field">
+            <label>Signing Secret <span class="req">*</span></label>
+            <input type="password" value="whsec_xxxxxxxxxxxxxxxx" />
+          </div>
+          <div class="field">
+            <label>Default Depth Unit</label>
+            <input value="ft" />
+          </div>
+          <div class="field full">
+            <label>Correction Endpoint Pattern</label>
+            <input value="/wells/{wellId}/surveys/{surveyId}/corrections" />
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat"><div class="n">12</div><div class="l">Events / 24h</div></div>
+          <div class="stat"><div class="n red">1</div><div class="l">Failed / 24h</div></div>
+          <div class="stat"><div class="n yellow">2</div><div class="l">Skipped / 24h</div></div>
+          <div class="stat"><div class="n">3</div><div class="l">Wells mapped</div></div>
+        </div>
+      </div>
+
+      <!-- Well Mapping -->
+      <div class="tab-body" id="tab-map">
+        <div class="toolbar">
+          <select><option>Provider well&hellip;</option></select>
+          <select><option>MaxSurvey well&hellip;</option></select>
+          <input class="fake-select" style="width:80px" value="ft" />
+          <button class="btn primary">Add Mapping</button>
+          <span class="spacer"></span>
+          <button class="btn">Load Provider Wells</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Provider Well</th><th>MaxSurvey Well</th><th style="width:110px">Depth Unit</th><th style="width:100px">Status</th><th style="width:60px"></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>EM-Pad-4H</td><td>Sabine 12-4H</td><td>ft</td><td><span class="tag processed">Active</span></td><td>&#128465;</td></tr>
+            <tr><td>EM-Pad-5H</td><td>Sabine 12-5H</td><td>ft</td><td><span class="tag processed">Active</span></td><td>&#128465;</td></tr>
+            <tr><td>EM-Test-01</td><td>TestWebhook2</td><td>m</td><td><span class="tag skipped">Inactive</span></td><td>&#128465;</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Activity -->
+      <div class="tab-body" id="tab-act">
+        <div class="health-strip">
+          <span class="dot green"></span>
+          <b>Healthy</b>
+          <span class="sep">|</span>
+          <span>Last event received: 2 min ago</span>
+          <span class="sep">|</span>
+          <span>Last 24h: 12 received, 1 failed, 2 skipped</span>
+          <span class="spacer" style="margin-left:auto"></span>
+          <select><option>All events</option><option>Failed only</option><option>Skipped only</option></select>
+          <button class="btn">&#8635; Refresh</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th style="width:160px">Time Received</th><th style="width:180px">Well</th><th style="width:200px">Event Type</th><th style="width:130px">Status</th><th>Error Message</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2026-09-11 11:42:03</td><td>Sabine 12-4H</td><td>survey.accepted</td><td><span class="tag processed">Processed</span></td><td class="err">&ndash;</td></tr>
+            <tr><td>2026-09-11 11:38:55</td><td>Sabine 12-5H</td><td>continuous_measurement.recorded</td><td><span class="tag processed">Processed</span></td><td class="err">&ndash;</td></tr>
+            <tr><td>2026-09-11 11:31:10</td><td>EM-Pad-9H</td><td>survey.accepted</td><td><span class="tag skipped">Skipped</span></td><td class="err">No well mapping configured</td></tr>
+            <tr><td>2026-09-11 10:58:47</td><td>Sabine 12-4H</td><td>survey.accepted</td><td><span class="tag failed">Failed</span></td><td class="err">Object reference not set to an instance of an object.</td></tr>
+            <tr><td>2026-09-11 10:12:22</td><td>Sabine 12-4H</td><td>survey.accepted</td><td><span class="tag received">Received</span></td><td class="err">&ndash;</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===================== OPTION B ===================== -->
+<div class="option" id="opt-b">
+  <div class="workspace">
+
+    <div class="sidebar">
+      <div class="sidebar-head">
+        <span>Providers</span>
+        <button title="New provider">+</button>
+      </div>
+      <div class="provider-item active">
+        <span class="dot green"></span>
+        <div>Erdos Miller<small>3 wells mapped</small></div>
+      </div>
+      <div class="provider-item">
+        <span class="dot yellow"></span>
+        <div>ToolHub Test<small>1 well mapped</small></div>
+      </div>
+      <div class="provider-item">
+        <span class="dot red"></span>
+        <div>Legacy Feed<small>2 wells mapped</small></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="provider-header card" style="margin-bottom:16px; border-radius:6px;">
+        <h2>Erdos Miller</h2>
+        <span class="status-chip"><span class="dot green"></span> Healthy &middot; last event 2 min ago</span>
+        <span class="url-pill">http://localhost:52302/api/webhook/erdos <span>copy</span></span>
+        <div class="header-actions">
+          <button class="btn">Reconcile&hellip;</button>
+          <button class="btn primary">Save</button>
+          <button class="btn danger">Delete</button>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="card">
+          <div class="card-head"><h3>Configuration</h3></div>
+          <div class="card-body">
+            <div class="form-grid single">
+              <div class="field"><label>Name <span class="req">*</span></label><input value="Erdos Miller" /></div>
+              <div class="field"><label>Code <span class="req">*</span></label><input value="erdos" /></div>
+              <div class="field"><label>Base API Url <span class="req">*</span></label><input value="https://toolhub.erdosmiller.com/api/v1" /></div>
+              <div class="field"><label>Api Key <span class="req">*</span></label><input type="password" value="thub_live_xxxxxxxxxxxx" /></div>
+              <div class="field"><label>Signing Secret <span class="req">*</span></label><input type="password" value="whsec_xxxxxxxxxxxxxxxx" /></div>
+              <div class="field"><label>Correction Endpoint Pattern</label><input value="/wells/{wellId}/surveys/{surveyId}/corrections" /></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Well Mapping</h3>
+            <button class="btn">Load Provider Wells</button>
+          </div>
+          <div class="card-body">
+            <div class="toolbar">
+              <select style="flex:1"><option>Provider well&hellip;</option></select>
+              <select style="flex:1"><option>MaxSurvey well&hellip;</option></select>
+              <input class="fake-select" style="width:70px" value="ft" />
+              <button class="btn primary">Add</button>
+            </div>
+            <table>
+              <thead><tr><th>Provider Well</th><th>MaxSurvey Well</th><th style="width:90px">Unit</th><th style="width:50px"></th></tr></thead>
+              <tbody>
+                <tr><td>EM-Pad-4H</td><td>Sabine 12-4H</td><td>ft</td><td>&#128465;</td></tr>
+                <tr><td>EM-Pad-5H</td><td>Sabine 12-5H</td><td>ft</td><td>&#128465;</td></tr>
+                <tr><td>EM-Test-01</td><td>TestWebhook2</td><td>m</td><td>&#128465;</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card-head">
+          <h3>Recent Activity</h3>
+          <div style="display:flex; gap:8px;">
+            <select><option>All events</option><option>Failed only</option><option>Skipped only</option></select>
+            <button class="btn">&#8635; Refresh</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="health-strip">
+            <span class="dot green"></span><b>Healthy</b>
+            <span class="sep">|</span><span>Last event received: 2 min ago</span>
+            <span class="sep">|</span><span>Last 24h: 12 received, 1 failed, 2 skipped</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th style="width:160px">Time Received</th><th style="width:180px">Well</th><th style="width:200px">Event Type</th><th style="width:130px">Status</th><th>Error Message</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2026-09-11 11:42:03</td><td>Sabine 12-4H</td><td>survey.accepted</td><td><span class="tag processed">Processed</span></td><td class="err">&ndash;</td></tr>
+              <tr><td>2026-09-11 11:38:55</td><td>Sabine 12-5H</td><td>continuous_measurement.recorded</td><td><span class="tag processed">Processed</span></td><td class="err">&ndash;</td></tr>
+              <tr><td>2026-09-11 11:31:10</td><td>EM-Pad-9H</td><td>survey.accepted</td><td><span class="tag skipped">Skipped</span></td><td class="err">No well mapping configured</td></tr>
+              <tr><td>2026-09-11 10:58:47</td><td>Sabine 12-4H</td><td>survey.accepted</td><td><span class="tag failed">Failed</span></td><td class="err">Object reference not set to an instance of an object.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showOption(id, btn) {
+    document.querySelectorAll('.option').forEach(function (o) { o.classList.remove('active'); });
+    document.getElementById('opt-' + id).classList.add('active');
+    document.querySelectorAll('.mock-switcher button').forEach(function (b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+  }
+  function showTab(id, el) {
+    document.querySelectorAll('#opt-a .tab-body').forEach(function (t) { t.classList.remove('active'); });
+    document.getElementById('tab-' + id).classList.add('active');
+    document.querySelectorAll('#opt-a .tab').forEach(function (t) { t.classList.remove('active'); });
+    el.classList.add('active');
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+[
+  {
+    "FriendlyName": "Sl.No",
+    "Visible": true,
+    "Variable": "SerialNumber",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 60,
+    "columnKey" : "SerialNumber"
+  },
+  {
+    "Order": 0,
+    "FriendlyName": "HyperCube WebSite Name",
+    "Visible": true,
+    "Variable": "HypercubeSiteName",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 220,
+    "columnKey" : "HypercubeSiteName"
+  },
+  {
+    "Order": 1,
+    "FriendlyName": "HyperCube WebSite URL",
+    "Visible": true,
+    "Variable": "Websiteurl",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 400,
+    "columnKey" : "Websiteurl"
+  },
+  {
+    "Order": 2,
+    "FriendlyName": "Status",
+    "Visible": true,
+    "Variable": "SiteStatus",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 100,
+    "columnKey" : "SiteStatus"
+  },
+  {
+    "Order": 3,
+    "FriendlyName": "Min Date",
+    "Visible": true,
+    "Variable": "MinDate",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 150,
+    "columnKey" : "MinDate",
+    "isDateFormat": true
+  },
+  {
+    "Order": 4,
+    "FriendlyName": "Max Date",
+    "Visible": true,
+    "Variable": "MaxDate",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 150,
+    "columnKey" : "MaxDate",
+    "isDateFormat": true
+  },
+  {
+    "Order": 5,
+    "FriendlyName": "Min Depth",
+    "Visible": true,
+    "Variable": "MinDepth",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 100,
+    "columnKey" : "MinDepth"
+  },
+  {
+    "Order": 6,
+    "FriendlyName": "Max Depth",
+    "Visible": true,
+    "Variable": "MaxDepth",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 100,
+    "columnKey" : "MaxDepth"
+  },
+  {
+    "Order": 7,
+    "FriendlyName": "Min Latitude",
+    "Visible": true,
+    "Variable": "MinLatitude",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 120,
+    "columnKey" : "MinLatitude",
+    "IsLatLongFormat": true
+  },
+  {
+    "Order": 8,
+    "FriendlyName": "Max Latitude",
+    "Visible": true,
+    "Variable": "MaxLatitude",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 120,
+    "columnKey" : "MaxLatitude",
+    "IsLatLongFormat": true
+  },
+  {
+    "Order": 9,
+    "FriendlyName": "Min Longitude",
+    "Visible": true,
+    "Variable": "MinLongitude",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 120,
+    "columnKey" : "MinLongitude",
+    "IsLatLongFormat": true
+  },
+  {
+    "Order": 10,
+    "FriendlyName": "Max Longitude",
+    "Visible": true,
+    "Variable": "MaxLongitude",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 120,
+    "columnKey" : "MaxLongitude",
+    "IsLatLongFormat": true
+  },
+  {
+    "FriendlyName": "Action",
+    "Visible": true,
+    "Variable": "action",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 120,
+    "columnKey" : "action"
+  }
+]

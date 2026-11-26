@@ -1,0 +1,24 @@
+
+<div class="survey-container">
+    <nz-page-header nzBackIcon [nzGhost]="false">
+        <nz-page-header-title>{{wellBoreRequestResponse?.wellboreState?.wellboreInfo?.wellboreId?.value}}</nz-page-header-title>
+        <nz-page-header-extra>
+            <div class="flex">
+                <nz-select [(ngModel)]="selectedAzimuthType" (ngModelChange)="adjustChart($event)"
+                *ngIf="selectedSurveyChart == 0">
+                <nz-option *ngFor="let option of azimuthOptions" [nzValue]="option.value" [nzLabel]="option.label">
+                </nz-option>
+            </nz-select>
+            
+                <nz-select [(ngModel)]="selectedSurveyChart" (ngModelChange)="adjustChart(selectedAzimuthType)">
+                    <nz-option *ngFor="let item of chartNameArr" [nzValue]="item.value"
+                        [nzLabel]="item.chartName"></nz-option>
+                </nz-select>
+
+               
+            </div>
+        </nz-page-header-extra>
+      </nz-page-header>
+
+      <div echarts [options]="_allSurveyChartOption" class="chart-container" id="charts"></div>
+</div>

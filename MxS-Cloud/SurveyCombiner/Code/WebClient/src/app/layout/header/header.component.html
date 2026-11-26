@@ -1,0 +1,31 @@
+<div class="header">
+  <div class="left-header">
+
+    <div class="sidebar-logo" style="display:flex;justify-content:space-between;width:100%">
+      <a href="">
+        <img src="icon.png" alt="logo">
+        <h1 class="sidebar-h1">Survey Combiner<br />
+        </h1>
+      </a>
+    </div>
+    <div class="status" style="z-index: 99;">
+      <div *ngIf="!!serverConnectionLight" class="server-status green"></div>
+      <div *ngIf="!serverConnectionLight" class="server-status red"></div>
+    </div>
+    
+  </div>
+
+  <div class="right-header">
+    <div style="display: flex; gap: 5px; align-items: center;width: 100%;">
+
+      <div class="collapse-icon logo">
+        <span class="header-trigger">
+          <!-- <i class="trigger" nz-icon [nzType]="_commonService.isSidebarCollapsed ? 'menu-unfold' : 'menu-fold'"
+            [title]="_commonService.isSidebarCollapsed ? 'Expand' : 'Collapse'"></i> -->
+        </span>
+        <img src="halliburton-logo.png" />
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,89 @@
+<div class="ifs-preview" *ngIf="previewData">
+  <!-- File & Parameters -->
+  <nz-descriptions nzTitle="File & Parameters" nzBordered nzSize="small" [nzColumn]="4">
+    <nz-descriptions-item nzTitle="File">{{ previewData.fileName }}</nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Inc Diff Limit">{{ previewData.parameters.incDiffLimit }}</nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Depth Increment">{{ previewData.parameters.depthIncrement }}</nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Min nMeas">{{ previewData.parameters.minNMeas }}</nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Start Depth">{{ previewData.parameters.startDepth }}</nz-descriptions-item>
+    <nz-descriptions-item nzTitle="MWD Stations">
+      <span class="stat-pill stat-pill--mwd">{{ previewData.mwdData.length }}</span>
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="CI Readings">
+      <span class="stat-pill stat-pill--ci">{{ previewData.ciData.length }}</span>
+    </nz-descriptions-item>
+  </nz-descriptions>
+
+  <!-- Data Preview - Side by Side -->
+  <div class="preview-split">
+    <div class="preview-panel">
+      <h4 class="panel-title">MWD Data ({{ previewData.mwdData.length }} rows)</h4>
+      <nz-table
+        #mwdTable
+        [nzData]="previewData.mwdData"
+        nzSize="small"
+        [nzShowPagination]="false"
+        [nzFrontPagination]="false"
+        [nzVirtualItemSize]="24"
+        [nzVirtualMinBufferPx]="480"
+        [nzVirtualMaxBufferPx]="960"
+        [nzVirtualForTrackBy]="trackByIndex"
+        [nzScroll]="{ y: tableScrollY }">
+        <thead>
+          <tr>
+            <th nzWidth="60px">#</th>
+            <th>Depth</th>
+            <th>Inc</th>
+            <th>Az</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-template nz-virtual-scroll let-row let-i="index">
+            <tr [class.row-highlight]="hoveredDepth === row.Depth"
+                (mouseenter)="hoveredDepth = row.Depth"
+                (mouseleave)="hoveredDepth = null">
+              <td>{{ i + 1 }}</td>
+              <td>{{ row.Depth | number:'1.2-2' }}</td>
+              <td>{{ row.Inc | number:'1.4-4' }}</td>
+              <td>{{ row.Az | number:'1.4-4' }}</td>
+            </tr>
+          </ng-template>
+        </tbody>
+      </nz-table>
+    </div>
+
+    <div class="preview-panel">
+      <h4 class="panel-title">CI Data ({{ previewData.ciData.length }} rows)</h4>
+      <nz-table
+        #ciTable
+        [nzData]="previewData.ciData"
+        nzSize="small"
+        [nzShowPagination]="false"
+        [nzFrontPagination]="false"
+        [nzVirtualItemSize]="24"
+        [nzVirtualMinBufferPx]="480"
+        [nzVirtualMaxBufferPx]="960"
+        [nzVirtualForTrackBy]="trackByIndex"
+        [nzScroll]="{ y: tableScrollY }">
+        <thead>
+          <tr>
+            <th nzWidth="60px">#</th>
+            <th>Depth</th>
+            <th>Inc</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-template nz-virtual-scroll let-row let-i="index">
+            <tr [class.row-highlight]="hoveredDepth === row.depth"
+                (mouseenter)="hoveredDepth = row.depth"
+                (mouseleave)="hoveredDepth = null">
+              <td>{{ i + 1 }}</td>
+              <td>{{ row.depth | number:'1.2-2' }}</td>
+              <td>{{ row.inc | number:'1.4-4' }}</td>
+            </tr>
+          </ng-template>
+        </tbody>
+      </nz-table>
+    </div>
+  </div>
+</div>

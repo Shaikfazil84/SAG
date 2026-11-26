@@ -1,0 +1,57 @@
+[
+  {
+    
+    "FriendlyName": "Sl.No",
+    "Visible": true,
+    "Variable": "SerialNumber",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth":60,
+    "columnKey" : "SerialNumber"
+  
+},
+  {
+    "Order": 0,
+    "FriendlyName": "BGS WebSite Name",
+    "Visible": true,
+    "Variable": "Websitename",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 200,
+    "columnKey" : "Websitename"
+  },
+  {
+    "Order": 1,
+    "FriendlyName": "BGS WebSite URL",
+    "Visible": true,
+    "Variable": "Websiteurl",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 400,
+    "columnKey" : "Websiteurl"
+  },
+  {
+    "Order": 2,
+    "FriendlyName": "Status",
+    "Visible": true,
+    "Variable": "SiteStatus",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 100,
+    "columnKey" : "SiteStatus"
+  },
+  {
+    "FriendlyName": "Action",
+    "Visible": true,
+    "Variable": "action",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 120,
+    "columnKey" : "action"
+  }
+]

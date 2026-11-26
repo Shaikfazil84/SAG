@@ -1,0 +1,17 @@
+<div nz-row [nzGutter]="8">
+    <div nz-col nzSpan="24">
+      <nz-form-item>
+        <nz-form-control [nzSpan]="24">
+            <label nz-checkbox [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.IsForceUpdateHypercubeBGS" (ngModelChange)= "_internalUserCommonService.updateEditedWellStatus()"
+                   [disabled]="_internalUserCommonService.isWellPropertiesLocked()">Force Hypercube update on reprocess</label>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-control [nzSpan]="24">
+            <label nz-checkbox [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.AutoCalcPosition" (ngModelChange)= "_internalUserCommonService.updateEditedWellStatus()"
+                   [disabled]="_internalUserCommonService.isWellPropertiesLocked()">Auto Calc Position</label>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+</div>

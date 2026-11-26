@@ -1,0 +1,215 @@
+<!-- <form nz-form [formGroup]="validateSolutionPropertiesSidePanelForm"> -->
+
+
+<nz-collapse [nzAccordion]="true">
+    <div *ngFor="let solution of sortedSolutions; trackBy: trackBySolutionId">
+        <!-- @for (solution of selectedRun?.Solutions; track solution) { -->
+        <nz-collapse-panel [nzHeader]="updateHeader(solution)"
+            [nzActive]="solution.Id == _internalUserCommonService.selectedSolution?.Id">
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">End Of Data</nz-form-label>
+                <nz-form-control [nzSpan]="14">
+                    <label nz-checkbox [(ngModel)]="solution.ShowEnd" [disabled]="isWellLocked()"
+                        (ngModelChange)="onShowEndChange(solution)"></label>
+                </nz-form-control>
+            </nz-form-item>
+
+            <div class="solution-properties">
+            
+                <nz-form-item>
+                    <nz-form-label [nzSpan]="10" nzLabelAlign="left">Run Number</nz-form-label>
+                    <nz-form-control [nzSpan]="14">
+                        <nz-input-group>
+                            <input nz-input [(ngModel)]="solution.Run.RunNumber"
+                                (change)="_internalUserCommonService.updateEditedWellStatus()" disabled />
+                        </nz-input-group>
+                    </nz-form-control>
+                </nz-form-item>
+            
+                <nz-form-item>
+                    <nz-form-label [nzSpan]="10" nzLabelAlign="left">Start Depth</nz-form-label>
+                    <nz-form-control [nzSpan]="14" [nzValidateStatus]="startDepthCtrl">
+                        <nz-input-group
+                            [nzAddOnAfter]="(_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem | unitLabel)">
+                            <input nz-input name="StartDepth" required type="number" step="any" #startDepthCtrl="ngModel"
+                                [ngModel]="getSolutionStartDepth(solution)"
+                                (ngModelChange)="onSolutionInputChange($event, solution, 'StartDepth')"
+                                (blur)="onInputBlur(solution, 'StartDepth')" [disabled]="isWellLocked()"
+                                (contextmenu)="onRightClick($event, solution)" />
+            
+                        </nz-input-group>
+                    </nz-form-control>
+                </nz-form-item>
+                <ul *ngIf="contextMenuVisible" class="custom-context-menu"
+                    [ngStyle]="{ top: contextMenuPosition.y + 'px', left: contextMenuPosition.x + 'px' }">
+                    <li (click)="cutText()">Cut <span>Ctrl+X</span></li>
+                    <li (click)="copyText()">Copy <span>Ctrl+C</span></li>
+                    <li (click)="pasteText()">Paste <span>Ctrl+V</span></li>
+                </ul>
+            
+            
+                <nz-form-item>
+                    <nz-form-label [nzSpan]="10" nzLabelAlign="left">End Depth</nz-form-label>
+                    <nz-form-control class="enddepth" [nzSpan]="14" nzErrorTip="Input value required"
+                        [nzHasFeedback]="!solution.ShowEnd"
+                        nzValidatingTip="Validating..."
+                        [nzValidateStatus]="getEndDepthValidationStatus(solution)">
+                        <nz-input-group
+                            [nzAddOnAfter]="(_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem | unitLabel)"
+                            (contextmenu)="onRightClick($event, solution)">
+                            <input nz-input *ngIf="!solution.ShowEnd" required type="number" step="any" name="EndDepth"
+                                [ngModel]="getSolutionEndDepth(solution)"
+                                (ngModelChange)="onSolutionInputChange($event, solution, 'EndDepth')"
+                                (blur)="onInputBlur(solution, 'EndDepth')" />
+                            <input nz-input *ngIf="solution.ShowEnd" [value]="'End'" disabled />
+                        </nz-input-group>
+            
+                    </nz-form-control>
+                </nz-form-item>
+            
+            
+                <nz-form-item>
+                    <nz-form-label [nzSpan]="10" nzLabelAlign="left">Service</nz-form-label>
+                    <nz-form-control [nzSpan]="14">
+                        <nz-select [(ngModel)]="solution.Service" (ngModelChange)="updateAzimuthSolution(solution);_internalUserCommonService.updateEditedWellStatus();
+                                    !getServiceName(solution.Service)?.toLowerCase().includes('ica') &&
+                                      solution.InclinationSolution === inclinationSolutionType.Icarus
+                                      ? (solution.InclinationSolution = inclinationSolutionType.Raw)
+                                      : null" [disabled]="isWellLocked()">
+                            <nz-option *ngFor="let item of serviceEnumDescription" [nzLabel]="item.name" [nzValue]="item.value">
+                            </nz-option>
+                        </nz-select>
+            
+                        <!-- <nz-select [(ngModel)]="serviceEnumOptions[solution.Service]">
+                                            <nz-option *ngFor="let item of serviceEnumOptions | keyvalue" [nzLabel]="item.value"
+                                                [nzValue]="serviceEnumOptions[item.key]">                 
+                                            </nz-option>
+                                        </nz-select> -->
+                    </nz-form-control>
+                </nz-form-item>
+            
+                <nz-form-item>
+                    <nz-form-label [nzSpan]="10" nzLabelAlign="left">Inclination Solution</nz-form-label>
+                    <nz-form-control [nzSpan]="14">
+                        <nz-select [(ngModel)]="solution.InclinationSolution"
+                            (ngModelChange)="onInclinationSolutionChange(solution)" [disabled]="isWellLocked()">
+                            <nz-option
+                                *ngFor="let item of (getServiceName(solution.Service)?.includes('Ica') ? inclinationOptionsWithIca : inclinationOptionsWithoutIca)"
+                                [nzValue]="item.index" [nzLabel]="item.name">
+                            </nz-option>
+                        </nz-select>
+                    </nz-form-control>
+                </nz-form-item>
+            
+                <nz-form-item>
+                    <nz-form-label [nzSpan]="10" nzLabelAlign="left">Azimuth Solution</nz-form-label>
+                    <nz-form-control [nzSpan]="14">
+                        <nz-select [(ngModel)]="solution.SolutionType"
+                            (ngModelChange)="updateAzimuthSolutionAndIPMToolCode(solution);_internalUserCommonService.updateEditedWellStatus()"
+                            [nzDisabled]="solution.SolutionType === 2" [disabled]="isWellLocked()">
+                            <nz-option *ngFor="let item of getSolutionTypesForSolution(solution) | alphabeticalSort:'name'"
+                                [nzValue]="item" [nzLabel]="getSolutionLabel(item)">
+                            </nz-option>
+                        </nz-select>
+                    </nz-form-control>
+                </nz-form-item>
+            
+            
+            
+                <nz-form-item>
+                    <nz-form-label [nzSpan]="10" nzLabelAlign="left">MSA Summary</nz-form-label>
+                    <nz-form-control [nzSpan]="14">
+                        <nz-input-group>
+                            <input nz-input [(ngModel)]="solution.MSASummary" [title]="solution.MSASummary"
+                                (ngModelChange)="_internalUserCommonService.updateEditedWellStatus()" disabled readonly
+                                [disabled]="isWellLocked() || _internalUserCommonService.selectedWellDataForInternalUser?.UnitSystem === 1" />
+                        </nz-input-group>
+                    </nz-form-control>
+                </nz-form-item>
+            
+                <nz-form-item>
+                    <nz-form-label [nzSpan]="10" nzLabelAlign="left">QC Type</nz-form-label>
+                    <nz-form-control [nzSpan]="14">
+                        <nz-select [(ngModel)]="solution.QCType"
+                            (ngModelChange)="updateQCType(solution);_internalUserCommonService.updateEditedWellStatus()"
+                            [disabled]="isWellLocked()">
+                            <nz-option *ngFor="let item of qcTypeList | enumKeyValueList" [nzValue]="item.index"
+                                [nzLabel]="item.name">
+                            </nz-option>
+                        </nz-select>
+                    </nz-form-control>
+                </nz-form-item>
+            
+                <nz-form-item>
+                    <nz-form-label [nzSpan]="14" nzLabelAlign="left">Use Sag Inc If Available</nz-form-label>
+                    <nz-form-control [nzSpan]="10">
+                        <label nz-checkbox [(ngModel)]="solution.UseSagInc"
+                            (ngModelChange)="onUseSagIncChange(solution)"
+                            [disabled]="isWellLocked()"></label>
+                    </nz-form-control>
+                </nz-form-item>
+            
+                <nz-form-item>
+                    <nz-form-label [nzSpan]="10" nzLabelAlign="left">Pumps</nz-form-label>
+                    <nz-form-control [nzSpan]="14">
+                        <nz-select [(ngModel)]="solution.PumpStatusFilter"
+                            (ngModelChange)="onPumpStatusFilterChange(solution)" [disabled]="isWellLocked()">
+                            <nz-option *ngFor="let item of pumpsStatusList | enumKeyValueList" [nzValue]="item.index"
+                                [nzLabel]="item.name">
+                            </nz-option>
+                        </nz-select>
+                    </nz-form-control>
+                </nz-form-item>
+            
+                <nz-form-item>
+                    <nz-form-label [nzSpan]="10" nzLabelAlign="left">Time Offset</nz-form-label>
+                    <nz-form-control [nzSpan]="14">
+                        <div style="display: flex; gap: 4px; align-items: center;">
+            
+                            <input nz-input type="text" maxlength="1" [ngModel]="getSolutionTimeOffsetSign(solution)"
+                                (ngModelChange)="onSignChangeHandler($event, solution)" (keypress)="validateSignInput($event)"
+                                style="width: 40px; text-align: center;" [disabled]="isWellLocked()" autocomplete="off" />
+            
+                            <input nz-input [value]="getSolutionTimeOffsetHours(solution)" (blur)="onUnitBlur(solution, 'hours' )"
+                                maxlength="2" (input)="onUnitInput($event, 'hours', solution)" name="hours" style="width: 40px;"
+                                [disabled]="isWellLocked()" autocomplete="off" />
+                            <span>:</span>
+            
+                            <input nz-input [value]="getSolutionTimeOffsetMinutes(solution)"
+                                (blur)="onUnitBlur(solution, 'minutes')" maxlength="2"
+                                (input)="onUnitInput($event, 'minutes', solution)" name="minutes" style="width: 40px;"
+                                [disabled]="isWellLocked()" autocomplete="off" />
+                            <span>:</span>
+            
+                            <input nz-input [value]="getSolutionTimeOffsetSeconds(solution)"
+                                (blur)="onUnitBlur(solution, 'seconds')" maxlength="2"
+                                (input)="onUnitInput($event, 'seconds', solution)" name="seconds" style="width: 40px;"
+                                [disabled]="isWellLocked()" autocomplete="off" />
+            
+                            <button nz-button nzType="primary" nzSize="small" (click)="clearTimeOffset(solution);_internalUserCommonService.updateEditedWellStatus()"
+                                style="margin-left: 8px;" [disabled]="isWellLocked()">
+                                Clear
+                            </button>
+            
+                        </div>
+                    </nz-form-control>
+                </nz-form-item>
+            
+                <nz-form-item>
+                    <nz-form-label [nzSpan]="14" nzLabelAlign="left">Force Manual Time Offset</nz-form-label>
+                    <nz-form-control [nzSpan]="10">
+                        <label nz-checkbox [(ngModel)]="solution.ForceManualTimeOffset"
+                            (ngModelChange)="onForceManualTimeOffsetChange(solution)"
+                            [disabled]="isWellLocked()"></label>
+                    </nz-form-control>
+                </nz-form-item>
+            </div>
+
+        </nz-collapse-panel>
+    </div>
+</nz-collapse>
+
+
+
+<!-- </form> -->

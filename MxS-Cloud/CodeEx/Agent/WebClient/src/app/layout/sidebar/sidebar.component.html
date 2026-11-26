@@ -1,0 +1,300 @@
+<nz-layout class="app-layout">
+  <nz-sider nzCollapsible nzWidth="350px" nzBreakpoint="md" [(nzCollapsed)]="isCollapsed" [nzCollapsedWidth]="0" [nzTrigger]="null">
+    <div class="sidebar-logo" style="display:flex;justify-content:space-between;width:100%;    position: sticky;
+    top: 0px;
+    background: #0f222d !important; z-index: 10;">
+      <a href="">
+        <img src="assets/AgentIcon.png" alt="logo">
+        <h1 class="sidebar-h1">MaxSurvey Agent <sup style="font-size: 11px;">TM</sup><br />
+          <span class="version">{{ applicationVersion }}</span>
+        </h1>
+      </a>
+    </div>
+    <div class="status" style="z-index: 99;">
+      <div *ngIf="!!serverConnectionLight" class="server-status green" [title]="selectedServerAddress + '  server is connected' + ' (' + selectedServerUrl + ')' "></div>
+      <div *ngIf="!serverConnectionLight" class="server-status red" [title]="selectedServerAddress + '  server is disconnected'"></div>
+    </div>
+
+    <div class="sidebar-content">
+
+      <div class="audio-settings current-well">
+        <h3>Well Details</h3>
+        
+        <div class="content" *ngIf="currentWellDetailsData">
+          <div><span>Server Name :</span>  <b>{{currentWellDetailsData?.activeWellRun?.serverName ? currentWellDetailsData?.activeWellRun?.serverName : 'NA'}}</b></div>
+          <div><span>Active Well :</span>  <b>{{currentWellDetailsData?.activeWellRun?.activeWell ? currentWellDetailsData?.activeWellRun?.activeWell : 'NA'}}</b></div>
+          <div><span>Active Run : </span> <b>{{currentWellDetailsData?.activeWellRun?.activeRun ? currentWellDetailsData?.activeWellRun?.activeRun : 'NA'}}</b></div>
+
+          <div *ngIf="currentWellDetailsData?.activeWellRun == null" class="no-server">
+            <span nz-icon nzType="close" nzTheme="outline"></span>
+            <h4>InSite is down. please check the connection</h4>
+            <!-- <nz-skeleton [nzActive]="true"></nz-skeleton> -->
+          </div>
+
+        </div>
+
+        <div *ngIf="!currentWellDetailsData">
+          <nz-skeleton [nzActive]="true"></nz-skeleton>
+        </div>
+       
+      </div>
+
+
+      <div class="mxs-server">
+        <h3>MaxSurvey Server</h3>
+        <div class="content">
+          <nz-input-group >
+            <nz-select [(ngModel)]="selectedServerAddress" (ngModelChange)="switchServer()">
+              <nz-option *ngFor="let serverName of serverListArr; let i=index" [nzValue]="serverName.value"
+                [nzLabel]="serverName.label" [title]="serverName.title"></nz-option>
+            </nz-select>
+          </nz-input-group>
+          <span style="font-size: 11px;"> <span nz-icon nzType="global" nzTheme="outline" style="color: rgb(59, 248, 59);" title="Server URL"></span> {{selectedServerUrl}}</span>
+
+        </div>
+      </div>
+
+      
+      <div class="agent-mode" >
+        <h3>Agent Mode</h3>
+
+        <div class="content" *ngIf="currentWellDetailsData">
+          <div class="flex">
+            <label nz-checkbox [(ngModel)]="currentWellDetailsData.isEnableSend" class="checkbox" (ngModelChange)="checkSendStatus()">Send</label>
+            <button nz-button nzType="primary" nzSize="small" class="green-btn" (click)="sendAllNotification()" [disabled]="!sendAllBtnStatus">Send
+              All</button>
+            <span nz-icon nzType="question-circle" nzTheme="outline" nz-tooltip
+              nzTooltipTitle="This will send all ‘Realtime’ enabled surveys from InSite to MaxSurvey." class="help"></span>
+          </div>
+
+          <div class="flex">
+            <label nz-checkbox [(ngModel)]="currentWellDetailsData.isEnableRecive" class="checkbox"   (ngModelChange)="checkSendStatus()" >Receive</label>
+            <button nz-button nzType="primary" nzSize="small" class="yellow-btn" (click)="getAllNotification()" [disabled]="!getAllBtnStatus">Get
+              All</button>
+            <span nz-icon nzType="question-circle" nzTheme="outline" nz-tooltip
+              nzTooltipTitle="This will get all ‘Definitive’ surveys from MaxSurvey and write to InSite.
+              "
+              class="help"></span>
+          </div>
+
+
+          <!-- IFS Section -->
+          <div class="ifs-divider"></div>
+          <div class="flex ifs-row">
+            <label nz-checkbox [(ngModel)]="isIfsEnabled" (ngModelChange)="onIfsToggle()" class="checkbox" [nzDisabled]="!currentWellDetailsData?.isEnableSend && !currentWellDetailsData?.isEnableRecive">IFS</label>
+            <span nz-icon nzType="question-circle" nzTheme="outline" nz-tooltip
+              nzTooltipTitle="Requires Send or Receive to be enabled. Send+IFS reads and processes IFS data. Receive+IFS writes results back to InSite."
+              class="help"></span>
+          </div>
+
+          <!-- IFS Expanded Panel -->
+          <div class="ifs-panel" *ngIf="isIfsEnabled">
+
+            <nz-spin *ngIf="currentWellDetailsData?.isEnableSend" [nzSpinning]="ifsLoading" nzSize="small">
+              <div class="ifs-form">
+                <div class="ifs-form-row">
+                  <label>Record Name <span *ngIf="isIfsEnabled" style="color: #ff4d4f;">*</span></label>
+                  <nz-select 
+                    [(ngModel)]="selectedRecordName" 
+                    (ngModelChange)="onRecordNameChange($event)"
+                    nzPlaceHolder="Select a Record"
+                    nzShowSearch
+                    nzSize="small"
+                    [nzStatus]="isIfsEnabled && !selectedRecordName ? 'error' : ''"
+                    [nzLoading]="recordNamesLoading">
+                    <nz-option *ngFor="let name of recordNames" [nzValue]="name" [nzLabel]="name"></nz-option>
+                  </nz-select>
+                </div>
+
+                <div class="ifs-form-row">
+                  <label>Description <span *ngIf="isIfsEnabled" style="color: #ff4d4f;">*</span></label>
+                  <nz-input-group [nzSuffix]="descValidIcon" nzSize="small" [nzStatus]="isIfsEnabled && !descriptionValid ? 'error' : ''">
+                    <input nz-input 
+                      [(ngModel)]="descriptionInput" 
+                      (ngModelChange)="onDescriptionInput($event)"
+                      placeholder="Enter Description"
+                      [disabled]="!selectedRecordName" />
+                  </nz-input-group>
+                  <ng-template #descValidIcon>
+                    <span *ngIf="descriptionValid === true" nz-icon nzType="check-circle" nzTheme="fill" style="color: #52c41a;"></span>
+                    <span *ngIf="descriptionValid === false" nz-icon nzType="close-circle" nzTheme="fill" style="color: #ff4d4f;"></span>
+                  </ng-template>
+                  <span *ngIf="descriptionValid === false" class="ifs-validation-msg">Description not found in this record</span>
+                </div>
+
+                <!-- Variable Mapping Section -->
+                <div *ngIf="descriptionValid === true && variableNames.length > 0" class="ifs-var-mapping">
+                  <div class="ifs-var-mapping-header">
+                    <span>Variable Mapping</span>
+                  </div>
+
+                  <div class="ifs-form-row">
+                    <label>Depth <span style="color: #ff4d4f;">*</span>
+                    </label>
+                    <nz-select
+                      [(ngModel)]="selectedDepthVar"
+                      nzPlaceHolder="Select Depth variable"
+                      nzShowSearch
+                      nzSize="small"
+                      [nzStatus]="!selectedDepthVar ? 'error' : ''">
+                      <nz-option *ngFor="let v of depthVariables" [nzValue]="v" [nzLabel]="v"></nz-option>
+                    </nz-select>
+                  </div>
+
+                  <div class="ifs-form-row">
+                    <label>Inclination <span style="color: #ff4d4f;">*</span>
+                    </label>
+                    <nz-select
+                      [(ngModel)]="selectedIncVar"
+                      nzPlaceHolder="Select Inclination variable"
+                      nzShowSearch
+                      nzSize="small"
+                      [nzStatus]="!selectedIncVar ? 'error' : ''">
+                      <nz-option *ngFor="let v of inclinationVariables" [nzValue]="v" [nzLabel]="v"></nz-option>
+                    </nz-select>
+                  </div>
+
+                  <div class="ifs-form-row">
+                    <label>Azimuth </label>
+                    <nz-select
+                      [(ngModel)]="selectedAzVar"
+                      nzPlaceHolder="— None —"
+                      nzShowSearch
+                      nzAllowClear
+                      nzSize="small">
+                      <nz-option *ngFor="let v of azimuthVariables" [nzValue]="v" [nzLabel]="v"></nz-option>
+                    </nz-select>
+                    <span *ngIf="isICruiseAzmWarning" class="ifs-validation-msg" style="color: #faad14;">
+                      <span nz-icon nzType="warning" nzTheme="fill" style="margin-right: 4px;"></span>
+                      Use iCruise AZM with caution
+                    </span>
+                  </div>
+                  <span *ngIf="isAbiRecord" class="ifs-validation-msg" style="color: #faad14;">
+                    <span nz-icon nzType="warning" nzTheme="fill" style="margin-right: 4px;"></span>
+                    ABI Inclination RT is only valid for 4.75" ABI tools. Confirm tool size before applying.
+                  </span>
+                </div>
+
+                <nz-spin *ngIf="variableNamesLoading" nzSimple nzSize="small" style="margin: 8px 0;"></nz-spin>
+
+              </div>
+            </nz-spin>
+
+            <div class="ifs-status" [ngClass]="ifsStatus">
+              <span class="ifs-status-dot" [ngClass]="ifsStatus"></span>
+              <span class="ifs-status-text">{{ifsStatusMessage}}</span>
+              <span *ngIf="ifsStatus === 'monitoring' && (ifsRealtimeStats.mwdCount > 0 || ifsRealtimeStats.finalCount > 0)" class="ifs-status-stats">
+                (MWD: {{ifsRealtimeStats.mwdCount}}, CI: {{ifsRealtimeStats.finalCount}})
+              </span>
+            </div>
+
+          </div>
+          <!-- End IFS Section -->
+          <!-- SAG Monitoring Section -->
+          <div class="ifs-divider"></div>
+          <div class="flex ifs-row">
+            <label nz-checkbox [(ngModel)]="isSagMonitoringEnabled" (ngModelChange)="onSagToggle()" class="checkbox" [nzDisabled]="!currentWellDetailsData?.isEnableSend">Sag Correction</label>
+            <span nz-icon nzType="question-circle" nzTheme="outline" nz-tooltip
+              nzTooltipTitle="Enable monitoring for a custom Sag Corrected record description. When enabled, the Agent will trigger SendAll when the configured Survey description is updated in InSite."
+              class="help"></span>
+          </div>
+
+          <!-- SAG Expanded Panel -->
+          <div class="ifs-panel" *ngIf="isSagMonitoringEnabled">
+            <div class="ifs-form">
+              <div class="ifs-form-row">
+                <label>Survey Description <span style="color: #ff4d4f;">*</span></label>
+                <nz-select
+                  [(ngModel)]="selectedSagDescription"
+                  (ngModelChange)="onSagDescriptionChange($event)"
+                  nzPlaceHolder="Select a Description"
+                  nzShowSearch
+                  nzSize="small"
+                  [nzLoading]="sagDescriptionsLoading"
+                  [nzStatus]="isSagMonitoringEnabled && !selectedSagDescription && !sagDescriptionsLoading ? 'error' : ''">
+                  <nz-option *ngFor="let desc of sagDescriptions" [nzValue]="desc" [nzLabel]="desc"></nz-option>
+                </nz-select>
+              </div>
+            </div>
+          </div>
+          <!-- End SAG Monitoring Section -->
+          <div class="apply-btn" style="display: flex;">
+            <label style="color: yellow; font-size: 10px; margin-top: 10px;width: 70%;" *ngIf="!applyBtnStatus" >The current changes have not been applied. Please click on ‘Apply’ for the changes to take effect.</label>
+
+            <button nz-button nzType="primary" nzSize="small" (click)="applyNotification(true)" [disabled]="applyBtnStatus || !isApplyAllowed" style="width: 30%;">Apply</button>
+          </div>
+          <div *ngIf="currentWellDetailsData?.activeWellRun == null" class="no-server">
+            <!-- <nz-skeleton [nzActive]="true"></nz-skeleton> -->
+          </div>
+
+
+
+        </div>
+
+
+        <div *ngIf="!currentWellDetailsData">
+          <nz-skeleton [nzActive]="true"></nz-skeleton>
+        </div>
+      </div>
+
+
+      <div class="audio-settings">
+        <h3>Audio Settings</h3>
+        <div class="content">
+          <div class="flex audio">
+              <label style="width:130px;">Audio Files : </label>
+              <nz-input-group [nzAddOnAfter]="uploadOnAfterTemplate">
+              <nz-select [(ngModel)]="selectedAudioForNotification" (ngModelChange)="updateAudioPath(selectedAudioForNotification)"nzDropdownClassName="optionsWidth">
+                <nz-option *ngFor="let audio of audioListArr; let i=index" [nzValue]="audio.value"
+                  [nzLabel]="audio.label" ></nz-option>
+              </nz-select>
+            </nz-input-group>
+          </div>
+
+        
+
+          <div>
+            <label nz-checkbox [(ngModel)]="isNotificationEnable" (ngModelChange)="playAudioStatus($event)">Play Notification Sound</label>
+          </div>
+
+          <div class="audio-action-btn">
+            <button nz-button nzType="primary" nzSize="small" (click)="playAudio()">Test Audio</button>
+            <button nz-button nzType="primary" nzSize="small" (click)="resetToDefault()">Reset Default</button>
+          </div>
+
+        </div>
+      </div>
+
+  
+
+    </div>
+
+
+  </nz-sider>
+</nz-layout>
+
+<audio [src]="selectedAudioForNotification" preload #audioElement></audio>
+
+
+<ng-template #uploadOnAfterTemplate>
+  <div class="upload-btn-wrapper upload">
+    <button nz-button nzType="primary" [nzSize]="'small'" title="Upload Audio ">
+      <input type="file" (mouseenter)="checkFileExist($event)"
+        (change)="uploadSurvey($event);"
+        (click)="reset($event)" /> <span nz-icon nzType="upload"
+        nzTheme="outline"></span>
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #addOnAfterTemplate>
+  <span nz-icon nzType="setting" nzTheme="outline"></span>
+</ng-template>
+
+<div *ngIf="!serverConnectionLight" class="signalar-wrapper">
+  <div>
+    <img src="assets/server-not-connected.png" alt="" />
+    <p *ngIf="!serverConnectionLight">Server is not connected. Please check!</p>
+  </div>
+</div>
+

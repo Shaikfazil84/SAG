@@ -1,0 +1,302 @@
+trigger: none
+#  branches:
+#     include:
+#     - master 
+#     - Release/*
+variables:
+  buildConfiguration: 'Release'
+  Major: 6
+  Minor: 2
+  Patch: 0
+  Version: 'version'
+  azureSubscriptionEndpointProd: D-AZ-SDS-SHR-PRD-01
+  azureResourceGroupProd: sds-k8s-prd02-scus-rg
+  kubernetesClusterProd: sds-k8s-prd02-scus-aks
+  useClusterAdmin: true
+  devAcrLoginServer: sdscmndevcr.azurecr.io
+  prodAcrName: sdscmnprdcr
+  prodAcrLoginServer: sdscmnprdcr.azurecr.io
+name: $(major).$(minor).$(patch)$(Rev:.r)
+# name: $(Major).$(Minor).$(Patch).$(Build)
+
+stages:
+- stage: Build
+  displayName: Build image
+  jobs:  
+  - job: Build_report
+    displayName: Docker Build Reporting service
+    # MS-hosted agents run Windows Server 2022, which is required to build the ltsc2022 image.
+    pool:
+      vmImage: 'windows-latest'
+    timeoutInMinutes: 120
+    steps:
+
+    - task: PowerShell@2
+      displayName: 'Free disk space for the Windows base image'
+      condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+      inputs:
+        targetType: inline
+        script: |
+          Write-Host ("Free before cleanup: {0:N1} GiB" -f ((Get-PSDrive C).Free / 1GB))
+          $paths = @(
+            "$env:AGENT_TOOLSDIRECTORY\Ruby",
+            "$env:AGENT_TOOLSDIRECTORY\Python",
+            "$env:AGENT_TOOLSDIRECTORY\go",
+            "$env:AGENT_TOOLSDIRECTORY\node",
+            "C:\Program Files (x86)\Android",
+            "C:\Program Files\Unity",
+            "C:\Modules"
+          )
+          foreach ($p in $paths) {
+            if (Test-Path $p) {
+              Write-Host "Removing $p"
+              Remove-Item $p -Recurse -Force -ErrorAction SilentlyContinue
+            }
+          }
+          $free = (Get-PSDrive C).Free / 1GB
+          Write-Host ("Free after cleanup: {0:N1} GiB" -f $free)
+          # The .NET Framework SDK ltsc2022 layers need headroom well beyond the compressed size.
+          if ($free -lt 30) {
+            Write-Host "##vso[task.logissue type=error]Only $([math]::Round($free,1)) GiB free; need >= 30 GiB to build the Windows image."
+            exit 1
+          }
+
+    - task: Docker@2
+      displayName: 'Build Reporting Docker image'
+      condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+      inputs:
+        containerRegistry: 'SDS-ACR-DEV-MxS-Cloud'
+        repository: 'maxsurvey/reporting'
+        command: 'build'
+        arguments: '--pull --build-arg BUILDNUM=$(Build.BuildNumber)'
+        Dockerfile: 'CodeEx/Server/Reporting/Sperry.MxS.Reporting.Server/Dockerfile'
+        buildContext: 'CodeEx/Server/Reporting'
+        # 'latest' is deliberately NOT pushed: it still points at the ltsc2019 lineage that the
+        # win19-pinned prod manifest consumes. Overwriting it would break prod on its next apply.
+        tags: |
+          $(Build.BuildNumber)
+          ltsc2022
+    - task: Docker@2
+      displayName: 'Push Reporting Docker image'
+      condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+      inputs:
+        containerRegistry: 'SDS-ACR-DEV-MxS-Cloud'
+        repository: 'maxsurvey/reporting'
+        tags: |
+          $(Build.BuildNumber)
+          ltsc2022
+        command: 'push'
+- stage: Deploy_Stg
+  displayName: Deploy Stg
+  jobs:
+  - deployment: deploy_stg
+    displayName: Deploy to Stage
+    environment: app-stg
+  - job: deploy_reporting_stg
+    displayName: Deploy Reporting Stg
+    pool:
+      name: sds-cmn-prd-scus-vmss-agentpool-linux
+    steps:
+    - script: |
+        YQ_VERSION="4.8.0"
+        if [[ $(which yq) && $(yq --version | head -n1 | cut -d" " -f3) == ${YQ_VERSION} ]]; then
+            echo "yq version check completed"
+          else
+            YQ_TARGET="https://github.com/mikefarah/yq/releases/download/v${YQ_VERSION}/yq_linux_amd64"
+            echo "Info: installing ${YQ_VERSION}, target: $YQ_TARGET"
+
+            wget $YQ_TARGET -q
+            mv yq_linux_amd64 yq
+            chmod a+x yq
+            sudo mv yq /usr/local/bin
+        fi
+        yq --version
+      displayName: "Install yq"
+    - script: |
+        set -e
+        yq -i e ".spec.template.spec.containers[0].image=\"sdscmndevcr.azurecr.io/maxsurvey/reporting:$(Build.BuildNumber)\"" CodeEx/deploy/stage/reporting/reporting-deployment.yaml
+        yq e ".spec.template.spec.containers[0].image" CodeEx/deploy/stage/reporting/reporting-deployment.yaml
+      displayName: "Pin stage image to this build"
+    - task: Kubernetes@1
+      displayName: Deploy Stg Config
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-stg
+        command: apply
+        arguments: -f CodeEx/deploy/stage/config/
+    - task: Kubernetes@1
+      displayName: Deploy Reporting
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-stg
+        command: delete
+        arguments: -f CodeEx/deploy/stage/reporting/
+    - task: Kubernetes@1
+      displayName: Deploy Reporting
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-stg
+        command: apply
+        arguments: -f CodeEx/deploy/stage/reporting/
+
+    # kubectl apply returns as soon as the object is accepted, so without this the job
+    # reports success while the new pods may still be failing to start.
+    - task: Kubernetes@1
+      displayName: Verify Reporting rollout
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-stg
+        command: rollout
+        arguments: status deployment/reporting --timeout=600s
+- stage: Deploy_Prd
+  displayName: Deploy Prd
+  jobs:
+  - deployment: deploy_prd
+    displayName: Deploy to Prod
+    environment: app-prd
+  # Copies the exact image stage was verified on into the prod registry. A registry-level copy
+  # does not rebuild, so the digest promoted here is identical to the one running in stage.
+  # Sits inside Deploy_Prd so the app-prd approval gates the registry push as well as the deploy.
+  - job: promote_image_prd
+    displayName: Promote image to prod ACR
+    pool:
+      vmImage: 'ubuntu-latest'
+    steps:
+    - script: |
+        set -euo pipefail
+        CRANE_VERSION="0.20.2"
+        curl -sSL "https://github.com/google/go-containerregistry/releases/download/v${CRANE_VERSION}/go-containerregistry_Linux_x86_64.tar.gz" | tar -xz -C /tmp crane
+        sudo mv /tmp/crane /usr/local/bin/crane
+        crane version
+      displayName: 'Install crane'
+    - task: Docker@2
+      displayName: 'Log in to dev ACR'
+      inputs:
+        containerRegistry: 'SDS-ACR-DEV-MxS-Cloud'
+        command: login
+    - task: AzureCLI@2
+      displayName: 'Log in to prod ACR'
+      inputs:
+        azureSubscription: $(azureSubscriptionEndpointProd)
+        scriptType: bash
+        scriptLocation: inlineScript
+        inlineScript: |
+          set -euo pipefail
+          # Hand the ACR refresh token to crane explicitly: plain `az acr login` only writes an
+          # identitytoken into the docker config, which crane does not consume.
+          umask 077
+          az acr login --name $(prodAcrName) --expose-token --query accessToken -o tsv > "${AGENT_TEMPDIRECTORY}/prd-token"
+          crane auth login $(prodAcrLoginServer) -u 00000000-0000-0000-0000-000000000000 --password-stdin < "${AGENT_TEMPDIRECTORY}/prd-token"
+          rm -f "${AGENT_TEMPDIRECTORY}/prd-token"
+    - script: |
+        set -euo pipefail
+        # A Linux agent cannot `docker pull` a Windows image. crane copies manifests and blobs
+        # at the registry level, so the image OS is irrelevant and the digest is preserved exactly.
+        src="${DEV_ACR}/maxsurvey/reporting:${BUILD_TAG}"
+        dst="${PRD_ACR}/maxsurvey/reporting:${BUILD_TAG}"
+        echo "--- promoting ${src} -> ${dst}"
+        crane copy "${src}" "${dst}"
+        echo -n "source digest: "; crane digest "${src}"
+        echo -n "target digest: "; crane digest "${dst}"
+      displayName: 'Promote reporting image'
+      env:
+        DEV_ACR: $(devAcrLoginServer)
+        PRD_ACR: $(prodAcrLoginServer)
+        BUILD_TAG: $(Build.BuildNumber)
+  - job: deploy_reporting_prd
+    dependsOn: promote_image_prd
+    displayName: Deploy Reporting Prd
+    pool:
+      name: sds-cmn-prd-scus-vmss-agentpool-linux
+    steps:
+    - script: |
+        YQ_VERSION="4.8.0"
+        if [[ $(which yq) && $(yq --version | head -n1 | cut -d" " -f3) == ${YQ_VERSION} ]]; then
+            echo "yq version check completed"
+          else
+            YQ_TARGET="https://github.com/mikefarah/yq/releases/download/v${YQ_VERSION}/yq_linux_amd64"
+            echo "Info: installing ${YQ_VERSION}, target: $YQ_TARGET"
+
+            wget $YQ_TARGET -q
+            mv yq_linux_amd64 yq
+            chmod a+x yq
+            sudo mv yq /usr/local/bin
+        fi
+        yq --version
+      displayName: "Install yq"
+    - script: |
+        set -e
+        yq -i e ".spec.template.spec.containers[0].image=\"$(prodAcrLoginServer)/maxsurvey/reporting:$(Build.BuildNumber)\"" CodeEx/deploy/prod/reporting/reporting-deployment.yaml
+        yq e ".spec.template.spec.containers[0].image" CodeEx/deploy/prod/reporting/reporting-deployment.yaml
+      displayName: "Pin prod image to this build"
+    - task: Kubernetes@1
+      displayName: Deploy Prd Config
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-prd
+        command: apply
+        arguments: -f CodeEx/deploy/prod/config/
+    # - task: Kubernetes@1
+    #   displayName: Deploy Reporting
+    #   inputs:
+    #     versionSpec: "1.31.14"
+    #     connectionType: Azure Resource Manager
+    #     azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+    #     azureResourceGroup: $(azureResourceGroupProd)
+    #     kubernetesCluster: $(kubernetesClusterProd)
+    #     useClusterAdmin: $(useClusterAdmin)
+    #     namespace: mxs-prd
+    #     command: delete
+    #     arguments: -f CodeEx/deploy/prod/reporting/
+    - task: Kubernetes@1
+      displayName: Deploy Reporting
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-prd
+        command: apply
+        arguments: -f CodeEx/deploy/prod/reporting/
+
+    # kubectl apply returns as soon as the object is accepted, so without this the job
+    # reports success while the new pods may still be failing to start.
+    - task: Kubernetes@1
+      displayName: Verify Reporting rollout
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-prd
+        command: rollout
+        arguments: status deployment/reporting --timeout=600s

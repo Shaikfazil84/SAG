@@ -1,0 +1,319 @@
+.e-user-ifs-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 8px 12px;
+
+  .ifs-bar {
+    padding: 4px 12px;
+    margin-bottom: 0;
+
+    .ifs-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+
+      .ifs-meta-item {
+        display: flex;
+        flex-direction: column;
+        margin-right: 24px;
+
+        .meta-label {
+          font-size: 11px;
+          opacity: 0.7;
+          text-transform: uppercase;
+        }
+
+        .meta-value {
+          font-size: 14px;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+
+  // Tab-like divider bar (mirrors the "Raw Surveys | Corrected Surveys" bar in Well Details)
+  .ifs-tab-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 12px;
+    border-top: 1px solid rgba(128, 128, 128, 0.3);
+    border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+    background: rgba(0, 0, 0, 0.15);
+
+    .ifs-tab-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1890ff;
+      border-bottom: 2px solid #1890ff;
+      padding-bottom: 2px;
+    }
+  }
+
+  // Download/Upload action buttons shown in the tab bar extra content.
+  .ifs-tab-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  // Copy toolbar row (mirrors the "Do Not Copy Header | All | Copy" row in Well Details)
+  .ifs-copy-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 4px 12px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.15);
+
+    .copy-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+  }
+
+  // Make the tabset (and its active tab pane) fill the remaining page height so the
+  // virtual-scroll tables inside each tab size and scroll correctly.
+  ::ng-deep .ant-tabs {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  ::ng-deep .ant-tabs-content-holder,
+  ::ng-deep .ant-tabs-content,
+  ::ng-deep .ant-tabs-tabpane-active {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ifs-results {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    .ifs-results-table {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+
+      // Carried over from the shared `.original-table` styles this table relied on.
+      ::ng-deep table {
+        table-layout: auto !important;
+      }
+
+      ::ng-deep .cdk-virtual-scroll-content-wrapper table {
+        table-layout: auto !important;
+      }
+
+      ::ng-deep .ant-table-wrapper {
+        width: 100%;
+      }
+    }
+
+    // ── Virtual scroll flex layout (mirrors the 3rd-party IFS Results table) ──
+    // Makes the cdk virtual-scroll viewport fill the panel and scroll correctly.
+    ::ng-deep nz-table {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    ::ng-deep .ant-spin-nested-loading,
+    ::ng-deep .ant-spin-container {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    ::ng-deep .ant-table {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    ::ng-deep .ant-table-container {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    ::ng-deep .ant-table-header {
+      flex-shrink: 0;
+      z-index: 100;
+      overflow: hidden !important;
+    }
+
+    // Sticky (nzLeft) header cell needs to stay above other headers
+    ::ng-deep .ant-table-thead > tr > th[style*="left"] {
+      z-index: 101 !important;
+    }
+
+    ::ng-deep .ant-table-body {
+      flex: 1 !important;
+      max-height: none !important;
+      overflow-y: auto !important;
+      overflow-x: auto !important;
+    }
+
+    ::ng-deep cdk-virtual-scroll-viewport {
+      flex: 1 !important;
+      max-height: none !important;
+      height: 100% !important;
+      min-height: 0 !important;
+    }
+
+    // Fixed serial-number column (no resize handle)
+    ::ng-deep .sno-col {
+      width: 60px !important;
+      min-width: 60px !important;
+      text-align: left;
+    }
+
+    // Header: white text, left aligned (mirrors Well Details table)
+    ::ng-deep .ant-table-thead > tr > th {
+      text-align: left;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    // Cells: data always left aligned
+    ::ng-deep .ant-table-tbody > tr > td {
+      text-align: left;
+    }
+
+    ::ng-deep .nz-resizable-preview {
+      border-width: 0;
+      border-right-width: 1px;
+    }
+
+    // Column resize handle (same as Well Details / IFS Results)
+    ::ng-deep .right-wrap {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .right {
+        font-size: 10px;
+        opacity: 0.5;
+      }
+    }
+
+    ::ng-deep nz-resize-handle {
+      width: 10px;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      cursor: col-resize;
+    }
+
+    // Sort icon spacing
+    ::ng-deep .ant-table-thead th span[nz-icon] {
+      margin-left: 4px;
+      cursor: pointer;
+    }
+
+    .redbg {
+      background-color: #ffb3b3 !important;
+      color: #000;
+    }
+
+    .yellowbg {
+      background-color: #ffe699 !important;
+      color: #000;
+    }
+  }
+}
+
+.import-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+
+  .upload-btn {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border: 1px solid rgba(128, 128, 128, 0.4);
+    border-radius: 4px;
+  }
+
+  .upload-hint {
+    font-size: 12px;
+    opacity: 0.7;
+  }
+}
+
+.preview-section,
+.duplicates-section {
+  margin-top: 12px;
+
+  .preview-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .duplicates-heading {
+    color: #d46b08;
+  }
+
+  .skip-reason {
+    color: #d4380d;
+  }
+
+  .redbg {
+    background-color: #ffb3b3;
+  }
+
+  .yellowbg {
+    background-color: #ffe699;
+  }
+
+  .row-duplicate {
+    opacity: 0.55;
+  }
+
+  .validation-legend {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+    font-size: 12px;
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      display: inline-block;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+    }
+  }
+}
+
+

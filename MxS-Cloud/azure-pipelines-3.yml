@@ -1,0 +1,14 @@
+trigger: none
+#  branches:
+#     include:
+#     - master 
+
+variables:
+  SurveyQCSetupPath: $(Build.SourcesDirectory)\Aramco\Installer\Survey.QC
+  mxs_agentex_setup: \\sds-storage\Teams\MxS-Cloud\AgentExSetup\$(Build.SourceBranchName)
+  major: 1
+  minor: 0
+  patch: 0
+name: $(major).$(minor).$(patch)$(Rev:.r)
+extends:
+  template: Installer/template/Survey QC-pipeline.yaml

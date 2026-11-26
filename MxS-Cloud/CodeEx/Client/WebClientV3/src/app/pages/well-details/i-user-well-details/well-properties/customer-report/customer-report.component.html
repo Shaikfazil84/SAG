@@ -1,0 +1,33 @@
+<nz-form-item>
+    <nz-form-label [nzSpan]="10" nzLabelAlign="left">Customer Report</nz-form-label>
+    <nz-form-control [nzSpan]="14">
+        <a *ngIf="customerReport?.TemplateName" 
+           (click)="downloadReport()" 
+           style="cursor: pointer; color: #1890ff; text-decoration: underline;"
+           title="Click to download customer report">
+            {{ customerReport.TemplateName }}
+        </a>
+        <span *ngIf="!customerReport?.TemplateName" 
+              style="color: #999;">
+            No report generated yet
+        </span>
+    </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+    <nz-form-label [nzSpan]="10" nzLabelAlign="left">Created On</nz-form-label>
+    <nz-form-control [nzSpan]="14">
+        <span *ngIf="customerReport?.LastEditedTime">
+            {{ formatDate(customerReport.LastEditedTime) }}
+        </span>
+    </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+    <nz-form-label [nzSpan]="10" nzLabelAlign="left">Created By</nz-form-label>
+    <nz-form-control [nzSpan]="14">
+        <span *ngIf="customerReport?.LastEditedBy">
+            {{ customerReport.LastEditedBy}}
+        </span>
+    </nz-form-control>
+</nz-form-item>

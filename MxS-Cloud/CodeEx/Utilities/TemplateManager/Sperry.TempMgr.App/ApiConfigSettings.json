@@ -1,0 +1,65 @@
+﻿{
+    "ProxyUrl": "",
+    "DefaultServerName": "AzureProduction",
+    "EnableRealTime": true,
+    "DisableAutomationPeer": true,
+    "Heartbeat": 4,
+    "CleanupInterval": 5,
+    "Serilog": {
+        "Enrich": [ "FromLogContext" ],
+        "MinimumLevel": {
+            "Default": "Warning",
+            "Override": {
+                "Microsoft": "Warning"
+            }
+        },
+        "WriteTo": [
+            {
+                "Name": "RollingFile",
+                "Args": {
+                    "pathFormat": "MaxSurveyClient-{Date}.log",
+                    "retainedFileCountLimit": 5
+                }
+            }
+        ]
+    },
+
+    "Servers": [
+        {
+            "Name": "AzureProduction",
+            "Port": 443,
+            "HostUrl": "maxsurvey-api.ienergy.halliburton.com",
+            "BaseResource": "/api/v3",
+            "BgsBaseResource": "/BgsServer/api/v3",
+            "Username": "",
+            "Password": "",
+            "BgsUserName": "",
+            "BgsPassword": "",
+            "BgsObservatoryUrl": "http://www.geomag.bgs.ac.uk/IIFR/sperry/IFRdata/",
+            "ProxyUrl": "",
+            "SignalRUrl": "https://maxsurvey-api.ienergy.halliburton.com",
+            "IsProductionServer": 1,
+            "LoginUrl": "/Login?Source=Internal",
+            "LoggedInUrl": "/Internal",
+            "LogoutUrl": "/Logout"
+        },
+        {
+            "Name": "AzureStage",
+            "Port": 443,
+            "HostUrl": "stg.maxsurvey-api.ienergy.halliburton.com",
+            "BaseResource": "/api/v3",
+            "BgsBaseResource": "/BgsServer/api/v3",
+            "Username": "",
+            "Password": "",
+            "BgsUserName": "",
+            "BgsPassword": "",
+            "BgsObservatoryUrl": "http://www.geomag.bgs.ac.uk/IIFR/sperry/IFRdata/",
+            "ProxyUrl": "",
+            "SignalRUrl": "https://stg.maxsurvey-api.ienergy.halliburton.com",
+            "IsProductionServer": 1,
+            "LoginUrl": "/Login?Source=Internal",
+            "LoggedInUrl": "/Internal",
+            "LogoutUrl": "/Logout"
+        }
+    ]
+}

@@ -1,0 +1,149 @@
+<div class="ifs-charts-container" [class.fullscreen]="isFullscreen">
+  <nz-page-header *ngIf="hasData" class="charts-toolbar">
+    <nz-page-header-title>
+      <nz-select [(ngModel)]="selectedChart" (ngModelChange)="changeChart()" nzSize="small" style="width: 140px;">
+        <nz-option *ngFor="let chart of chartList" [nzValue]="chart.value" [nzLabel]="chart.name"></nz-option>
+      </nz-select>
+    </nz-page-header-title>
+    <nz-page-header-extra>
+      <span nz-icon nzType="copy" nzTheme="outline" (click)="saveOrCopyChart(false)" title="Copy Chart" class="toolbar-icon"></span>
+      <span nz-icon nzType="save" nzTheme="outline" (click)="saveOrCopyChart(true)" title="Save Chart" class="toolbar-icon"></span>
+      <span nz-icon nzType="reload" nzTheme="outline" (click)="resetZoom()" title="Reset Zoom" class="toolbar-icon"></span>
+      <span nz-icon nzType="table" nzTheme="outline" (click)="toggleDataGrid()" title="View Data Grid" class="toolbar-icon"></span>
+      <span nz-icon nzType="setting" nzTheme="outline" (click)="showChartProperties()" title="Chart Settings" class="toolbar-icon"></span>
+      <span nz-icon nzType="filter" nzTheme="outline" (click)="showSeriesSelectionModal()" title="Series Selection" class="toolbar-icon"></span>
+      <span nz-icon [nzType]="isFullscreen ? 'compress' : 'expand'" nzTheme="outline" (click)="toggleFullscreen()"
+        [title]="isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'" class="toolbar-icon"></span>
+      <label *ngIf="selectedChartConfig?.showInvertX" nz-checkbox [ngModel]="invertX" (ngModelChange)="toggleInvertX()">Invert X</label>
+      <label *ngIf="selectedChartConfig?.showInvertY" nz-checkbox [ngModel]="invertY" (ngModelChange)="toggleInvertY()">Invert Y</label>
+      <label nz-checkbox [ngModel]="showLegend" (ngModelChange)="toggleLegend()">Legend</label>
+    </nz-page-header-extra>
+  </nz-page-header>
+
+  <div class="chart-and-grid-wrapper" *ngIf="hasData" [style.visibility]="isExporting ? 'hidden' : 'visible'">
+    <div class="chart-area" [ngClass]="{'with-legends': showLegend}"
+         [style.height.px]="isDataGridVisible ? chartHeight : null"
+         [style.flex]="isDataGridVisible ? '0 0 auto' : '1'">
+      <div echarts [options]="chartOptions" class="ifs-echart" (chartInit)="onChartInit($event)"></div>
+
+      <div class="legends" *ngIf="showLegend">
+        <div class="legend-header">
+          <strong>{{selectedChartConfig?.name}}</strong>
+        </div>
+        <div class="legend-items-container">
+          <div class="legend" *ngFor="let legend of legendItems"
+            [class.highlighted]="legend.highlighted"
+            (mouseenter)="onLegendHover(legend)"
+            (mouseleave)="onLegendLeave(legend)">
+            <span class="legend-icon" [ngStyle]="{'background-color': legend.color}"></span>
+            <div>{{legend.name}}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resize Splitter -->
+    <div class="resize-splitter" *ngIf="isDataGridVisible" (mousedown)="onSplitterMouseDown($event)">
+      <div class="splitter-handle"><span class="splitter-dots">⋯</span></div>
+    </div>
+
+    <!-- Data Grid -->
+    <div class="inline-data-grid" *ngIf="isDataGridVisible" [style.height.px]="dataGridHeight">
+      <div class="data-grid-header">
+        <span><strong>Data Grid</strong></span>
+        <span class="column-info">
+          Total Columns: {{totalColumns}}&nbsp;&nbsp;Currently Loaded: {{visibleColumnStart}} - {{visibleColumnEnd}}
+        </span>
+        <div class="data-grid-actions">
+          <button nz-button nzType="text" nzSize="small" (click)="loadPrevColumns()" title="Scroll left">
+            <span nz-icon nzType="left" nzTheme="outline"></span>
+          </button>
+          <button nz-button nzType="text" nzSize="small" (click)="loadNextColumns()" title="Scroll right">
+            <span nz-icon nzType="right" nzTheme="outline"></span>
+          </button>
+          <button nz-button nzType="text" nzSize="small" (click)="copyDataGrid()" title="Copy Data">
+            <span nz-icon nzType="copy" nzTheme="outline"></span>
+          </button>
+          <button nz-button nzType="text" nzSize="small" (click)="closeDataGrid()" title="Close">
+            <span nz-icon nzType="close" nzTheme="outline"></span>
+          </button>
+        </div>
+      </div>
+      <nz-table #dataGridTable [nzData]="matrixDataRows" nzSize="small" nzBordered
+                [nzFrontPagination]="false" [nzShowPagination]="false"
+                [nzVirtualItemSize]="24"
+                [nzVirtualMinBufferPx]="400"
+                [nzVirtualMaxBufferPx]="800"
+                [nzVirtualForTrackBy]="trackByRow"
+                [nzScroll]="{ x: dataGridScrollX, y: (dataGridHeight - 45) + 'px' }">
+        <thead>
+          <tr>
+            <th nzLeft class="series-name-header">Series</th>
+            <th *ngFor="let col of matrixColumns; trackBy: trackByColumn" class="data-col-header">{{col.name}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-template nz-virtual-scroll let-row>
+            <tr (mouseenter)="onDataGridRowHover(row.seriesName)"
+                (mouseleave)="onDataGridRowLeave()">
+              <td nzLeft class="series-name-cell">{{row.seriesName}}</td>
+              <td *ngFor="let col of matrixColumns; let ci = index; trackBy: trackByColumn"
+                  class="data-cell"
+                  [class.null-data]="row.values[ci] === '-'">
+                {{row.values[ci]}}
+              </td>
+            </tr>
+          </ng-template>
+        </tbody>
+      </nz-table>
+    </div>
+  </div>
+
+  <nz-empty *ngIf="!hasData" nzNotFoundContent="No chart data available"></nz-empty>
+</div>
+
+<!-- Series Selection Modal -->
+<nz-modal appDraggableModal [(nzVisible)]="isSeriesSelectionModalVisible"
+  (nzOnCancel)="closeSeriesSelectionModal()"
+  nzWidth="300px"
+  nzClassName="series-selection-modal" [nzMaskClosable]="false">
+  <div *nzModalTitle>
+    <div>Series selection</div>
+    <div style="font-size: 12px; font-weight: normal; margin-top: 4px;">
+      {{selectedChartConfig?.name}}
+    </div>
+  </div>
+  <div *nzModalContent>
+    <div style="margin-bottom: 10px; display: flex; gap: 10px; align-items: center;">
+      <span nz-icon nzType="plus-square" nzTheme="outline" (click)="expandAllSeriesNodes()" title="Expand All"
+        style="font-size: 18px; cursor: pointer;"></span>
+      <span nz-icon nzType="minus-square" nzTheme="outline" (click)="collapseAllSeriesNodes()" title="Collapse All"
+        style="font-size: 18px; cursor: pointer;"></span>
+    </div>
+    <nz-tree #nzTreeComponent [nzData]="seriesTreeNodes" nzCheckable [nzCheckedKeys]="defaultCheckedKeys"
+      [nzExpandedKeys]="defaultExpandedKeys" (nzClick)="nzTreeClick($event)"
+      (nzCheckBoxChange)="nzTreeCheck($event)"></nz-tree>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="default" (click)="submitSeriesSelection()">Submit</button>
+    <button nz-button nzType="default" (click)="closeSeriesSelectionModal()">Close</button>
+  </div>
+</nz-modal>
+
+<!-- Chart Settings Modal -->
+<nz-modal appDraggableModal [(nzVisible)]="isChartPropertiesModalVisible" nzTitle="Chart Settings"
+  (nzOnCancel)="closeChartPropertiesModal()" nzWidth="700px" [nzMaskClosable]="false">
+  <div *nzModalContent>
+    <app-ifs-chart-settings
+      [xAxisConfig]="xAxisConfig"
+      [yAxisConfig]="yAxisConfig"
+      [y2AxisConfig]="y2AxisConfig"
+      [xAxisTitle]="'X Axis'"
+      [yAxisTitle]="'Y Axis'">
+    </app-ifs-chart-settings>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="default" (click)="submitChartProperties()">Submit</button>
+    <button nz-button nzType="default" (click)="closeChartPropertiesModal()">Close</button>
+  </div>
+</nz-modal>

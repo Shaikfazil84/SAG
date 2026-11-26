@@ -1,0 +1,22 @@
+﻿{
+  "$schema": "http://json.schemastore.org/launchsettings.json",
+  "iisSettings": {
+    "windowsAuthentication": false, 
+    "anonymousAuthentication": true, 
+    "iisExpress": {
+      "applicationUrl": "http://localhost:37091",
+      "sslPort": 44329
+    }
+  },
+  "profiles": {
+    "Sperry.MxS.Agent.Server": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "api/v1/Version/GetVersion",
+      "applicationUrl": "http://localhost:52335",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

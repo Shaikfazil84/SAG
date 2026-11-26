@@ -1,0 +1,210 @@
+      <ul *ngIf="contextMenuVisible"  
+    class="custom-context-menu"
+    [ngStyle]="{ top: contextMenuPosition.y + 'px', left: contextMenuPosition.x + 'px' }">
+  <li (click)="cutText()">Cut <span>Ctrl+X</span></li>
+  <li (click)="copyText()">Copy <span>Ctrl+C</span></li>
+  <li (click)="pasteText()">Paste <span>Ctrl+V</span></li>
+</ul>
+<nz-form-item>
+    <nz-form-label [nzSpan]="12" nzLabelAlign="left">Magnetic Model</nz-form-label>
+    <nz-form-control [nzSpan]="12">
+        <div style="display: flex; justify-content:left; align-items: center;">
+            <nz-select [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.MagneticModel" (ngModelChange)="_internalUserCommonService.wellModifiedStatus(_internalUserCommonService.selectedWellDataForInternalUser.Id, true)"
+                nzShowSearch [disabled]="_internalUserCommonService.isWellPropertiesLocked()">
+                <!-- <nz-option *ngFor= "let item of magModelData" [nzValue]="item" [nzLabel]="item"> </nz-option> -->
+                <nz-option *ngFor="let data of _jsonService.magneticModelInfo | alphabeticalSort:'Id'" [nzLabel]="data.Id" [nzValue]="data.Id">
+                </nz-option>
+            </nz-select>
+            <button nz-button nzType="default" [disabled]="_internalUserCommonService.isWellPropertiesLocked()" (click)="showModalTop()">...</button>
+
+        </div>
+    </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+    <nz-form-label [nzSpan]="12" nzLabelAlign="left">Date Of Magnetic Data</nz-form-label>
+    <nz-form-control [nzSpan]="12">
+        <nz-date-picker [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.MagneticCalcDate"
+            nzPlaceHolder="Select Date" nzFormat="dd-MMM-yy" [disabled]="_internalUserCommonService.isWellPropertiesLocked()"(contextmenu)="onRightClick($event)">
+        </nz-date-picker>
+    </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+    <nz-form-label [nzSpan]="12" nzLabelAlign="left">Data Source</nz-form-label>
+    <nz-form-control [nzSpan]="12">
+        <nz-input-group>
+            <input nz-input [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.MagDataSource"
+                disabled />
+        </nz-input-group>
+    </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+    <nz-form-label [nzSpan]="12" nzLabelAlign="left">Magnetic Field Strength</nz-form-label>
+    <nz-form-control [nzSpan]="12">
+        <nz-input-group nzAddOnAfter="nT">
+            <input [(ngModel)]="MagneticFieldStrength" nz-input type="number" 
+                   (blur)="convertToDecimal(MagneticFieldStrength, 0, 'BTotal', 'MagneticFieldStrength')" (input)="_internalUserCommonService.updateEditedWellStatus()"
+                   [disabled]="_internalUserCommonService.isWellPropertiesLocked()" (contextmenu)="onRightClick($event)"/>
+        </nz-input-group>
+    </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+    <nz-form-label [nzSpan]="12" nzLabelAlign="left">Magnetic Dip Angle</nz-form-label>
+    <nz-form-control [nzSpan]="12">
+        <nz-input-group nzAddOnAfter="°">
+            <input [(ngModel)]="MagneticDipAngle" nz-input type="number" 
+                   (blur)="convertToDecimal(MagneticDipAngle, 3, 'Dip', 'MagneticDipAngle')" (input)="_internalUserCommonService.updateEditedWellStatus()"
+                   [disabled]="_internalUserCommonService.isWellPropertiesLocked()"(contextmenu)="onRightClick($event)"/>
+        </nz-input-group>
+    </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+    <nz-form-label [nzSpan]="12" nzLabelAlign="left">North Reference</nz-form-label>
+    <nz-form-control [nzSpan]="12">
+        <nz-select [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.NorthReference" disabled>
+            <nz-option *ngFor="let item of northReference | enumKeyValueList" [nzValue]="item.index"
+                [nzLabel]="item.name">
+            </nz-option>
+        </nz-select>
+    </nz-form-control>
+</nz-form-item>
+
+<nz-collapse>
+    <nz-collapse-panel nzHeader="Calculated Magnetic Reference Values" nzActive="true">
+        <nz-form-item>
+            <nz-form-label [nzSpan]="12" nzLabelAlign="left">BTotal</nz-form-label>
+            <nz-form-control [nzSpan]="12">
+                <nz-input-group nzAddOnAfter="nT">
+                    <input [(ngModel)]="BTotal" nz-input type="number" disabled />
+                </nz-input-group>
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+            <nz-form-label [nzSpan]="12" nzLabelAlign="left"> Dip </nz-form-label>
+            <nz-form-control [nzSpan]="12">
+                <nz-input-group nzAddOnAfter="°">
+                    <input [(ngModel)]="Dip" nz-input type="number" disabled />
+                </nz-input-group>
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+            <nz-form-label [nzSpan]="12" nzLabelAlign="left">Magnetic Declination</nz-form-label>
+            <nz-form-control [nzSpan]="12">
+                <nz-input-group nzAddOnAfter="°">
+                    <input [(ngModel)]="MagneticDeclination" nz-input type="number" disabled />
+                </nz-input-group>
+            </nz-form-control>
+        </nz-form-item>
+
+        <div class="reset-btn">
+            <button (click)="onCalculateMagValues()" nz-button nzType="primary"
+                    [disabled]="_internalUserCommonService.isWellPropertiesLocked()"> Calculate Mag Values </button>
+        </div>
+    </nz-collapse-panel>
+</nz-collapse>
+
+<nz-form-label>Total Correction</nz-form-label>
+<div nz-row [nzGutter]="24">
+    <div nz-col [nzSpan]="5">
+        <nz-form-item>
+            <nz-form-control [nzSpan]="24">
+                <input [(ngModel)]="TotalCorrection" nz-input type="number" disabled />
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+
+    <div nz-col [nzSpan]="9">
+        <nz-form-item>
+            <nz-form-label [nzSpan]="14"> ° = Mag Dec </nz-form-label>
+            <nz-form-control [nzSpan]="10">
+                <input [(ngModel)]="Declination" #declinationInput nz-input type="number"
+                       (input)="onChangeGridDeclinationInput(declinationInput.value,'Declination')"
+                       (blur)="convertToDecimal(Declination,3,'Declination','Declination')"
+                       [disabled]="_internalUserCommonService.isWellPropertiesLocked()" />
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+
+    <div nz-col [nzSpan]="10">
+        <nz-form-item>
+            <nz-form-label [nzSpan]="14"> ° - Grid Conv </nz-form-label>
+            <nz-form-control [nzSpan]="10">
+                <nz-input-group nzAddOnAfter="°">
+                    <input [(ngModel)]="GridConvergence" nz-input type="number"  #gridInput
+                            (input)="onChangeGridDeclinationInput(gridInput.value,'GridConvergence')"
+                           (blur)="convertToDecimal(GridConvergence,3,'GridConvergence','GridConvergence')" 
+                           [disabled]="_internalUserCommonService.isWellPropertiesLocked()" />
+                </nz-input-group>
+            </nz-form-control>
+        </nz-form-item>
+    </div>
+</div>
+
+<nz-modal appDraggableModal [(nzVisible)]="isVisibleTop" nzTitle="Magnetic Models"
+    (nzOnCancel)="handleCancelTop()" [nzMaskClosable]="false">
+    <div *nzModalContent>
+        <nz-table #basicTable [nzData]="_jsonService.magneticModelInfo" nzShowPagination="false"
+            [nzScroll]="{ y: '270px' }" nzSize="small" [nzBordered]="true" nzTableLayout="fixed">
+            <thead>
+                <tr>
+                    <th nzWidth="50px">Sl.No</th>
+                    <th nzShowSort nzWidth="100px" nzSortKey="label" (nzSortOrderChange)="sortData('Id', $event)">ID
+                    </th>
+                    <th nzShowSort nzSortKey="value" (nzSortOrderChange)="sortData('value', $event)">Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let data of _jsonService.magneticModelInfo; let i = index" (click)="selectRow(i)"
+                    [class.selected]="selectedRowIndex === i">
+                    <td nzWidth="50px" [title]="i + 1">{{ i + 1 }}</td>
+                    <td nzWidth="100px" [title]="data.label" nzEllipsis>{{ data.Id }}</td>
+                    <td [title]="data.value" nzEllipsis>{{ data.value }}</td>
+                </tr>
+            </tbody>
+        </nz-table>
+
+        <form nz-form [formGroup]="magneticModelForm" class="magModelForm">
+            <p>Add a new magnetic model from a folder on your computer or network</p>
+
+            <nz-form-item>
+                <nz-form-label [nzSm]="6" [nzXs]="24" nzRequired>Model name</nz-form-label>
+                <nz-form-control [nzSm]="18" [nzXs]="24">
+                    <div nz-row [nzGutter]="22">
+                        <div nz-col [nzSpan]="17">
+                            <input nz-input formControlName="MagneticModelName" />
+                        </div>
+                        <div nz-col [nzSpan]="5">
+                            <div class="upload-btn-wrapper upload">
+                                <button nz-button nzType="primary">
+                                    <input type="file" (mouseenter)="checkFileExist($event)" accept=".dat"
+                                        (change)="uploadMagneticModel($event)" (click)="reset($event)" />
+                                    Browse
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSm]="6" [nzXs]="24" nzRequired>Description</nz-form-label>
+                <nz-form-control nzErrorTip="Please Enter Valid Description" nzHasFeedback [nzSm]="18" [nzXs]="24">
+                    <input nz-input formControlName="MagneticModelDescription" />
+                </nz-form-control>
+            </nz-form-item>
+        </form>
+    </div>
+    <div *nzModalFooter>
+        <button nz-button nzType="primary" (click)="handleOkTop()"
+            [disabled]="!magneticModelForm.valid">Ok</button>
+        <button nz-button nzType="default" (click)="handleCancelTop()">Cancel</button>
+        <button nz-button nzType="primary" (click)="handleApplyTop()"
+            [disabled]="!magneticModelForm.valid">Apply</button>
+    </div>
+</nz-modal>

@@ -1,0 +1,125 @@
+<!-- <h3>{{getWellandRun()}}</h3> -->
+<nz-tabset [(nzSelectedIndex)]="selectedTabIndex" (nzSelectedIndexChange)="onTabChange($event)">
+    <nz-tab [nzTitle]="'Primary Survey Inputs' ">
+        <div class="first">
+            <nz-table *ngIf="jobManagerService?.memoryProcessData?.primarySurveyInputs.length > 0" #primary
+                [nzBordered]="true" [nzVirtualItemSize]="1"
+                [nzData]="jobManagerService?.memoryProcessData?.primarySurveyInputs" nzSize="small"
+                [nzVirtualForTrackBy]="trackByIndex" [nzFrontPagination]="false" [nzShowPagination]="false"
+                [nzScroll]="{ x: '100%', y: '300px' }" nzTableLayout="fixed" style="margin-top: 10px;margin-bottom: 10px">
+                <thead>
+                    <tr>
+                        <th nzWidth="200px">DateTime</th>
+                        <th nzWidth="150px">Depth ({{jobManagerService?.memoryProcessData?.measurementUnit?.depthUnit}})</th>
+                        <th nzWidth="150px">Inclination ({{jobManagerService?.memoryProcessData?.measurementUnit?.inclinationUnit}})</th>
+                        <th nzWidth="150px">Azimuth ({{jobManagerService?.memoryProcessData?.measurementUnit?.azimuthUnit}})</th>
+                        <th nzWidth="auto"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-template nz-virtual-scroll let-data let-index="index">
+                        <tr>
+                            <td nzWidth="200px">{{ data.dateTime | date:'medium' }}</td>
+                            <td nzWidth="150px">{{ data.depth?.toFixed(2) }}</td>
+                            <td nzWidth="150px">{{ data.inclination?.toFixed(2) }}</td>
+                            <td nzWidth="150px">{{ data.azimuth?.toFixed(2) }}</td>
+                        </tr>
+                    </ng-template>
+                </tbody>
+            </nz-table>
+            <div class="no-data" *ngIf="!jobManagerService?.memoryProcessData ||jobManagerService?.memoryProcessData?.primarySurveyInputs.length === 0">
+                <h3>No Data Available!</h3>
+            </div>
+        </div>
+        <!-- <div class="second" *ngIf="jobManagerService?.memoryProcessData?.primarySurveyInputs.length > 0">
+            <app-view-charts [data]="jobManagerService?.memoryProcessData?.primarySurveyInputs"></app-view-charts>
+        </div> -->
+    </nz-tab>
+    <nz-tab [nzTitle]="'Secondary Survey Inputs'">
+        <div class="first">
+            <nz-table *ngIf="jobManagerService?.memoryProcessData?.secondarySurveyInputs.length > 0" #secondary
+                [nzBordered]="true" [nzVirtualItemSize]="1"
+                [nzData]="jobManagerService?.memoryProcessData?.secondarySurveyInputs" nzSize="small"
+                [nzVirtualForTrackBy]="trackByIndex" [nzFrontPagination]="false" [nzShowPagination]="false"
+                [nzScroll]="{ x: '100%', y: '300px' }" nzTableLayout="fixed" style="margin-top: 10px;margin-bottom: 10px">
+                <thead>
+                    <tr>
+                        <th nzWidth="200px">DateTime</th>
+                        <th nzWidth="150px">Depth ({{jobManagerService?.memoryProcessData?.measurementUnit?.depthUnit}})</th>
+                        <th nzWidth="150px">Inclination ({{jobManagerService?.memoryProcessData?.measurementUnit?.inclinationUnit}})</th>
+                        <th nzWidth="150px">Azimuth ({{jobManagerService?.memoryProcessData?.measurementUnit?.azimuthUnit}})</th>
+                        <th nzWidth="auto"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-template nz-virtual-scroll let-data let-index="index">
+                        <tr>
+                            <td nzWidth="200px">{{ data.dateTime | date:'medium' }}</td>
+                            <td nzWidth="150px">{{ data.depth?.toFixed(2) }}</td>
+                            <td nzWidth="150px">{{ data.inclination?.toFixed(2) }}</td>
+                            <td nzWidth="150px">{{ data.azimuth?.toFixed(2) }}</td>
+                        </tr>
+                    </ng-template>
+                </tbody>
+            </nz-table>
+            <div class="no-data" *ngIf="!jobManagerService?.memoryProcessData ||jobManagerService?.memoryProcessData?.secondarySurveyInputs.length === 0">
+                <h3>No Data Available!</h3>
+            </div>
+        </div>
+
+        <!-- <div class="second" *ngIf="jobManagerService?.memoryProcessData?.secondarySurveyInputs.length > 0">
+            <app-view-charts [data]="jobManagerService?.memoryProcessData?.secondarySurveyInputs"></app-view-charts>
+        </div> -->
+
+    </nz-tab>
+    <nz-tab [nzTitle]="'Result Survey Outputs'">
+        <nz-table *ngIf="jobManagerService?.memoryProcessData?.resultSurveyInputs.length > 0" #result
+            [nzBordered]="true" [nzVirtualItemSize]="1"
+            [nzData]="jobManagerService?.memoryProcessData?.resultSurveyInputs" [nzVirtualForTrackBy]="trackByIndex"
+            [nzFrontPagination]="false" [nzShowPagination]="false" [nzScroll]="{ x: '100%', y: '300px' }"
+            nzTableLayout="fixed" style="margin-top: 10px;margin-bottom: 10px" nzSize="small">
+            <thead>
+                <tr>
+                    <th nzWidth="200px">DateTime</th>
+                    <th nzWidth="150px">Depth ({{jobManagerService?.memoryProcessData?.measurementUnit?.depthUnit}})</th>
+                    <th nzWidth="150px">Inclination ({{jobManagerService?.memoryProcessData?.measurementUnit?.inclinationUnit}})</th>
+                    <th nzWidth="150px">Azimuth ({{jobManagerService?.memoryProcessData?.measurementUnit?.azimuthUnit}})</th>
+                    <th nzWidth="auto"></th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-template nz-virtual-scroll let-data let-index="index">
+                    <tr>
+                        <td nzWidth="200px">{{ data.dateTime | date:'medium' }}</td>
+                        <td nzWidth="150px">{{ data.depth?.toFixed(2) }}</td>
+                        <td nzWidth="150px">{{ data.inclination?.toFixed(2) }}</td>
+                        <td nzWidth="150px">{{ data.azimuth?.toFixed(2) }}</td>
+                    </tr>
+                </ng-template>
+            </tbody>
+        </nz-table>
+        <div class="no-data" *ngIf="!jobManagerService?.memoryProcessData ||jobManagerService?.memoryProcessData?.resultSurveyInputs.length === 0">
+            <h3>No Data Available!</h3>
+        </div>
+    </nz-tab>
+</nz-tabset>
+
+
+<div class="second" *ngIf="selectedTabIndex === 0 && jobManagerService?.memoryProcessData?.primarySurveyInputs.length > 0">
+    <app-view-charts [data]="jobManagerService?.memoryProcessData?.primarySurveyInputs" [measurmentUnit]="jobManagerService?.memoryProcessData?.measurementUnit"></app-view-charts>
+</div>
+
+<div class="second" *ngIf="selectedTabIndex === 1 && jobManagerService?.memoryProcessData?.secondarySurveyInputs.length > 0">
+    <app-view-charts [data]="jobManagerService?.memoryProcessData?.secondarySurveyInputs" [measurmentUnit]="jobManagerService?.memoryProcessData?.measurementUnit"></app-view-charts>
+</div>
+
+<!-- No Chart Available - Primary & Secondary -->
+<div class="second no-data" 
+    *ngIf="selectedTabIndex === 0 && (!jobManagerService?.memoryProcessData || jobManagerService?.memoryProcessData?.primarySurveyInputs?.length === 0)">
+    <h3>No Chart Available!</h3>
+</div>
+
+<div class="second no-data" 
+    *ngIf="selectedTabIndex === 1 && (!jobManagerService?.memoryProcessData || jobManagerService?.memoryProcessData?.secondarySurveyInputs?.length === 0)">
+    <h3>No Chart Available!</h3>
+</div>

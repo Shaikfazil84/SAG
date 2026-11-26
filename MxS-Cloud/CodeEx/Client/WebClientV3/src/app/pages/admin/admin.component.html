@@ -1,0 +1,64 @@
+<div class="container" *ngIf="_internalUserCommonService.isWebpageLoaded">
+    <div >
+        <div class="tabs">
+            <button class="tab-button" [class.active]="selectedTabIndex === i" *ngFor="let tab of tabs; let i = index"
+                (click)="selectTab(i)">
+                {{ tab.title }}
+            </button>
+        </div>
+
+        <div class="tab-content" *ngIf="selectedTabIndex === 0">
+            <app-home></app-home>
+        </div>
+
+        <div class="tab-content" *ngIf="selectedTabIndex === 1">
+            <app-master-template></app-master-template>
+        </div>
+
+        <div class="tab-content" *ngIf="selectedTabIndex === 2">
+            <app-hypercube-website></app-hypercube-website>
+        </div>
+
+        <div class="tab-content" *ngIf="selectedTabIndex === 3">
+            <app-tool-codes></app-tool-codes>
+        </div>
+
+        <div class="tab-content" *ngIf="selectedTabIndex === 4">
+           <app-well-management></app-well-management>
+        </div>
+
+        <div class="tab-content" *ngIf="selectedTabIndex === 5">
+            <app-bgs-website></app-bgs-website>
+        </div>
+
+        <div class="tab-content" *ngIf="selectedTabIndex === 6">
+            <app-observatory-updater></app-observatory-updater>
+        </div>
+
+        <div class="tab-content" *ngIf="selectedTabIndex === 7">
+            <app-global-rules></app-global-rules>
+        </div>
+
+        <div class="tab-content" *ngIf="selectedTabIndex === 8">
+            <app-cache-manager></app-cache-manager>
+        </div>
+        <div class="tab-content" *ngIf="selectedTabIndex === 9">
+            <app-undo-save></app-undo-save>
+        </div>
+        <div class="tab-content" *ngIf="selectedTabIndex === 10">
+            <app-archive></app-archive>
+        </div>
+        <div class="tab-content" *ngIf="selectedTabIndex === 11">
+            <app-user-access></app-user-access>
+        </div>
+        <div class="tab-content" *ngIf="selectedTabIndex === 12">
+            <app-webhook-integrations></app-webhook-integrations>
+        </div>
+
+    </div>
+</div>
+
+<div *ngIf="!_internalUserCommonService.isWebpageLoaded" class="page-loader">
+    <nz-spin nzSimple [nzSize]="'large'" ></nz-spin>
+    <h2>Loading Well...</h2>
+</div>

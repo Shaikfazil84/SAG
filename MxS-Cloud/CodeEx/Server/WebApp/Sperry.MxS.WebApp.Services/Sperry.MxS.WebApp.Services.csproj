@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\Sperry.MxS.Core.Common\Sperry.MxS.Core.Common.csproj" />
+    <ProjectReference Include="..\..\Core\Sperry.MxS.Core.Infrastructure\Sperry.MxS.Core.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Deprecated\MaxSurvey.Core.Common\MaxSurvey.Core.Common.csproj" />
+    <ProjectReference Include="..\..\Deprecated\MaxSurvey.Core.Infrastructure\MaxSurvey.Core.Infrastructure.csproj" />
+    <ProjectReference Include="..\Sperry.MxS.WebApp.Common\Sperry.MxS.WebApp.Common.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="ClassAdi.Net">
+      <HintPath>..\3rdParty\ClassAdi.Net.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

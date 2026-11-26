@@ -1,0 +1,53 @@
+<!-- 3MWD User-->
+<div *ngIf="_externalUserCommonService.externalWellList.length > 0">
+    <div class="row" *ngIf="this._externalUserCommonService.externalWellList.length> 0">
+        <div class="content home3mwd">
+            <nz-table #basicTable [nzData]="['']" [nzFrontPagination]="false" [nzBordered]="true"
+                nzShowPagination="false" nzTableLayout="fixed" nzSize="small">
+                <thead>
+                    <tr>
+                        <ng-container *ngFor="let col of externalUserHeadersWellList">
+                            <th *ngIf="col.width" nz-resizable nzPreview [nzWidth]="col.width" [nzMaxWidth]="256"
+                                [nzMinWidth]="50" (nzResizeEnd)="onResize($event, col.title)">
+                                {{ col.title }}
+                                <nz-resize-handle nzDirection="right">
+                                    <div class="resize-trigger"></div>
+                                </nz-resize-handle>
+                            </th>
+                        </ng-container>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let wellData of _externalUserCommonService.externalWellList; let i=index"
+                        [class.selected]="isSelected(wellData)" (click)="onSelectRow($event, wellData, i)">
+                        <td nzEllipsis>{{wellData.WellName}}</td>
+                        <td nzEllipsis>{{wellData.Status}}</td>
+                        <td nzEllipsis>{{wellData.Customer ? wellData.Customer : 'NA'}}</td>
+                        <td nzEllipsis>{{wellData.Company ? wellData.Company : 'NA'}}</td>
+                        <td nzEllipsis>{{wellData.Rig ? wellData.Rig : 'NA'}}</td>
+                        <!-- <td nzEllipsis>{{wellData.Elevation.toFixed(3)}}</td>
+                            <td nzEllipsis>{{wellData.Northing.toFixed(4) }}</td>
+                            <td nzEllipsis>{{wellData.Easting.toFixed(4) }}</td> -->
+                        <td nzEllipsis>{{wellData.Latitude}}</td>
+                        <td nzEllipsis>{{wellData.Longitude}}</td>
+                        <!-- <td nzEllipsis>{{wellData.TotalCorrection.toFixed(3)}}</td>
+                            <td nzEllipsis>{{wellData.NorthReference}}</td> -->
+                        <td>
+                            <button nz-button nzType="primary" nzSize="small" nz-tooltip Title="Add Well To Dashboard"
+                                nzTooltipPlacement="topCenter"
+                                (click)="_externalUserCommonService.addWellToDashboard(wellData)"
+                                [disabled]="wellData.isAddToDashboardBtnDisable"><span nz-icon nzType="plus"
+                                    nzTheme="outline"></span></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </nz-table>
+        </div>
+    </div>
+</div>
+
+<div class="no-data" *ngIf="_externalUserCommonService.externalWellList.length == 0">
+    <h2> {{_externalUserCommonService.errorMessage ? _externalUserCommonService.errorMessage : 'There are currently no
+        wells assigned to your account'}}</h2>
+</div>
+<!-- 3MWD User-->

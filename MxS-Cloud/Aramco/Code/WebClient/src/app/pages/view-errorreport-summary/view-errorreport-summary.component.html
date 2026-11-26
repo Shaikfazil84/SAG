@@ -1,0 +1,168 @@
+<!-- Page header with buttons -->
+<nz-page-header nzBackIcon [nzGhost]="false">
+    <nz-page-header-title>Report</nz-page-header-title>
+    <nz-page-header-subtitle>Vendor Wise Report Summary</nz-page-header-subtitle>
+    <nz-page-header-extra>
+        <div class="report-tool">
+            <!-- <button nz-button nzType="primary" nz-dropdown nzTrigger="click" [nzDropdownMenu]="reportSetting">
+                Report Settings
+            </button> -->
+            <button nz-button nzType="primary" (click)="downloadPDF()">Download Report</button>
+        </div>
+    </nz-page-header-extra>
+</nz-page-header>
+
+<!-- Page 1 -->
+<div class="a4" id="report-intro">
+    <div class="intro-page">
+        <div class="into-content">
+            <div class="bg">
+                <img src="bg.png" />
+                <h2>Vendor-Wise<br />Error <br />Summary Report</h2>
+            </div>
+        </div>
+        <div class="intro-table-content">
+            <table>
+                <tr>
+                    <td>Report Date :</td>
+                    <td class="text-left">{{ dateForPrintView | date: 'MM/dd/yyyy HH:mm:ss aa' }}</td>
+                </tr>
+            </table>
+        </div>
+        <div class="footer-gap"></div>
+        <div class="footer-logo">
+            <img src="logo.png">
+        </div>
+    </div>
+</div>
+
+<!-- Vendor Pages -->
+
+<div *ngFor="let vendor of errorSummaryPerServiceProviderCharts; let index = index"
+    class="a4 well-info-table vendor-section">
+    <div class="heading">
+        <h2>{{ vendor.title }}</h2>
+    </div>
+    <div class="content survey-table first-table">
+        <table class="report" style="min-width: 50%; font-size: 14px;">
+            <thead>
+                <tr>
+                    <th>Error Type</th>
+                    <th>Count</th>
+                    <th>Percentage</th>
+                </tr>
+            </thead>
+            <tr *ngFor="let error of vendor.errors">
+                <td>{{ error.name }}</td>
+                <td>{{ error.count }}</td>
+                <td>{{ getPercentage(error.count, vendor) }}%</td>
+            </tr>
+        </table>
+        <div style="height: 40px;"></div>
+    </div>
+    <div class="heading">
+        <h2>Survey Approval Summary for {{ vendor.title }}</h2>
+    </div>
+    <div class="content survey-table">
+        <table class="report" style="min-width: 50%; font-size: 14px;">
+            <thead>
+                <tr>
+                    <!-- <th>Service Provider</th> -->
+                    <th>Total Surveys Processed</th>
+                    <th>Auto Approved Surveys</th>
+                    <th>Gyro Surveys</th>
+                    <th>Percentage Auto Approved</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngIf="getApprovalSummaryForVendor(vendor.title) as approval">
+                    <!-- <td>{{ vendor.title }}</td> -->
+                    <td>{{ approval.totalSurveys }}</td>
+                    <td>{{ approval.autoApprovedSurveys }}</td>
+                    <td>{{approval.gyroSurveys}}</td>
+                    <td>{{ getApprovalPercentage(approval.autoApprovedSurveys, approval.totalSurveys) }}%</td>
+                </tr>
+            </tbody>
+        </table>
+        <div style="height: 20px;"></div>
+    </div>
+
+    <!-- Missing Data Errors Table for This Vendor Only -->
+
+    <div class="heading">
+        <h2>Mandatory Values Missing - Data Summary </h2>
+    </div>
+    <div class="content survey-table">
+        <h2>Missing Mandatory Data for {{ vendor.title }}</h2>
+
+        <table class="report" style="min-width: 50%; font-size: 14px;"
+            *ngIf="getErrorsForVendor(vendor.title).length > 0">
+            <thead>
+                <tr>
+                    <th>Service Provider</th>
+                    <th>Missing Data Type</th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let item of getErrorsForVendor(vendor.title)">
+                    <tr *ngFor="let error of item.errors; let i = index">
+                        <td *ngIf="i === 0" [attr.rowspan]="item.errors.length">{{ item.provider }}</td>
+                        <td>{{ DataMissingEnumDisplayMap[error.type] }}</td>
+                    </tr>
+                </ng-container>
+            </tbody>
+        </table>
+
+        <p *ngIf="getErrorsForVendor(vendor.title).length === 0">
+            No missing error data available for {{ vendor.title }}.
+        </p>
+    </div>
+
+
+    <div class="chart-container" echarts [options]="vendor.options" (chartInit)="onChartInit($event, index)"
+        style="height: 300px; margin-top: 10px;">
+    </div>
+    <!-- //<div style="height: 80px;"></div> -->
+
+
+
+</div>
+
+
+<!-- Dropdown menu -->
+<!-- <nz-dropdown-menu #reportSetting="nzDropdownMenu">
+    <ul nz-menu>
+        <li nz-menu-item>
+            <label nz-checkbox [(ngModel)]="isVisibleSummary">Summary Chart</label>
+        </li>
+        <li nz-menu-item>
+            <label nz-checkbox [(ngModel)]="isVisibleDetails">Details Table</label>
+        </li>
+        <li nz-menu-item>
+            <label nz-checkbox [(ngModel)]="isVisibleErrors">Error Breakdown</label>
+        </li>
+    </ul>
+</nz-dropdown-menu> -->
+
+<!-- Disclaimer Page -->
+<div class="a4-auto">
+    <div class="comments" id="disclaimer" style="margin: 10px 0px;">
+        <div class="heading">
+            <h2>Disclaimer</h2>
+        </div>
+        <div class="disclaimer-text">
+            Because of the uncertainty of variable well conditions the necessity of relying on facts and
+            supporting services furnished by others, Halliburton IS UNABLE TO GUARANTEE THE
+            EFFECTIVENESS OF THE PRODUCTS, SUPPLIES OR MATERIALS, NOR THE
+            RESULTS OF ANY TREATMENT OR SERVICE, NOR THE ACCURACY OF ANY CHART INTERPRETATION, RESEARCH
+            ANALYSIS, JOB RECOMMENDATION OR OTHER DATA FURNISHED BY Halliburton. Halliburton personnel
+            will use their best efforts in gathering
+            such information and their best judgment in interpreting it, but Customer agrees that
+            Halliburton shall not be liable for and Customer SHALL RELEASE, DEFEND AND INDEMNIFY
+            Halliburton against any damages or liability arising from the use of such information even
+            if such damages are contributed to or caused by the negligence, fault or strict liability of
+            Halliburton.
+
+        </div>
+    </div>
+</div>

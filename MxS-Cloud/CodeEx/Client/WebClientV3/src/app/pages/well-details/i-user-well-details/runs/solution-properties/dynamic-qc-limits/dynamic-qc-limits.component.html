@@ -1,0 +1,252 @@
+<div class="soluntion-properties" [ngClass]="{'dynamicQCDisabled': isDynamicQCDisabled}">
+    <form nz-form [formGroup]="dynamicQCLimitsPropertiesForm">
+        <div class="sol-IFR2">
+            <div class="heading">
+                IPM Settings
+            </div>
+            <div nz-row [nzGutter]="24">
+                <div nz-col [nzSpan]="8">
+                    <div nz-row [nzGutter]="24">
+                        <div nz-col [nzSpan]="24">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="10" nzLabelAlign="left">Modes</nz-form-label>
+                                <nz-form-control [nzSpan]="14">
+                                    <nz-select nzShowSearch formControlName="Mode" (ngModelChange)="onModeChange()" nzSize="small">
+                                        <nz-option *ngFor="let item of dynamicQCLimitsModes | enumKeyValueList"
+                                            [nzLabel]="item.name" [nzValue]="item.index">
+                                        </nz-option>
+                                    </nz-select>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                        <div nz-col [nzSpan]="24">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="10" nzLabelAlign="left">Magnetic reference</nz-form-label>
+                                <nz-form-control [nzSpan]="14">
+                                    <nz-select nzShowSearch formControlName="MagneticReference" (ngModelChange)="updateFormValueOnChanges('MagneticReference')" nzSize="small">
+                                        <nz-option *ngFor="let item of magneticReferenceEnum | enumKeyValueList"
+                                            [nzLabel]="item.name" [nzValue]="item.index">
+                                        </nz-option>
+                                    </nz-select>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                        <!-- <div nz-col [nzSpan]="24">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="10" nzLabelAlign="left">Azimuth type</nz-form-label>
+                                <nz-form-control [nzSpan]="14">
+                                    <nz-select nzShowSearch formControlName="AziType" (ngModelChange)="updateFormValueOnChanges('AziType')" nzSize="small">
+                                        <nz-option *ngFor="let item of azimuthType | enumKeyValueList | alphabeticalSort:'name'"
+                                            [nzLabel]="item.name" [nzValue]="item.index">
+                                        </nz-option>
+                                    </nz-select>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div> -->
+
+                        <div nz-col [nzSpan]="24">
+                            <nz-form-item>
+                              <nz-form-label [nzSpan]="10" nzLabelAlign="left">Azimuth type</nz-form-label>
+                              <nz-form-control [nzSpan]="14">
+                                <nz-select nzShowSearch formControlName="AziType" (ngModelChange)="updateFormValueOnChanges('AziType')" nzSize="small">
+                                  <nz-option *ngFor="let item of azimuthTypeOptions" [nzLabel]="item.name" [nzValue]="item.value">
+                                  </nz-option>
+                                </nz-select>
+                              </nz-form-control>
+                            </nz-form-item>
+                          </div>
+                        <div nz-col [nzSpan]="24">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="10" nzLabelAlign="left">Multi station analysis</nz-form-label>
+                                <nz-form-control [nzSpan]="14">
+                                    <nz-select nzShowSearch formControlName="MSA" (ngModelChange)="updateFormValueOnChanges('MSA')" nzSize="small">
+                                        <nz-option *ngFor="let item of multiStationAnalysisEnum | enumKeyValueList"
+                                            [nzLabel]="item.name" [nzValue]="item.index">
+                                        </nz-option>
+                                    </nz-select>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                        <div nz-col [nzSpan]="24">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="10" nzLabelAlign="left">IPM tool code</nz-form-label>
+                                <nz-form-control [nzSpan]="14">
+                                    <nz-input-group>
+                                        <input nz-input formControlName="IPMToolCode" required (change)="updateFormValue('IPMToolCode')"nzSize="small" />
+                                    </nz-input-group>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                        <div nz-col [nzSpan]="24">
+                            <div class="sol-values"><button nz-button nzType="default" [disabled]="!selectedSolution || selectedSolution?.Mode === 2 || selectedSolution?.QCType === 0 || _internalUserCommonService.isWellPropertiesLocked()" (click)="loadDefaultDynamicQCValueFromSolutionProperties()">Reset</button></div>
+                        </div>
+                        <div nz-col [nzSpan]="24">
+                            <nz-form-item>
+                               <nz-form-label [nzSpan]="10" nzLabelAlign="left">Input Sigma</nz-form-label>
+                               <nz-form-control [nzSpan]="6">
+                                <nz-input-group nzCompact nzSize="small">
+                                    <input nz-input formControlName="Sigma" type="text" inputmode="decimal" placeholder="Enter value"
+                                        (input)="onSigmaInput($event)" (blur)="formatSigmaValue()" required style="width: calc(100% - 32px);" />
+                                    <button nz-button nz-dropdown [nzDropdownMenu]="menu" nzPlacement="bottomRight" 
+                                        [nzDisabled]="isSigmaDropdownDisabled" 
+                                        style="width: 32px; padding: 0;">
+                                        <span nz-icon nzType="down"></span>
+                                    </button>
+                                    <nz-dropdown-menu #menu="nzDropdownMenu">
+                                        <ul nz-menu>
+                                            <li nz-menu-item *ngFor="let sigma of inputSigmaDefaultValueArr" (click)="setSigmaValue(sigma)">
+                                                {{ sigma | number:'1.2-2' }}
+                                            </li>
+                                        </ul>
+                                    </nz-dropdown-menu>
+                                </nz-input-group>
+                           </nz-form-control>
+                             <nz-form-control [nzSpan]="8">
+                          <span *ngIf="certaintyResult">&nbsp; = {{certaintyResult}}% certainty</span>
+                              </nz-form-control>
+                          </nz-form-item>
+                           </div>
+
+
+                        <div nz-col [nzSpan]="24">
+                            <div class="sol-values">
+                                <div class="sol-btn">
+                                    <div class="upload-btn-wrapper upload">
+                                        <button nz-button nzType="primary" [disabled]="!selectedSolution || selectedSolution?.Mode === 0 || selectedSolution?.Mode === 1 || _internalUserCommonService.isWellPropertiesLocked()">
+                                            <input type="file" #fileInput accept="application/json" (change)="loadDynamicQCParameters($event)" 
+                                             (click)="reset($event)"/> Load
+                                            <span nz-icon nzType="upload" nzTheme="outline"></span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <button nz-button nzType="primary" [disabled]="!selectedSolution || selectedSolution?.Mode === 0 || selectedSolution?.Mode === 1 || _internalUserCommonService.isWellPropertiesLocked()" (click)="saveDynamicQCParameters()">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div nz-col [nzSpan]="13">
+                    <div nz-row [nzGutter]="24">
+                        <div nz-col [nzSpan]="24">
+                            <div class="dynamic-limits">
+                                <nz-collapse>
+                                    <nz-collapse-panel nzHeader="Sensor Errors" nzActive="true">
+                                        <div nz-col [nzSpan]="24" class="collapsePanel">
+                                            <nz-form-item>
+                                                <nz-form-label [nzSpan]="12" nzLabelAlign="left">Accelerometer Biases[ABX,ABY,ABZ]</nz-form-label>
+                                                <nz-form-control [nzSpan]="12">
+                                                    <nz-input-group nzAddOnAfter="g">
+                                                        <input nz-input formControlName="DGxyz" required (change)="updateFormValue('DGxyz')"  (input)="wellModifyStatus($event)" nzSize="small" type="number" step="0.0001" />
+                                                    </nz-input-group>
+                                                </nz-form-control>
+                                            </nz-form-item>
+                                        </div>
+                                        <div nz-col [nzSpan]="24">
+                                            <nz-form-item>
+                                                <nz-form-label [nzSpan]="12" nzLabelAlign="left">Magnetometer Biases[MBX,MBY,mBZ]</nz-form-label>
+                                                <nz-form-control [nzSpan]="12">
+                                                    <nz-input-group nzAddOnAfter="nT">
+                                                        <input nz-input formControlName="DBxyz" required (change)="updateFormValue('DBxyz')"  (input)="wellModifyStatus($event)" nzSize="small" type="number" />
+                                                    </nz-input-group>
+                                                </nz-form-control>
+                                            </nz-form-item>
+                                        </div>
+                                    </nz-collapse-panel>
+                                    <nz-collapse-panel nzHeader="Magnetic Errors" nzActive="true">
+                                        <div nz-col [nzSpan]="24" class="collapsePanel">
+                                            <nz-form-item>
+                                                <nz-form-label [nzSpan]="12" nzLabelAlign="left">Axial Interference Constants[AMIL]</nz-form-label>
+                                                <nz-form-control [nzSpan]="12">
+                                                    <nz-input-group nzAddOnAfter="nT">
+                                                        <input nz-input formControlName="DBzMod" required (change)="updateFormValue('DBzMod')"  (input)="wellModifyStatus($event)"nzSize="small" type="number" />
+                                                    </nz-input-group>
+                                                </nz-form-control>
+                                            </nz-form-item>
+                                        </div>
+                                        <div nz-col [nzSpan]="24">
+                                            <nz-form-item>
+                                                <nz-form-label [nzSpan]="12" nzLabelAlign="left">Magnetic Dip[MDI]</nz-form-label>
+                                                <nz-form-control [nzSpan]="12">
+                                                    <nz-input-group nzAddOnAfter="deg">
+                                                        <input nz-input formControlName="DDipe" required (change)="updateFormValue('DDipe')"  (input)="wellModifyStatus($event)"nzSize="small" type="number" />
+                                                    </nz-input-group>
+                                                </nz-form-control>
+                                            </nz-form-item>
+                                        </div>
+                                        <div nz-col [nzSpan]="24">
+                                            <nz-form-item>
+                                                <nz-form-label [nzSpan]="12" nzLabelAlign="left">Total Magnetic Field[MFI]</nz-form-label>
+                                                <nz-form-control [nzSpan]="12">
+                                                    <nz-input-group nzAddOnAfter="nT">
+                                                        <input nz-input formControlName="DBe" required (change)="updateFormValue('DBe')"  (input)="wellModifyStatus($event)" nzSize="small" type="number" />
+                                                    </nz-input-group>
+                                                </nz-form-control>
+                                            </nz-form-item>
+                                        </div>
+                                    </nz-collapse-panel>
+                                    <nz-collapse-panel nzHeader="Declination Errors" nzActive="true">
+                                        <div nz-col [nzSpan]="24" class="collapsePanel">
+                                            <nz-form-item>
+                                                <nz-form-label [nzSpan]="12" nzLabelAlign="left">Declination[DEC]</nz-form-label>
+                                                <nz-form-control [nzSpan]="12">
+                                                    <nz-input-group nzAddOnAfter="deg">
+                                                        <input nz-input formControlName="DEC" required (change)="updateFormValue('DEC')"  (input)="wellModifyStatus($event)" nzSize="small" type="number" />
+                                                    </nz-input-group>
+                                                </nz-form-control>
+                                            </nz-form-item>
+                                        </div>
+                                        <div nz-col [nzSpan]="24">
+                                            <nz-form-item>
+                                                <nz-form-label [nzSpan]="12" nzLabelAlign="left">BH-Dependent Decl.[DBH]</nz-form-label>
+                                                <nz-form-control [nzSpan]="12">
+                                                    <nz-input-group nzAddOnAfter="deg">
+                                                        <input nz-input formControlName="DBH" required (change)="updateFormValue('DBH')"  (input)="wellModifyStatus($event)" nzSize="small" type="number" />
+                                                    </nz-input-group>
+                                                </nz-form-control>
+                                            </nz-form-item>
+                                        </div>
+                                    </nz-collapse-panel>
+                                    <nz-collapse-panel nzHeader="Noise" nzActive="true">
+                                        <div nz-col [nzSpan]="24" class="collapsePanel">
+                                            <nz-form-item>
+                                                <nz-form-label [nzSpan]="12" nzLabelAlign="left">Delta B Noise</nz-form-label>
+                                                <nz-form-control [nzSpan]="12">
+                                                    <nz-input-group nzAddOnAfter="nT">
+                                                        <input nz-input formControlName="DBNoise" required (change)="updateFormValue('DBNoise')"  (input)="wellModifyStatus($event)" nzSize="small" type="number" />
+                                                    </nz-input-group>
+                                                </nz-form-control>
+                                            </nz-form-item>
+                                        </div>
+                                        <div nz-col [nzSpan]="24">
+                                            <nz-form-item>
+                                                <nz-form-label [nzSpan]="12" nzLabelAlign="left">Delta Dip Noise</nz-form-label>
+                                                <nz-form-control [nzSpan]="12">
+                                                    <nz-input-group nzAddOnAfter="deg">
+                                                        <input nz-input formControlName="DDipNoise" required (change)="updateFormValue('DDipNoise')" 
+                                                         (input)="wellModifyStatus($event)"
+                                                         nzSize="small" type="number" />
+                                                    </nz-input-group>
+                                                </nz-form-control>
+                                            </nz-form-item>
+                                        </div>
+                                    </nz-collapse-panel>
+                                    <nz-collapse-panel nzHeader="Magnetic Mud" nzActive="true">
+                                        <div nz-col [nzSpan]="24" class="collapsePanel">
+                                            <nz-form-item>
+                                                <nz-form-label [nzSpan]="12" nzLabelAlign="left">Sxy</nz-form-label>
+                                                <nz-form-control [nzSpan]="12">
+                                                    <nz-input-group nzAddOnAfter="%">
+                                                        <input nz-input formControlName="Sxy" required (change)="updateFormValue('Sxy')"  (input)="wellModifyStatus($event)" nzSize="small" type="number" />
+                                                    </nz-input-group>
+                                                </nz-form-control>
+                                            </nz-form-item>
+                                        </div>
+                                    </nz-collapse-panel>
+                                </nz-collapse>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

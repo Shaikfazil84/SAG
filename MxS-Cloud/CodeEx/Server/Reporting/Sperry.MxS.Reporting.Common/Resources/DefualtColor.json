@@ -1,0 +1,106 @@
+[
+  {
+    "Title": "Gx-Raw",
+    "SelectedColor": {
+      "A": 255,
+      "R": 69,
+      "G": 149,
+      "B": 169,
+      "ScA": 0.0,
+      "ScR": 0.0,
+      "ScG": 0.0,
+      "ScB": 0.0
+    }
+  },
+  {
+    "Title": "Gy-Raw",
+    "SelectedColor": {
+      "A": 255,
+      "R": 242,
+      "G": 95,
+      "B": 76,
+      "ScA": 0.0,
+      "ScR": 0.0,
+      "ScG": 0.0,
+      "ScB": 0.0
+    }
+  },
+  {
+    "Title": "Gz-Raw",
+    "SelectedColor": {
+      "A": 255.0,
+      "R": 241,
+      "G": 182,
+      "B": 48,
+      "ScA": 0.0,
+      "ScR": 0.0,
+      "ScG": 0.0,
+      "ScB": 0.0
+    }
+  },
+  {
+    "Title": "Bx-Raw",
+    "SelectedColor": {
+      "A": 255,
+      "R": 69,
+      "G": 149,
+      "B": 169,
+      "ScA": 0.0,
+      "ScR": 0.0,
+      "ScG": 0.0,
+      "ScB": 0.0
+    }
+  },
+  {
+    "Title": "By-Raw",
+    "SelectedColor": {
+      "A": 255,
+      "R": 242,
+      "G": 95,
+      "B": 76,
+      "ScA": 0.0,
+      "ScR": 0.0,
+      "ScG": 0.0,
+      "ScB": 0.0
+    }
+  },
+  {
+    "Title": "Bz_Raw",
+    "SelectedColor": {
+      "A": 255.0,
+      "R": 241,
+      "G": 182,
+      "B": 48,
+      "ScA": 0.0,
+      "ScR": 0.0,
+      "ScG": 0.0,
+      "ScB": 0.0
+    }
+  },
+  {
+    "Title": "Nom0",
+    "SelectedColor": {
+      "A": 255.0,
+      "R": 15,
+      "G": 15,
+      "B": 15,
+      "ScA": 0.0,
+      "ScR": 0.0,
+      "ScG": 0.0,
+      "ScB": 0.0
+    }
+  },
+  {
+    "Title": "MFM Bt +QC",
+    "SelectedColor": {
+      "A": 255.0,
+      "R": 5,
+      "G": 34,
+      "B": 255,
+      "ScA": 0.0,
+      "ScR": 0.0,
+      "ScG": 0.0,
+      "ScB": 0.0
+    }
+  }
+]

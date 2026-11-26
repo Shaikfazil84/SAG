@@ -1,0 +1,147 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ifs-preview {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+}
+
+// Stat pill badges
+.stat-pill {
+  display: inline-block;
+  padding: 1px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 20px;
+}
+
+.stat-pill--mwd {
+  background: rgba(2, 147, 196, 0.15);
+  color: #4fc3f7;
+  border: 1px solid rgba(2, 147, 196, 0.3);
+}
+
+.stat-pill--ci {
+  background: rgba(0, 204, 102, 0.12);
+  color: #66d9a0;
+  border: 1px solid rgba(0, 204, 102, 0.25);
+}
+
+.preview-split {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.preview-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;   // contain the table inside the flex cell
+}
+
+.panel-title {
+  margin-bottom: 8px;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+:host ::ng-deep {
+  // Synchronized row highlight
+  tr.row-highlight td {
+    background: rgba(2, 147, 196, 0.18) !important;
+    transition: background 0.1s;
+  }
+
+  // Softer borders
+  .ant-table {
+    border-color: rgba(128, 128, 128, 0.15) !important;
+  }
+  .ant-table-thead > tr > th {
+    border-bottom-color: rgba(128, 128, 128, 0.2) !important;
+  }
+  .ant-table-tbody > tr > td {
+    border-bottom-color: rgba(128, 128, 128, 0.08) !important;
+  }
+
+  // Zebra striping
+  .ant-table-tbody > tr:nth-child(even) > td {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  // Numeric alignment
+  .ant-table-thead > tr > th:not(:first-child) {
+    text-align: right;
+  }
+  .ant-table-tbody > tr > td:not(:first-child) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ant-descriptions-bordered .ant-descriptions-item-label {
+    background: transparent;
+  }
+
+  .ant-descriptions-bordered .ant-descriptions-item-content {
+    background: transparent;
+  }
+
+  // Make nz-table fill its flex panel
+  nz-table {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .ant-spin-nested-loading,
+  .ant-spin-container {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .ant-table {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  // ng-zorro puts the sticky header + scroll body inside ant-table-container
+  .ant-table-container {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  // Override ng-zorro's pixel max-height set by [nzScroll] — use flex instead
+  .ant-table-body {
+    flex: 1 !important;
+    min-height: 0 !important;
+    max-height: none !important;   // remove the pixel cap — flex parent now bounds the height
+    overflow-y: auto !important;   // native scroll — all rows always reachable
+  }
+}

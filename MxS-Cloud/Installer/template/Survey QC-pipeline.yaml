@@ -1,0 +1,190 @@
+stages:
+- stage: build_backend
+  jobs:
+  - job: build_backend_job
+    pool:
+      #name: 'VSC'
+      vmImage: 'windows-latest'
+    steps:
+    - checkout: self
+
+    - task: NuGetToolInstaller@1
+      displayName: 'NuGet Install'
+      inputs:
+        versionSpec:
+
+    - task: NuGetCommand@2
+      displayName: 'NuGet Restore'
+      continueOnError: true
+      inputs:
+        command: 'restore'
+        restoreSolution: 'Aramco/Code/Server/Sperry.Survey.QC.sln'
+        feedsToUse: 'select'
+    - task: NuGetCommand@2
+      displayName: 'NuGet Restore'
+      continueOnError: true
+      inputs:
+        command: 'restore'
+        restoreSolution: 'Aramco/Code/Witsml/Sperry.Survey.QC.WITSML.Server.sln'
+        feedsToUse: 'select'
+
+    - task: UseDotNet@2
+      displayName: 'sdk Install'
+      inputs:
+        packageType: 'sdk'
+        version: '8.0.x'
+
+    - task: Assembly-Info-NetFramework@3
+      inputs:
+        Path: '$(Build.SourcesDirectory)'
+        FileNames: |
+          **\AssemblyInfo.cs
+          **\AssemblyInfo.vb
+        InsertAttributes: false
+        FileEncoding: 'auto'
+        WriteBOM: false
+        VersionNumber: '$(Build.BuildNumber)'
+        FileVersionNumber: '$(Build.BuildNumber)'
+        LogLevel: 'verbose'
+        FailOnWarning: false
+        DisableTelemetry: false
+
+    - task: Assembly-Info-NetCore@2
+      inputs:
+        Path: '$(Build.SourcesDirectory)'
+        FileNames: '**/*.csproj'
+        InsertAttributes: true
+        FileEncoding: 'auto'
+        WriteBOM: false
+        VersionNumber: '$(Build.BuildNumber)'
+        FileVersionNumber: '$(Build.BuildNumber)'
+        LogLevel: 'verbose'
+        FailOnWarning: false
+        DisableTelemetry: false
+    - task: MSBuild@1
+      displayName: 'Build Survey.QC'
+      inputs:
+        solution: 'Aramco/Code/Server/Sperry.Survey.QC.sln'
+        platform: 'any cpu'
+        configuration: 'release'
+        msbuildArguments: '/restore /property:langversion=latest'
+        clean: true
+        maximumCpuCount: true
+    - task: MSBuild@1
+      displayName: 'Build WITSML.Server'
+      continueOnError: false
+      inputs:
+        solution: 'Aramco/Code/Witsml/Sperry.Survey.QC.WITSML.Server.sln'
+        platform: 'any cpu'
+        configuration: 'release'
+        msbuildArguments: '/restore /property:langversion=latest'
+        clean: true
+        maximumCpuCount: true
+    - task: MSBuild@1
+      displayName: 'Build Launcher'
+      inputs:
+        solution: 'Aramco/Code/Launcher/Sperry.Survey.QC.Launcher.sln'
+        platform: 'any cpu'
+        configuration: 'release'
+        msbuildArguments: '/restore /property:langversion=latest'
+        clean: true
+        maximumCpuCount: true
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish Survey.QC'
+      inputs:
+        PathtoPublish: '$(Build.SourcesDirectory)/Aramco/Code/Server/Sperry.Survey.QC.Server/bin/Release/net8.0'
+        ArtifactName: 'Survey.QC'
+        publishLocation: 'Container'
+
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish WITSML.Server'
+      inputs:
+        PathtoPublish: '$(Build.SourcesDirectory)/Aramco/Code/Witsml/Sperry.Survey.QC.WITSML.Server/bin/Release/net48'
+        ArtifactName: 'WITSML.Server'
+        publishLocation: 'Container'
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish Launcher'
+      inputs:
+        PathtoPublish: '$(Build.SourcesDirectory)/Aramco/Code/Launcher/Sperry.Survey.QC.Launcher/bin/Release'
+        ArtifactName: 'Launcher'
+        publishLocation: 'Container'
+
+  - job: build_frontend_job
+    pool:
+      vmImage: 'ubuntu-latest'
+      demands:
+      - npm
+    steps:
+    - task: NodeTool@0
+      displayName: 'Install Node.js'
+      inputs:
+        versionSpec: '18.x'
+    - task: Npm@1
+      inputs:
+        command: 'install'
+        workingDir: 'Aramco/Code/WebClient'
+    - task: Npm@1
+      inputs:
+        command: 'custom'
+        workingDir: 'Aramco/Code/WebClient'
+        customCommand: 'run build --prod'
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish wwwroot'
+      inputs:
+        PathtoPublish: '$(Build.SourcesDirectory)/Aramco/Code/WebClient/dist/base-template/browser'
+        ArtifactName: 'wwwroot'
+        publishLocation: 'Container'
+
+- stage: build_installer
+  jobs:
+  - job: build_installer_job
+    pool:
+      name: 'VSC'
+      demands:
+        - Agent.Name -equals Az1VSCBuild03
+    steps:
+    - checkout: self
+      clean: true
+    - task: DownloadPipelineArtifact@2
+      inputs:
+        buildType: 'current'
+        targetPath: '$(Build.ArtifactStagingDirectory)'
+    - task: CopyFiles@2
+      inputs:
+        SourceFolder: '$(Build.ArtifactStagingDirectory)'
+        Contents: '**'
+        TargetFolder: 'C:\Installer\Sperry.Survey.QC'
+        CleanTargetFolder: true
+    - task: PowerShell@2
+      displayName: 'Build Survey.QC Installer'
+      inputs:
+        targetType: filePath
+        filePath: ./Aramco/Installer/Survey.QC/BuildInstaller.ps1
+        failOnStderr: true
+        workingDirectory: '$(Build.SourcesDirectory)'
+    - task: CopyFiles@2
+      displayName: 'Copy Installer to ArtifactsStaging'
+      inputs:
+        SourceFolder: '$(SurveyQCSetupPath)'
+        Contents: |
+          SurveyQC_setup.exe_*.exe
+        TargetFolder: '$(Build.ArtifactStagingDirectory)\.'
+        CleanTargetFolder: true
+        OverWrite: true
+    - task: PublishBuildArtifacts@1
+      enabled: true
+      inputs:
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+        ArtifactName: 'Surey.QCSetup'
+        publishLocation: 'Container'
+    # - task: PublishBuildArtifacts@1
+    #   enabled: true
+    #   continueOnError: true
+    #   displayName: 'Publish Artifacts:$(Build.BuildNumber)'
+    #   inputs:
+    #     ArtifactName: 'Build_$(Build.BuildNumber)'
+    #     publishLocation: 'FilePath'
+    #     TargetPath: '$(MxS_setup)'
+    #     Parallel: true
+    #     ParallelCount: 8
+    #     FileCopyOptions: '/IS /IT'

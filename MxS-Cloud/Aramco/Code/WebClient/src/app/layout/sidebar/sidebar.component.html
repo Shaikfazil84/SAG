@@ -1,0 +1,149 @@
+<div class="wrapper">
+
+    <div class="sidebar-logo" style="display:flex;justify-content:space-between;width:100%">
+      <a href="">
+        <img src="icon.png" alt="logo">
+        <h1 class="sidebar-h1">Survey QC<br />
+          <span class="version">{{ applicationVersion }}</span>
+        </h1>
+      </a>
+    </div>
+
+    <div class="status" style="z-index: 99;">
+      <div *ngIf="!!serverConnectionLight" class="server-status green"></div>
+      <div *ngIf="!serverConnectionLight" class="server-status red" ></div>
+    </div>
+
+
+    <div class="survey-container">
+      <h3>Survey Count Summary</h3>
+    
+      <div class="survey-item">
+        <label>Total Surveys:</label>
+        <span>{{ surveyCounts.totalSurveys }}</span>
+      </div>
+
+      <div class="survey-item">
+        <label>Auto Approved:</label>
+        <span>{{ surveyCounts.totalAutoApprovedSurveys }}</span>
+      </div>
+
+      <div class="survey-item">
+        <label>User Approved:</label>
+        <span>{{ surveyCounts.totalUserApprovedSurveys }}</span>
+      </div>
+
+      <div class="survey-item">
+        <label>Auto Rejected:</label>
+        <span>{{ surveyCounts.totalAutoRejectedSurveys }}</span>
+      </div>
+           
+      <div class="survey-item">
+        <label>User Rejected:</label>
+        <span>{{ surveyCounts.totalUserRejectedSurveys }}</span>
+      </div>
+      <div class="survey-item">
+        <label>Unknown:</label>
+        <span>{{ surveyCounts.totalUnknownSurveys }}</span>
+      </div>
+    </div>
+    
+  
+    <div class="survey-container">
+      <h3>Filters</h3>
+
+    <div class="filters">
+
+      <div class="forms">
+        <label>Search by Rig / Vendor</label>
+        <nz-input-group>
+          <input 
+            type="text" 
+            nz-input 
+            [(ngModel)]="_commonService.searchText" 
+            (ngModelChange)="_commonService.applyFilters(true)" 
+          />
+        </nz-input-group>
+      </div>
+
+      <div class="forms">
+        <label>Search by Auto Rejected Surveys</label>
+        <input
+          type="number"
+          nz-input
+          [(ngModel)]="_commonService.minFilterByAutoRejectedSurveys"
+          (ngModelChange)="_commonService.applyFilters(true)"
+        />
+      </div>
+      
+
+      <div class="forms">       
+        <label>Survey Type</label>
+        <nz-select 
+          [(ngModel)]="_commonService.selectedSurveyType" 
+          (ngModelChange)="_commonService.applyFilters(true)"
+        >
+          <nz-option 
+            *ngFor="let type of _commonService.surveyTypeArr" 
+            [nzLabel]="type.key" 
+            [nzValue]="type.value">
+          </nz-option>
+        </nz-select>
+        
+      </div>
+    
+
+      <div class="forms">
+        <label>Vendor Type</label>
+        <nz-select 
+        [(ngModel)]="_commonService.selectedVendor" 
+        (ngModelChange)="_commonService.applyFilters(true)"
+      >
+        <nz-option 
+          *ngFor="let vendor of _commonService.vendorsArr" 
+          [nzLabel]="vendor.label" 
+          [nzValue]="vendor.value">
+        </nz-option>
+      </nz-select>
+      </div>
+
+  
+    
+
+
+      <div class="forms">
+        <label>Rig Start Date</label>
+        <nz-date-picker
+          nzShowTime
+          nzFormat="yyyy-MM-dd HH:mm:ss"
+          [(ngModel)]="_commonService.startDate"
+          (ngModelChange)="_commonService.applyFilters(true)"
+        ></nz-date-picker>
+      </div>
+      
+      <div class="forms">
+        <label>Rig End Date</label>
+        <nz-date-picker
+          nzShowTime
+          nzFormat="yyyy-MM-dd HH:mm:ss"
+          [(ngModel)]="_commonService.endDate"
+          (ngModelChange)="_commonService.applyFilters(true)"
+        ></nz-date-picker>
+      </div>
+      
+  
+      <button nz-button nzType="default" (click)="resetFilters()">Reset Filters</button>
+   
+      </div>
+
+
+    
+  
+  </div>
+
+
+  <div class="simulation-status" *ngIf="(simulationStatus && !_commonService.hideOtherInfo) && !_commonService.isSidebarCollapsed">
+    Simulation Mode is On
+  </div>
+  
+

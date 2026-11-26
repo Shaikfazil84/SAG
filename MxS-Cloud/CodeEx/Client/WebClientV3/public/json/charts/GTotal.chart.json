@@ -1,0 +1,98 @@
+[
+	{
+		"seriesName": "GtGTotal",
+		"name": "Solution Gt",
+		"type": "line",
+		"yAxisIndex": 0,
+		"symbol": "diamond",
+		"symbolSize": 10.0,
+		"data": [],
+		"smooth": true,
+		"connectNulls": true,
+		"SolutionServiceGroup": 0,
+		"Hidden": false,
+		"ExcludeFromAutoScale": false,
+		"lineStyle": {
+			"color": "#FCD5B4",
+			"width": 3.0,
+			"type": "solid"
+		}
+	},
+	{
+		"seriesName": "GtIcarusGTotal",
+		"name": "ICA Gt",
+		"type": "line",
+		"yAxisIndex": 0,
+		"symbol": "star",
+		"symbolSize": 10.0,
+		"data": [],
+		"smooth": true,
+		"connectNulls": true,
+		"SolutionServiceGroup": 0,
+		"Hidden": true,
+		"ExcludeFromAutoScale": false,
+		"lineStyle": {
+			"color": "#61D6FF",
+			"width": 3.0,
+			"type": "solid"
+		}
+	},
+	{
+		"seriesName": "GtGTotalNom",
+		"name": "Nom Gt",
+		"type": "line",
+		"yAxisIndex": 0,
+		"symbol": "circle",
+		"symbolSize": 10.0,
+		"data": [],
+		"smooth": false,
+		"connectNulls": true,
+		"SolutionServiceGroup": 0,
+		"Hidden": false,
+		"ExcludeFromAutoScale": false,
+		"lineStyle": {
+			"color": "#D9D9D9",
+			"width": 3.0,
+			"type": "solid"
+		}
+	},
+	{
+		"seriesName": "GtGTotalQCMax",
+		"name": "Nom Gt +QC",
+		"type": "line",
+		"yAxisIndex": 0,
+		"symbol": "circle",
+		"symbolSize": 0.0,
+		"data": [],
+		"smooth": false,
+		"connectNulls": true,
+		"SolutionServiceGroup": 0,
+		"Hidden": false,
+		"ExcludeFromAutoScale": true,
+		"lineStyle": {
+			"color": "#FF0000",
+			"width": 3.0,
+			"type": "dotted"
+		}
+	},
+	{
+		
+		"seriesName": "GtGTotalQCMin",
+		"name": "Nom Gt _QC",
+		"type": "line",
+		"yAxisIndex": 0,
+		"symbol": "circle",
+		"symbolSize": 0.0,
+		"data": [],
+		"smooth": false,
+		"connectNulls": true,
+		"SolutionServiceGroup": 0,
+		"Hidden": false,
+		"ExcludeFromAutoScale": true,
+		"lineStyle": {
+			"color": "#FF0000",
+			"width": 3.0,
+			"type": "dotted"
+		}
+	}
+]

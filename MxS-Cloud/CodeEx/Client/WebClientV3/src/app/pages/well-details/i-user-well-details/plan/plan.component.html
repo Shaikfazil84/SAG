@@ -1,0 +1,201 @@
+<nz-page-header [nzGhost]="false">
+    <nz-page-header-title>{{_internalUserCommonService.selectedWellDataForInternalUser.Name}}</nz-page-header-title>
+</nz-page-header>
+<div class="original-table grid-popup">
+    <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="1" [nzData]="plansData"
+        [nzVirtualForTrackBy]="trackByIndex" [nzFrontPagination]="false" [nzShowPagination]="false" nzSize="small"
+        nzTableLayout="fixed" [nzScroll]="_internalUserCommonService.tableScroll"
+        (nzQueryParams)="sortTableData($event, 'planSurvey')"
+        (contextmenu)="onRightClick($event,null,null,'selectedPlanData',plansData,'showMenu')"
+        (keydown)="onKeyDown($event)">
+        <thead>
+            <tr class="table-row" cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="dropPlanColumn($event)">
+                <th [style.width.px]="50" [style.min-width.px]="50" (click)="selectedPlanData = plansData" style="cursor: pointer;">Sl.No</th>
+                <ng-container *ngFor="let header of _surveyPlanJsonService.planHeadersArr; let i=index">
+                    <th *ngIf="header.Visible" cdkDrag nz-resizable nzBounds="window" nzPreview [nzWidth]="header.ColumnWidth"
+                        (nzResizeEnd)="onPlanHeaderResize($event, header.FriendlyName)"
+                        [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                        nzColumnKey="{{header.columnKey}}" nzEllipsis class="table-column">
+                        <div class="drag-header-content">
+                            {{header.FriendlyName}}
+                            <span *ngIf="header.UnitName !== ''">
+                                ( {{
+                                header.RequiresUnitConversion
+                                ? (_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem | unitLabel)
+                                : header.UnitName
+                                }} )
+                            </span>
+                        </div>
+                        <div class="drag-placeholder" *cdkDragPlaceholder></div>
+                        <nz-resize-handle nzDirection="right" (click)="$event.stopPropagation()" (mousedown)="$event.stopPropagation()">
+                            <div class="right-wrap">
+                                <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                            </div>
+                        </nz-resize-handle>
+                    </th>
+                </ng-container>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-template nz-virtual-scroll let-data let-index="index">
+                <tr [class.selected]="isSelected(data,'selectedPlanData')"
+                    (mousedown)="onRowMouseDown($event,data,index,'selectedPlanData',plansData)"
+                    (mouseenter)="onRowMouseEnter($event,data,index,'selectedPlanData',plansData)"
+                    (click)="onSelectRow($event, data, index, 'selectedPlanData', plansData, 'showMenu')"
+                    class="table-row">
+                    <td nzEllipsis [style.width.px]="50" [style.min-width.px]="50" [title]="index + 1">
+                        {{ index + 1 }}
+                    </td>
+                    <ng-container *ngFor="let header of _surveyPlanJsonService.planHeadersArr; let i = index">
+                        <td *ngIf="header.Visible" nzEllipsis [style.width.px]="header.ColumnWidth"
+                            [style.min-width.px]="header.ColumnWidth" class="table-column"
+                            (contextmenu)="onRightClick($event,data,index,'selectedPlanData',plansData,'showMenu')">
+                            <ng-container>
+                                <span *ngIf="!header.RequiresUnitConversion"
+                                    [title]="data | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset">
+                                    {{ data |
+                                    variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset
+                                    }}
+                                </span>
+                                <span *ngIf="header.RequiresUnitConversion">
+                                    <span>
+                                        {{
+                                        formatValueNoCommas(
+                                        (getNestedValue(data, header.Variable)
+                                        | unitFromat: header.Variable :
+                                        (_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 1 ?
+                                        'Metric' : 'English')
+                                        | async),
+                                        header
+                                        )
+                                        }}
+                                    </span>
+
+
+                                </span>
+                            </ng-container>
+                        </td>
+                    </ng-container>
+                </tr>
+            </ng-template>
+        </tbody>
+    </nz-table>
+</div>
+
+<ul nz-menu *ngIf="showMenu" [style.left.px]="menuPosition.x" [style.top.px]="menuPosition.y" class="right-menu">
+    <li nz-menu-item
+        (click)="_internalUserCommonService.selectedWellDataForInternalUser.LockedBy?.toLowerCase() == _commonService.userInfo.email?.toLowerCase() ? processPlanData() : $event.preventDefault();hideAllMenu()"
+        [nzDisabled]="plansData.length === 0 || _internalUserCommonService.selectedWellDataForInternalUser.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase() || selectedPlanData.length === 0">
+        Process</li>
+
+    <li nz-menu-item
+        (click)="_internalUserCommonService.selectedWellDataForInternalUser.LockedBy?.toLowerCase() == _commonService.userInfo.email?.toLowerCase() ? showImportSurveysFromDatagridModal() : $event.preventDefault();hideAllMenu()"
+        [nzDisabled]="_internalUserCommonService.selectedWellDataForInternalUser.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()">
+        Import Survey(s) From Datagrid</li>
+
+    <!-- <li nz-menu-item>WorkBench AziError</li> -->
+    <li nz-menu-item (click)="showAziErrorModal();hideAllMenu()"> WorkBench AziError</li>
+
+    <!-- <li nz-menu-item
+        (click)="_internalUserCommonService.selectedWellDataForInternalUser.LockedBy?.toLowerCase() == _commonService.userInfo.email?.toLowerCase() ? deletePlanData() : $event.preventDefault();hideAllMenu()"
+        [nzDisabled]="plansData.length === 0 || _internalUserCommonService.selectedWellDataForInternalUser.LockedBy.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()|| selectedPlanData.length === 0">
+        Delete</li> -->
+
+    <li nz-menu-item (click)="!isDeleteDisabled() ? deletePlanData() : $event.preventDefault(); hideAllMenu()"
+        [nzDisabled]="isDeleteDisabled()"> Delete </li>
+
+    <!-- <li nz-menu-item
+        (click)="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() == _commonService.userInfo.email?.toLowerCase() ? copyPlanData(true) : $event.preventDefault();hideAllMenu()">
+        Copy</li>
+        
+        <li nz-menu-item
+        (click)="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() == _commonService.userInfo.email?.toLowerCase() ? copyPlanData(false) : $event.preventDefault();hideAllMenu()">
+        Full Precision Copy</li> -->
+    <li nz-menu-item (click)="!isCopyDisabled()? copyPlanData(true): $event.preventDefault(); hideAllMenu()" [nzDisabled]="isCopyDisabled()">Copy</li>
+    <li nz-menu-item (click)="!isCopyDisabled()? copyPlanData(false): $event.preventDefault(); hideAllMenu()" [nzDisabled]="isCopyDisabled()">Full Precision Copy</li>
+</ul>
+
+<nz-modal appDraggableModal [(nzVisible)]="isImportSurveysVisible" nzTitle="Import Survey(s) From Datagrid"
+    (nzOnCancel)="onCancelImportSurveys()" nzWidth="600px" nzClassName="import_surveyData" nzMask="false">
+    <ng-container *nzModalContent>
+        <nz-divider nzText="Surveys:" nzOrientation="left"></nz-divider>
+        <div class="original-table">
+            <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="24" [nzData]="importSurveyDataArr"
+                [nzFrontPagination]="false" [nzShowPagination]="false" [nzScroll]="{ x: '550px', y: '200px' }"
+                nzSize="small" nzTableLayout="fixed" (nzQueryParams)="sortTableData($event, 'importSurvey')"
+                (contextmenu)="onRightClick($event,null,null,'selectedImportData',importSurveyDataArr,'showImportMenu')"
+                (keydown)="onKeyDown($event)">
+                <thead>
+                    <tr class="table-row" cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="dropImportDataGridColumn($event)">
+                        <th [style.width.px]="50" [style.min-width.px]="50"></th>
+                        <ng-container *ngFor="let header of importDataGridHeadersArr; let i=index">
+                            <th *ngIf="header.Visible" cdkDrag nz-resizable nzBounds="window" nzPreview
+                                [nzWidth]="header.ColumnWidth" [nzSortFn]="header.showSortIcon"
+                                (nzResizeEnd)="onImportDataGridResize($event, header.FriendlyName)"
+                                [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                                nzColumnKey="{{header.Variable}}" nzEllipsis class="table-column">
+                                <div class="drag-header-content" cdkDragHandle [style.cursor]="'move'">
+                                    {{header.FriendlyName}}
+                                    <span *ngIf="header.UnitName !== ''">
+                                        ( {{
+                                        header.RequiresUnitConversion
+                                        ? (_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem |
+                                        unitLabel)
+                                        : header.UnitName
+                                        }} )
+                                    </span>
+                                </div>
+                                <div class="drag-placeholder" *cdkDragPlaceholder></div>
+                                <nz-resize-handle nzDirection="right" (click)="$event.stopPropagation()" (mousedown)="$event.stopPropagation()">
+                                    <div class="right-wrap">
+                                        <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                                    </div>
+                                </nz-resize-handle>
+                            </th>
+                        </ng-container>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-template nz-virtual-scroll let-well let-index="index">
+                        <tr [class.selected]="isSelected(well,'selectedImportData')" class="table-row"
+                            (mousedown)="onRowMouseDown($event,well,index,'selectedImportData',importSurveyDataArr)"
+                            (mouseenter)="onRowMouseEnter($event,well,index,'selectedImportData',importSurveyDataArr)"
+                            (click)="onSelectRow($event, well, index, 'selectedImportData', importSurveyDataArr, 'showImportMenu')">
+                            <td nzEllipsis [style.width.px]="50" [style.min-width.px]="50" [title]="index + 1">
+                                {{ index + 1 }}
+                            </td>
+                            <ng-container *ngFor="let header of importDataGridHeadersArr; let i = index">
+                                <td *ngIf="header.Visible" nzEllipsis [style.width.px]="header.ColumnWidth"
+                                    [style.min-width.px]="header.ColumnWidth" class="table-column"
+                                    (contextmenu)="onRightClick($event,well,index,'selectedImportData',plansData,'showImportMenu')">
+                                    <ng-container>
+                                        <span
+                                            [title]="well | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset">
+                                            {{ well |
+                                            variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset
+                                            }}
+                                        </span>
+                                    </ng-container>
+                                </td>
+                            </ng-container>
+                        </tr>
+                    </ng-template>
+                </tbody>
+            </nz-table>
+        </div>
+        <nz-divider nzText="Logs:" nzOrientation="left"></nz-divider>
+        <textarea rows="5" nz-input [(ngModel)]="logMessagesString" readonly></textarea>
+    </ng-container>
+    <ng-container *nzModalFooter>
+        <button nz-button nzType="primary" (click)="onSubmitImportSurveys()"
+            [disabled]="importSurveyDataArr.length === 0 || selectedImportData.length === 0">Import</button>
+        <button nz-button nzType="default" (click)="onCancelImportSurveys()">Cancel</button>
+    </ng-container>
+</nz-modal>
+
+<ul nz-menu *ngIf="showImportMenu" [style.left.px]="menuPosition.x" [style.top.px]="menuPosition.y"
+    class="right-menu importSurvey-right-menu">
+    <li nz-menu-item (click)="onPasteImportSurveys();hideAllMenu()">Paste</li>
+    <li nz-menu-item (click)="deleteSelectedSurveys();hideAllMenu()">Delete Selected</li>
+    <li nz-menu-item (click)="deleteAllSurveys();hideAllMenu()">Delete All</li>
+</ul>

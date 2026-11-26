@@ -1,0 +1,875 @@
+<div class="site-page-header-ghost-wrapper">
+    <nz-page-header [nzGhost]="false">
+        <nz-page-header-title>{{_internalUserCommonService.selectedWellDataForInternalUser.Name}}</nz-page-header-title>
+    </nz-page-header>
+</div>
+<nz-collapse>
+    <nz-collapse-panel nzHeader="MFM Waypoints" [nzActive]="isMFMPanelActive" (nzActiveChange)="onMFMPanelActiveChange($event)" [nzExtra]="settingBtn" class="mag_settings">
+        <div class="content original-table">
+            <div nz-resizable nzBounds="window" [nzMinHeight]="26" [nzMaxHeight]="maxTableHeight"
+                [style.height.px]="mfmTableHeight"
+                (nzResize)="onMFMTableResize($event)" class="resizable-table-container">
+                <nz-table nzSize="small" #virtualTable [nzBordered]="true" [nzVirtualItemSize]="1"
+                    [nzVirtualMinBufferPx]="750" [nzVirtualMaxBufferPx]="1600" [nzFrontPagination]="false"
+                    [nzShowPagination]="false" [nzVirtualForTrackBy]="trackByIndex" [nzData]="getMFMWaypoints()"
+                    (nzQueryParams)="sortTableData($event,0)" [nzScroll]="mfmTableScroll" nzTableLayout="fixed"
+                    (mouseenter)="isMFMTableActive = true"
+                    (mouseleave)="isMFMTableActive = false"
+                    (contextmenu)="onRightClick($event,null,null,'selectedWaypoints',getMFMWaypoints(),'showMenu')">
+                    <thead>
+                        <tr class="table-row" cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="dropMFMColumn($event)">
+                            <ng-container *ngFor="let header of _magSettingJsonService.MFMWaypointsarr; let i = index">
+                                <th *ngIf="header.Visible && header.Variable === 'SerialNumber'" class="table-column"
+                                    [nzSortFn]="header.Variable === 'SerialNumber'? undefined: true"
+                                    nzColumnKey="{{header.columnKey}}" [nzWidth]="header.ColumnWidth" nz-resizable
+                                    nzBounds="window" nzPreview [style.width.px]="header.ColumnWidth"
+                                    [style.min-width.px]="header.ColumnWidth" nzLeft
+                                    [style.cursor]="header.Variable === 'SerialNumber' ? 'pointer' : 'default'"
+                                    (click)="header.Variable === 'SerialNumber' && selectAllMFMWaypoints()"
+                                    (nzResizeEnd)="onMFMResize($event, header.FriendlyName)" nzEllipsis>
+                                    {{header.FriendlyName}}
+                                    <span *ngIf="header.UnitName !== ''">
+                                        ( {{
+                                        header.RequiresUnitConversion
+                                        ? (_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem |
+                                        unitLabel)
+                                        : header.UnitName
+                                        }} )
+                                    </span>
+                                    <nz-resize-handle nzDirection="right">
+                                        <div class="resize-trigger"></div>
+                                    </nz-resize-handle>
+                                </th>
+                                <th *ngIf="header.Visible && header.Variable !== 'SerialNumber'" cdkDrag class="table-column"
+                                    [nzSortFn]="header.Variable === 'SerialNumber'? undefined: true"
+                                    nzColumnKey="{{header.columnKey}}" [nzWidth]="header.ColumnWidth" nz-resizable
+                                    nzBounds="window" nzPreview [style.width.px]="header.ColumnWidth"
+                                    [style.min-width.px]="header.ColumnWidth"
+                                    (nzResizeEnd)="onMFMResize($event, header.FriendlyName)" nzEllipsis>
+                                    <div class="drag-header-content">
+                                        {{header.FriendlyName}}
+                                        <span *ngIf="header.UnitName !== ''">
+                                            ( {{
+                                            header.RequiresUnitConversion
+                                            ? (_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem |
+                                            unitLabel)
+                                            : header.UnitName
+                                            }} )
+                                        </span>
+                                    </div>
+                                    <div class="drag-placeholder" *cdkDragPlaceholder></div>
+                                    <nz-resize-handle nzDirection="right" (click)="$event.stopPropagation()" (mousedown)="$event.stopPropagation()">
+                                        <div class="resize-trigger"></div>
+                                    </nz-resize-handle>
+                                </th>
+                            </ng-container>
+                            <th style="width: auto;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-template nz-virtual-scroll let-waypoint let-index="index">
+                            <tr [class.selected]="isSelected(waypoint)"
+                                (mousedown)="onRowMouseDown($event,waypoint,index,'selectedWaypoints',getMFMWaypoints())"
+                                (mouseenter)="onRowMouseEnter($event,waypoint,index,'selectedWaypoints',getMFMWaypoints())"
+                                (click)="onWaypointSelectRow(waypoint, 'MFM', $event);onSelectRow($event,waypoint,index,'selectedWaypoints',getMFMWaypoints(),'showMenu')"
+                                class="table-row">
+                            <ng-container *ngFor="let header of _magSettingJsonService.MFMWaypointsarr;let i = index">
+                                    <td *ngIf="header.Visible" nzEllipsis
+                                        [nzLeft]="header.Variable === 'SerialNumber'"
+                                        (contextmenu)="onRightClick($event,waypoint,index,'selectedWaypoints',getMFMWaypoints(),'showMenu')"
+                                        class="table-column" [style.width.px]="header.ColumnWidth"
+                                        [style.min-width.px]="header.ColumnWidth"
+                                        [title]="getTdWarning(header.Variable, waypoint).tooltip 
+                                            || (header.Variable === 'SerialNumber' ? (index + 1)
+                                              : header.RequiresUnitConversion
+                                                  ? (waypoint.ShowEnd && getVariableValue(waypoint, header.Variable, header.EnumName, header.DecimalPlaces, header.IsDateFormat) === 'End'
+                                                      ? 'End'
+                                                      : ((getVariableValue(waypoint, header.Variable, header.EnumName, header.DecimalPlaces, header.IsDateFormat)
+                                                          | unitFromat: header.Variable : (_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 1 ? 'Metric' : 'English') : waypoint)
+                                                          | async
+                                                          | number:getDecimalFormat(header))
+                                                    )
+                                                  : (getVariableValue(waypoint, header.Variable, header.EnumName, header.DecimalPlaces, header.IsDateFormat) || ''))"
+                                        [ngStyle]="header.Variable !== 'SerialNumber' ? {'background-color': getTdWarning(header.Variable, waypoint).color, 'color': getTdWarning(header.Variable, waypoint).textColor} : null">
+                                        <ng-container *ngIf="header.Variable === 'SerialNumber'">
+                                            {{ index + 1 }}
+                                        </ng-container>
+                                        <ng-container
+                                            *ngIf="index === _magSettingJsonService.MFMWaypointsarr.length - 1 && header.columnKey == 'action'; else otherContent">
+                                            <div class="action-btns">
+                                                <div class="upload-btn-wrapper settings">
+                                                    <button nz-button
+                                                        (click)="$event.stopPropagation();addMFMWaypoint();hideAllMenu()"
+                                                        nzType="primary">Add Waypoint</button>
+                                                </div>
+                                            </div>
+                                        </ng-container>
+                                        <ng-template #otherContent>
+                                            <ng-container *ngIf="header.RequiresUnitConversion; else noConversion">
+                                                {{
+                                                waypoint.ShowEnd && getVariableValue(waypoint, header.Variable,
+                                                header.EnumName,
+                                                header.DecimalPlaces, header.IsDateFormat) === 'End'
+                                                ? 'End'
+                                                : formatValueNoCommas(
+                                                (getVariableValue(waypoint, header.Variable, header.EnumName,
+                                            header.DecimalPlaces, header.IsDateFormat) | unitFromat: header.Variable :
+                                            (_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 1
+                                                ? 'Metric' : 'English') : waypoint) | async,
+                                                header
+                                                )
+                                                }}
+                                            </ng-container>
+                                            <ng-template #noConversion>
+                                                {{ getVariableValue(waypoint, header.Variable, header.EnumName,
+                                                header.DecimalPlaces,header.IsDateFormat) }}
+                                            </ng-template>
+                                        </ng-template>
+                                    </td>
+                                </ng-container>
+                            </tr>
+                        </ng-template>
+                    </tbody>
+                </nz-table>
+                <nz-resize-handle nzDirection="bottom">
+                    <div class="table-resize-handle"></div>
+                </nz-resize-handle>
+            </div>
+        </div>
+    </nz-collapse-panel>
+
+    <ng-template #settingBtn>
+        <div class="action-btns">
+            <div class="upload-btn-wrapper settings">
+                <button nz-button nzType="primary" [nzSize]="'small'"
+                    (click)="$event.stopPropagation();_internalUserCommonService.selectedWellDataForInternalUser.LockedBy?.toLowerCase() == _commonService.userInfo.email?.toLowerCase() ? addMFMWaypoint() : $event.preventDefault()"
+                    [disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()">
+                    Add Waypoint
+                </button>
+            </div>
+            <div class="upload-btn-wrapper settings">
+                <button nz-button nzType="primary" [nzSize]="'small'" title="Column Options"
+                    (click)="$event.stopPropagation();onSettingsColumns();">
+                    <span nz-icon nzType="setting" nzTheme="outline"></span></button>
+            </div>
+        </div>
+    </ng-template>
+</nz-collapse>
+
+<nz-collapse>
+    <nz-collapse-panel nzHeader="IFR1 Waypoints" [nzActive]="isIFR1PanelActive" (nzActiveChange)="onIFR1PanelActiveChange($event)" [nzExtra]="settingIFR1Btn" class="mag_settings">
+        <div class="content original-table">
+            <div nz-resizable nzBounds="window" [nzMinHeight]="26" [nzMaxHeight]="maxTableHeight"
+                [style.height.px]="ifr1TableHeight"
+                (nzResize)="onIFR1TableResize($event)" class="resizable-ifr1-table-container">
+                <nz-table nzSize="small" #virtualTable [nzBordered]="true" [nzVirtualItemSize]="1"
+                    [nzVirtualMinBufferPx]="750" [nzVirtualMaxBufferPx]="1600" [nzFrontPagination]="false"
+                    [nzShowPagination]="false" [nzVirtualForTrackBy]="trackByIndex" [nzData]="getIFR1Waypoints()"
+                    (nzQueryParams)="sortTableData($event,1)" [nzScroll]="ifr1TableScroll" nzTableLayout="fixed"
+                    (mouseenter)="isIFR1TableActive = true"
+                    (mouseleave)="isIFR1TableActive = false"
+                    (contextmenu)="onRightClick($event,null,null,'selectedWaypoints',getIFR1Waypoints(),'IFRMenu')">
+                    <thead>
+                        <tr class="table-row" cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="dropIFR1Column($event)">
+                            <ng-container *ngFor="let header of _magSettingJsonService.IFR1Waypointarr; let i = index">
+                                <th *ngIf="header.Visible && header.Variable === 'SerialNumber'" class="table-column"
+                                    [nzSortFn]="header.Variable === 'SerialNumber'? undefined: true"
+                                    [nzWidth]="header.ColumnWidth" nz-resizable nzColumnKey="{{header.columnKey}}"
+                                    nzBounds="window" nzPreview [style.width.px]="header.ColumnWidth"
+                                    [style.min-width.px]="header.ColumnWidth" nzLeft
+                                    [style.cursor]="header.Variable === 'SerialNumber' ? 'pointer' : 'default'"
+                                    (click)="header.Variable === 'SerialNumber' && selectAllIFR1Waypoints()"
+                                    (nzResizeEnd)="onIFR2Resize($event, header.FriendlyName)" nzEllipsis>
+                                    {{header.FriendlyName}}
+                                    <span *ngIf="header.UnitName !== ''">
+                                        ( {{
+                                        header.RequiresUnitConversion
+                                        ? (_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem |
+                                        unitLabel)
+                                        : header.UnitName
+                                        }} )
+                                    </span>
+                                    <nz-resize-handle nzDirection="right">
+                                        <div class="resize-trigger"></div>
+                                    </nz-resize-handle>
+                                </th>
+                                <th *ngIf="header.Visible && header.Variable !== 'SerialNumber'" cdkDrag class="table-column"
+                                    [nzSortFn]="header.Variable === 'SerialNumber'? undefined: true"
+                                    [nzWidth]="header.ColumnWidth" nz-resizable nzColumnKey="{{header.columnKey}}"
+                                    nzBounds="window" nzPreview [style.width.px]="header.ColumnWidth"
+                                    [style.min-width.px]="header.ColumnWidth"
+                                    (nzResizeEnd)="onIFR2Resize($event, header.FriendlyName)" nzEllipsis>
+                                    <div class="drag-header-content">
+                                        {{header.FriendlyName}}
+                                        <span *ngIf="header.UnitName !== ''">
+                                            ( {{
+                                            header.RequiresUnitConversion
+                                            ? (_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem |
+                                            unitLabel)
+                                            : header.UnitName
+                                            }} )
+                                        </span>
+                                    </div>
+                                    <div class="drag-placeholder" *cdkDragPlaceholder></div>
+                                    <nz-resize-handle nzDirection="right" (click)="$event.stopPropagation()" (mousedown)="$event.stopPropagation()">
+                                        <div class="resize-trigger"></div>
+                                    </nz-resize-handle>
+                                </th>
+                            </ng-container>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-template nz-virtual-scroll let-waypoint let-index="index">
+                            <tr [class.selected]="isSelected(waypoint)"
+                                (mousedown)="onRowMouseDown($event,waypoint,index,'selectedWaypoints',getIFR1Waypoints())"
+                                (mouseenter)="onRowMouseEnter($event,waypoint,index,'selectedWaypoints',getIFR1Waypoints())"
+                                (click)="onWaypointSelectRow(waypoint, 'IFR1', $event);onSelectRow($event,waypoint,index,'selectedWaypoints',getIFR1Waypoints(),'IFRMenu')"
+                                class="table-row">
+
+                            <ng-container *ngFor="let header of _magSettingJsonService.IFR1Waypointarr; let i = index">
+                                    <td *ngIf="header.Visible" nzEllipsis
+                                        [nzLeft]="header.Variable === 'SerialNumber'"
+                                        (contextmenu)="onRightClick($event, null, null, 'selectedWaypoints', getIFR1Waypoints(), 'IFRMenu')"
+                                        [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                                        class="table-column"
+                                        [ngStyle]="header.Variable !== 'SerialNumber' ? {'background-color': getTdWarning(header.Variable, waypoint).color, 'color': getTdWarning(header.Variable, waypoint).textColor} : null"
+                                        [title]="getTdWarning(header.Variable, waypoint).tooltip 
+                                            || (header.Variable === 'SerialNumber' ? (i + 1)
+                                              : (header.columnKey === 'action' && i === _magSettingJsonService.IFR1Waypointarr.length - 1) 
+                                                ? 'Add/Import Waypoint'
+                                                : header.RequiresUnitConversion
+                                                  ? (waypoint.ShowEnd && getVariableValue(waypoint, header.Variable, header.EnumName, header.DecimalPlaces, header.IsDateFormat) === 'End'
+                                                      ? 'End'
+                                                      : ((getVariableValue(waypoint, header.Variable, header.EnumName, header.DecimalPlaces, header.IsDateFormat)
+                                                          | unitFromat: header.Variable : (_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 1 ? 'Metric' : 'English') : waypoint)
+                                                          | async
+                                                          | number:getDecimalFormat(header))
+                                                    )
+                                                  : getVariableValue(waypoint, header.Variable, header.EnumName, header.DecimalPlaces, header.IsDateFormat)
+                                            )">
+
+                                        <ng-container *ngIf="header.Variable === 'SerialNumber'">
+                                            {{ index + 1 }}
+                                        </ng-container>
+                                        <ng-container
+                                            *ngIf="index === _magSettingJsonService.IFR1Waypointarr.length - 1 && header.columnKey == 'action'; else otherContent">
+                                            <div class="action-btns">
+                                                <div class="upload-btn-wrapper settings">
+                                                <button nz-button (click)="$event.stopPropagation();addIFR1Waypoint()"
+                                                        nzType="primary">
+                                                        Add Waypoint
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="action-btns">
+                                                <div class="upload-btn-wrapper settings">
+                                                <button nz-button (click)="$event.stopPropagation();importWaypoint()"
+                                                        nzType="primary">
+                                                        Import Waypoint
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </ng-container>
+                                        <ng-template #otherContent>
+                                            <ng-container *ngIf="header.RequiresUnitConversion; else noConversion">
+                                                {{
+                                                waypoint.ShowEnd && getVariableValue(waypoint, header.Variable,
+                                                header.EnumName, header.DecimalPlaces, header.IsDateFormat) === 'End'
+                                                ? 'End'
+                                                : formatValueNoCommas(
+                                                (getVariableValue(waypoint, header.Variable, header.EnumName,
+                                                header.DecimalPlaces, header.IsDateFormat)
+                                                | unitFromat: header.Variable :
+                                            (_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 1
+                                                ? 'Metric' : 'English') : waypoint)
+                                                | async,
+                                                header
+                                                )
+                                                }}
+                                            </ng-container>
+                                            <ng-template #noConversion>
+                                                {{
+                                                getVariableValue(waypoint, header.Variable, header.EnumName,
+                                                header.DecimalPlaces,
+                                                header.IsDateFormat)
+                                                }}
+                                            </ng-template>
+                                        </ng-template>
+                                    </td>
+                                </ng-container>
+                            </tr>
+                        </ng-template>
+                    </tbody>
+                </nz-table>
+                <nz-resize-handle nzDirection="bottom">
+                    <div class="table-resize-handle"></div>
+                </nz-resize-handle>
+            </div>
+        </div>
+
+
+    </nz-collapse-panel>
+
+    <ng-template #settingIFR1Btn>
+        <div class="action-btns">
+            <div class="upload-btn-wrapper settings">
+                <button nz-button nzType="primary" [nzSize]="'small'"
+                    (click)="addIFR1Waypoint();$event.stopPropagation()"
+                    [disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()">
+                    Add Waypoint
+                </button>
+            </div>
+
+            <div class="upload-btn-wrapper settings">
+                <button nz-button nzType="primary" [nzSize]="'small'"
+                    (click)="importWaypoint();$event.stopPropagation()"
+                    [disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()">
+                    Import Waypoint
+                </button>
+            </div>
+            <div class="upload-btn-wrapper settings">
+                <button nz-button nzType="primary" [nzSize]="'small'" title="Column Options"
+                    (click)="$event.stopPropagation();onSettingsIFR1Columns()"><span nz-icon nzType="setting"
+                        nzTheme="outline"></span></button>
+            </div>
+        </div>
+    </ng-template>
+</nz-collapse>
+
+<nz-modal appDraggableModal [(nzVisible)]="isMFMColumnOptionVissible" nzTitle="Column Options" nzMask="false"
+    (nzOnCancel)="onMFMColumnOptionCancel()">
+    <div *nzModalContent class="transfer-check column-options-content">
+        <div class="transfer-wrapper">
+            <nz-transfer *ngIf="_magSettingJsonService.mfmUserList?.length > 0"
+                [nzDataSource]="_magSettingJsonService.mfmUserList" [nzTitles]="['Available', 'Selected']"
+                [nzFilterOption]="filterOption" [nzDisabled]="disabled" [nzShowSearch]="ShowSearch"
+                (nzChange)="changeMFM($event)" class="transfer-check" nzSearchPlaceholder="Search Here">
+            </nz-transfer>
+            <div class="transfer-ud-actions">
+                <button nz-button class="ud-btn" [disabled]="!exactlyOneSelectedMFMItem" (click)="moveUpMFM()">U</button>
+                <button nz-button class="ud-btn" [disabled]="!exactlyOneSelectedMFMItem" (click)="moveDownMFM()">D</button>
+            </div>
+        </div>
+
+        <div style="margin-top: 8px;">
+            <nz-switch [(ngModel)]="ShowSearch" nzCheckedChildren="Show Search"
+                nzUnCheckedChildren="Show Search"></nz-switch>
+        </div>
+    </div>
+
+    <div *nzModalFooter>
+        <button nz-button nzType="default" class="default" [disabled]="!isMFMTransferListModified()"
+            [class.disabled-red]="!isMFMTransferListModified()"
+            (click)="isMFMTransferListModified() && defaultMFMColumnOptions()">Default</button>
+        <button nz-button nzType="primary" (click)="onSubmitMFMColumOptions()">Ok</button>
+        <button nz-button nzType="default" (click)="onMFMColumnOptionCancel()">Cancel</button>
+    </div>
+</nz-modal>
+
+
+<nz-modal appDraggableModal [(nzVisible)]="isIFR1ColumnOptionVissible" nzTitle="Column Options" nzMask="false"
+    (nzOnCancel)="onIFR1ColumnOptionCancel()">
+    <div *nzModalContent class="transfer-check column-options-content">
+        <div class="transfer-wrapper">
+            <nz-transfer *ngIf="_magSettingJsonService.IFR1UserList?.length > 0"
+                [nzDataSource]="_magSettingJsonService.IFR1UserList" [nzTitles]="['Available', 'Selected']"
+                [nzDisabled]="disabled" [nzShowSearch]="ShowSearch" (nzChange)="changeIFR1($event)" class="transfer-check"
+                nzSearchPlaceholder="Search Here">
+            </nz-transfer>
+            <div class="transfer-ud-actions">
+                <button nz-button class="ud-btn" [disabled]="!exactlyOneSelectedIFR1Item" (click)="moveUpIFR1()">U</button>
+                <button nz-button class="ud-btn" [disabled]="!exactlyOneSelectedIFR1Item" (click)="moveDownIFR1()">D</button>
+            </div>
+        </div>
+
+        <div style="margin-top: 8px;">
+            <nz-switch [(ngModel)]="ShowSearch" nzCheckedChildren="Show Search"
+                nzUnCheckedChildren="Show Search"></nz-switch>
+        </div>
+    </div>
+
+    <div *nzModalFooter>
+        <button nz-button nzType="default" class="default" [disabled]="!isIFR1TransferListModified()"
+            [class.disabled-red]="!isIFR1TransferListModified()"
+            (click)="isIFR1TransferListModified() && defaultIFR1ColumnOptions()">Default</button>
+        <button nz-button nzType="primary" (click)="onSubmitIFR1ColumOptions()">Ok</button>
+        <button nz-button nzType="default" (click)="onIFR1ColumnOptionCancel()">Cancel</button>
+    </div>
+</nz-modal>
+
+<nz-modal appDraggableModal [(nzVisible)]="waypointModalVissible" nzWidth="800px" nzTitle="Import Waypoints" nzMask="false"
+    (nzOnCancel)="waypointModalCancel()">
+    <div *nzModalContent class="transfer-check">
+        <nz-divider nzPlain
+            nzText="_____Local Directory_____________________________________________________________________________________________________________"
+            nzOrientation="left"></nz-divider>
+        <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="15">
+                <nz-form-item>
+                    <nz-form-control [nzSpan]="24" nzHasFeedback nzValidatingTip="Validating...">
+                        <input nz-input [value]="filename" readonly />
+                    </nz-form-control>
+                </nz-form-item>
+            </div>
+
+            <div nz-col [nzSpan]="3">
+                <nz-form-item>
+                    <nz-form-control [nzSpan]="24" nzHasFeedback nzValidatingTip="Validating...">
+                        <div class="upload-btn-wrapper upload">
+                            <button nz-button nzType="primary" [attr.title]="filename || 'No file chosen'"> Browse
+                                <input type="file" accept=".dat" (change)="upload($event)" (click)="reset($event)" />
+                            </button>
+                        </div>
+                    </nz-form-control>
+                </nz-form-item>
+            </div>
+
+            <div class="upload-btn-wrapper upload">
+                <button nz-button nzType="primary" (click)="openBGSWebQueryModal()">Query BGS Websites</button>
+            </div>
+
+            <div class="import">
+                <button nz-button nzType="primary" [nzSize]="'small'" title="Column Options"
+                    (click)="$event.stopPropagation();onSettingsImportColumns()">
+                    <span nz-icon nzType="setting" nzTheme="outline"></span></button>
+            </div>
+
+            <nz-modal appDraggableModal [(nzVisible)]="isImportColumnOptionVissible" nzTitle="Column Options" nzMask="false"
+                (nzOnCancel)="onImportColumnOptionCancel()">
+
+                <div *nzModalContent class="transfer-check">
+                    <nz-transfer *ngIf="_magSettingJsonService.ImportUserList?.length > 0"
+                        [nzDataSource]="_magSettingJsonService.ImportUserList" [nzTitles]="['Available', 'Selected']"
+                        [nzDisabled]="disabled" [nzShowSearch]="ShowSearch" (nzChange)="changeImport($event)"
+                        class="transfer-check" nzSearchPlaceholder="Search Here">
+                    </nz-transfer>
+
+                    <div style="margin-top: 8px;">
+                        <nz-switch [(ngModel)]="ShowSearch" nzCheckedChildren="Show Search"
+                            nzUnCheckedChildren="Show Search"></nz-switch>
+                    </div>
+                </div>
+
+                <div *nzModalFooter>
+                    <button nz-button nzType="default" class="default"
+                        (click)="defaultImportColumnOptions()">Default</button>
+                    <button nz-button nzType="primary" (click)="onSubmitImportColumOptions()">Ok</button>
+                    <button nz-button nzType="default" (click)="onImportColumnOptionCancel()">Cancel</button>
+                </div>
+            </nz-modal>
+
+        </div>
+        <nz-divider nzPlain
+            nzText="_____Waypoints________________________________________________________________________________________________________________"
+            nzOrientation="left"></nz-divider>
+
+        <div class="content original-table">
+            <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="24" [nzVirtualMinBufferPx]="750"
+                [nzVirtualMaxBufferPx]="1600" [nzData]="importedWaypoints" [nzVirtualForTrackBy]="trackByIndex"
+                (nzQueryParams)="sortimportTableData($event)" nzSize="small" [nzFrontPagination]="false"
+                (contextmenu)="onRightClick($event,null,null,'SelectedMagSettingData',importedWaypoints,'ImportMenu')"
+                [nzShowPagination]="false" [nzScroll]="{  x: '2200px', y: '250px' }" nzTableLayout="fixed">
+                <thead>
+                    <tr class="table-row">
+                        <th [style.width.px]="50" [style.min-width.px]="50">Sl.No</th>
+                        <ng-container *ngFor="let header of _magSettingJsonService.ImportWaypointarr">
+                            <th *ngIf="header.Visible" class="table-column"
+                                [nzSortFn]=" header.Variable == null? undefined: true" [nzWidth]="header.ColumnWidth"
+                                nz-resizable nzColumnKey="{{header.Variable}}" nzBounds="window" nzPreview
+                                [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                                (nzResizeEnd)="onImportResize($event, header.FriendlyName)"
+                                (contextmenu)="onRightClick($event,null,null,'',importedWaypoints,'importGridMenu')"
+                                nzEllipsis>
+                                {{header.FriendlyName}}
+                                <span *ngIf="header.UnitName !== ''">
+                                    ( {{
+                                    header.RequiresUnitConversion
+                                    ? (_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem |
+                                    unitLabel)
+                                    : header.UnitName
+                                    }} )
+                                </span>
+                                <ng-container *ngIf="header.Variable === null">
+                                    <label nz-checkbox [(ngModel)]="selectAll"
+                                        (ngModelChange)="onSelectAll($event)"></label>
+                                </ng-container>
+                                <nz-resize-handle nzDirection="right">
+                                    <div class="resize-trigger"></div>
+                                </nz-resize-handle>
+                            </th>
+                        </ng-container>
+                        <th style="width: auto;"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-template nz-virtual-scroll let-waypoint let-index="index">
+                        <tr [class.selected]="isImportWaypointSelected(waypoint)"
+                            (contextmenu)="onRightClick($event,null,null,'SelectedMagSettingData',importedWaypoints,'ImportMenu')"
+                            (click)="onImportWaypointSelectRow(waypoint);onSelectRow($event,waypoint,index,'SelectedMagSettingData',importedWaypoints,'ImportMenu')"
+                            class="table-row">
+                            <td nzEllipsis [style.width.px]="50" [style.min-width.px]="50" [title]="index + 1">
+                                {{ index + 1 }} </td>
+                            <ng-container *ngFor="let header of _magSettingJsonService.ImportWaypointarr;">
+                                <td *ngIf="header.Visible" nzEllipsis [style.width.px]="header.ColumnWidth"
+                                    class="table-column" [style.min-width.px]="header.ColumnWidth" [title]="header.Variable === 'SerialNumber' ? index + 1
+                                    : header.RequiresUnitConversion
+                                        ? (waypoint[header.Variable] !== undefined && waypoint[header.Variable] !== null && waypoint[header.Variable] !== ''
+                                            ? ((waypoint[header.Variable]
+                                                | unitFromat:header.Variable:
+                                                (_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 1 ?
+                                                'Metric' : 'English'))
+                                                | async
+                                                | number:getDecimalFormat(header))
+                                            : '0.000')
+                                        : (waypoint[header.Variable] !== undefined && waypoint[header.Variable] !== null && waypoint[header.Variable] !== ''
+                                            ? (header.Variable === 'CalculatedDate' ? waypoint[header.Variable] : formatValueNoCommas(waypoint[header.Variable], header))
+                                            : (header.Variable === 'CalculatedDate' ? '' : '0.000'))">
+                                    <!-- <ng-container *ngIf="header.Variable === 'SerialNumber'">
+                                        {{ index + 1 }}
+                                    </ng-container> -->
+                                    <ng-container *ngIf="header.FriendlyName === ''">
+                                        <label nz-checkbox [(ngModel)]="waypoint.selected"
+                                            (ngModelChange)="onCheckboxChange(waypoint, $event)"></label>
+                                    </ng-container>
+                                    <!-- <ng-container
+                                        *ngIf="header.Variable !== 'SerialNumber' && header.FriendlyName != ''">
+
+                                        {{ (waypoint[header.Variable] !== undefined && waypoint[header.Variable] !==
+                                        null && waypoint[header.Variable] !== ''
+                                        ? getVariableValue(waypoint, header.Variable, header.EnumName, header.FormatType,header.IsDateFormat)
+                                        : '0.000') }}
+                                    </ng-container> -->
+                                    <ng-container
+                                        *ngIf="header.Variable !== 'SerialNumber' && header.FriendlyName != ''">
+                                        <ng-container *ngIf="header.RequiresUnitConversion; else noConversion">
+                                            {{
+                                            waypoint.ShowEnd &&
+                                            getVariableValue(
+                                            waypoint,
+                                            header.Variable,
+                                            header.EnumName,
+                                            header.DecimalPlaces,
+                                            header.IsDateFormat
+                                            ) === 'End'
+                                            ? 'End'
+                                            : formatValueNoCommas(
+                                            (
+                                            getVariableValue(
+                                            waypoint,
+                                            header.Variable,
+                                            header.EnumName,
+                                            header.DecimalPlaces,
+                                            header.IsDateFormat
+                                            )
+                                            | unitFromat: header.Variable :
+                                            (_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 1
+                                            ? 'Metric'
+                                            : 'English') : waypoint
+                                            )
+                                            | async,
+                                            header
+                                            )
+                                            }}
+                                        </ng-container>
+                                        <ng-template #noConversion>
+                                            {{ (waypoint[header.Variable] !== undefined && waypoint[header.Variable] !==
+                                            null && waypoint[header.Variable] !== ''
+                                            ? (header.Variable === 'CalculatedDate' ? waypoint[header.Variable] : formatValueNoCommas(waypoint[header.Variable], header))
+                                            : (header.Variable === 'CalculatedDate' ? '' : '0.000')) }}
+                                        </ng-template>
+                                    </ng-container>
+                                </td>
+                            </ng-container>
+                        </tr>
+                    </ng-template>
+                </tbody>
+            </nz-table>
+        </div>
+    </div>
+
+    <div *nzModalFooter>
+        <!-- <button nz-button nzType="primary" [disabled]="importedWaypoints?.length == 0" (click)="importData()">Import</button> -->
+        <button nz-button nzType="primary" [disabled]="!importButtonEnabled" (click)="importData()">Import</button>
+        <button nz-button nzType="default" (click)="waypointModalCancel()">Cancel</button>
+    </div>
+</nz-modal>
+
+<ul nz-menu *ngIf="showMenu" [style.left.px]="menuPosition.x" [style.top.px]="menuPosition.y" class="right-menu">
+    <!-- <li nz-menu-item (click)="_internalUserCommonService.selectedWellDataForInternalUser.LockedBy?.toLowerCase() == _commonService.userInfo.email?.toLowerCase() ? 
+            copyMFMWaypoint() : $event.preventDefault()"
+        [nzDisabled]="selectedWaypoints?.length > 1 || _internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase() || getMFMWaypoints().length === 0" > Copy Waypoint
+    </li> -->
+
+    <!-- <li nz-menu-item
+    (click)="_internalUserCommonService.selectedWellDataForInternalUser.LockedBy?.toLowerCase() == _commonService.userInfo.email?.toLowerCase() ? deleteMFMWaypoint() : $event.preventDefault()"
+    [nzDisabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase() || getMFMWaypoints().length === 0">Delete Waypoint
+    </li> -->
+
+    <li nz-menu-item (click)="!isWaypointCopyDisabled() && _internalUserCommonService.selectedWellDataForInternalUser.LockedBy?.toLowerCase() == _commonService.userInfo.email?.toLowerCase() ? 
+     copyMFMWaypoint() : $event.preventDefault()" [nzDisabled]="isWaypointCopyDisabled()">
+        Copy Waypoint </li>
+    <li nz-menu-item (click)="!isWaypointDeletionDisabled() && deleteMFMWaypoint()"
+        [nzDisabled]="isWaypointDeletionDisabled()">
+        Delete Waypoint</li>
+</ul>
+
+<ul nz-menu *ngIf="IFRMenu" [style.left.px]="menuPosition.x" [style.top.px]="menuPosition.y" class="right-menu">
+    <!-- <li nz-menu-item
+    (click)="_internalUserCommonService.selectedWellDataForInternalUser.LockedBy?.toLowerCase() == _commonService.userInfo.email?.toLowerCase() ? copyIFR1Waypoint() : $event.preventDefault()"
+    [nzDisabled]="selectedWaypoints?.length > 1 || _internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase() || getIFR1Waypoints().length === 0">
+    Copy Waypoint</li> -->
+
+    <!-- <li nz-menu-item
+        (click)="_internalUserCommonService.selectedWellDataForInternalUser.LockedBy?.toLowerCase() == _commonService.userInfo.email?.toLowerCase() ? deleteIFR1Waypoint() : $event.preventDefault()"
+        [nzDisabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase() || getIFR1Waypoints().length === 0">
+        Delete Waypoint
+    </li> -->
+
+    <!-- <li nz-menu-item
+        (click)="_internalUserCommonService.selectedWellDataForInternalUser.LockedBy?.toLowerCase() == _commonService.userInfo.email?.toLowerCase() ? pullGridConvergence() : $event.preventDefault()"
+        [nzDisabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase() || getIFR1Waypoints().length === 0">
+        Pull Grid Conv form Well Info
+    </li> -->
+
+    <li nz-menu-item
+        (click)="!isCopyDisabled() && _internalUserCommonService.selectedWellDataForInternalUser.LockedBy?.toLowerCase() == _commonService.userInfo.email?.toLowerCase() ? copyIFR1Waypoint() : $event.preventDefault()"
+        [nzDisabled]="isCopyDisabled()">
+        Copy Waypoint
+    </li>
+
+    <li nz-menu-item (click)="!isDeleteDisabled() && deleteIFR1Waypoint()" [nzDisabled]="isDeleteDisabled()">
+        Delete Waypoint
+    </li>
+
+    <li nz-menu-item (click)="handlePullGridConvergence()"
+        [nzDisabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase() || getIFR1Waypoints().length === 0">
+        Pull Grid Conv from Well Info
+    </li>
+
+</ul>
+
+<ul nz-menu *ngIf="importGridMenu" [style.left.px]="menuPosition.x" [style.top.px]="menuPosition.y"
+    class="right-menu importMenu-right-menu">
+    <li nz-menu-item (click)="importWaypointColumnModal()">Column Options...</li>
+</ul>
+
+<nz-modal appDraggableModal [(nzVisible)]="importGridHeaderMenu" nzTitle="Column Options" nzMask="false"
+    (nzOnCancel)="onCancelImportGridColumnOption()">
+    <div *nzModalContent class="transfer-check">
+        <nz-transfer *ngIf="importheaderList.length > 0" [nzDataSource]="importheaderList"
+            [nzTitles]="['Available', 'Selected']" [nzDisabled]="disabled" [nzShowSearch]="showSearch"
+            nzSearchPlaceholder="Search Here" [nzFilterOption]="filterOption" (nzChange)="onChangeImport($event)"
+            class="transfer-check">
+        </nz-transfer>
+
+        <div style="margin-top: 8px;">
+            <nz-switch [(ngModel)]="showSearch" nzCheckedChildren="Show Search"
+                nzUnCheckedChildren="Show Search"></nz-switch>
+        </div>
+    </div>
+
+    <div *nzModalFooter>
+        <button nz-button nzType="default" class="default" (click)="defaultImportGridColumnOptions()">Default</button>
+        <button nz-button nzType="primary" (click)="onSubmitImportGridColumOptions()"
+            [disabled]="!isTransferChanged">Ok</button>
+        <button nz-button nzType="default" (click)="onCancelImportGridColumnOption()">Cancel</button>
+    </div>
+</nz-modal>
+
+<ul nz-menu *ngIf="ImportMenu" [style.left.px]="menuPosition.x" [style.top.px]="menuPosition.y"
+    class="right-menu importMenu-right-menu">
+    <li nz-menu-item (click)='copyImportedWaypoint()' [nzDisabled]="SelectedMagSettingData.length === 0">Copy Ctrl+C
+    </li>
+    <li nz-menu-item (click)='pasteImportedWaypoint()'>Paste Ctrl+V</li>
+</ul>
+
+<!-- BGS Web Query -->
+<nz-modal appDraggableModal [(nzVisible)]="isBGSWebQueryVisible" nzWidth="800px" nzTitle="BGS Web Query" nzMask="false"
+    (nzOnCancel)="onCancelBGSWebQuery()">
+
+    <div *nzModalContent>
+        <div nz-row [nzGutter]="24">
+            <nz-col [nzSpan]="9">
+                <nz-form-item>
+                    <nz-form-label [nzMd]="4" [nzSm]="24" nzLabelAlign="left">Filter :</nz-form-label>
+                    <nz-form-control [nzMd]="20" [nzSm]="24">
+                        <input nz-input [nzSize]="'small'" />
+                    </nz-form-control>
+                </nz-form-item>
+            </nz-col>
+            <nz-col [nzSpan]="6">
+                <nz-form-item>
+                    <nz-form-label [nzMd]="8" [nzSm]="24" nzLabelAlign="left">Distance :</nz-form-label>
+                    <nz-form-control [nzMd]="16" [nzSm]="24" [(ngModel)]="ifrDistanceValue"
+                        [ngModelOptions]="{standalone: true}">
+                        <input nz-input [nzSize]="'small'" />
+                    </nz-form-control>
+                </nz-form-item>
+            </nz-col>
+            <nz-col [nzSpan]="4">
+                <nz-form-item>
+                    <nz-form-control [nzMd]="24" [nzSm]="24">
+                        <nz-select [nzSize]="'small'" [(ngModel)]="selectedDistanceOption"
+                            [ngModelOptions]="{standalone: true}">
+                            <nz-option *ngFor="let data of ifrDistanceOptionArr" [nzValue]="data.value"
+                                [nzLabel]="data.label"></nz-option>
+                        </nz-select>
+                    </nz-form-control>
+                </nz-form-item>
+            </nz-col>
+            <nz-col [nzSpan]="5">
+                <nz-form-item>
+                    <nz-form-control [nzMd]="20" [nzSm]="20">
+                        <button nz-button nzType="primary" (click)="getWaypointsFileNamesFromWebsite()"
+                            [nzSize]="'small'">Query BGS File List</button>
+                    </nz-form-control>
+                </nz-form-item>
+            </nz-col>
+        </div>
+
+        <div nz-row [nzGutter]="24">
+            <nz-col [nzSpan]="10">
+                <div class="ifr-list">
+                    <ul>
+                        <li *ngFor="let item of ifrDataList" [class.selectedBgs]="isImportBgsSelected(item)"
+                            (click)="selectItem(item)">{{item}}</li>
+                    </ul>
+                </div>
+            </nz-col>
+            <nz-col [nzSpan]="14">
+                <div class="list-content">
+                    <nz-tabset>
+                        <nz-tab nzTitle="Header Info">
+                            <nz-form-item>
+                                <nz-form-label [nzSm]="12" [nzXs]="24" nzFor="field">Field :</nz-form-label>
+                                <nz-form-control [nzSm]="12" [nzXs]="24">
+                                    <input nz-input [ngModel]="selectedbgsSummaryValues?.Field" disabled="true" />
+                                </nz-form-control>
+                            </nz-form-item>
+                            <nz-form-item>
+                                <nz-form-label [nzSm]="12" [nzXs]="24" nzFor="pad/rig">Pad/Rig :</nz-form-label>
+                                <nz-form-control [nzSm]="12" [nzXs]="24">
+                                    <input nz-input [ngModel]="selectedbgsSummaryValues?.PadRigInstallation"
+                                        disabled="true" />
+                                </nz-form-control>
+                            </nz-form-item>
+                            <nz-form-item>
+                                <nz-form-label [nzSm]="12" [nzXs]="24" nzFor="well">Well :</nz-form-label>
+                                <nz-form-control [nzSm]="12" [nzXs]="24">
+                                    <input nz-input [ngModel]="selectedbgsSummaryValues?.Well" disabled="true" />
+                                </nz-form-control>
+                            </nz-form-item>
+                            <nz-form-item>
+                                <nz-form-label [nzSm]="12" [nzXs]="24" nzFor="depth">Depth(meters,kilometers,feet)
+                                    :</nz-form-label>
+                                <nz-form-control [nzSm]="12" [nzXs]="24">
+                                    <input nz-input [ngModel]="selectedbgsSummaryValues?.Depths" disabled="true" />
+                                </nz-form-control>
+                            </nz-form-item>
+                            <nz-form-item>
+                                <nz-form-label [nzSm]="12" [nzXs]="24" nzFor="TVDreferenceto">TVD reference
+                                    to(E.g.MSL,RKB,RT) :</nz-form-label>
+                                <nz-form-control [nzSm]="12" [nzXs]="24">
+                                    <input nz-input [ngModel]="selectedbgsSummaryValues?.TvdReferenceTo"
+                                        disabled="true" />
+                                </nz-form-control>
+                            </nz-form-item>
+                            <nz-form-item>
+                                <nz-form-label [nzSm]="12" [nzXs]="24" nzFor="referencetomsl">Reference to MSL
+                                    :</nz-form-label>
+                                <nz-form-control [nzSm]="12" [nzXs]="24">
+                                    <input nz-input [ngModel]="selectedbgsSummaryValues?.ReferenceToMsl"
+                                        disabled="true" />
+                                </nz-form-control>
+                            </nz-form-item>
+                            <nz-form-item>
+                                <nz-form-label [nzSm]="12" [nzXs]="24" nzFor="datum">Datum(E.g.WGS84,ED50)
+                                    :</nz-form-label>
+                                <nz-form-control [nzSm]="12" [nzXs]="24">
+                                    <input nz-input [ngModel]="selectedbgsSummaryValues?.Datum" disabled="true" />
+                                </nz-form-control>
+                            </nz-form-item>
+                            <nz-form-item>
+                                <nz-form-label [nzSm]="12" [nzXs]="24" nzFor="position">Position(decdegree or decminsec)
+                                    :</nz-form-label>
+                                <nz-form-control [nzSm]="12" [nzXs]="24">
+                                    <input nz-input [ngModel]="selectedbgsSummaryValues?.Position" disabled="true" />
+                                </nz-form-control>
+                            </nz-form-item>
+                            <nz-form-item>
+                                <nz-form-label [nzSm]="12" [nzXs]="24" nzFor="calculationDate">Calculation Date
+                                    :</nz-form-label>
+                                <nz-form-control [nzSm]="12" [nzXs]="24">
+                                    <input nz-input [ngModel]="selectedbgsSummaryValues?.Date" disabled="true" />
+                                </nz-form-control>
+                            </nz-form-item>
+                            <nz-form-item>
+                                <nz-form-label [nzSm]="12" [nzXs]="24" nzFor="mfd">Magnetic Field Model
+                                    :</nz-form-label>
+                                <nz-form-control [nzSm]="12" [nzXs]="24">
+                                    <input nz-input [ngModel]="selectedbgsSummaryValues?.MagneticFieldModel"
+                                        disabled="true" />
+                                </nz-form-control>
+                            </nz-form-item>
+                        </nz-tab>
+                        <nz-tab nzTitle="Text File Contents">
+                            <pre>{{ ifrTextFileContent }}</pre>
+                        </nz-tab>
+                    </nz-tabset>
+                </div>
+            </nz-col>
+        </div>
+        <div class="bgs-table original-table">
+            <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="1" [nzData]="importedWaypointsFromQueryBGS"
+                [nzVirtualForTrackBy]="trackByIndex" [nzFrontPagination]="false" [nzShowPagination]="false"
+                [nzScroll]="{ x: '100%', y: '240px' }" nzSize="small">
+                <thead>
+                    <tr class="table-row">
+                        <ng-container *ngFor="let header of _magSettingJsonService.bgsQueryWebList">
+                            <th *ngIf="header.Visible" class="table-column" nzColumnKey="{{header.ColumnKey}}"
+                                [nzWidth]="header.ColumnWidth" nz-resizable nzBounds="window" nzPreview
+                                [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                                (nzResizeEnd)="onBGSQueryWebResize($event, header.FriendlyName)" nzEllipsis>
+                                {{header.FriendlyName}}
+                                <span *ngIf="header.UnitName !== ''">({{header.UnitName}})</span>
+                                <nz-resize-handle nzDirection="right">
+                                    <div class="resize-trigger"></div>
+                                </nz-resize-handle>
+                            </th>
+                        </ng-container>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-template nz-virtual-scroll let-row let-index="index">
+                        <tr class="table-row">
+                            <ng-container *ngFor="let header of _magSettingJsonService.bgsQueryWebList">
+                                <ng-container *ngIf="header.Visible">
+                                    <td nzEllipsis [style.width.px]="header.ColumnWidth"
+                                        [style.min-width.px]="header.ColumnWidth">
+                                        <ng-container *ngIf="header.Variable === 'SerialNumber'; else otherContent">
+                                            {{ index + 1 }}
+                                        </ng-container>
+                                        <ng-template #otherContent>
+                                            <span
+                                                [title]="row | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset">
+                                                {{ row |
+                                                variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset
+                                                }}
+                                            </span>
+                                        </ng-template>
+                                    </td>
+                                </ng-container>
+                            </ng-container>
+                        </tr>
+                    </ng-template>
+                </tbody>
+            </nz-table>
+        </div>
+    </div>
+
+    <div *nzModalFooter>
+        <button nz-button nzType="primary" (click)="onSubmitBGSWebQuery()"
+            [disabled]="importedWaypointsFromQueryBGS.length === 0">Ok</button>
+        <button nz-button nzType="default" (click)="onCancelBGSWebQuery()">Cancel</button>
+    </div>
+</nz-modal>

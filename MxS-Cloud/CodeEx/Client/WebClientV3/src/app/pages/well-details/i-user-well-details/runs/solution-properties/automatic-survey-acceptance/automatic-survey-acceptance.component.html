@@ -1,0 +1,540 @@
+<div class="soluntion-properties" [ngClass]="{'asaDisabled': isASADisabled}">
+  <form nz-form [formGroup]="automaticSurveyAcceptanceForm">
+    <div class="heading" [class.disabled-section]="!hasSolutionData()"> Add Rule </div>
+    <div class="content original-table disabledstatus" [class.disabled-section]="!hasSolutionData()">
+      <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="26" [nzVirtualMinBufferPx]="1000"
+        [nzVirtualMaxBufferPx]="2000" [nzData]="_internalUserCommonService?.selectedSolution?.ASARules"
+        [nzVirtualForTrackBy]="trackByIndex" [nzFrontPagination]="false" [nzShowPagination]="false"
+        [nzScroll]="{ x: '1200px', y: '200px' }"
+        [ngClass]="{'disabled-table': !isRunNumberValid() || !hasSolutionData()}"
+        (nzQueryParams)="sortTableData($event,'filteredASARule')"
+        (contextmenu)="onRightClick($event,null,null,'selectedAsaRuleData',_internalUserCommonService?.selectedSolution?.ASARules,'showMenu')"
+        (click)="setActiveTable('asa')" nzSize="small" nzTableLayout="fixed">
+        <thead>
+          <tr class="table-row">
+            <th [style.width.px]="50" [style.min-width.px]="50">Sl.No</th>
+            <ng-container *ngFor="let header of addRuleHeadersArr; let i = index; trackBy: trackByIndex">
+              <th *ngIf="header.Visible" class="table-column" nz-resizable nzBounds="window" nzPreview
+                [nzWidth]="header.ColumnWidth" [nzSortFn]="header.showSortIcon"
+                (nzResizeEnd)="addRuleHeaderResize($event, header.FriendlyName)" [style.width.px]="header.ColumnWidth"
+                [style.min-width.px]="header.ColumnWidth" nzColumnKey="{{header.Variable}}" nzEllipsis>
+                {{header.FriendlyName}}
+                <nz-resize-handle nzDirection="right">
+                  <!-- <div class="resize-trigger"></div> -->
+                  <div class="right-wrap">
+                    <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                  </div>
+                </nz-resize-handle>
+              </th>
+            </ng-container>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-template nz-virtual-scroll let-well let-index="index">
+            <tr class="table-row" [class.selected]="isSelected(well,'selectedAsaRuleData')"
+              [class.editing]="isRowInEditMode(well.Id)" [class.invalid-rule-row]="well.IsValidRule === false"
+              (click)="onSelectRow($event, well, index,'selectedAsaRuleData',_internalUserCommonService?.selectedSolution?.ASARules,'showMenu')"
+              (mousedown)="onRowMouseDown($event, well, index, 'selectedAsaRuleData', _internalUserCommonService?.selectedSolution?.ASARules)"
+              (mouseenter)="onRowMouseEnter($event, well, index, 'selectedAsaRuleData', _internalUserCommonService?.selectedSolution?.ASARules)">
+              <td nzEllipsis [style.width.px]="50" [style.min-width.px]="50" [title]="index + 1">{{ index + 1 }}</td>
+              <ng-container *ngFor="let header of addRuleHeadersArr">
+                <td *ngIf="header.Visible" nzEllipsis [style.width.px]="header.ColumnWidth"
+                  [style.min-width.px]="header.ColumnWidth"
+                  (contextmenu)="onRightClick($event,well,index,'selectedAsaRuleData',_internalUserCommonService?.selectedSolution?.ASARules,'showMenu')">
+                  <ng-container [ngSwitch]="header.FriendlyName">
+                    <label *ngSwitchCase="'Enabled'" nz-checkbox [(ngModel)]="well.IsEnabled"
+                      (ngModelChange)="_internalUserCommonService.wellModifiedStatus(_internalUserCommonService.selectedWellDataForInternalUser.Id, true)"
+                      [ngModelOptions]="{standalone: true}"
+                      [disabled]="well.IsMandatory || _internalUserCommonService.isWellPropertiesLocked()"></label>
+                    <span *ngSwitchCase="'Rule Name'">
+                      <!-- Show plain text by default, edit mode when row is selected -->
+                      <ng-container *ngIf="!isRowInEditMode(well.Id); else editRuleName">
+                        <span class="editable-text"
+                          [class.disabled]="well.IsMandatory || _internalUserCommonService.isWellPropertiesLocked()"
+                          [title]="'Click to select and edit: ' + getDisplayValue(well, 'RuleName')">
+                          {{ getDisplayValue(well, 'RuleName') }}
+                        </span>
+                      </ng-container>
+                      <ng-template #editRuleName>
+                        <input nz-input type="text" [(ngModel)]="well.RuleName"
+                          (ngModelChange)="_internalUserCommonService.wellModifiedStatus(_internalUserCommonService.selectedWellDataForInternalUser.Id, true)"
+                          [ngModelOptions]="{standalone: true}" nzSize="small"
+                          [disabled]="well.IsMandatory || _internalUserCommonService.isWellPropertiesLocked()" />
+                      </ng-template>
+                    </span>
+                    <span *ngSwitchCase="'PreCondition'">
+                      <!-- Show plain text by default, edit mode when row is selected -->
+                      <ng-container *ngIf="!isRowInEditMode(well.Id); else editPreCondition">
+                        <span class="editable-text"
+                          [class.disabled]="well.IsMandatory || _internalUserCommonService.isWellPropertiesLocked()"
+                          [title]="'Click to select and edit: ' + getDisplayValue(well, 'PreCondition')">
+                          {{ getDisplayValue(well, 'PreCondition') }}
+                        </span>
+                      </ng-container>
+                      <ng-template #editPreCondition>
+                        <nz-select [ngModel]="getSelectedPreConditionId(well)"
+                          (ngModelChange)="_internalUserCommonService.wellModifiedStatus(_internalUserCommonService.selectedWellDataForInternalUser.Id, true); onPreConditionRuleChange($event,well)"
+                          [ngModelOptions]="{standalone: true}"
+                          [disabled]="well.IsMandatory || _internalUserCommonService.isWellPropertiesLocked()">
+                          <nz-option *ngFor="let rule of preConditionRules" [nzValue]="rule.Id"
+                            [nzLabel]="rule.RuleName"></nz-option>
+                        </nz-select>
+                      </ng-template>
+                    </span>
+                    <span *ngSwitchCase="'Equation 1'">
+                      <!-- Show plain text by default, edit mode when row is selected -->
+                      <ng-container *ngIf="!isRowInEditMode(well.Id); else editLHS">
+                        <span class="editable-text"
+                          [class.disabled]="well.IsMandatory || _internalUserCommonService.isWellPropertiesLocked()"
+                          [title]="'Click to select and edit: ' + getDisplayValue(well, 'LHS')">
+                          {{ getDisplayValue(well, 'LHS') }}
+                        </span>
+                      </ng-container>
+                      <ng-template #editLHS>
+                        <input nz-input [(ngModel)]="well.LHS" [class.invalid-expression]="well.IsValidRule === false"
+                          [class.valid-expression]="well.IsValidRule === true && well.LHS && well.RHS"
+                          (ngModelChange)="_internalUserCommonService.wellModifiedStatus(_internalUserCommonService.selectedWellDataForInternalUser.Id, true); onEquationChange(well)"
+                          [ngModelOptions]="{standalone: true}" [nzAutocomplete]="auto"
+                          [disabled]="well.IsMandatory || _internalUserCommonService.isWellPropertiesLocked()"
+                          nzSize="small" (input)="searchASAEquation(well.LHS)" (focus)="showEquationList()"
+                          #triggerLHS="nzAutocompleteTrigger" />
+                        <nz-autocomplete #auto>
+                          <nz-auto-option *ngFor="let option of filteredOptions | alphabeticalSort:'name'"
+                            [nzValue]="option.value" [nzLabel]="option.text"
+                            (mousedown)="selectASAOption(option.value, well, 'LHS')">
+                            {{ option.text }}
+                          </nz-auto-option>
+                        </nz-autocomplete>
+                      </ng-template>
+                    </span>
+                    <span *ngSwitchCase="'Operator'">
+                      <!-- Show plain text by default, edit mode when row is selected -->
+                      <ng-container *ngIf="!isRowInEditMode(well.Id); else editOperator">
+                        <span class="editable-text"
+                          [class.disabled]="well.IsMandatory || _internalUserCommonService.isWellPropertiesLocked()"
+                          [title]="'Click to select and edit: ' + getDisplayValue(well, 'Operator')">
+                          {{ getDisplayValue(well, 'Operator') }}
+                        </span>
+                      </ng-container>
+                      <ng-template #editOperator>
+                        <nz-select nzShowSearch [(ngModel)]="well.Operator"
+                          (ngModelChange)="_internalUserCommonService.wellModifiedStatus(_internalUserCommonService.selectedWellDataForInternalUser.Id, true)"
+                          [ngModelOptions]="{standalone: true}"
+                          [disabled]="well.IsMandatory || _internalUserCommonService.isWellPropertiesLocked()">
+                          <nz-option *ngFor="let item of operatorsEnum | enumKeyValueList | alphabeticalSort:'name'"
+                            [nzLabel]="item.name" [nzValue]="item.index">
+                          </nz-option>
+                        </nz-select>
+                      </ng-template>
+                    </span>
+                    <span *ngSwitchCase="'Equation 2'">
+                      <!-- Show plain text by default, edit mode when row is selected -->
+                      <ng-container *ngIf="!isRowInEditMode(well.Id); else editRHS">
+                        <span class="editable-text"
+                          [class.disabled]="well.IsMandatory || _internalUserCommonService.isWellPropertiesLocked()"
+                          [title]="'Click to select and edit: ' + getDisplayValue(well, 'RHS')">
+                          {{ getDisplayValue(well, 'RHS') }}
+                        </span>
+                      </ng-container>
+                      <ng-template #editRHS>
+                        <input nz-input [(ngModel)]="well.RHS" [class.invalid-expression]="well.IsValidRule === false"
+                          [class.valid-expression]="well.IsValidRule === true && well.LHS && well.RHS"
+                          (ngModelChange)="_internalUserCommonService.wellModifiedStatus(_internalUserCommonService.selectedWellDataForInternalUser.Id, true); onEquationChange(well)"
+                          [ngModelOptions]="{standalone: true}" [nzAutocomplete]="autoRHS"
+                          [disabled]="well.IsMandatory || _internalUserCommonService.isWellPropertiesLocked()"
+                          nzSize="small" (input)="searchASAEquation(well.RHS)" (focus)="showEquationList()"
+                          #triggerRHS="nzAutocompleteTrigger" />
+                        <nz-autocomplete #autoRHS>
+                          <nz-auto-option *ngFor="let option of filteredOptions | alphabeticalSort:'name'"
+                            [nzValue]="option.value" [nzLabel]="option.text"
+                            (mousedown)="selectASAOption(option.value, well, 'RHS')">
+                            {{ option.text }}
+                          </nz-auto-option>
+                        </nz-autocomplete>
+                      </ng-template>
+                    </span>
+                    <span *ngSwitchCase="'Units'">
+                      {{ well.UnitSystem }}
+                    </span>
+                  </ng-container>
+                </td>
+              </ng-container>
+            </tr>
+          </ng-template>
+        </tbody>
+      </nz-table>
+    </div>
+
+    <div class="heading" [class.disabled-section]="!hasSolutionData()"> Add Precondition Rule </div>
+
+    <div class="content original-table disabledstatus" [class.disabled-section]="!hasSolutionData()">
+      <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="26" [nzVirtualMinBufferPx]="1000"
+        [nzVirtualMaxBufferPx]="2000" [nzVirtualForTrackBy]="trackByIndex" [nzFrontPagination]="false"
+        [nzShowPagination]="false" [nzData]="filteredPreconditionRules" [nzScroll]="{ x: '1200px', y: '200px' }"
+        [ngClass]="{'disabled-table': !isRunNumberValid() || !hasSolutionData()}"
+        (nzQueryParams)="sortTableData($event,'filteredPreconditionRule')"
+        (contextmenu)="onRightClick($event,null,null,'selectedPreconditionRuleData',filteredPreconditionRules,'showPreConditionRule')"
+        (click)="setActiveTable('precondition')" nzSize="small" nzTableLayout="fixed">
+        <thead>
+          <tr class="table-row">
+            <th [style.width.px]="50" [style.min-width.px]="50">Sl.No</th>
+            <ng-container *ngFor="let header of addPreconditionHeadersArr; let i = index;">
+              <th *ngIf="header.Visible" class="table-column" nz-resizable nzBounds="window"
+                [nzSortFn]="header.showSortIcon" nzPreview [nzWidth]="header.ColumnWidth"
+                (nzResizeEnd)="addPreconditionHeaderResize($event, header.FriendlyName)"
+                [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                nzColumnKey="{{header.Variable}}" nzEllipsis> {{header.FriendlyName}}
+                <nz-resize-handle nzDirection="right">
+                  <div class="right-wrap">
+                    <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                  </div>
+                </nz-resize-handle>
+              </th>
+            </ng-container>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <ng-template nz-virtual-scroll let-well let-index="index">
+            <tr class="table-row" [class.selected]="isSelected(well,'selectedPreconditionRuleData')"
+              [class.editing]="isRowInEditMode(well.Id, true)" [class.invalid-rule-row]="well.IsValidRule === false"
+              (click)="onSelectRow($event, well, index,'selectedPreconditionRuleData',filteredPreconditionRules,'showPreConditionRule')"
+              (mousedown)="onRowMouseDown($event, well, index, 'selectedPreconditionRuleData', filteredPreconditionRules)"
+              (mouseenter)="onRowMouseEnter($event, well, index, 'selectedPreconditionRuleData', filteredPreconditionRules)">
+              <td nzEllipsis [style.width.px]="50" [style.min-width.px]="50" [title]="index + 1">{{ index + 1 }}</td>
+              <ng-container *ngFor="let header of addPreconditionHeadersArr">
+                <td *ngIf="header.Visible" nzEllipsis [style.width.px]="header.ColumnWidth"
+                  [style.min-width.px]="header.ColumnWidth"
+                  (contextmenu)="onRightClick($event,well,index,'selectedPreconditionRuleData',filteredPreconditionRules,'showPreConditionRule')">
+                  <ng-container [ngSwitch]="header.FriendlyName">
+                    <span *ngSwitchCase="'PreCondition Name'">
+                      <!-- Show plain text by default, edit mode when row is selected -->
+                      <ng-container *ngIf="!isRowInEditMode(well.Id, true); else editPreConditionName">
+                        <span class="editable-text"
+                          [class.disabled]="well.IsMandatory || _internalUserCommonService.isWellPropertiesLocked()"
+                          [title]="'Click to select and edit: ' + getDisplayValue(well, 'RuleName')">
+                          {{ getDisplayValue(well, 'RuleName') }}
+                        </span>
+                      </ng-container>
+                      <ng-template #editPreConditionName>
+                        <input nz-input type="text" [(ngModel)]="well.RuleName"
+                          (ngModelChange)="_internalUserCommonService.wellModifiedStatus(_internalUserCommonService.selectedWellDataForInternalUser.Id, true)"
+                          [ngModelOptions]="{standalone: true}"
+                          [disabled]="well.IsMandatory || _internalUserCommonService.isWellPropertiesLocked()"
+                          nzSize="small" />
+                      </ng-template>
+                    </span>
+                    <span *ngSwitchCase="'Equation 1'">
+                      <!-- Show plain text by default, edit mode when row is selected -->
+                      <ng-container *ngIf="!isRowInEditMode(well.Id, true); else editPreConditionLHS">
+                        <span class="editable-text"
+                          [class.disabled]="well.IsMandatory || _internalUserCommonService.isWellPropertiesLocked()"
+                          [title]="'Click to select and edit: ' + getDisplayValue(well, 'LHS')">
+                          {{ getDisplayValue(well, 'LHS') }}
+                        </span>
+                      </ng-container>
+                      <ng-template #editPreConditionLHS>
+                        <input nz-input [(ngModel)]="well.LHS" [class.invalid-expression]="well.IsValidRule === false"
+                          [class.valid-expression]="well.IsValidRule === true && well.LHS && well.RHS"
+                          (ngModelChange)="_internalUserCommonService.wellModifiedStatus(_internalUserCommonService.selectedWellDataForInternalUser.Id, true); onPreconditionEquationChange(well)"
+                          [ngModelOptions]="{standalone: true}" [nzAutocomplete]="autoPreLHS"
+                          [disabled]="well.IsMandatory || _internalUserCommonService.isWellPropertiesLocked()"
+                          nzSize="small" (input)="searchASAEquation(well.LHS)" (focus)="showEquationList()" />
+                        <nz-autocomplete #autoPreLHS>
+                          <nz-auto-option *ngFor="let option of filteredOptions | alphabeticalSort:'name'"
+                            [nzValue]="option.value" [nzLabel]="option.text"
+                            (mousedown)="selectASAOption(option.value, well, 'LHS')">
+                            {{ option.text }}
+                          </nz-auto-option>
+                        </nz-autocomplete>
+                      </ng-template>
+                    </span>
+                    <span *ngSwitchCase="'Operator'">
+                      <!-- Show plain text by default, edit mode when row is selected -->
+                      <ng-container *ngIf="!isRowInEditMode(well.Id, true); else editPreConditionOperator">
+                        <span class="editable-text"
+                          [class.disabled]="well.IsMandatory || _internalUserCommonService.isWellPropertiesLocked()"
+                          [title]="'Click to select and edit: ' + getDisplayValue(well, 'Operator')">
+                          {{ getDisplayValue(well, 'Operator') }}
+                        </span>
+                      </ng-container>
+                      <ng-template #editPreConditionOperator>
+                        <nz-select nzShowSearch [(ngModel)]="well.Operator"
+                          (ngModelChange)="_internalUserCommonService.wellModifiedStatus(_internalUserCommonService.selectedWellDataForInternalUser.Id, true)"
+                          [ngModelOptions]="{standalone: true}"
+                          [nzDisabled]="well.IsMandatory || _internalUserCommonService.isWellPropertiesLocked()">
+                          <nz-option *ngFor="let item of operatorsEnum | enumKeyValueList | alphabeticalSort:'name'"
+                            [nzLabel]="item.name" [nzValue]="item.index"></nz-option>
+                        </nz-select>
+                      </ng-template>
+                    </span>
+                    <span *ngSwitchCase="'Equation 2'">
+                      <!-- Show plain text by default, edit mode when row is selected -->
+                      <ng-container *ngIf="!isRowInEditMode(well.Id, true); else editPreConditionRHS">
+                        <span class="editable-text"
+                          [class.disabled]="well.IsMandatory || _internalUserCommonService.isWellPropertiesLocked()"
+                          [title]="'Click to select and edit: ' + getDisplayValue(well, 'RHS')">
+                          {{ getDisplayValue(well, 'RHS') }}
+                        </span>
+                      </ng-container>
+                      <ng-template #editPreConditionRHS>
+                        <input nz-input [(ngModel)]="well.RHS" [class.invalid-expression]="well.IsValidRule === false"
+                          [class.valid-expression]="well.IsValidRule === true && well.LHS && well.RHS"
+                          (ngModelChange)="_internalUserCommonService.wellModifiedStatus(_internalUserCommonService.selectedWellDataForInternalUser.Id, true); onPreconditionEquationChange(well)"
+                          [ngModelOptions]="{standalone: true}" [nzAutocomplete]="autoPreRHS"
+                          [disabled]="well.IsMandatory || _internalUserCommonService.isWellPropertiesLocked()"
+                          nzSize="small" (input)="searchASAEquation(well.RHS)" (focus)="showEquationList()" />
+                        <nz-autocomplete #autoPreRHS>
+                          <nz-auto-option *ngFor="let option of filteredOptions | alphabeticalSort:'name'"
+                            [nzValue]="option.value" [nzLabel]="option.text"
+                            (mousedown)="selectASAOption(option.value, well, 'RHS')">
+                            {{ option.text }}
+                          </nz-auto-option>
+                        </nz-autocomplete>
+                      </ng-template>
+                    </span>
+                    <span *ngSwitchCase="'Units'">{{ well.UnitSystem }}</span>
+                  </ng-container>
+                </td>
+              </ng-container>
+            </tr>
+          </ng-template>
+        </tbody>
+      </nz-table>
+    </div>
+
+    <div class="surveyAcceptance disabledcolor">
+      <button nz-button nzType="default" (click)="simulateRules()"
+        [disabled]="!hasSolutionData() || !_internalUserCommonService.selectedWellDataForInternalUser.Runs || !_internalUserCommonService.selectedWellDataForInternalUser.Runs.length || _internalUserCommonService.isWellPropertiesLocked()">Simulate
+        Rules</button>
+      <button nz-button nzType="default" (click)="exportRules()"
+        [disabled]="!hasSolutionData() || !_internalUserCommonService.selectedWellDataForInternalUser.Runs || !_internalUserCommonService.selectedWellDataForInternalUser.Runs.length || _internalUserCommonService.isWellPropertiesLocked()">Export
+        Rules</button>
+      <div class="upload-btn-wrapper upload">
+        <button nz-button nzType="default"
+          [disabled]="!hasSolutionData() || !_internalUserCommonService.selectedWellDataForInternalUser.Runs || !_internalUserCommonService.selectedWellDataForInternalUser.Runs.length || _internalUserCommonService.isWellPropertiesLocked()">
+          <input type="file" (mouseenter)="checkFileExist($event)" accept=".Rules" (change)="uploadRules($event);"
+            (click)="reset($event)" [disabled]="!hasSolutionData()" />
+          Import Rules
+        </button>
+      </div>
+      <button nz-button nzType="default" (click)="addGlobalRules()"
+        [disabled]="!hasSolutionData() || !_internalUserCommonService.selectedWellDataForInternalUser.Runs || !_internalUserCommonService.selectedWellDataForInternalUser.Runs.length || _internalUserCommonService.isWellPropertiesLocked()">Add
+        Global Rules</button>
+    </div>
+  </form>
+</div>
+
+<ul nz-menu *ngIf="showMenu" [style.left.px]="menuPosition.x" [style.top.px]="menuPosition.y" class="right-menu">
+  <li nz-menu-item (click)="addASARule()"
+    [nzDisabled]="!hasSolutionData() || this._internalUserCommonService.selectedWellDataForInternalUser.LockedBy.toLowerCase() !== this._commonService.userInfo?.email?.toLowerCase()">
+    Add Rule (Ctrl+I)</li>
+  <li nz-menu-item (click)="!isDisabledDeleteRule() ? deleteASARule() : null" [nzDisabled]="isDisabledDeleteRule()">
+    Delete Rule(s) (Del)</li>
+  <li nz-menu-item (click)="!isDisabledCopy() ? copyASARule() : null" [nzDisabled]="isDisabledCopy()">Copy</li>
+  <!-- <li nz-menu-item (click)="copiedRules ? pasteASARule() : null"
+    [nzDisabled]="!copiedRules || copiedRules.length === 0 || this.selectedAsaRuleData.length === 0">
+    Paste</li> -->
+  <li nz-menu-item (click)="copiedRules ? pasteASARule() : null"
+    [nzDisabled]="!copiedRules || copiedRules.length === 0">
+    Paste</li>
+</ul>
+
+<ul nz-menu *ngIf="showPreConditionRule" [style.left.px]="menuPosition.x" [style.top.px]="menuPosition.y"
+  class="right-menu">
+  <li nz-menu-item (click)="addPreconditionRule()"
+    [nzDisabled]="!hasSolutionData() || this._internalUserCommonService.selectedWellDataForInternalUser.LockedBy.toLowerCase() !== this._commonService.userInfo?.email?.toLowerCase()">
+    Add PreCondition (Ctrl+I)</li>
+  <li nz-menu-item (click)="!isDisabledDeletePreconditionRules() ? deleteASAPreconditionRule() : null"
+    [nzDisabled]="isDisabledDeletePreconditionRules()">
+    Delete PreCondition (Del)</li>
+  <li nz-menu-item (click)="! isDisabledPreCopy() ? copyASAPreconditionRule() : null"
+    [nzDisabled]=" isDisabledPreCopy()">
+    Copy</li>
+  <li nz-menu-item (click)="copiedPreRules ? pasteASAPreconditionRule() : null"
+    [nzDisabled]="!copiedPreRules || copiedPreRules.length === 0 || this.selectedPreconditionRuleData.length === 0">
+    Paste</li>
+</ul>
+
+<nz-modal appDraggableModal [(nzVisible)]="isAddGlobalModalVisible" nzTitle="ASA GlobalRules" (nzOnCancel)="onCloseGlobalModal()"
+  [nzWidth]="1000" nzMask="false">
+  <div *nzModalContent>
+    <app-global-rules></app-global-rules>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="primary" (click)="submitGlobalRules()"
+      [disabled]="_asaGlobalRuleService.selectedGlobalRules.length === 0">Add Rules</button>
+    <button nz-button nzType="primary" (click)="onCloseGlobalModal()">Cancel</button>
+  </div>
+</nz-modal>
+
+
+<nz-modal appDraggableModal [(nzVisible)]="isSimulateRulesModalVisible" [nzTitle]="simulateRulesModalTitle"
+  (nzOnCancel)="closeSimulateRulesModal()" [nzWidth]="isSimulateRulesModalFullscreen ? '100vw' : 1000" nzMask="false"
+  [nzStyle]="isSimulateRulesModalFullscreen ? { top: '0px', paddingBottom: '0px' } : {}">
+  <div *nzModalContent>
+    <div class="content original-table ">
+      <nz-table #basicTable [nzData]="simulateRulesArr" [nzFrontPagination]="false" nzShowPagination="false"
+        nzSize="small" [nzBordered]="true"
+        [nzScroll]="{ x: '100%', y: isSimulateRulesModalFullscreen ? 'calc(50vh - 100px)' : '250px' }"
+        [nzFrontPagination]="false" [nzShowPagination]="false" nzSize="small"
+        (nzQueryParams)="sortTableData($event, 'simulateRules')">
+        <thead>
+          <tr class="table-row">
+            <th [style.width.px]="50" [style.min-width.px]="50"></th>
+            <ng-container *ngFor="let header of simulateRuleHeadersArr; let i=index">
+              <th *ngIf="header.Visible" nz-resizable nzBounds="window" nzPreview [nzWidth]="header.ColumnWidth"
+                [nzSortFn]="header.showSortIcon"
+                (nzResizeEnd)="addPreconditionHeaderResize($event, header.FriendlyName);simulateRuleHeaderResize($event, header.FriendlyName)"
+                [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                nzColumnKey="{{header.Variable}}" nzEllipsis class="table-column">
+                {{header.FriendlyName}}
+                <span *ngIf="header.Variable === 'Depth'">
+                  ({{_internalUserCommonService.selectedWellDataForInternalUser?.UnitSystem | unitLabel}})
+                </span>
+                <nz-resize-handle nzDirection="right">
+                  <div class="right-wrap">
+                    <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                  </div>
+                </nz-resize-handle>
+              </th>
+            </ng-container>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-template nz-virtual-scroll let-well let-index="index">
+            <tr class="table-row" [class.selected]="isSelected(well,'selectedSimulationData')"
+              (click)="onSelectRow($event, well, index,'selectedSimulationData',simulateRulesArr,'')">
+              <td nzEllipsis [style.width.px]="50" [style.min-width.px]="50" [title]="index + 1">{{index + 1 }}</td>
+              <ng-container *ngFor="let header of simulateRuleHeadersArr">
+                <td nzEllipsis [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth">
+                  <ng-container *ngIf="header.Variable === 'Depth'; else otherColumn">
+                    {{ ((well[header.Variable] |
+                    unitFromat:'Depth':(_internalUserCommonService.selectedWellDataForInternalUser?.UnitSystem === 1 ?
+                    'Metric' :
+                    'English')) | async)?.toFixed(_internalUserCommonService.selectedWellDataForInternalUser?.UnitSystem
+                    === 1 ? 3 : 2) }}
+                  </ng-container>
+                  <ng-template #otherColumn>
+                    <ng-container *ngIf="header.FriendlyName === 'ASA'; else messageColumn">
+                      <span
+                        [ngStyle]="{'color': well.ASAResult === 1 ? '#0ccb0c' : well.ASAResult === 2 ? '#ff0000' : ''}"
+                        class="underline">
+                        {{ header.FormatType != null ? formatValueNoCommas(getVariableValue(well, header.Variable,
+                        header.EnumName, header.IsDateFormat, header.FormatType), header) : getVariableValue(well,
+                        header.Variable, header.EnumName, header.IsDateFormat, header.FormatType)
+                        }}
+                      </span>
+                    </ng-container>
+                    <ng-template #messageColumn>
+                      <ng-container *ngIf="header.FriendlyName === 'Message'; else normalColumn">
+                        {{ well.RuleSetResponse?.Message || '' }}
+                      </ng-container>
+                      <ng-template #normalColumn>
+                        {{ header.FormatType != null ? formatValueNoCommas(getVariableValue(well, header.Variable,
+                        header.EnumName, header.IsDateFormat, header.FormatType), header) : getVariableValue(well,
+                        header.Variable, header.EnumName, header.IsDateFormat, header.FormatType) }}
+                      </ng-template>
+                    </ng-template>
+                  </ng-template>
+                </td>
+              </ng-container>
+            </tr>
+          </ng-template>
+        </tbody>
+      </nz-table>
+      <div class="simulation-form">
+        <form nz-form>
+          <nz-form-item>
+            <nz-form-label [nzSpan]="5">Survey Date Time :</nz-form-label>
+            <nz-form-control nzHasFeedback [nzSpan]="8">
+              <input nz-input [value]="selectedCorrectedSurveyData?.DateTime | date:'M/d/yyyy h:mm:ss a'" readonly />
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-label [nzSpan]="5">Survey Depth :</nz-form-label>
+            <nz-form-control nzHasFeedback [nzSpan]="8">
+              <nz-input-group
+                [nzAddOnAfter]="_internalUserCommonService.selectedWellDataForInternalUser?.UnitSystem | unitLabel">
+                <input nz-input
+                  [value]="(selectedCorrectedSurveyData?.Depth | unitFromat:'Depth':(_internalUserCommonService.selectedWellDataForInternalUser?.UnitSystem === 1 ? 'Metric' : 'English')) | async | number:'1.2-2'"
+                  readonly />
+              </nz-input-group>
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-label [nzSpan]="5">ASA Result :</nz-form-label>
+            <nz-form-control nzHasFeedback [nzSpan]="8">
+              <input nz-input
+                [value]="RuleResultEnum[selectedCorrectedSurveyData?.ASAResult] ? RuleResultEnum[selectedCorrectedSurveyData?.ASAResult] : ''"
+                readonly />
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-label [nzSpan]="5">Message :</nz-form-label>
+            <nz-form-control nzHasFeedback [nzSpan]="8">
+              <input nz-input [value]="selectedCorrectedSurveyData?.RuleSetResponse?.Message" readonly />
+            </nz-form-control>
+          </nz-form-item>
+        </form>
+      </div>
+
+      <div class="rules-table original-table">
+        <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="24" [nzVirtualMinBufferPx]="750"
+          [nzVirtualMaxBufferPx]="1600" [nzData]="selectedCorrectedSurveyData?.RuleSetResponse?.RulesResponse"
+          (nzQueryParams)="sortTableData($event, 'simulateRulesResponse')" [nzVirtualForTrackBy]="trackByIndex" nzSize="small"
+          nzTableLayout="fixed" [nzFrontPagination]="false" [nzShowPagination]="false" class="table-container"
+          [nzScroll]="{ x: '120em', y: isSimulateRulesModalFullscreen ? 'calc(30vh - 50px)' : '150px' }">
+          <thead>
+            <tr class="table-row">
+              <ng-container *ngFor="let header of _surveyPlanJsonService.rulesetModalHeadersArr; let i = index;">
+                <th *ngIf="header.Visible" nz-resizable nzBounds="window" nzPreview class="table-column"
+                  [nzWidth]="header.ColumnWidth" (nzResizeEnd)="onRulesetHeaderResize($event, header.FriendlyName)"
+                  [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                  nzColumnKey="{{header.columnKey}}" [nzSortFn]="true" nzEllipsis> {{header.FriendlyName}}
+                  <nz-resize-handle nzDirection="right">
+                    <div class="resize-trigger"></div>
+                  </nz-resize-handle>
+                </th>
+              </ng-container>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-template nz-virtual-scroll let-data let-index="index">
+              <tr class="table-row" [class.selected]="isSelected(data,'selectedSimulationRuleData')"
+                (click)="selectedSimulationRuleData = data">
+                <ng-container *ngFor="let header of _surveyPlanJsonService.rulesetModalHeadersArr; let i = index">
+                  <td *ngIf="header.Visible" [style.width.px]="header.ColumnWidth"
+                    [style.min-width.px]="header.ColumnWidth" class="table-column" nzEllipsis
+                    [title]="header.Variable === 'SerialNumber' ? index + 1 : (header.FormatType != null ? formatValueNoCommas(getVariableValue(data, header.Variable, header.EnumName, header.IsDateFormat, header.FormatType), header) : getVariableValue(data, header.Variable, header.EnumName, header.IsDateFormat, header.FormatType))">
+                    {{ header.Variable === 'SerialNumber' ? index + 1 : (header.FormatType != null ?
+                    formatValueNoCommas(getVariableValue(data, header.Variable, header.EnumName, header.IsDateFormat,
+                    header.FormatType), header) : getVariableValue(data, header.Variable,
+                    header.EnumName, header.IsDateFormat, header.FormatType)) }}
+                  </td>
+                </ng-container>
+              </tr>
+            </ng-template>
+          </tbody>
+        </nz-table>
+      </div>
+    </div>
+  </div>
+  <div *nzModalFooter>
+    <!-- <button nz-button nzType="primary" (click)="submitGlobalRules()">Add Rules</button> -->
+    <button nz-button nzType="primary" (click)="closeSimulateRulesModal()">Cancel</button>
+  </div>
+</nz-modal>
+
+<ng-template #simulateRulesModalTitle>
+  <div style="display: flex; align-items: center; width: 100%;">
+    <span style="flex: 1;">ASA Simulation View</span>
+    <button nz-button nzType="text" nzSize="small" (click)="toggleSimulateRulesFullscreen()" style="margin-right: 24px;"
+      [title]="isSimulateRulesModalFullscreen ? 'Exit Fullscreen' : 'Fullscreen'">
+      <span nz-icon [nzType]="isSimulateRulesModalFullscreen ? 'compress' : 'expand'" nzTheme="outline"></span>
+    </button>
+  </div>
+</ng-template>

@@ -1,0 +1,43 @@
+{
+  "Id": "b2c62e4d-455f-4e6f-a2a5-03db70ce4874",
+  "WellId": {
+    "Value": "HZEM_710412",
+    "ValueUnit": ""
+  },
+  "WellboreId": {
+    "Value": "HZEM_710412_1",
+    "ValueUnit": ""
+  },
+  "CustomerName": {
+    "Value": "",
+    "ValueUnit": ""
+  },
+  "ServiceCompany": {
+    "Value": "Halliburton",
+    "ValueUnit": ""
+  },
+  "AzimuthReference": {
+    "Value": "grid north",
+    "ValueUnit": ""
+  },
+  "MagneticDeclinationUsed": {
+    "Value": 38.87,
+    "ValueUnit": "dega"
+  },
+  "GridConvergenceUsed": {
+    "Value": -0.297,
+    "ValueUnit": "dega"
+  },
+  "AzimuthVerticalSection": {
+    "Value": 171.02,
+    "ValueUnit": "dega"
+  },
+  "Latitude": {
+    "Value": 8977447.0,
+    "ValueUnit": ""
+  },
+  "Longitude": {
+    "Value": 1405167.375,
+    "ValueUnit": ""
+  }
+}

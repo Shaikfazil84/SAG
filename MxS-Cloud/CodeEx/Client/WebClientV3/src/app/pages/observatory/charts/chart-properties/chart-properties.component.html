@@ -1,0 +1,278 @@
+<nz-tabset class="properties-form" (nzSelectChange)="onTabChange($event)">
+    <nz-tab nzTitle="X Axis">
+        <ng-template nz-tab>
+            <div nz-row [nzGutter]="10">
+                <div nz-col nzSpan="12">
+                    <nz-divider nzText="Scale" nzOrientation="left"></nz-divider>
+                </div>
+                <div nz-col nzSpan="12">
+                    <nz-divider nzText="Gridlines/Tickmarks" nzOrientation="left"></nz-divider>
+                </div>
+            </div>
+            <form class="properties-form" nz-form [formGroup]="xAxisForm">
+                <div nz-row [nzGutter]="16">
+                    <div nz-col nzSpan="12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="7">Step</nz-form-label>
+                            <nz-form-control [nzSpan]="12">
+                                <input nzSize="small" type="number" nz-input formControlName="step">
+                            </nz-form-control>
+                            <nz-form-label *ngIf="!showXAxisResetBtn['step']" [nzNoColon]="true" [nzSpan]="4">Auto</nz-form-label>
+                            <nz-form-label *ngIf="showXAxisResetBtn['step']" (click)="handleResetButtonClick('step', 'xAxis')" 
+                                [nzNoColon]="true" [nzSpan]="4">Reset</nz-form-label>
+                        </nz-form-item>
+                    </div>
+                    <div nz-col nzSpan="12">
+                        <nz-form-item>
+                            <nz-form-control>
+                                <label formControlName="showGridlines" nz-checkbox>Show Gridlines</label>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                </div>
+                <div nz-row [nzGutter]="16">
+                    <div nz-col nzSpan="12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="7">Minimum</nz-form-label>
+                            <nz-form-control [nzSpan]="12">
+                                <nz-date-picker nzShowTime nzFormat="dd-MMM-yy HH:mm:ss" (change)="onYAxisMinChange()" formControlName="minimum"></nz-date-picker>
+                                <!-- <input nzSize="small" type="number" nz-input formControlName="minimum"> -->
+                            </nz-form-control>
+                            <nz-form-label *ngIf="!showXAxisResetBtn['minimum']" [nzNoColon]="true" [nzSpan]="4">Auto</nz-form-label>
+                            <nz-form-label *ngIf="showXAxisResetBtn['minimum']" (click)="handleResetButtonClick('minimum', 'xAxis')" 
+                                [nzNoColon]="true" [nzSpan]="4">Reset</nz-form-label>
+                        </nz-form-item>
+                    </div>
+                    <div nz-col nzSpan="12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="7">Tickmark</nz-form-label>
+                            <nz-form-control [nzSpan]="17">
+                                <nz-select formControlName="tickMark" nzSize="small">
+                                    <nz-option *ngFor="let option of mxSTickMark | enumKeyValueList"
+                                        [nzValue]="option.index" [nzLabel]="option.name"></nz-option>
+                                </nz-select>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                </div>
+                <div nz-row [nzGutter]="16">
+                    <div nz-col nzSpan="12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="7">Maximum</nz-form-label>
+                            <nz-form-control [nzSpan]="12">
+                                <!-- <input nzSize="small" type="number" nz-input formControlName="maximum"> -->
+                                <nz-date-picker nzShowTime nzFormat="dd-MMM-yy HH:mm:ss" (change)="onYAxisMinChange()" formControlName="maximum"></nz-date-picker>
+                            </nz-form-control>
+                            <nz-form-label *ngIf="!showXAxisResetBtn['maximum']" [nzNoColon]="true" [nzSpan]="4">Auto</nz-form-label>
+                            <nz-form-label *ngIf="showXAxisResetBtn['maximum']" (click)="handleResetButtonClick('maximum', 'xAxis')" 
+                                [nzNoColon]="true" [nzSpan]="4">Reset</nz-form-label>
+                        </nz-form-item>
+                    </div>
+                    <div nz-col nzSpan="12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="7">Color</nz-form-label>
+                            <nz-form-control [nzSpan]="17">
+                                <nz-color-picker nzShowText nzSize="small" formControlName="color"></nz-color-picker>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                </div>
+                <div nz-row [nzGutter]="16">
+                    <div nz-col nzSpan="12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="7">Decimals</nz-form-label>
+                            <nz-form-control [nzSpan]="12">
+                                <nz-input-number [nzSize]="'small'" [nzMin]="1" [nzStep]="1"
+                                    formControlName="decimals"></nz-input-number>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                    <div nz-col nzSpan="12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="7">Style</nz-form-label>
+                            <nz-form-control [nzSpan]="17">
+                                <nz-select formControlName="style" nzSize="small" (ngModelChange)="onStyleChange($event)">
+                                    <nz-option *ngFor="let item of defaultXYAxisFormStyle" [nzLabel]="item.name" [nzValue]="item.value"></nz-option>
+                                </nz-select>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                </div>
+                <div nz-row [nzGutter]="16">
+                    <div nz-col nzSpan="12" nzOffset="12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="7">Weight</nz-form-label>
+                            <nz-form-control [nzSpan]="17">
+                                <input type="number" nz-input formControlName="weight" nzSize="small" (ngModelChange)="onWidthChange($event)" />
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                </div>
+                <div nz-row [nzGutter]="16">
+                    <div nz-col nzSpan="12" nzOffset="12">
+                        <nz-form-item>
+                            <nz-form-control [nzSpan]="12">
+                                <label formControlName="interlaced" nz-checkbox>Interlaced</label>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                </div>
+                <div nz-row [nzGutter]="16">
+                    <div nz-col nzSpan="12" nzOffset="12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="7">Color</nz-form-label>
+                            <nz-form-control [nzSpan]="17">
+                                <nz-color-picker nzShowText nzSize="small" formControlName="interlacedColor"></nz-color-picker>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                </div>
+                <div class="reset-btn">
+                    <button nz-button (click)="resetForm($event,xAxisForm)">Defalut</button>
+                </div>
+            </form>
+        </ng-template>
+    </nz-tab>
+        <nz-tab nzTitle="Y Axis">
+                <ng-template nz-tab>
+                        <div style="margin-bottom:8px;">
+                            <div class="axis-title-badge" *ngIf="yAxisTitle && yAxisTitle.trim()">
+                                <span class="axis-title-text">{{ yAxisTitle }}</span>
+                            </div>
+                        </div>
+            <div nz-row [nzGutter]="10">
+                <div nz-col nzSpan="12">
+                    <nz-divider nzText="Scale" nzOrientation="left"></nz-divider>
+                </div>
+                <div nz-col nzSpan="12">
+                    <nz-divider nzText="Gridlines/Tickmarks" nzOrientation="left"></nz-divider>
+                </div>
+            </div>
+            <form class="properties-form" nz-form [formGroup]="yAxisForm">
+                <div nz-row [nzGutter]="16">
+                    <div nz-col nzSpan="12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="7">Step</nz-form-label>
+                            <nz-form-control [nzSpan]="12">
+                                <input nzSize="small" type="number" nz-input formControlName="step">
+                            </nz-form-control>
+                            <nz-form-label *ngIf="!showYAxisResetBtn['step']" [nzNoColon]="true" [nzSpan]="4">Auto</nz-form-label>
+                            <nz-form-label *ngIf="showYAxisResetBtn['step']" (click)="handleResetButtonClick('step', 'yAxis')" 
+                                [nzNoColon]="true" [nzSpan]="4">Reset</nz-form-label>
+                        </nz-form-item>
+                    </div>
+                    <div nz-col nzSpan="12">
+                        <nz-form-item>
+                            <nz-form-control>
+                                <label formControlName="showGridlines" nz-checkbox>Show Gridlines</label>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                </div>
+                <div nz-row [nzGutter]="16">
+                    <div nz-col nzSpan="12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="7">Minimum</nz-form-label>
+                            <nz-form-control [nzSpan]="12">
+                                <!-- <nz-date-picker nzShowTime nzFormat="dd-MMM-yy HH:mm:ss" (change)="onYAxisMinChange()" formControlName="minimum"></nz-date-picker> -->
+                                <input (change)="onYAxisMinChange()" nzSize="small" type="number" nz-input formControlName="minimum">
+                            </nz-form-control>
+                            <nz-form-label *ngIf="!showYAxisResetBtn['minimum']" [nzNoColon]="true" [nzSpan]="4">Auto</nz-form-label>
+                            <nz-form-label *ngIf="showYAxisResetBtn['minimum']" (click)="handleResetButtonClick('minimum', 'yAxis')" 
+                                [nzNoColon]="true" [nzSpan]="4">Reset</nz-form-label>
+                        </nz-form-item>
+                    </div>
+                    <div nz-col nzSpan="12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="7">Tickmark</nz-form-label>
+                            <nz-form-control [nzSpan]="17">
+                                <nz-select formControlName="tickMark" nzSize="small">
+                                    <nz-option *ngFor="let option of mxSTickMark | enumKeyValueList"
+                                        [nzValue]="option.index" [nzLabel]="option.name"></nz-option>
+                                </nz-select>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                </div>
+                <div nz-row [nzGutter]="16">
+                    <div nz-col nzSpan="12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="7">Maximum</nz-form-label>
+                            <nz-form-control [nzSpan]="12">
+                                <input nzSize="small" type="number" nz-input formControlName="maximum">
+                                <!-- <nz-date-picker nzShowTime nzFormat="dd-MMM-yy HH:mm:ss" (change)="onYAxisMinChange()" formControlName="maximum"></nz-date-picker> -->
+                            </nz-form-control>
+                            <nz-form-label *ngIf="!showYAxisResetBtn['maximum']" [nzNoColon]="true" [nzSpan]="4">Auto</nz-form-label>
+                            <nz-form-label *ngIf="showYAxisResetBtn['maximum']" (click)="handleResetButtonClick('maximum', 'yAxis')" 
+                                [nzNoColon]="true" [nzSpan]="4">Reset</nz-form-label>
+                        </nz-form-item>
+                    </div>
+                    <div nz-col nzSpan="12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="7">Color</nz-form-label>
+                            <nz-form-control [nzSpan]="17">
+                                <nz-color-picker nzShowText nzSize="small" formControlName="color"></nz-color-picker>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                </div>
+                <div nz-row [nzGutter]="16">
+                    <div nz-col nzSpan="12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="7">Decimals</nz-form-label>
+                            <nz-form-control [nzSpan]="12">
+                                <nz-input-number [nzSize]="'small'" [nzMin]="1" [nzStep]="1" formControlName="decimals"></nz-input-number>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                    <div nz-col nzSpan="12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="7">Style</nz-form-label>
+                            <nz-form-control [nzSpan]="17">
+                                <nz-select formControlName="style" nzSize="small" (ngModelChange)="onStyleChange($event)">
+                                    <nz-option *ngFor="let item of defaultXYAxisFormStyle" [nzLabel]="item.name"
+                                        [nzValue]="item.value"></nz-option>
+                                </nz-select>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                </div>
+                <div nz-row [nzGutter]="16">
+                    <div nz-col nzSpan="12" nzOffset="12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="7">Weight</nz-form-label>
+                            <nz-form-control [nzSpan]="17">
+                                <input type="number" nz-input formControlName="weight" nzSize="small" (ngModelChange)="onWidthChange($event)" />
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                </div>
+                <div nz-row [nzGutter]="16">
+                    <div nz-col nzSpan="12" nzOffset="12">
+                        <nz-form-item>
+                            <nz-form-control [nzSpan]="12">
+                                <label formControlName="interlaced" nz-checkbox>Interlaced</label>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                </div>
+                <div nz-row [nzGutter]="16">
+                    <div nz-col nzSpan="12" nzOffset="12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="7">Color</nz-form-label>
+                            <nz-form-control [nzSpan]="17">
+                                <nz-color-picker nzShowText nzSize="small" formControlName="color"></nz-color-picker>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                </div>
+                <div class="reset-btn">
+                    <button nz-button (click)="resetForm($event,yAxisForm)">Default</button>
+                </div>
+            </form>
+        </ng-template>
+    </nz-tab>
+</nz-tabset>
+<ng-template #extraLockIcon>
+    <span nz-icon nzType="lock" nzTheme="outline"></span>
+</ng-template>

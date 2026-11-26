@@ -1,0 +1,46 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="ChartSeriesHighlightColor">White</SolidColorBrush>
+    <SolidColorBrush x:Key="ForegroundBrush">White</SolidColorBrush>
+    <SolidColorBrush x:Key="TemplateSelectorBrush">#DF9C30</SolidColorBrush>
+    <SolidColorBrush x:Key="WorkBenchOutOfLimitRefBackGroundColor">#C00000</SolidColorBrush>
+    <SolidColorBrush x:Key="WorkBenchOutOfLimitGeneralBackGroundColor">#B48900</SolidColorBrush>
+    <SolidColorBrush x:Key="WorkBenchOutOfLimitHSSpreadBackGroundColor">#569CD9</SolidColorBrush>
+    <SolidColorBrush x:Key="NonMAvValuesBackgroundBrush">#404832</SolidColorBrush>
+    <SolidColorBrush x:Key="MAvValuesBackgroundBrush">#203764</SolidColorBrush>
+    <SolidColorBrush x:Key="NorthReferenceAppliedBackgroundBrush">#4F2270</SolidColorBrush>
+    <SolidColorBrush x:Key="LastColumnsBackgroundBrush">#660033</SolidColorBrush>
+    <SolidColorBrush x:Key="ConversionLinkForeGroundColor">#FF00D4FA</SolidColorBrush>
+
+    <SolidColorBrush x:Key="CellSelectedBackgroundBrush">#CC3399</SolidColorBrush>
+    <SolidColorBrush x:Key="CellHeaderBackgroundBrush">White</SolidColorBrush>
+    <SolidColorBrush x:Key="CellHeaderForegroundBrush">Black</SolidColorBrush>
+    <SolidColorBrush x:Key="CalendarBackgroundBrush">Black</SolidColorBrush>
+    <SolidColorBrush x:Key="ListViewItemBackgroundBrush">#565656</SolidColorBrush>
+
+    <BitmapImage x:Key="ActiveWellIndic" UriSource="pack://application:,,,/MaxSurvey.Client.Infrastructure;component/Images/ActiveWellIndicator_DarkTheme.png"/>
+
+    <SolidColorBrush x:Key="TileBackground">#FF282828</SolidColorBrush>
+    <SolidColorBrush x:Key="TileTitle3">#FF303030</SolidColorBrush>
+    <SolidColorBrush x:Key="TileTitle">#FF333333</SolidColorBrush>
+    <SolidColorBrush x:Key="TileLabel">#FFD1D1D1</SolidColorBrush>
+    <SolidColorBrush x:Key="TileValues">#FFFFFFFF</SolidColorBrush>
+    <SolidColorBrush x:Key="GroupingColorBrush">#FF595959</SolidColorBrush>
+    <SolidColorBrush x:Key="PinnedWellInWellSelector">#8EC0FF</SolidColorBrush>
+    <SolidColorBrush x:Key="RecentlyUpdatedWellBackground">#3E5F27</SolidColorBrush>
+    <SolidColorBrush x:Key="PinnedWellInDashBoard">#ECAB30</SolidColorBrush>
+    <SolidColorBrush x:Key="ActiveWellForegroundBrush">White</SolidColorBrush>
+
+    <!--<SolidColorBrush x:Key="ChartTooltipBackgroundBrush" Color="#434343" />-->
+
+    <SolidColorBrush x:Key="RangeValidationBackgroundBrush">#FADC80</SolidColorBrush>
+    <SolidColorBrush x:Key="RangeValidationForegroundBrush">#000000</SolidColorBrush>
+    <SolidColorBrush x:Key="OptionListValidationBackgroundBrush">#A00000</SolidColorBrush>
+    <SolidColorBrush x:Key="OptionListValidationForegroundBrush">#FFFFFF</SolidColorBrush>
+    <SolidColorBrush x:Key="DuplicateValidationBackgroundBrush">#FADC80</SolidColorBrush>
+    <SolidColorBrush x:Key="DuplicateValidationForegroundBrush">#000000</SolidColorBrush>
+    <SolidColorBrush x:Key="TypeCheckValidationBackgroundBrush">#A00000</SolidColorBrush>
+    <SolidColorBrush x:Key="TypeCheckValidationForegroundBrush">#FFFFFF</SolidColorBrush>
+    <SolidColorBrush x:Key="CellValueChangedValidationBackgroundBrush">#82B8EA</SolidColorBrush>
+    <SolidColorBrush x:Key="CellValueChangedValidationForegroundBrush">#000000</SolidColorBrush>
+</ResourceDictionary>

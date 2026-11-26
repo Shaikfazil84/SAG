@@ -1,0 +1,35 @@
+#ShortName :MWD+SCC
+#Description :MWD + Short Collar correction
+#ToolGroup :1
+#Name	Vector	Tie-On	Unit	MagnitudeFormula (values are 1 sigma)
+dref	e	r	m	0.35	1.0
+dsf	e	s	-	0.00024	tmd
+dstb	f	g	im	4.4e-007	tmd*tvd
+mx	i	s	d	0.06	(sin(tfo))
+mx	l	s	d	0.06	(-cos(tfo))
+my	i	s	d	0.06	(cos(tfo))
+my	l	s	d	0.06	(sin(tfo))
+sag	i	s	d	0.2	(sin(inc))
+azr	a	g	d	0.36	1.0
+dbh	a	g	dnt	5000	1.0/(mtot*cos(dip))
+invwt	n	n	-	1	1/(1-sin(inc)^2*sin(azm)^2)
+res1	n	n	-	1	tan(dip)*cos(inc)+sin(inc)*cos(azm)
+res2	n	n	-	1	tan(dip)*sin(inc)*cos(azm)-cos(inc)
+mdi	a	g	d	0.2	invwt*(sin(inc)*sin(azm)*res2)
+mfi	a	g	nt	130	invwt*(-sin(inc)*sin(azm)*res1/mtot)
+abix	i	s	-	0.004	(-cos(inc)*sin(tfo))/gtot
+abix	l	s	-	0.004	invwt*(sin(inc)*cos(inc)^2*sin(azm)*sin(tfo)*res1-cos(tfo)*res2)/gtot
+abiy	i	s	-	0.004	(-cos(inc)*cos(tfo))/gtot
+abiy	l	s	-	0.004	invwt*(sin(inc)*cos(inc)^2*sin(azm)*cos(tfo)*res1+sin(tfo)*res2)/gtot
+abiz	i	s	-	0.004	(-sin(inc))/gtot
+abiz	a	s	-	0.004	invwt*(sin(inc)*cos(inc)*sin(azm)*res1)/gtot
+asix	i	s	-	0.0005	(sin(inc)*cos(inc)*sin(tfo)^2)
+asix	a	s	-	0.0005	invwt*(-sin(tfo))*(sin(inc)*cos(inc)^2*sin(azm)*sin(tfo)*res1-cos(tfo)*res2)
+asiy	i	s	-	0.0005	(sin(inc)*cos(inc)*cos(tfo)^2)
+asiy	a	s	-	0.0005	invwt*(-cos(tfo))*(sin(inc)*cos(inc)^2*sin(azm)*cos(tfo)*res1+sin(tfo)*res2)
+asiz	i	s	-	0.0005	(-sin(inc)*cos(inc))
+asiz	a	s	-	0.0005	invwt*(sin(inc)*cos(inc)^2*sin(azm)*res1)
+mbix	a	s	nt	70	invwt*(cos(azm)*cos(tfo)-cos(inc)*sin(azm)*sin(tfo))/(mtot*cos(dip))
+mbiy	a	s	nt	70	invwt*(-(cos(azm)*sin(tfo)+cos(inc)*sin(azm)*cos(tfo)))/(mtot*cos(dip))
+msix	a	s	-	0.0016	invwt*(cos(inc)*cos(azm)*sin(tfo)-tan(dip)*sin(inc)*sin(tfo)+sin(azm)*cos(tfo))*(cos(azm)*cos(tfo)-cos(inc)*sin(azm)*sin(tfo))
+msiy	a	s	-	0.0016	invwt*(-(cos(inc)*cos(azm)*cos(tfo)-tan(dip)*sin(inc)*cos(tfo)-sin(azm)*sin(tfo))*(cos(azm)*sin(tfo)+cos(inc)*sin(azm)*cos(tfo)))

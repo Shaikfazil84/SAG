@@ -1,0 +1,180 @@
+      <ul *ngIf="contextMenuVisible"  
+    class="custom-context-menu"
+    [ngStyle]="{ top: contextMenuPosition.y + 'px', left: contextMenuPosition.x + 'px' }">
+  <li (click)="cutText()">Cut <span>Ctrl+X</span></li>
+  <li (click)="copyText()">Copy <span>Ctrl+C</span></li>
+  <li (click)="pasteText()">Paste <span>Ctrl+V</span></li>
+</ul>
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">Well Name</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <input nz-input placeholder="Well Name"
+           [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.Name" (input)="_internalUserCommonService.updateEditedWellStatus()" nzSize="small" 
+           [disabled]="_internalUserCommonService.isWellPropertiesLocked()" (contextmenu)="onRightClick($event)"/>
+  </nz-form-control>
+</nz-form-item>
+
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">Well Id</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <input nz-input  nzSize="small" [disabled]="true"
+      [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.InsiteWellId" (blur)="_internalUserCommonService.updateEditedWellStatus()" />
+  </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">Well Type</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <nz-select [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.WellType" (ngModelChange)="_internalUserCommonService.updateEditedWellStatus()" nzSize="small"
+               [disabled]="_internalUserCommonService.isWellPropertiesLocked()" >
+      <nz-option *ngFor="let item of wellTypeEnum | enumKeyValueList" [nzValue]="item.index" [nzLabel]="item.name">
+      </nz-option>
+    </nz-select>
+  </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">Status</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <nz-select [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.Status" nzSize="small"  (ngModelChange)="_internalUserCommonService.updateEditedWellStatus()"
+               [disabled]="_internalUserCommonService.isWellPropertiesLocked()" >
+      <nz-option *ngFor="let item of statusEnum | enumKeyValueList" [nzValue]="item.index" [nzLabel]="item.name">
+      </nz-option>
+    </nz-select>
+  </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">ROC</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <nz-select [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.ROC" (ngModelChange)="_internalUserCommonService.updateEditedWellStatus()" nzSize="small"
+               [disabled]="_internalUserCommonService.isWellPropertiesLocked()">
+      <ng-container *ngFor="let item of ROCEnum | enumKeyValueList">
+        <nz-option *ngIf="item.index !== ROCEnum.All" [nzValue]="item.index" [nzLabel]="item.name"></nz-option>
+      </ng-container>
+    </nz-select>
+  </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">Region</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <nz-select [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.Region"  nzSize="small"
+               (ngModelChange)="updateRegion(_internalUserCommonService.selectedWellDataForInternalUser.Region);_internalUserCommonService.updateEditedWellStatus()"
+               [disabled]="_internalUserCommonService.isWellPropertiesLocked()">
+      <nz-option *ngFor="let item of regions" [nzValue]="item" [nzLabel]="item">
+      </nz-option>
+    </nz-select>
+  </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">Country</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <nz-select [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.Country" nzSize="small"
+               (ngModelChange)="updateCountry(_internalUserCommonService.selectedWellDataForInternalUser.Country,true); _internalUserCommonService.updateEditedWellStatus()"
+               [disabled]="_internalUserCommonService.isWellPropertiesLocked()" >
+      <nz-option *ngFor="let item of countrys" [nzValue]="item" [nzLabel]="item">
+      </nz-option>
+    </nz-select>
+  </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">District</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <nz-select [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.District" nzSize="small"
+               (ngModelChange)="updateDistrict(_internalUserCommonService.selectedWellDataForInternalUser.District);_internalUserCommonService.updateEditedWellStatus()"
+               [disabled]="_internalUserCommonService.isWellPropertiesLocked()" >
+      <nz-option *ngFor="let item of districts" [nzValue]="item" [nzLabel]="item">
+      </nz-option>
+    </nz-select>
+  </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">Customer</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <input nz-input nzSize="small" [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.Customer" 
+           (input)="_internalUserCommonService.updateEditedWellStatus()"
+           [disabled]="_internalUserCommonService.isWellPropertiesLocked()" (contextmenu)="onRightClick($event)"/>
+  </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">Directional Company</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <input nz-input [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.Company" 
+           nzSize="small" (input)="_internalUserCommonService.updateEditedWellStatus()"
+           [disabled]="_internalUserCommonService.isWellPropertiesLocked()" (contextmenu)="onRightClick($event)"/>
+  </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">Field</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <input nz-input [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.FieldName" 
+           nzSize="small" (input)="_internalUserCommonService.updateEditedWellStatus()" 
+           [disabled]="_internalUserCommonService.isWellPropertiesLocked()"(contextmenu)="onRightClick($event)" />
+  </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">Rig</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <input nz-input [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.Rig"
+           nzSize="small" (input)="_internalUserCommonService.updateEditedWellStatus()"
+           [disabled]="_internalUserCommonService.isWellPropertiesLocked()"(contextmenu)="onRightClick($event)" />
+  </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">Job Number</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <input nz-input [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.JobNumber" 
+           nzSize="small" (input)="_internalUserCommonService.updateEditedWellStatus()"
+           [disabled]="_internalUserCommonService.isWellPropertiesLocked()" (contextmenu)="onRightClick($event)"/>
+  </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">API Number / UWI</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <input nz-input [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.APINumber" 
+           nzSize="small" (input)="_internalUserCommonService.updateEditedWellStatus()"
+           [disabled]="_internalUserCommonService.isWellPropertiesLocked()" (contextmenu)="onRightClick($event)"/>
+  </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">Unit set</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <nz-select [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem" nzSize="small"
+     (ngModelChange)="_internalUserCommonService.handleUnitSystemChange($event)"
+     (nzOpenChange)="_internalUserCommonService.onUnitDropdownOpenChange($event)"
+               [disabled]="_internalUserCommonService.isWellPropertiesLocked()">
+      <nz-option *ngFor="let item of UnitsetEnum | enumKeyValueList" [nzValue]="item.index" [nzLabel]="item.name">
+      </nz-option>
+    </nz-select>
+  </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">Time Zone</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <nz-select [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.TimeZone" nzSize="small" (ngModelChange)="_internalUserCommonService.updateEditedWellStatus()"
+               [disabled]="_internalUserCommonService.isWellPropertiesLocked()">
+      <nz-option *ngFor="let time of timeZone" [nzValue]="time" [nzLabel]="time"></nz-option>
+    </nz-select>
+  </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="10" nzLabelAlign="left">Average Return Time</nz-form-label>
+  <nz-form-control [nzSpan]="14">
+    <input nz-input nzSize="small" 
+           [ngModel]="getAverageReturnTime()"        
+           readonly (contextmenu)="onRightClick($event)"/>
+  </nz-form-control>
+</nz-form-item>

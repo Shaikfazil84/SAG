@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: coordsys
+  labels:
+    app: coordsys
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: coordsys
+  template:
+    metadata:
+      labels:
+        app: coordsys
+    spec:
+      containers:
+      # Registry and tag are overwritten by the pipeline at deploy time.
+      # Promoted from the dev registry only after the prod approval.
+      - image: sdscmnprdcr.azurecr.io/maxsurvey/coordsys:IMAGE_TAG_SET_BY_PIPELINE
+        imagePullPolicy: Always
+        name: coordsys
+        resources: 
+          limits:
+            cpu: 2
+            memory: 6Gi
+          requests:
+            cpu: 2
+            memory: 6Gi
+
+        envFrom:
+        - configMapRef:
+            name: mxs-prd-config
+      restartPolicy: Always
+      nodeSelector:
+          kubernetes.io/os: windows
+          kubernetes.azure.com/agentpool: win22
+      tolerations:
+          - key: "os"
+            operator: "Equal"
+            value: "windows"
+            effect: "NoSchedule"

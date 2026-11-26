@@ -1,0 +1,58 @@
+[
+  {
+    "PrimaryKey": 1,
+    "Name": "State Planes"
+  },
+  {
+    "PrimaryKey": 2,
+    "Name": "International"
+  },
+  {
+    "PrimaryKey": 3,
+    "Name": "South America"
+  },
+  {
+    "PrimaryKey": 4,
+    "Name": "Middle East"
+  },
+  {
+    "PrimaryKey": 5,
+    "Name": "Africa"
+  },
+  {
+    "PrimaryKey": 6,
+    "Name": "Europe"
+  },
+  {
+    "PrimaryKey": 7,
+    "Name": "Asia"
+  },
+  {
+    "PrimaryKey": 8,
+    "Name": "Central America"
+  },
+  {
+    "PrimaryKey": 9,
+    "Name": "Australia and New Zealand"
+  },
+  {
+    "PrimaryKey": 10,
+    "Name": "UTM Zones - WGS84"
+  },
+  {
+    "PrimaryKey": 11,
+    "Name": "UTM Clarke 1880"
+  },
+  {
+    "PrimaryKey": 12,
+    "Name": "North America"
+  },
+  {
+    "PrimaryKey": 13,
+    "Name": "User Defined - Northern Hemisphere"
+  },
+  {
+    "PrimaryKey": 14,
+    "Name": "User Defined - Southern Hemisphere"
+  }
+]

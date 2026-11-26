@@ -1,0 +1,47 @@
+[
+    {
+      
+      "FriendlyName": "Sl.No",
+      "Visible": true,
+      "Variable": "SerialNumber",
+      "UnitName": "",
+      "FormatType": null,
+      "IsFrozen": false,
+      "ColumnWidth": 60,
+      "columnKey" : "SerialNumber"
+    
+  },
+    {
+      "Order": 0,
+      "FriendlyName": "Email",
+      "Visible": true,
+      "Variable": "EmailId",
+      "UnitName": "",
+      "FormatType": null,
+      "IsFrozen": false,
+      "ColumnWidth": 250,
+      "columnKey" : "EmailId"
+    },
+    {
+      "Order": 1,
+      "FriendlyName": "Name",
+      "Visible": true,
+      "Variable": "EmailId",
+      "UnitName": "",
+      "FormatType": null,
+      "IsFrozen": false,
+      "ColumnWidth": 250,
+      "columnKey" : "Name"
+    },
+
+    {
+      "FriendlyName": "Action",
+      "Visible": true,
+      "Variable": "action",
+      "UnitName": "",
+      "FormatType": null,
+      "IsFrozen": false,
+      "ColumnWidth": 120,
+      "columnKey" : "action"
+    }
+]

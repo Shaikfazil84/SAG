@@ -1,0 +1,7 @@
+<app-i-user-home *ngIf="(_commonService.isInternalUser || !environment.userauthentication) &&  _internalUserCommonService.isWebpageLoaded"></app-i-user-home>
+<app-e-user-home *ngIf="_commonService.isExternalUser && _commonService.userInfo !== null"></app-e-user-home>
+
+<div *ngIf="(_commonService.isInternalUser || !environment.userauthentication) && !_internalUserCommonService.isWebpageLoaded" class="page-loader">
+    <nz-spin nzSimple [nzSize]="'large'" ></nz-spin>
+    <h2>Loading Well...</h2>
+</div>

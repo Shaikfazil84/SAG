@@ -1,0 +1,31 @@
+<nz-layout class="layout content">
+  <nz-sider nzCollapsible nzBreakpoint="lg"
+  [nzWidth]="260"
+  [nzCollapsedWidth]="0"
+  [nzCollapsed]="_commonService.isSidebarCollapsed || _commonService.hideOtherInfo"
+  [nzWidth]="!_commonService.isSidebarCollapsed ? siderWidth : 0"
+  nz-resizable
+  [nzMinWidth]="0"
+  [nzMaxWidth]="600"
+  [nzTrigger]="null"
+  (nzResize)="onSideResize($event)">
+  <app-sidebar></app-sidebar>
+  <nz-resize-handle nzDirection="right" nzCursorType="grid">
+    <div class="sider-resize-line"></div>
+  </nz-resize-handle>
+  </nz-sider>
+<nz-layout>
+  <nz-header>
+    <app-header></app-header>
+  </nz-header>
+  <nz-content #contentHeight>
+      <router-outlet></router-outlet>
+  </nz-content>
+  <nz-footer>
+    <app-footer></app-footer>
+  </nz-footer>
+</nz-layout>
+</nz-layout>
+
+
+

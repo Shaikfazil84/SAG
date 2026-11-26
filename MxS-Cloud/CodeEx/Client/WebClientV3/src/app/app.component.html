@@ -1,0 +1,48 @@
+    <ng-container *ngIf="!isOpenWellPage; else openWellLayout">
+    <nz-layout class="layout content">
+        <nz-sider nzCollapsible nzBreakpoint="lg"
+        [nzWidth]="260"
+        [nzCollapsedWidth]="40"
+        [nzCollapsed]="_commonService.isSidebarCollapsed"
+        [nzWidth]="!_commonService.isSidebarCollapsed ? siderWidth : 40"
+        nz-resizable
+        [nzMinWidth]="40"
+        [nzMaxWidth]="600"
+        [nzTrigger]="null"
+        (nzResize)="onSideResize($event)">
+        <app-sidebar></app-sidebar>
+        <nz-resize-handle nzDirection="right" nzCursorType="grid">
+          <div class="sider-resize-line"></div>
+        </nz-resize-handle>
+        </nz-sider>
+      <nz-layout>
+        <nz-header>
+          <app-header></app-header>
+        </nz-header>
+        <app-horizontal-menu *ngIf="_internalUserCommonService.isHorizontalMenuVisible"></app-horizontal-menu>
+        <nz-content #contentHeight>
+            <router-outlet></router-outlet>
+        </nz-content>
+        <nz-footer>
+          <app-footer></app-footer>
+        </nz-footer>
+      </nz-layout>
+    </nz-layout>
+    </ng-container>
+
+    <ng-template #openWellLayout>
+      <nz-layout class="layout content">
+        <nz-layout>
+          <nz-header>
+            <app-header></app-header>
+          </nz-header>
+          <app-horizontal-menu *ngIf="showHorizontalMenuInOpenWell && _internalUserCommonService.isHorizontalMenuVisible"></app-horizontal-menu>
+          <nz-content #contentHeight>
+            <router-outlet></router-outlet>
+          </nz-content>
+        </nz-layout>
+      </nz-layout>
+    </ng-template>
+  
+
+

@@ -1,0 +1,19 @@
+{
+  "LHS": "[C_Depth:PREV]+130",
+  "RHS": "[C_Depth]",
+  "LogicalCondition": 2,
+  "Operator": 5,
+  "RuleName": "g_DepthMaxStand_m",
+  "PreConditionRule": {
+    "LHS": "[W_UnitSystem]",
+    "RHS": "Metric",
+    "LogicalCondition": 1,
+    "Operator": 1,
+    "RuleName": "g_UnitsMetric",
+    "PreConditionRule": null,
+    "RuleId": "e33e9068-678b-4de0-a729-86316af1225b",
+    "IsEnabled": true
+  },
+  "RuleId": "9a1a4414-e801-4b7a-8675-f629a9e6fa8c",
+  "IsEnabled": true
+}

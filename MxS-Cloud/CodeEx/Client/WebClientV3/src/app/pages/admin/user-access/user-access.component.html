@@ -1,0 +1,90 @@
+<div class="user-access-container">
+
+  <!-- Section 1: Manual Add User -->
+  <div class="section">
+    <h3>Add Internal User</h3>
+    <p class="section-description">
+      Manually add a Halliburton user to the MxS internal users group in Okta.
+    </p>
+    <div class="add-user-row">
+      <nz-input-group class="email-input">
+        <input nz-input
+          placeholder="Enter @halliburton.com email"
+          [(ngModel)]="addEmail"
+          (keyup.enter)="addInternalUser()"
+          [disabled]="isAdding" />
+      </nz-input-group>
+      <button nz-button nzType="primary"
+        (click)="addInternalUser()"
+        [nzLoading]="isAdding">
+        Add User
+      </button>
+    </div>
+    <div class="error-text" *ngIf="addEmailError">{{ addEmailError }}</div>
+  </div>
+
+  <!-- Section 2: Pending Access Requests -->
+  <div class="section">
+    <div class="section-header">
+      <h3>Pending Access Requests</h3>
+      <button nz-button nzSize="small" (click)="loadPendingRequests()" nz-tooltip nzTooltipTitle="Refresh">
+        <span nz-icon nzType="reload" nzTheme="outline"></span>
+      </button>
+    </div>
+    <p class="section-description">
+      Users who attempted to access MaxSurvey and submitted an access request.
+    </p>
+
+    <nz-table #requestsTable
+      [nzData]="pendingRequests"
+      [nzBordered]="true"
+      [nzFrontPagination]="true"
+      [nzPageSize]="10"
+      [nzShowPagination]="pendingRequests.length > 10"
+      [nzLoading]="isLoadingRequests"
+      nzSize="small"
+      [nzNoResult]="noRequestsTemplate">
+
+      <thead>
+        <tr>
+          <th nzWidth="60px">#</th>
+          <th>Email</th>
+          <th nzWidth="180px">Requested At</th>
+          <th nzWidth="150px">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let request of requestsTable.data; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ request.Email }}</td>
+          <td>{{ request.RequestedAt | date:'medium' }}</td>
+          <td>
+            <div class="action-btns">
+              <button nz-button nzType="primary" nzSize="small"
+                nz-popconfirm
+                nzPopconfirmTitle="Approve access for '{{ request.Email }}'? This will add the user to the MxS internal users group."
+                nzPopconfirmPlacement="left"
+                (nzOnConfirm)="approveRequest(request)"
+                nz-tooltip nzTooltipTitle="Approve">
+                <span nz-icon nzType="check" nzTheme="outline"></span>
+              </button>
+              <button nz-button nzType="default" nzDanger nzSize="small"
+                nz-popconfirm
+                nzPopconfirmTitle="Dismiss access request from '{{ request.Email }}'?"
+                nzPopconfirmPlacement="left"
+                (nzOnConfirm)="rejectRequest(request)"
+                nz-tooltip nzTooltipTitle="Dismiss">
+                <span nz-icon nzType="close" nzTheme="outline"></span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+
+    <ng-template #noRequestsTemplate>
+      <nz-empty nzNotFoundContent="No pending access requests"></nz-empty>
+    </ng-template>
+  </div>
+
+</div>

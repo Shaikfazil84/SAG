@@ -1,0 +1,382 @@
+<div class="horizontal-menu-container" *ngIf="isAuthorized$ | async">
+
+<ng-template #bgsTitle><img src="icon.png" style="width: 20px; height: 20px; margin-right: 8px;" /> BGS Configuration</ng-template>
+<ng-template #billingTitle><img src="icon.png" style="width: 20px; height: 20px; margin-right: 8px;" /> Generate Billing Report</ng-template>
+<ng-template #audioTitle><img src="icon.png" style="width: 20px; height: 20px; margin-right: 8px;" /> Audible Alert Settings</ng-template>
+<ng-template #observatoryTitle><img src="icon.png" style="width: 20px; height: 20px; margin-right: 8px;" /> Observatory Query</ng-template>
+<ng-template #exportTitle><img src="icon.png" style="width: 20px; height: 20px; margin-right: 8px;" /> {{ exportTitleText }}</ng-template>
+
+
+  <ul nz-menu nzMode="horizontal" nzTheme="dark" class="horizontal-menu">
+    <ng-container *ngFor="let menu of horizontalMenuArr; index as i">
+      <li
+        nz-menu-item
+        [nzSelected]="selectedMenuId === menu.id"
+        class="sidemenu_border"
+        (click)="selectMenu(menu.id)">
+        <i nz-icon [nzType]="menu.nzicon"></i>
+        <span>{{ menu.DisplayName }}</span>
+      </li>
+    </ng-container>
+  </ul>
+
+  <div class="menu-container">
+    <div *ngIf="selectedMenuId === '101'" class="well-tools">
+      <div>
+        <h4>Well</h4>
+        <div class="well-sub-menu">
+          <div class="new-well" 
+               [class.cursor]="mxsAuthService.getCurrentUserAuthRole() !== 'Basic'"
+               [class.disabled]="mxsAuthService.getCurrentUserAuthRole() === 'Basic'"
+               (click)="mxsAuthService.getCurrentUserAuthRole() !== 'Basic' ? triggerAction('newWell') : $event.preventDefault()"
+               [title]="mxsAuthService.getCurrentUserAuthRole() === 'Basic' ? 'Not available for Basic license' : ''">
+            <img src="icons/new_well_32.png" />
+            New Well
+          </div>
+
+          <div class="well-action">
+            <div (click)="$event.preventDefault()" class="disabled"> <img src="icons/generic_open_directory_24.png" /> Open Well</div>
+
+            <div (click)="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy && _internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() == _commonService.userInfo?.email?.toLowerCase() ? triggerAction('editWell') : $event.preventDefault()"
+                 [class.cursor]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy && _internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() == _commonService.userInfo?.email?.toLowerCase()"
+                 [class.disabled]="!_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy || _internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()">
+              <img src="icons/edit_cell_16.png" /> Edit Well
+            </div>
+            <div (click)="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy && _internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() == _commonService.userInfo?.email?.toLowerCase() ? triggerAction('deleteWell') : $event.preventDefault()"
+                 [class.cursor]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy && _internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() == _commonService.userInfo?.email?.toLowerCase()"
+                 [class.disabled]="!_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy || _internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()">
+              <img src="icons/delete_16.png" /> Remove Well
+            </div>
+          </div>
+
+          <div class="upload-well">
+            <div (click)="triggerAction('uploadWell')" class="cursor"><img src="icons/Upload.png" /> Upload Well</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h4>BGS</h4>
+        <div class="well-sub-menu">
+          <div class="new-well disabled" title="BGS sign-in details are managed by an administrator under Admin > BGS Website">
+            <img src="icons/globeicon.png" />
+            IFR1 Settings
+          </div>
+          <div class="new-well cursor" (click)="openObservatoryModal()">
+            <img src="icons/Observatory.png" />
+            Observatory
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h4>Report</h4>
+        <div class="well-sub-menu">
+          <div class="new-well cursor" (click)="openBillingReportModal()">
+            <img src="icons/report.png" />
+            Billing Report
+          </div>
+          <div class="new-well cursor" 
+               [class.disabled]="!hasAnyPinnedWells()"
+               [routerLink]="hasAnyPinnedWells() ? '/customer-report' : null"
+               [title]="hasAnyPinnedWells() ? '' : 'No wells pinned to dashboard'">
+            <img src="icons/Reporting.png" />
+            Customer Report
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h4>Audible Alerts</h4>
+        <div class="well-sub-menu">
+          <div style="display: flex;gap: 10px;">
+            <input type="checkbox" [(ngModel)]="isAudibleAlertsEnabled" (ngModelChange)="onAudibleAlertsChange()" /> Enable Audible Alerts
+          </div>
+          <div class="new-well cursor" [class.disabled]="!isAudibleAlertsEnabled"
+               (click)="isAudibleAlertsEnabled && openAudioSettingsModal()">
+            <img src="icons/AudioSettings.png" />
+            Audio Settings
+          </div>
+        </div>
+      </div>
+
+
+
+      <div>
+        <h4>Calculator</h4>
+        <!-- <div class="well-sub-menu" (click)="openmultiwellifrModal()"> -->
+        <div class="well-sub-menu">
+          <div class="new-well cursor"
+               routerLink="/multi-well-ifr1"
+               [class.disabled]="_internalUserCommonService.selectedMultiWellCount !== 1">
+            <img src="icons/IFR1MultiWell.png" />
+            Multi-Well IFR1<br />
+            Back Calculator
+          </div>
+        </div>
+      </div>
+
+
+
+    </div>
+
+    <div *ngIf="selectedMenuId === '102'" class="well-tools">
+      <!-- Surveys -->
+      <div>
+        <h4>Templates</h4>
+        <div class="survey-menu well-sub-menu">
+          <div class="template-buttons">
+            <div (click)="isWellPinnedToDashboard() ? exportTemplate() : $event.preventDefault()"
+                 [class.cursor]="isWellPinnedToDashboard()" [class.disabled]="!isWellPinnedToDashboard()"
+                 class="template-item">
+              <img src="icons/OpenTemplateManager-16.png" />
+              <span>Export Template Manager</span>
+            </div>
+            <!-- <div (click)="importTemplate()" class="cursor template-item">
+                                <img src="icons/edit_cell_16.png"/>
+                                <span>Import Template Manager</span>
+                              </div> -->
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h4>Import Surveys</h4>
+        <div class="survey-menu well-sub-menu">
+          <div class="import-survey-grid">
+            <div (click)="isImportSurveyEnabled() ? importSurveyFromFile() : null"
+              [class.cursor]="isImportSurveyEnabled()"
+              [class.disabled]="!isImportSurveyEnabled()"
+              [style.opacity]="!isImportSurveyEnabled() ? '0.5' : '1'"
+              [style.cursor]="!isImportSurveyEnabled() ? 'not-allowed' : 'pointer'"
+              [style.pointer-events]="!isImportSurveyEnabled() ? 'none' : 'auto'"
+              [style.filter]="!isImportSurveyEnabled() ? 'grayscale(100%)' : 'none'"
+              class="import-item">
+              <img src="icons/import_surveys_from_File_32.png" />
+              <span>Import Survey(s) From File</span>
+            </div>
+            <div (click)="isImportSurveyEnabled() ? importSurveyFromDatagrid() : null"
+              [class.cursor]="isImportSurveyEnabled()"
+              [class.disabled]="!isImportSurveyEnabled()"
+              [style.opacity]="!isImportSurveyEnabled() ? '0.5' : '1'"
+              [style.cursor]="!isImportSurveyEnabled() ? 'not-allowed' : 'pointer'"
+              [style.pointer-events]="!isImportSurveyEnabled() ? 'none' : 'auto'"
+              [style.filter]="!isImportSurveyEnabled() ? 'grayscale(100%)' : 'none'"
+              class="import-item">
+              <img src="icons/Import_survey_fromDatagrid_tool_32.png" />
+              <span>Import Survey(s) From Datagrid</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h4>General Options</h4>
+        <div class="survey-menu well-sub-menu general-options-container">
+          <div class="general-options-grid">
+            <div class="option-item">
+              <input type="checkbox" id="autoProcessSurvey" [(ngModel)]="autoProcessSurvey"
+                     (ngModelChange)="onGeneralOptionChange('autoProcessSurvey', $event)" />
+              <label for="autoProcessSurvey">Auto Process Surveys</label>
+            </div>
+            <div class="option-item">
+              <input type="checkbox" id="scrollToEnd" [(ngModel)]="scrollToEnd"
+                     (ngModelChange)="onGeneralOptionChange('scrollToEnd', $event)" />
+              <label for="scrollToEnd">Scroll To Bottom</label>
+            </div>
+            <div class="option-item">
+              <input type="checkbox" id="useBracketsOnDashboard" [(ngModel)]="useBracketsOnDashboard"
+                     (ngModelChange)="onGeneralOptionChange('useBracketsOnDashboard', $event)" />
+              <label for="useBracketsOnDashboard">Use Brackets on Dashboard</label>
+            </div>
+            <div class="option-item">
+              <input type="checkbox" id="mergeAllSpreadsheet" [(ngModel)]="mergeAllSpreadsheet"
+                     (ngModelChange)="onGeneralOptionChange('mergeAllSpreadsheet', $event)" />
+              <label for="mergeAllSpreadsheet">Merged All spreadsheet</label>
+            </div>
+            <div class="option-item">
+              <input type="checkbox" id="definitivePositionWarning" [(ngModel)]="definitivePositionWarning"
+                     (ngModelChange)="onGeneralOptionChange('definitivePositionWarning', $event)" />
+              <label for="definitivePositionWarning">Definitive Position Warning</label>
+            </div>
+            <div class="option-item">
+              <input type="checkbox" id="highlightRecentWells" [(ngModel)]="highlightRecentWells"
+                     (ngModelChange)="onGeneralOptionChange('highlightRecentWells', $event)" />
+              <label for="highlightRecentWells">Highlight Recent Wells</label>
+            </div>
+            <div class="option-item">
+              <input type="checkbox" id="reprocessDefinitiveWarning" [(ngModel)]="reprocessDefinitiveWarning"
+                     (ngModelChange)="onGeneralOptionChange('reprocessDefinitiveWarning', $event)" />
+              <label for="reprocessDefinitiveWarning">Reprocess Definitive Warning</label>
+            </div>
+            <div class="option-item">
+              <input type="checkbox" id="persistSortOrder" [(ngModel)]="persistSortOrder"
+                     (ngModelChange)="onGeneralOptionChange('persistSortOrder', $event)" />
+              <label for="persistSortOrder">Persist Sort Order</label>
+            </div>
+            <div class="option-item">
+              <input type="checkbox" id="showDecimalDegrees" [(ngModel)]="showDecimalDegrees"
+                     (ngModelChange)="onGeneralOptionChange('showDecimalDegrees', $event)" />
+              <label for="showDecimalDegrees">Show Decimal Degrees</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="selectedMenuId === '103'">
+      <div class="chart-tools">
+        <div *ngFor="let chart of chartNameArr"
+             class="new-well cursor"
+             [class.selected-chart]="selectedChartValue === chart.value"
+             (click)="selectChart(chart.value)"
+             [title]="'Select ' + chart.name + ' Chart'">
+          <img src="icons/chart_32.png" />
+          {{ chart.name }}
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="selectedMenuId === '104'">
+      <div class="chart-tools">
+        <div *ngFor="let workbench of workbenchNameArr"
+             class="new-well cursor"
+             [class.selected-chart]="selectedWorkbenchValue === workbench.value"
+             [class.disabled]="isWorkbenchOptionDisabled(workbench.value) || isWorkbenchRestricted()"
+             (click)="!(isWorkbenchOptionDisabled(workbench.value) || isWorkbenchRestricted()) ? selectWorkbench(workbench.value) : $event.preventDefault()"
+             [title]="getWorkbenchTooltip(workbench)">
+          <img [src]="'icons/' + (workbench.name === 'Icarus' ? 'icarus.png' : workbench.name === 'Cazandra' ? 'cassandra.png' : workbench.name === 'AziError' ? 'AziError.png' : 'sample_plot_32.png')" />
+          {{ workbench.name }}
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="selectedMenuId === '105'">
+      <div class="chart-tools">
+        <div *ngFor="let tab of verticalTabsVisibility"
+             class="tab-visibility-control"
+             style="display: flex; align-items: center; margin-bottom: 10px; color: #fff;">
+          <input type="checkbox"
+                 [id]="'tab-' + tab.key"
+                 [(ngModel)]="tab.visible"
+                 (ngModelChange)="onVerticalTabVisibilityChange(tab.key, $event)"
+                 style="margin-right: 10px;">
+          <label [for]="'tab-' + tab.key" style="cursor: pointer; user-select: none;">
+            {{ tab.title }}
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Menu -->
+    <div *ngIf="selectedMenuId === '106' && isAdminMenuVisible()" class="well-tools">
+      <div>
+        <h4>Admin</h4>
+        <div class="well-sub-menu">
+          <div *ngFor="let item of adminMenuItems"
+               class="new-well cursor"
+               (click)="navigateToAdminPage(item.route)">
+            <img [src]="item.icon" />
+            {{ item.name }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+
+
+
+<!-- <ul nz-menu nzMode="horizontal">
+    <li nz-menu-item nzSelected>
+      <span nz-icon nzType="mail"></span>
+      Navigation One
+    </li>
+    <li nz-menu-item nzDisabled>
+      <span nz-icon nzType="appstore"></span>
+      Navigation Two
+    </li>
+    <li nz-submenu nzTitle="Navigation Three - Submenu" nzIcon="setting">
+      <ul>
+        <li nz-menu-group nzTitle="Item 1">
+          <ul>
+            <li nz-menu-item>Option 1</li>
+            <li nz-menu-item>Option 2</li>
+          </ul>
+        </li>
+        <li nz-menu-group nzTitle="Item 2">
+          <ul>
+            <li nz-menu-item>Option 3</li>
+            <li nz-menu-item>Option 4</li>
+            <li nz-submenu nzTitle="Sub Menu">
+              <ul>
+                <li nz-menu-item nzDisabled>Option 5</li>
+                <li nz-menu-item>Option 6</li>
+              </ul>
+            </li>
+            <li nz-submenu nzDisabled nzTitle="Disabled Sub Menu">
+              <ul>
+                <li nz-menu-item>Option 5</li>
+                <li nz-menu-item>Option 6</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li nz-menu-item>
+      <a href="https://ng.ant.design" target="_blank" rel="noopener noreferrer">Navigation Four - Link</a>
+    </li>
+  </ul> -->
+
+<nz-modal appDraggableModal [(nzVisible)]="isSelectBillingReportVisible" [nzTitle]="billingTitle" nzMask="false"
+  (nzOnCancel)="cancelBillingReportModal()" [nzWidth]="600">
+  <div *nzModalContent>
+      <app-billing-report (closeModal)="cancelBillingReportModal()"></app-billing-report>    </div>
+  <div *nzModalFooter>
+    <!-- <button nz-button nzType="primary" (click)="submitBillingReportModal()">Generate</button> -->
+    <button nz-button nzType="default" (click)="cancelBillingReportModal()">Cancel</button>
+  </div>
+</nz-modal>
+
+<nz-modal appDraggableModal [(nzVisible)]="isAudioSettingsModalVisible" [nzTitle]="audioTitle" nzMask="false"
+  (nzOnCancel)="cancelAudioSettingsModal()" [nzWidth]="800">
+  <div *nzModalContent>
+    <app-audio-settings></app-audio-settings>
+  </div>
+
+  <div *nzModalFooter>
+    <!-- <button nz-button nzType="primary" (click)="submitAudioSettingsModal()">Generate</button> -->
+    <button nz-button nzType="default" (click)="cancelAudioSettingsModal()">Cancel</button>
+  </div>
+</nz-modal>
+
+<!-- Observatory Ui Changes -->
+  <nz-modal appDraggableModal [(nzVisible)]="_internalUserCommonService.isObservatoryModalVisible" [nzTitle]="observatoryTitle" nzMask="false" 
+    (nzOnCancel)="cancelObservatoryModal()" [nzWidth]="_internalUserCommonService.isObservatoryFullscreen ? '100vw' : 600"
+    [nzStyle]="_internalUserCommonService.isObservatoryFullscreen ? { top: '0px' } : {}"
+    [nzBodyStyle]="_internalUserCommonService.isObservatoryFullscreen ? { height: 'calc(100vh - 110px)', 'overflow-y': 'auto' } : {}">
+  <div *nzModalContent>
+    <app-observatory></app-observatory>
+  </div>
+
+  <div *nzModalFooter>
+    <!-- <button nz-button nzType="primary" (click)="submitObservatoryModal()">OK</button> -->
+    <!-- <button nz-button nzType="default" (click)="cancelObservatoryModal()">Cancel</button> -->
+  </div>
+</nz-modal>
+
+<!-- Export Template Ui -->
+  <nz-modal *ngIf="mxsAuthService.getCurrentUserAuthRole() !== 'Basic'" [(nzVisible)]="isExportTemplateVisible" nzMask="false" (nzOnCancel)="cancelExportModal()" [nzWidth]="1400"
+  [nzTitle]="exportTitle">
+  <div *nzModalContent>
+    <app-export-template-manager></app-export-template-manager>
+  </div>
+
+  <div *nzModalFooter>
+    <!-- <button nz-button nzType="primary" (click)="submitObservatoryModal()">OK</button> -->
+    <button nz-button nzType="default" (click)="cancelExportModal()">Cancel</button>
+  </div>
+</nz-modal>

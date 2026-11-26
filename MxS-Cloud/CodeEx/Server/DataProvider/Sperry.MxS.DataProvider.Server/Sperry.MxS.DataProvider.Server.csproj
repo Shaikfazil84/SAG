@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>0c9a57e5-817e-4e4b-96c3-02001b667622</UserSecretsId>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+	<EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.ApplicationInsights.AspNetCore" Version="2.21.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="7.0.4" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="7.0.4" />
+    <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.17.2" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\Sperry.MxS.Core.Common\Sperry.MxS.Core.Common.csproj" />
+    <ProjectReference Include="..\..\Core\Sperry.MxS.Core.Infrastructure\Sperry.MxS.Core.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Core\Sperry.MxS.Core.Repository\Sperry.MxS.Core.Repository.csproj" />
+    <ProjectReference Include="..\..\Deprecated\MaxSurvey.Core.Common\MaxSurvey.Core.Common.csproj" />
+    <ProjectReference Include="..\..\Deprecated\MaxSurvey.Core.Infrastructure\MaxSurvey.Core.Infrastructure.csproj" />
+    <ProjectReference Include="..\Sperry.MxS.DataProvider.Common\Sperry.MxS.DataProvider.Common.csproj" />
+    <ProjectReference Include="..\Sperry.MxS.DataProvider.Services\Sperry.MxS.DataProvider.Services.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="appsettings.Stage.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

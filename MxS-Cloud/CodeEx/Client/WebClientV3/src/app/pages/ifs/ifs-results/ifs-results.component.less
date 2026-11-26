@@ -1,0 +1,264 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  padding: 5px;
+}
+
+.ifs-results {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+// Charts tab fills remaining space
+app-ifs-charts {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+// When kept mounted only to finish caching export data, render off-screen so the
+// active tab shows immediately while ECharts finishes generating images.
+app-ifs-charts.charts-cache-hidden {
+  position: fixed;
+  top: 0;
+  left: -100000px;
+  width: 1200px;
+  height: 800px;
+  flex: none;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+// Inputs panel fills remaining space
+.inputs-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+// â”€â”€â”€ Tab Switcher â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+
+.tabs {
+    display: flex;
+    margin: 2px 5px 0px 5px;
+  }
+
+.tab-button {
+    padding: 3px 20px;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    border-top-right-radius: 6px;
+    margin: 0px 1px;
+
+  &.active {
+    transform: translateY(0px);
+    font-weight: 600;
+  }
+}
+
+// â”€â”€â”€ Column Toggle Toolbar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+.results-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    z-index: 999;
+    top: 0px;
+    background-color: var(--background-color, #22313a); // Prevents content from showing through
+    padding-bottom: 5px; // Adds some spacing
+}
+
+.col-toggles {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ifs-approve-checkbox {
+  margin-left: 12px;
+  font-size: 11px;
+}
+
+.ifs-stale-badge {
+  margin-left: 8px;
+  padding: 2px 8px;
+  font-size: 11px;
+  color: #fa8c16;
+  background: rgba(250, 140, 22, 0.12);
+  border: 1px solid rgba(250, 140, 22, 0.4);
+  border-radius: 10px;
+  cursor: help;
+}
+
+.toolbar-label {
+  font-size: 11px;
+  margin-right: 4px;
+}
+
+// ─── Contextual empty state (Results tab, 0 rows) ─────────────────────
+.results-no-data {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  justify-content: center;
+  opacity: 0.6;
+  padding: 24px 32px;
+
+  &__icon { font-size: 18px; flex-shrink: 0; }
+  &__text  { font-size: 13px; line-height: 1.5; max-width: 480px; }
+}
+
+// ─── Results Split ──────────────────────────────────────────────────────
+.results-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+// ─── Calc Split (3-column layout with independent scrolling) ─────────────
+.calc-split {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 0;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.calc-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+
+  & + .calc-panel {
+    border-left: 1px solid rgba(128, 128, 128, 0.1);
+  }
+}
+
+.results-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+
+  & + .results-panel {
+    border-left: 1px solid rgba(128, 128, 128, 0.1);
+  }
+}
+
+.panel-count {
+  font-size: 10px;
+  opacity: 0.45;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: rgba(128, 128, 128, 0.08);
+}
+
+// â”€â”€â”€ Table Overrides â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+:host ::ng-deep {  
+  nz-table {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    margin: 0px 0px;
+  }
+
+  .ant-spin-nested-loading,
+  .ant-spin-container {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ant-table {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ant-table-container {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    .ant-table-header {
+      flex-shrink: 0;
+      z-index: 100;
+      overflow: hidden !important;
+    }
+
+    // nzLeft sticky columns in the header need higher z-index to stay above other headers
+    .ant-table-thead > tr > th[style*="left"] {
+      z-index: 101 !important;
+    }
+
+    .ant-table-body {
+      flex: 1 !important;
+      max-height: none !important;
+      overflow-y: auto !important;
+      overflow-x: auto !important;
+    }
+  }
+
+  cdk-virtual-scroll-viewport {
+    flex: 1 !important;
+    max-height: none !important;
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+
+  // Resize handle styling
+  .right-wrap {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .right {
+      font-size: 10px;
+      opacity: 0.5;
+    }
+  }
+
+  nz-resize-handle {
+    width: 10px;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    cursor: col-resize;
+  }
+}
+
+// Row highlight & selected - per theme
+html.default :host ::ng-deep .ant-table-tbody > tr.row-highlight > td { background: #fafafa !important; }
+html.dark    :host ::ng-deep .ant-table-tbody > tr.row-highlight > td { background: #080909 !important; }
+html.blue    :host ::ng-deep .ant-table-tbody > tr.row-highlight > td { background: #0a1820 !important; }
+html.green   :host ::ng-deep .ant-table-tbody > tr.row-highlight > td { background: #25515A !important; }
+
+html.default :host ::ng-deep .ant-table-tbody > tr.row-selected > td { background: #1890ff !important; color: #fff !important; }
+html.dark    :host ::ng-deep .ant-table-tbody > tr.row-selected > td { background: #0293c4 !important; color: #fff !important; }
+html.blue    :host ::ng-deep .ant-table-tbody > tr.row-selected > td { background: #3a5132 !important; color: #fff !important; }
+html.green   :host ::ng-deep .ant-table-tbody > tr.row-selected > td { background: #639C72 !important; color: #fff !important; }

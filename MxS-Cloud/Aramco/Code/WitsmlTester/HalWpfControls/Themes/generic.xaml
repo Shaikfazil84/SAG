@@ -1,0 +1,34 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    >
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalWindow.xaml"/>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalButton.xaml"/>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalComboBox.xaml"/>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/ColorPickerStyle.xaml"/>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalProgressBar.xaml"/>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalListView.xaml"/>   
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalGroupBox.xaml"/>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalText.xaml"/>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalBorder.xaml"/>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalMenu.xaml"/>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalStatusBar.xaml"/>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalTab.xaml"/>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalRadioButton.xaml"/>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalToolTip.xaml"/>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalExpander.xaml"/>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalLabel.xaml"/>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalScrollBar.xaml"/>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalTreeView.xaml"/>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalCheckBox.xaml"/>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalToolBar.xaml"/>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalDataGrid.xaml"/>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalHyperlink.xaml"/>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalListBox.xaml"/>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalDateTimePicker.xaml"/>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalNumericUpDown.xaml"/>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalDateTimeUpDown.xaml"/>
+        <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/HalBusyIndicatorContentControl.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

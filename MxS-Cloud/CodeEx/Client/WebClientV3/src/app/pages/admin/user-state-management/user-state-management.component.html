@@ -1,0 +1,223 @@
+<div class="user-state-management-container">
+  <!-- Header Section -->
+  <div class="page-header">
+    <h1><i nz-icon nzType="database" nzTheme="outline"></i> User State Management</h1>
+    <p class="subtitle">Manage and reset user preferences and application state data</p>
+  </div>
+
+  <nz-divider></nz-divider>
+
+  <!-- Cards Grid -->
+  <div class="cards-grid">
+    <!-- Delete User State Card -->
+    <nz-card class="action-card delete-user-card" [nzLoading]="isDeleteUserLoading">
+      <div class="card-header">
+        <div class="card-icon user-icon">
+          <i nz-icon nzType="user-delete" nzTheme="outline"></i>
+        </div>
+        <h2>Delete User State</h2>
+      </div>
+      
+      <div class="card-description">
+        <p><strong>Complete Reset</strong> - Removes ALL preferences for a user:</p>
+        <ul>
+          <li><i nz-icon nzType="check-circle" nzTheme="outline"></i> Global user preferences</li>
+          <li><i nz-icon nzType="check-circle" nzTheme="outline"></i> All well-specific settings</li>
+        </ul>
+        <div class="use-case">
+          <strong>Use Case:</strong> When a user requests a complete preference reset or leaves the organization.
+        </div>
+      </div>
+
+      <form autocomplete="off" style="margin: 0; padding: 0; display: contents;">
+      <div class="form-section">
+        <div class="input-group">
+          <label class="input-label">
+            <i nz-icon nzType="mail" nzTheme="outline"></i> User Email Address
+          </label>
+          <input 
+            nz-input 
+            [(ngModel)]="deleteUserEmail"
+            name="userEmailInput"
+            placeholder="e.g., user@example.com"
+            [disabled]="isDeleteUserLoading"
+            readonly
+            class="email-input"
+            (keyup.enter)="deleteUserState()"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+
+        <button 
+          nz-button 
+          nzType="primary" 
+          nzDanger
+          nzSize="large"
+          nzBlock
+          [nzLoading]="isDeleteUserLoading"
+          [disabled]="!deleteUserEmail || isDeleteUserLoading"
+          (click)="deleteUserState()"
+          class="action-button">
+          <i nz-icon nzType="delete" nzTheme="outline"></i>
+          <span>Delete All User State</span>
+        </button>
+      </div>
+      </form>
+    </nz-card>
+
+    <!-- Delete Well State Card -->
+    <nz-card class="action-card delete-well-card" [nzLoading]="isDeleteWellLoading">
+      <div class="card-header">
+        <div class="card-icon well-icon">
+          <i nz-icon nzType="database" nzTheme="outline"></i>
+        </div>
+        <h2>Delete Well State</h2>
+      </div>
+      
+      <div class="card-description">
+        <p><strong>Partial Reset</strong> - Removes only well-specific preferences:</p>
+        <ul>
+          <li><i nz-icon nzType="check-circle" nzTheme="outline"></i> Well-specific settings</li>
+          <li><i nz-icon nzType="close-circle" nzTheme="outline" style="color: #52c41a;"></i> Preserves global preferences</li>
+        </ul>
+        <div class="use-case">
+          <strong>Use Case:</strong> Reset preferences for a specific well while keeping user's global settings.
+        </div>
+      </div>
+
+      <form autocomplete="off" style="margin: 0; padding: 0; display: contents;">
+      <div class="form-section">
+        <div class="input-group">
+          <label class="input-label">
+            <i nz-icon nzType="mail" nzTheme="outline"></i> User Email Address
+          </label>
+          <input 
+            nz-input 
+            [(ngModel)]="deleteWellEmail"
+            name="wellEmailInput"
+            placeholder="e.g., user@example.com"
+            [disabled]="isDeleteWellLoading"
+            readonly
+            class="email-input"
+            (blur)="onEmailChange()"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">
+            <i nz-icon nzType="database" nzTheme="outline"></i> Select Well (Only wells with state data)
+            <button 
+              nz-button 
+              nzType="link" 
+              nzSize="small"
+              (click)="loadWells()"
+              [disabled]="!deleteWellEmail || isLoadingWells"
+              style="margin-left: 8px;">
+              <i nz-icon nzType="reload" nzTheme="outline"></i> Refresh
+            </button>
+          </label>
+          <nz-select 
+            [(ngModel)]="deleteWellId"
+            name="wellStateSelector"
+            nzPlaceHolder="Enter email and click dropdown to load wells"
+            nzShowSearch
+            nzAllowClear
+            [nzLoading]="isLoadingWells"
+            [disabled]="isDeleteWellLoading || !deleteWellEmail"
+            (nzOpenChange)="$event && loadWells()"
+            class="well-select"
+            autocomplete="do-not-autofill">
+            <nz-option 
+              *ngFor="let well of wellsList" 
+              [nzValue]="well.id" 
+              [nzLabel]="well.name">
+            </nz-option>
+          </nz-select>
+        </div>
+
+        <button 
+          nz-button 
+          nzType="primary" 
+          nzDanger
+          nzSize="large"
+          nzBlock
+          [nzLoading]="isDeleteWellLoading"
+          [disabled]="!deleteWellEmail || !deleteWellId || isDeleteWellLoading"
+          (click)="deleteWellState()"
+          class="action-button">
+          <i nz-icon nzType="delete" nzTheme="outline"></i>
+          <span>Delete Well State</span>
+        </button>
+      </div>
+      </form>
+    </nz-card>
+
+    <!-- Cleanup Old States Card -->
+    <nz-card class="action-card cleanup-card" [nzLoading]="isCleanupLoading">
+      <div class="card-header">
+        <div class="card-icon cleanup-icon">
+          <i nz-icon nzType="sync" nzTheme="outline"></i>
+        </div>
+        <h2>Cleanup Old States</h2>
+      </div>
+      
+      <div class="card-description">
+        <p><strong>Automated Cleanup</strong> - Removes your old stale states:</p>
+        <ul>
+          <li><i nz-icon nzType="check-circle" nzTheme="outline"></i> Only affects your own preferences</li>
+          <li><i nz-icon nzType="check-circle" nzTheme="outline"></i> Based on last update timestamp</li>
+        </ul>
+        <div class="use-case">
+          <strong>Recommended:</strong> Run periodically with 30-90 days threshold to clean up your old unused preferences.
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="input-group">
+          <label class="input-label">
+            <i nz-icon nzType="calendar" nzTheme="outline"></i> Days Not Updated
+          </label>
+          <nz-input-number 
+            [(ngModel)]="cleanupDaysOld" 
+            [nzMin]="0" 
+            [nzMax]="3650"
+            [nzStep]="1"
+            nzSize="large"
+            [nzPlaceHolder]="'Enter number of days'"
+            [disabled]="isCleanupLoading"
+            class="days-input">
+          </nz-input-number>
+          <span class="input-hint">
+            <i nz-icon nzType="info-circle" nzTheme="outline"></i>
+            Your states not updated in the last <strong>{{cleanupDaysOld}}</strong> day{{cleanupDaysOld !== 1 ? 's' : ''}} will be removed
+          </span>
+        </div>
+
+        <div class="quick-actions">
+          <span class="quick-label">Quick Select:</span>
+          <button nz-button nzSize="small" (click)="cleanupDaysOld = 7" [disabled]="isCleanupLoading">7 days</button>
+          <button nz-button nzSize="small" (click)="cleanupDaysOld = 30" [disabled]="isCleanupLoading">30 days</button>
+          <button nz-button nzSize="small" (click)="cleanupDaysOld = 90" [disabled]="isCleanupLoading">90 days</button>
+          <button nz-button nzSize="small" (click)="cleanupDaysOld = 180" [disabled]="isCleanupLoading">180 days</button>
+        </div>
+
+        <button 
+          nz-button 
+          nzType="primary" 
+          nzDanger
+          nzSize="large"
+          nzBlock
+          [nzLoading]="isCleanupLoading"
+          [disabled]="(cleanupDaysOld === null || cleanupDaysOld === undefined) || isCleanupLoading"
+          (click)="cleanupOldStates()"
+          class="action-button">
+          <i nz-icon nzType="sync" nzTheme="outline"></i>
+          <span>Cleanup Old States</span>
+        </button>
+      </div>
+    </nz-card>
+  </div>
+</div>

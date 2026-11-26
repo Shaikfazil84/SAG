@@ -1,0 +1,214 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "base-template": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "less"
+        }
+      },
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:application",
+          "options": {
+            "outputPath": "dist/base-template",
+            "index": "src/index.html",
+            "browser": "src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "tsconfig.app.json",
+            "inlineStyleLanguage": "less",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "./node_modules/@ant-design/icons-angular/src/inline-svg/",
+                "output": "/assets/"
+              },
+              {
+                "glob": "UomDB.json",
+                "input": "node_modules/@hal-sperry-rts/core-unitmanager/assets",
+                "output": "assets/"
+              },
+              {
+                "glob": "variable-info.txt",
+                "input": "node_modules/@hal-sperry-rts/user-unitmanager/assets",
+                "output": "assets/"
+              },
+              {
+              "glob": "english-measurment-unit.json",
+              "input": "node_modules/@hal-sperry-rts/user-unitmanager/assets",
+              "output": "assets/"
+            },
+            {
+              "glob": "metric-measurment-units.json",
+              "input": "node_modules/@hal-sperry-rts/user-unitmanager/assets",
+              "output": "assets/"
+            }
+
+            ],
+            "styles": [
+              "./node_modules/ng-zorro-antd/ng-zorro-antd.min.css",
+              "src/styles/themes/dark.less",
+              "src/styles/themes/default.less",
+              "src/styles/themes/blue.less",
+              "src/styles/themes/green.less",
+              "src/styles.less",
+              {
+                "input": "src/styles/default.less",
+                "bundleName": "default",
+                "inject": false
+              },
+              {
+                "input": "src/styles/dark.less",
+                "bundleName": "dark",
+                "inject": false
+              },
+              {
+                "input": "src/styles/blue.less",
+                "bundleName": "blue",
+                "inject": false
+              },
+              {
+                "input": "src/styles/green.less",
+                "bundleName": "green",
+                "inject": false
+              }
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": ["src/styles/themes"]
+            },
+           "scripts": [
+              "./node_modules/jquery/dist/jquery.min.js",
+              "src/assets/js/custom.js",
+              "./node_modules/jquery-ui-dist/jquery-ui.js"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "5000kb",
+                  "maximumError": "10mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "200kb",
+                  "maximumError": "400kb"
+                }
+              ],
+              "outputHashing": "all"
+            },
+           "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.development.ts"
+                }
+              ]
+            },
+            "rigsite": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.rigsite.ts"
+                }
+              ]
+            }
+          },
+          "defaultConfiguration": "rigsite"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "base-template:build:production"
+            },
+            "development": {
+              "buildTarget": "base-template:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "tsconfig.spec.json",
+            "inlineStyleLanguage": "less",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
+            ],
+            "styles": [
+              "./node_modules/ng-zorro-antd/ng-zorro-antd.min.css",
+              "src/styles/themes/dark.less",
+              "src/styles/themes/default.less",
+              "src/styles/themes/blue.less",
+              "src/styles/themes/green.less",
+              "src/styles.less",
+              {
+                "input": "src/styles/default.less",
+                "bundleName": "default",
+                "inject": false
+              },
+              {
+                "input": "src/styles/dark.less",
+                "bundleName": "dark",
+                "inject": false
+              },
+              {
+                "input": "src/styles/blue.less",
+                "bundleName": "blue",
+                "inject": false
+              },
+              {
+                "input": "src/styles/green.less",
+                "bundleName": "green",
+                "inject": false
+              }
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": ["src/styles/themes"]
+            },
+            "scripts": [
+              "src/assets/js/custom.js",
+              "src/assets/js/jquery-1.7.2.min.js",
+              "src/assets/js/jquery.min.js"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "cli": {
+    "analytics": false
+  }
+}

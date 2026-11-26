@@ -1,0 +1,426 @@
+[
+  {
+    "ChartType": "Azimuth",
+    "AxisType": "Y",
+    "DefaultYAxis": {
+      "AxisName": "Azimuth",
+      "AxisTitle": "Azimuth",
+      "UnitLabel": "°",
+      "UnitSymbol":" (°)",
+      "Step": "NaN",
+      "Min": "0.0",
+      "Max": "360.00",
+      "Decimals":2
+    },
+    "Y2Axis": {
+      "AxisName": "Azimuth",
+      "AxisTitle": "Inclination",
+      "UnitLabel": "deg",
+      "UnitSymbol":" (°)",
+      "Step": "NaN",
+      "Min": "0.0",
+      "Max": "360.00",
+      "Decimals":2
+    },
+    "Y3Axis": {
+      "AxisName": "Azimuth",
+      "AxisTitle": "Azi RSS Limit",
+      "UnitLabel": "deg",
+      "UnitSymbol":" (°)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":2
+    },
+    "XAxis": {
+      "AxisName": "Azimuth",
+      "AxisTitle": "Measured Depth",
+      "UnitLabel": "ft",
+      "UnitSymbol":" (ft)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":2
+    }
+  },
+  {
+    "ChartType": "BtDip",
+    "AxisType": "Y",
+    "DefaultYAxis": {
+      "AxisName": "BtDip",
+      "AxisTitle": "BtDip",
+      "UnitLabel": "nT",
+      "UnitSymbol":" (nT)",
+      "Step": "NaN",
+      "Min": "0.0",
+      "Max": "NaN",
+      "Decimals":0
+    },
+    "Y2Axis": {
+      "AxisName": "Azimuth",
+      "AxisTitle": "Azimuth",
+      "UnitLabel": "deg",
+      "UnitSymbol":" (°)",
+      "Step": "NaN",
+      "Min": "0.0",
+      "Max": "360.00",
+      "Decimals":2
+    },
+    "Y3Axis": {
+      "AxisName": "",
+      "AxisTitle": "",
+      "UnitLabel": "",
+      "Step": "",
+      "Min": "",
+      "Max": ""
+    },
+    "XAxis": {
+      "AxisName": "Azimuth",
+      "AxisTitle": "Measured Depth",
+      "UnitLabel": "ft",
+      "UnitSymbol":" (ft)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":2
+    }
+  },
+  {
+    "ChartType": "BTotal",
+    "AxisType": "Y",
+    "DefaultYAxis": {
+      "AxisName": "BTotal",
+      "AxisTitle": "Bt",
+      "UnitLabel": "nT",
+      "UnitSymbol":" (nT)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":0
+    },
+    "Y2Axis": {
+      "AxisName": "BTotal",
+      "AxisTitle": "Inclination",
+      "UnitLabel": "deg",
+      "UnitSymbol":" (°)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":2
+    },
+    "Y3Axis": {
+      "AxisName": "BTotal",
+      "AxisTitle": "Azimuth",
+      "UnitLabel": "deg",
+      "UnitSymbol":" (°)",
+      "Step": "",
+      "Min": "0.0",
+      "Max": "360.0",
+      "Decimals":2
+    },
+    "Y4Axis": {
+      "AxisName": "BTotal",
+      "AxisTitle": "Temparature",
+      "UnitLabel": "deg",
+      "UnitSymbol":" (°F)",
+      "Step": "",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":1
+    },
+    "XAxis": {
+      "AxisName": "Azimuth",
+      "AxisTitle": "Measured Depth",
+      "UnitLabel": "ft",
+      "UnitSymbol":" (ft)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":2
+    }
+  },
+  {
+    "ChartType": "Declination",
+    "AxisType": "Y",
+    "DefaultYAxis": {
+      "AxisName": "Declination",
+      "AxisTitle": "Declination",
+      "UnitLabel": "°",
+      "UnitSymbol":" (°)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":3
+    },
+    "XAxis": {
+      "AxisName": "Azimuth",
+      "AxisTitle": "Measured Depth",
+      "UnitLabel": "ft",
+      "UnitSymbol":" (ft)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":2
+    }
+  },
+  {
+    "ChartType": "Dip",
+    "AxisType": "Y",
+    "DefaultYAxis": {
+      "AxisName": "Dip",
+      "AxisTitle": "Dip",
+      "UnitLabel": "°",
+      "UnitSymbol":" (°)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":3
+    },
+    "Y2Axis": {
+      "AxisName": "Dip",
+      "AxisTitle": "Inclination",
+      "UnitLabel": "deg",
+      "UnitSymbol":" (°)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":2
+    },
+    "Y3Axis": {
+      "AxisName": "Dip",
+      "AxisTitle": "Azimuth",
+      "UnitLabel": "deg",
+      "UnitSymbol":" (°)",
+      "Step": "",
+      "Min": "0.0",
+      "Max": "360.0",
+      "Decimals":2
+    },
+    "Y4Axis": {
+      "AxisName": "Dip",
+      "AxisTitle": "Temparature",
+      "UnitLabel": "deg",
+      "UnitSymbol":" (°F)",
+      "Step": "",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":1
+    },
+    "XAxis": {
+      "AxisName": "Azimuth",
+      "AxisTitle": "Measured Depth",
+      "UnitLabel": "ft",
+      "UnitSymbol":" (ft)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":2
+    }
+  },
+  {
+    "ChartType": "GtvsHsg",
+    "AxisType": "Y",
+    "DefaultYAxis": {
+      "AxisName": "GtHsg",
+      "AxisTitle": "Gt",
+      "UnitLabel": "g",
+      "UnitSymbol":" (g)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":4
+    },
+    "XAxis": {
+      "AxisName": "Hsg",
+      "AxisTitle": "Hsg",
+      "UnitLabel": "°",
+      "UnitSymbol":" (°)",
+      "Step": "NaN",
+      "Min": "0",
+      "Max": "360", 
+      "Decimals":2
+    }
+  },
+  {
+    "ChartType": "BhandBv",
+    "AxisType": "Y",
+    "DefaultYAxis":{
+      "AxisName": "Bv",
+      "AxisTitle": "Bv",
+      "UnitLabel": "nT",
+      "UnitSymbol":" (nT)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":0
+    },
+    "Y2Axis":{
+      "AxisName": "Bh",
+      "AxisTitle": "Bh",
+      "UnitLabel": "nT",
+      "UnitSymbol":" (nT)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":0
+    },
+    "XAxis": {
+      "AxisName": "Azimuth",
+      "AxisTitle": "Measured Depth",
+      "UnitLabel": "ft",
+      "UnitSymbol":" (ft)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":2
+    }
+
+  },
+  {
+    "ChartType": "Inclination",
+    "AxisType": "Y",
+    "DefaultYAxis":{
+      "AxisName": "Inclination",
+      "AxisTitle": "Inclination",
+      "UnitLabel": "°",
+      "UnitSymbol":" (°)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":2
+    },
+    "XAxis": {
+      "AxisName": "Azimuth",
+      "AxisTitle": "Measured Depth",
+      "UnitLabel": "ft",
+      "UnitSymbol":" (ft)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":2
+    }
+
+  },
+  {
+    "ChartType": "GTotal",
+    "AxisType": "Y",
+    "DefaultYAxis":{
+      "AxisName": "Gt",
+      "AxisTitle": "Gt",
+      "UnitLabel": "g",
+      "UnitSymbol":" (g)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":4
+
+    },
+    "XAxis": {
+      "AxisName": "Azimuth",
+      "AxisTitle": "Measured Depth",
+      "UnitLabel": "ft",
+      "UnitSymbol":" (ft)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":2
+    }
+
+  },
+  {
+    "ChartType": "NEVUncertaintiies",
+    "AxisType": "Y",
+    "DefaultYAxis":{
+      "AxisName": "NAVUncertaintiies",
+      "AxisTitle": "Axis Radius",
+      "UnitLabel": "ft",
+      "UnitSymbol":" (ft)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":2
+    },
+    "XAxis": {
+      "AxisName": "Azimuth",
+      "AxisTitle": "Measured Depth",
+      "UnitLabel": "ft",
+      "UnitSymbol":" (ft)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":2
+    }
+  },
+  {
+    "ChartType": "HLAUncertaintiies",
+    "AxisType": "Y",
+    "DefaultYAxis":{
+      "AxisName": "NAVUncertaintiies",
+      "AxisTitle": "Axis Radius",
+      "UnitLabel": "ft",
+      "UnitSymbol":" (ft)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":2
+    },
+    "XAxis": {
+      "AxisName": "Azimuth",
+      "AxisTitle": "Measured Depth",
+      "UnitLabel": "ft",
+      "UnitSymbol":" (ft)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":2
+    }
+  },
+  {
+    "ChartType": "HorizontalEllipseSemiAxes",
+    "AxisType": "Y",
+    "DefaultYAxis":{
+      "AxisName": "HorizontalEllipseSemiAxes",
+      "AxisTitle": "Axis Radius",
+      "UnitLabel": "ft",
+      "UnitSymbol":" (ft)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":2
+    },
+    "XAxis": {
+      "AxisName": "Azimuth",
+      "AxisTitle": "Measured Depth",
+      "UnitLabel": "ft",
+      "UnitSymbol":" (ft)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":2
+    }
+  },
+  {
+    "ChartType": "EllipsoidSemiAxes",
+    "AxisType": "Y",
+    "DefaultYAxis":{
+      "AxisName": "EllipsoidSemiAxes",
+      "AxisTitle": "Axis Radius",
+      "UnitLabel": "ft",
+      "UnitSymbol":" (ft)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":2
+    },
+    "XAxis": {
+      "AxisName": "Azimuth",
+      "AxisTitle": "Measured Depth",
+      "UnitLabel": "ft",
+      "UnitSymbol":" (ft)",
+      "Step": "NaN",
+      "Min": "NaN",
+      "Max": "NaN",
+      "Decimals":2
+    }
+  }
+]

@@ -1,0 +1,127 @@
+<!-- <div style="background-color: #0f222d !important;">
+<nz-page-header-title>{{_internalUserCommonService.selectedWellDataForInternalUser.Name}}</nz-page-header-title>
+</div> -->
+<div class="site-page-header-ghost-wrapper">
+  <nz-page-header [nzGhost]="false">
+    <nz-page-header-title>{{_internalUserCommonService.selectedWellDataForInternalUser.Name}}</nz-page-header-title>
+  </nz-page-header>
+</div>
+<nz-collapse>
+  <nz-collapse-panel nzHeader="General Settings" nzActive="true">
+    <form nz-form [formGroup]="uncertaintyForm">
+      <div nz-row class="input">
+        <div nz-col [nzSpan]="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8">Rig Type:</nz-form-label>
+            <nz-form-control nzHasFeedback>
+              <nz-select formControlName="RigType" (ngModelChange)="onChangeValue()" placeholder="RigType" [nzDisabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() != _commonService.userInfo?.email?.toLowerCase()">
+                <nz-option *ngFor="let item of rigType | enumKeyValueList" [nzValue]="item.index" [nzLabel]="item.name">
+                </nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+
+      <div nz-row class="input">
+        <div nz-col [nzSpan]="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8">Tool Face:</nz-form-label>
+            <nz-form-control nzHasFeedback>
+              <nz-select formControlName="ToolFace"  (ngModelChange)="onChangeValue()" placeholder="ToolFace" [nzDisabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() != _commonService.userInfo?.email?.toLowerCase()">
+                <nz-option *ngFor="let item of toolFace | enumKeyValueList" [nzValue]="item.index"
+                  [nzLabel]="item.name">
+                </nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+
+      <div nz-row class="input">
+        <div nz-col [nzSpan]="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8">Sigma Value:</nz-form-label>
+            <nz-form-control nzHasFeedback >
+              <input nz-input formControlName="SigmaValue" placeholder="SigmaValue" (input)="onChangeValue()" (blur)="onBlur('SigmaValue')"/>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      
+      <div nz-row class="input">
+        <div nz-col [nzSpan]="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8">GTotal:</nz-form-label>
+            <nz-form-control nzHasFeedback>
+              <input nz-input formControlName="GTotal" placeholder="GTotal" (input)="onChangeValue()" (blur)="onBlur('GTotal')" title="Value should be between 0.995 and 1.005" (keypress)="$event.charCode >= 48 && $event.charCode <= 57 || $event.charCode === 46" type="text"  pattern="[0-9]*\.?[0-9]*" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+
+      <div nz-row class="input">
+        <div nz-col [nzSpan]="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8">Tool Code File:</nz-form-label>
+            <nz-form-control nzHasFeedback>
+              <nz-select formControlName="ToolCodeFile"  placeholder="ToolCodeFile" 
+                (ngModelChange)="onToolCodeFileChange($event)"      
+                [nzDisabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() != _commonService.userInfo?.email?.toLowerCase()">
+                <nz-option *ngFor="let item of _uncertaintyService.toolCodeFiles | alphabeticalSort:'name'" [nzValue]="item.Id" [nzLabel]="item.FileName">
+                </nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+    </form>
+  </nz-collapse-panel>
+<nz-collapse>
+
+<nz-collapse>
+  <nz-collapse-panel nzHeader="Survey Sections" nzActive="true" class="content">
+    <nz-table #basicTable [nzData]="_uncertaintyService.toolcodeSection" nzSize="small" nzFrontPagination="false" [nzBordered]="true"
+      [nzScroll]="{ y: '300px' }" (contextmenu)="onRightClick($event,null,null,'selectedSection',_uncertaintyService.toolcodeSection)">
+      <thead>
+        <tr>
+          <th nzShowSort [nzSortFn]="true" [(nzSortOrder)]="sortName" (nzSortOrderChange)="onSortChange('Name', $event)">Name</th>
+          <th nzShowSort [nzSortFn]="true" [(nzSortOrder)]="sortStartDepth" (nzSortOrderChange)="onSortChange('StartDepth', $event)">Start Depth({{ _internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 1 ? 'm' : 'ft' }})</th>
+          <th nzShowSort [nzSortFn]="true" [(nzSortOrder)]="sortEndDepth" (nzSortOrderChange)="onSortChange('EndDepth', $event)">End Depth({{ _internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 1 ? 'm' : 'ft' }})</th>
+          <th nzShowSort [nzSortFn]="true" [(nzSortOrder)]="sortToolCode" (nzSortOrderChange)="onSortChange('ToolCode', $event)">Tool Code</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let toolsection of validatedToolCodeSections; let index = index" [class.selected]="isSelected(toolsection,'selectedSection')"
+        (click)="onSelectRow($event, toolsection, index, 'selectedSection', _uncertaintyService.toolcodeSection)" (contextmenu)="onRightClick($event,toolsection,index,'selectedSection',_uncertaintyService.toolcodeSection)">
+          <td>{{toolsection.Customer}}</td>
+          <td [ngStyle]="{ 'background-color': getBackgroundColor('StartDepth', toolsection) }">
+            {{ _internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 1 ? 
+               formatDepthValue((toolsection.StartDepth | unitFromat:'Depth':'Metric' | async)) : 
+               formatDepthValue(toolsection.StartDepth) }}
+          </td>
+          <td [ngStyle]="{ 'background-color': getBackgroundColor('EndDepth', toolsection) }">
+            {{ toolsection.ShowEnd ? 'End' : 
+               (_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 1 ? 
+                formatDepthValue((toolsection.EndDepth | unitFromat:'Depth':'Metric' | async)) : 
+                formatDepthValue(toolsection.EndDepth)) }}
+          </td>
+          <td>{{toolsection.ToolCodeName}}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-collapse-panel>
+<nz-collapse>
+
+<ul nz-menu *ngIf="AddMenu" [style.left.px]="menuPosition.x" [style.top.px]="menuPosition.y" class="right-menu">
+  <li nz-menu-item  
+    (click)="(_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() == _commonService.userInfo?.email?.toLowerCase() && _uncertaintyService.toolCodeFiles && _uncertaintyService.toolCodeFiles.length > 0) ? addToolCodeSection() : null; hideAllMenu()"
+    [nzDisabled]="!_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy || _internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() != _commonService.userInfo?.email?.toLowerCase() || !_uncertaintyService.toolCodeFiles || _uncertaintyService.toolCodeFiles.length === 0">
+    Add Section
+  </li>
+  <li nz-menu-item 
+    (click)="(_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() == _commonService.userInfo?.email?.toLowerCase() && _uncertaintyService.toolcodeSection.length > 0 && _uncertaintyService.selectedSection) ? deleteToolCodeSection() : null; hideAllMenu()"
+    [nzDisabled]="_uncertaintyService.toolcodeSection.length === 0 || _internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() != _commonService.userInfo?.email?.toLowerCase() || !_uncertaintyService.selectedSection">
+    Delete Section
+  </li>
+</ul>

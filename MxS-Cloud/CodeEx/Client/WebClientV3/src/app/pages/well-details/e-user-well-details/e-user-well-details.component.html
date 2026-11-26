@@ -1,0 +1,383 @@
+<div class="container" *ngIf="_externalUserCommonService.selectedWellDataForExternalUser">
+    <div class="row well-info">
+        <div class="well-info">
+            <div class="page-header" *ngIf="_externalUserCommonService.selectedWellDataForExternalUser">
+                <nz-page-header class="site-page-header"
+                    [nzTitle]="_externalUserCommonService.selectedWellDataForExternalUser.WellName"></nz-page-header>
+            </div>
+
+            <nz-table [nzBordered]="true" nzSize="middle" [nzData]="['']" [nzFrontPagination]="false"
+                [nzShowPagination]="false" nzSize="small" class="well-information" id="excel-table"
+                nzTableLayout="fixed">
+                <tbody>
+                    <tr>
+                        <!-- <td>Well Name</td>
+              <td>{{_externalUserCommonService?.selectedWellDataForExternalUser?.WellName}}</td> -->
+                        <td>Well Status</td>
+                        <td>{{_externalUserCommonService?.selectedWellDataForExternalUser?.Status}}</td>
+
+                        <td>Customer</td>
+                        <td>{{_externalUserCommonService?.selectedWellDataForExternalUser?.Customer ?
+                            _externalUserCommonService?.selectedWellDataForExternalUser?.Customer : 'NA'}}
+                        </td>
+
+                        <td>Directional Company</td>
+                        <td>{{_externalUserCommonService?.selectedWellDataForExternalUser?.Company ?
+                            _externalUserCommonService?.selectedWellDataForExternalUser?.Company : 'NA'}}</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Rig</td>
+                        <td>{{_externalUserCommonService?.selectedWellDataForExternalUser?.Rig ?
+                            _externalUserCommonService?.selectedWellDataForExternalUser?.Rig : 'NA'}}</td>
+
+                        <!-- <td>Northings/Y (ft)</td> -->
+                        <td>{{_externalUserCommonService?.selectedWellDataForExternalUser?.Headers?.Northing}}</td>
+                        <td>{{_externalUserCommonService?.selectedWellDataForExternalUser?.Northing?.toFixed(4) ?
+                            _externalUserCommonService?.selectedWellDataForExternalUser?.Northing?.toFixed(4): 'NA'}}
+                        </td>
+
+                        <!-- <td>Elevation (ft)</td>
+              <td>{{_externalUserCommonService?.selectedWellDataForExternalUser?.Elevation.toFixed(4) ?
+                _externalUserCommonService?.selectedWellDataForExternalUser?.Elevation.toFixed(4) : 'NA'}}
+              </td> -->
+
+                        <td>Total Correction (°)</td>
+                        <td>{{_externalUserCommonService?.selectedWellDataForExternalUser?.TotalCorrection?.toFixed(3) ?
+                            _externalUserCommonService?.selectedWellDataForExternalUser?.TotalCorrection?.toFixed(3)
+                            : 'NA'}}</td>
+                    </tr>
+
+
+                    <tr>
+                        <!-- <td>Eastings/X (ft)</td> -->
+                        <td>{{_externalUserCommonService?.selectedWellDataForExternalUser?.Headers?.Easting}}</td>
+                        <td>{{_externalUserCommonService?.selectedWellDataForExternalUser?.Easting?.toFixed(4) ?
+                            _externalUserCommonService?.selectedWellDataForExternalUser?.Easting?.toFixed(4) : 'NA'}}
+                        </td>
+
+                        <td>North Reference</td>
+                        <td>{{_externalUserCommonService?.selectedWellDataForExternalUser?.NorthReference ?
+                            _externalUserCommonService?.selectedWellDataForExternalUser?.NorthReference
+                            : 'NA'}}</td>
+
+                        <td>Latitude</td>
+                        <td>{{_externalUserCommonService?.selectedWellDataForExternalUser?.Latitude ?
+                            _externalUserCommonService?.selectedWellDataForExternalUser?.Latitude : 'NA'}}
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Longitude</td>
+                        <td>{{_externalUserCommonService?.selectedWellDataForExternalUser?.Longitude ?
+                            _externalUserCommonService?.selectedWellDataForExternalUser?.Longitude : 'NA'}}
+                        </td>
+
+                        <td>Total Raw Surveys</td>
+                        <td>{{_externalUserCommonService?.selectedWellDataForExternalUser.totalSurveys ?
+                            _externalUserCommonService?.selectedWellDataForExternalUser.totalSurveys : 'NA'}} </td>
+
+                        <td>Total Corrected Surveys</td>
+                        <td>{{_externalUserCommonService?.selectedWellDataForExternalUser.totalCorrectedSurveys ?
+                            _externalUserCommonService?.selectedWellDataForExternalUser.totalCorrectedSurveys : 'NA'}}
+                        </td>
+
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Last Raw Survey Depth</td>
+                        <td>{{_externalUserCommonService?.selectedWellDataForExternalUser.rawSurveyDepth ?
+                            _externalUserCommonService?.selectedWellDataForExternalUser.rawSurveyDepth : 'NA'}}
+                            {{(_externalUserCommonService?.selectedWellDataForExternalUser.depthUnit) ?
+                            (_externalUserCommonService?.selectedWellDataForExternalUser.depthUnit) : ''}}
+                        </td>
+
+                        <td>Last Corrected Survey Depth</td>
+                        <td>{{_externalUserCommonService?.selectedWellDataForExternalUser.depth ?
+                            _externalUserCommonService?.selectedWellDataForExternalUser.depth + ' ' +
+                            (_externalUserCommonService?.selectedWellDataForExternalUser.depthUnit || '') : 'NA'}}
+                        </td>
+
+
+
+                        <td>Since Last Corrected Survey</td>
+                        <td>{{
+                            _externalUserCommonService?.selectedWellDataForExternalUser?.sinceLastSurvey != null
+                            ? _externalUserCommonService.selectedWellDataForExternalUser.sinceLastSurvey + ' days'
+                            : 'NA'
+                            }}</td>
+
+
+                    </tr>
+                    <tr>
+                        <!-- <td>Elevation (ft)</td> -->
+                        <td>{{_externalUserCommonService?.selectedWellDataForExternalUser?.Headers?.Elevation}}</td>
+                        <td>{{_externalUserCommonService?.selectedWellDataForExternalUser?.Elevation?.toFixed(4) ?
+                            _externalUserCommonService?.selectedWellDataForExternalUser?.Elevation?.toFixed(4) : 'NA'}}
+                        </td>
+                    </tr>
+
+                </tbody>
+            </nz-table>
+
+        </div>
+    </div>
+    <div class="surveys">
+        <nz-tabset [(nzSelectedIndex)]="_externalUserCommonService.selectedIndex"
+            [nzTabBarExtraContent]="extraTemplate">
+
+            <nz-tab nzTitle="Raw Surveys">
+                <div class="tab-content"
+                    *ngIf="!_externalUserCommonService.selectedWellDataForExternalUser.isErrorMessageAvailable">
+                    <div class="tab-heading">
+                        <div class="flex">
+                            <label nz-checkbox [(ngModel)]="doNotCopyRawSurveyHeader">Do Not Copy Header</label>
+                            <nz-select [(ngModel)]="selectedRunNumberForUploadSurveys"
+                                (click)="$event.stopPropagation();" [nzSize]="'small'" style="width: 90px"
+                                (ngModelChange)="onRunNumberChange(_externalUserCommonService.selectedWellDataForExternalUser.RawSurveys?.Rows, 'RS')">
+                                <nz-option *ngFor="let value of listOfRunsForUploadSurveys" [nzValue]="value"
+                                    [nzLabel]="value"></nz-option>
+                            </nz-select>
+                            <button nz-button nzType="primary"
+                                (click)="$event.stopPropagation(); copyTableData('rawSurveyTable', doNotCopyRawSurveyHeader, this.selectedRawSurveyRows)"
+                                [nzSize]="'small'" title="Copy Surveys">Copy</button>
+                        </div>
+                    </div>
+                    <!-- Virtual Cdk table displayRawSurveyRowsData-->
+                    <div class="original-table">
+                        <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="1"
+                            [nzData]="displayRawSurveyRowsData" [nzVirtualForTrackBy]="trackByIndex"
+                            [nzFrontPagination]="false" [nzShowPagination]="false" id="rawSurveyTable"
+                            [nzScroll]="tableRawCorrectedScroll" nzSize="small" nzTableLayout="fixed">
+                            <thead>
+                                <tr class="table-row">
+                                    <ng-container *ngFor="let col of rawSurveysHeaders">
+                                        <th *ngIf="col.width" nz-resizable nzBounds="window" class="table-column"
+                                            nzPreview [style.width.px]="col.width" [style.min-width.px]="col.width"
+                                            (nzResizeEnd)="onResizeRawSurvey($event, col.title)" nzEllipsis>
+                                            {{ col.title }}
+                                            <nz-resize-handle nzDirection="right">
+                                                <div class="right-wrap">
+                                                    <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                                                </div>
+                                            </nz-resize-handle>
+                                            <span nz-icon [nzType]="runSortIcon" nzTheme="outline"
+                                                (click)="sortDataOfRawSurveys(runSortIcon,'Run','RS')"
+                                                *ngIf="col.title == 'Run' "></span>
+                                            <span nz-icon [nzType]="dateTimeSortIcon" nzTheme="outline"
+                                                (click)="sortDataOfRawSurveys(dateTimeSortIcon,col.title,'RS')"
+                                                *ngIf="col.isTimeDateColumn "></span>
+                                            <span nz-icon [nzType]="depthSortIcon" nzTheme="outline"
+                                                (click)="sortDataOfRawSurveys(depthSortIcon,col.title,'RS')"
+                                                *ngIf="col.isDepth"></span>
+                                        </th>
+                                        <th *ngIf="!col.width" nzEllipsis>
+                                            {{ col.title }}
+                                        </th>
+                                    </ng-container>
+                                    <th style="width: auto;"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <ng-template nz-virtual-scroll let-data let-index="index">
+                                    <tr [class.selected]="isSelectedRawSurvey(data)"
+                                        (click)="onSelectRawSurveyRow($event, data, index)" class="table-row">
+                                        <td *ngFor="let data of data.Values; let i= index" class="table-column"
+                                            nzEllipsis [style.width.px]="rawSurveysHeaders[i]?.width"
+                                            [style.min-width.px]="rawSurveysHeaders[i]?.width"
+                                            [ngClass]="[(data.State== 3)? 'redbg' : (data.State== 2) ? 'yellowbg' : '' ]">
+                                            {{ data.Value}} </td>
+                                    </tr>
+                                </ng-template>
+                            </tbody>
+                        </nz-table>
+                    </div>
+                </div>
+
+                <div class="no-data"
+                    *ngIf="_externalUserCommonService.selectedWellDataForExternalUser.isErrorMessageAvailable">
+                    <h2>{{_externalUserCommonService.selectedWellDataForExternalUser.errorMessage}}</h2>
+                </div>
+
+            </nz-tab>
+
+            <nz-tab nzTitle="Corrected Surveys">
+                <div class="tab-content"
+                    *ngIf="!_externalUserCommonService.selectedWellDataForExternalUser.isErrorMessageAvailable">
+                    <div class="tab-heading">
+                        <div class="flex">
+                            <label nz-checkbox [(ngModel)]="doNotCopyCorrectedSurveyHeader">Do Not Copy Header</label>
+                            <nz-select [(ngModel)]="selectedRunNumberForCorrectionSurveys"
+                                (click)="$event.stopPropagation()" [nzSize]="'small'" style="width: 90px"
+                                (ngModelChange)="onRunNumberChange(_externalUserCommonService.selectedWellDataForExternalUser.CorrectedDefinitiveSurveys?.Rows,'CS')">
+                                <nz-option *ngFor="let value of listOfRunsForCorrectionSurveys" [nzValue]="value"
+                                    [nzLabel]="value"></nz-option>
+                            </nz-select>
+
+                            <button nz-button nzType="primary"
+                                (click)="$event.stopPropagation(); copyTableData('correctionSurveyTable', doNotCopyCorrectedSurveyHeader, this.selectedCorrectedSurveyRows)"
+                                [nzSize]="'small'" title="Copy Surveys">Copy</button>
+                        </div>
+                    </div>
+
+                    <!-- Virtual Cdk table id="correctionSurveyTable"-->
+                    <div class="original-table">
+                        <nz-table #virtualTable1 [nzBordered]="true" [nzVirtualItemSize]="1"
+                            [nzScroll]="tableRawCorrectedScroll" nzSize="small" [nzFrontPagination]="false"
+                            [nzShowPagination]="false" id="correctionSurveyTable"
+                            [nzData]="displayCorrectedSurveyRowsData" nzTableLayout="fixed">
+                            <thead>
+                                <tr class="table-row">
+                                    <ng-container *ngFor="let col of correctedSurveysHeaders">
+                                        <th *ngIf="col.width" nz-resizable nzBounds="window" nzPreview
+                                            [style.width.px]="col.width" [style.min-width.px]="col.width"
+                                            (nzResizeEnd)="onResizeCorrectedSurvey($event, col.title)" nzEllipsis
+                                            class="table-column">
+                                            {{ col.title }}
+                                            <nz-resize-handle nzDirection="right">
+                                                <div class="right-wrap">
+                                                    <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                                                </div>
+                                            </nz-resize-handle>
+                                            <span nz-icon [nzType]="runSortIcon" nzTheme="outline"
+                                                (click)="sortDataOfCorrectedSurevys(runSortIcon,'Run','CS')"
+                                                *ngIf="col.title== 'Run' "></span>
+                                            <span nz-icon [nzType]="dateTimeSortIcon" nzTheme="outline"
+                                                (click)="sortDataOfCorrectedSurevys(dateTimeSortIcon,col.title,'CS')"
+                                                *ngIf="col.isTimeDateColumn "></span>
+                                            <span nz-icon [nzType]="depthSortIcon" nzTheme="outline"
+                                                (click)="sortDataOfCorrectedSurevys(depthSortIcon,col.title,'CS')"
+                                                *ngIf="col.isDepth"></span>
+                                        </th>
+                                        <th *ngIf="!col.width" nzEllipsis>
+                                            {{ col.title }}
+                                        </th>
+                                    </ng-container>
+                                    <th style="width: auto;"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <ng-template nz-virtual-scroll let-data let-index="index">
+                                    <tr [class.selected]="isSelectedCorrectedSurvey(data)"
+                                        (click)="onSelectCorrectedSurveyRow($event, data, index)" class="table-row">
+                                        <td *ngFor="let data of data.Values; let i= index" nzEllipsis
+                                            class="table-column" [style.width.px]="correctedSurveysHeaders[i]?.width"
+                                            [style.min-width.px]="correctedSurveysHeaders[i]?.width"
+                                            [ngClass]="[(data.State== 3)? 'redbg' : (data.State== 2) ? 'yellowbg' : '' ]">
+                                            {{ data.Value}} </td>
+                                    </tr>
+                                </ng-template>
+                            </tbody>
+                        </nz-table>
+                    </div>
+                </div>
+
+                <div class="no-data"
+                    *ngIf="_externalUserCommonService.selectedWellDataForExternalUser.isErrorMessageAvailable">
+                    <h2>{{_externalUserCommonService.selectedWellDataForExternalUser.errorMessage}}</h2>
+                </div>
+
+            </nz-tab>
+        </nz-tabset>
+    </div>
+</div>
+
+
+<nz-modal [(nzVisible)]="_externalUserCommonService.isUploadedModalDataVisible" nzWidth="80%"
+    nzTitle="Preview: Please select the surveys to be uploaded." (nzOnCancel)="onCancelUploadedModalData()"
+    [nzClassName]="'uploaded-modal-data external_footerContent'" [nzFooter]="additionalMessagesModalFooter"
+    [nzMaskClosable]="false" nzClosable="false">
+    <ng-container *nzModalContent>
+
+        <!-- Virtual Cdk table -->
+        <div class="original-table">
+            <nz-table #virtualTable [nzBordered]="true" [nzHideOnSinglePage]="true" [nzVirtualItemSize]="1"
+                [nzData]="_externalUserCommonService.uploadedResultData.ImportGridData.Rows" [nzFrontPagination]="false"
+                [nzShowPagination]="false" [nzScroll]="tableScroll" nzSize="small" nzTableLayout="fixed">
+                <thead>
+                    <tr class="table-row">
+                        <!-- {{_externalUserCommonService.uploadSurveysHeaders|json}} -->
+                        <th *ngFor="let uploadedResultDataHeading of _externalUserCommonService.uploadSurveysHeaders; let i=index"
+                            class="table-column" nz-resizable nzBounds="window" nzPreview
+                            (nzResizeEnd)="onResizeUploadSurvey($event, uploadedResultDataHeading.title)" nzEllipsis
+                            [style.width.px]="uploadedResultDataHeading.width" [style.min-width.px]="50">
+                            <label class="centered-label" nz-checkbox *ngIf="i == 0"
+                                [(ngModel)]="_externalUserCommonService.selectedAllUploadedSurveys"
+                                (ngModelChange)="_externalUserCommonService.selectAllRows(_externalUserCommonService.uploadedResultData.ImportGridData?.Rows,_externalUserCommonService.selectedAllUploadedSurveys)">
+                            </label>
+                            {{i == 0? '' : uploadedResultDataHeading.title}}
+                            <nz-resize-handle nzDirection="right">
+                                <div class="right-wrap">
+                                    <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                                </div>
+                            </nz-resize-handle>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-template nz-virtual-scroll let-data let-index="index">
+                        <tr class="table-row" [ngClass]="{'selected': isSelectedUploadSurvey(data)}">
+                            <td *ngFor="let data of data.Values; let i= index" nzEllipsis class="table-column"
+                                [style.width.px]="_externalUserCommonService.uploadSurveysHeaders[i]?.width"
+                                [style.min-width.px]="50"
+                                [ngClass]="[(data.State== 3)? 'redbg' : (data.State== 2) ? 'yellowbg' : '' ]"
+                                [title]="data.ToolTip ? data.ToolTip : ''">
+                                <span class="center"><label class="centered-label" nz-checkbox *ngIf="i == 0"
+                                        [(ngModel)]="data.Value"
+                                        (ngModelChange)="_externalUserCommonService.onChangeCheckuploadedSurveyEnableStatus()">
+                                    </label></span>
+                                {{i == 0? '' : data.Value}}
+                            </td>
+                        </tr>
+                    </ng-template>
+                </tbody>
+            </nz-table>
+        </div>
+    </ng-container>
+
+    <ng-template #additionalMessagesModalFooter>
+        <h3>Note: Invalid surveys will not be uploaded.</h3>
+        <div>
+            <button class="dashboardClose close-message" (click)="toggleScreen($event,'uploaded-modal-data')">
+                <i *ngIf="!isFullscreen" nz-icon nzType="fullscreen" nzTheme="outline" class="fullscreen-icon"
+                    Title="View Full Screen" nzTooltipPlacement="topCenter" nz-tooltip></i>
+                <i *ngIf="!!isFullscreen" nz-icon nzType="fullscreen-exit" nzTheme="outline" class="fullscreen-icon"
+                    Title="Exit Full Screen" nzTooltipPlacement="topCenter" nz-tooltip></i>
+            </button>
+            <button class="close-btn" Title="Close" nzTooltipPlacement="topCenter" nz-tooltip>
+                <i nz-icon nzType="close" nzTheme="outline" (click)="onCancelUploadedModalData()"></i>
+            </button>
+            <button nz-button nzType="primary"
+                (click)="_externalUserCommonService.submitUploadedModalData(_externalUserCommonService.selectedWellDataForExternalUser.Id,_externalUserCommonService.uploadedResultData)">Submit</button>
+            <button nz-button nzType="primary" (click)="onCancelUploadedModalData()">Cancel</button>
+        </div>
+    </ng-template>
+
+</nz-modal>
+
+
+<ng-template #extraTemplate>
+    <div style="margin-right: 15px;">
+        <div class="upload-btn-wrapper download">
+            <button nz-button nzType="primary" (click)="exportexcel()" [nzSize]="'small'"
+                [title]="_externalUserCommonService.selectedIndex == 0 ? 'Please navigate to corrected survey tab to download' : 'Download Surveys' "
+                [disabled]="_externalUserCommonService.selectedWellDataForExternalUser.isErrorMessageAvailable || displayCorrectedSurveyRowsData == 0">
+                Download Corrected Surveys <span nz-icon nzType="download" nzTheme="outline"></span>
+            </button>
+
+            <div class="upload-btn-wrapper upload">
+                <button nz-button nzType="primary" [nzSize]="'small'">
+                    <input type="file" (mouseenter)="_externalUserCommonService.checkFileExist($event)"
+                        accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel,.xlsm"
+                        (change)="_externalUserCommonService.uploadSurvey($event,_externalUserCommonService.selectedWellDataForExternalUser.Id);"
+                        (click)="_externalUserCommonService.reset($event)" title="" /> Upload File <span nz-icon
+                        nzType="upload" nzTheme="outline"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</ng-template>

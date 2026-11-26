@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.32602.291
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MaxSurvey.3MWDSampleCode", "MaxSurvey.3MWDSampleCode\MaxSurvey.3MWDSampleCode.csproj", "{233B0375-C51B-48D6-A20C-77A6563CB6F1}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MaxSurvey.ThirdPartyMWD", "MaxSurvey.ThirdPartyMWD\MaxSurvey.ThirdPartyMWD.csproj", "{FA274366-9A72-4D33-8F63-36CA2ECD997E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{233B0375-C51B-48D6-A20C-77A6563CB6F1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{233B0375-C51B-48D6-A20C-77A6563CB6F1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{233B0375-C51B-48D6-A20C-77A6563CB6F1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{233B0375-C51B-48D6-A20C-77A6563CB6F1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FA274366-9A72-4D33-8F63-36CA2ECD997E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FA274366-9A72-4D33-8F63-36CA2ECD997E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FA274366-9A72-4D33-8F63-36CA2ECD997E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FA274366-9A72-4D33-8F63-36CA2ECD997E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6C6500E6-90BE-47F4-B43A-084FEEDD7797}
+	EndGlobalSection
+EndGlobal

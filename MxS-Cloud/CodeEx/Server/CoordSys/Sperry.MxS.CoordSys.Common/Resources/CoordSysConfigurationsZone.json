@@ -1,0 +1,4993 @@
+[
+  {
+    "PrimaryKey": 719,
+    "LocationKey": 70,
+    "ID": "SS:ELD79CM185",
+    "Name": "Offshore Libya, CM 18.5",
+    "EPSG Code": 0
+  },
+  {
+    "PrimaryKey": 720,
+    "LocationKey": 70,
+    "ID": "SS:ELD79-UTM32N",
+    "Name": "Libya UTM32N CM9 East, Meters",
+    "EPSG Code": 2077
+  },
+  {
+    "PrimaryKey": 721,
+    "LocationKey": 146,
+    "ID": "SS:KRASSOVSKY-9TRUNC",
+    "Name": "Krassovsky (1942), Zone 9 (Truncated) (CM: 51)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 735,
+    "LocationKey": 156,
+    "ID": "SS:SURINAME-ZANDERIJ",
+    "Name": "Suriname Zanderij Zone 21N",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 736,
+    "LocationKey": 102,
+    "ID": "SS:S-CHINA-SEA-LAMBERT",
+    "Name": "Lambert South China Sea",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 737,
+    "LocationKey": 136,
+    "ID": "SS:SIRGAS2K-19N",
+    "Name": "Sirgas 2000 Zone 19N",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 738,
+    "LocationKey": 136,
+    "ID": "SS:SIRGAS2K-20N",
+    "Name": "Sirgas 2000 Zone 20N",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 739,
+    "LocationKey": 136,
+    "ID": "SS:SIRGAS2K-20S",
+    "Name": "Sirgas 2000 Zone 20S",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 740,
+    "LocationKey": 136,
+    "ID": "SS:SIRGAS2K-21N",
+    "Name": "Sirgas 2000 Zone 21N",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 741,
+    "LocationKey": 136,
+    "ID": "SS:SIRGAS2K-21S",
+    "Name": "Sirgas 2000 Zone 21S",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 742,
+    "LocationKey": 136,
+    "ID": "SS:SIRGAS2K-22N",
+    "Name": "Sirgas 2000 Zone 22N",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 743,
+    "LocationKey": 136,
+    "ID": "SS:SIRGAS2K-22S",
+    "Name": "Sirgas 2000 Zone 22S",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 744,
+    "LocationKey": 136,
+    "ID": "SS:SIRGAS2K-23S",
+    "Name": "Sirgas 2000 Zone 23S",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 745,
+    "LocationKey": 136,
+    "ID": "SS:SIRGAS2K-24S",
+    "Name": "Sirgas 2000 Zone 24S",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 746,
+    "LocationKey": 136,
+    "ID": "SS:SIRGAS2K-25S",
+    "Name": "Sirgas 2000 Zone 25S",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 747,
+    "LocationKey": 157,
+    "ID": "SS:LUZON1911-ZONE1",
+    "Name": "Philippine Zones - Luzon 1911 (Clarke 1866) Zone 1",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 748,
+    "LocationKey": 157,
+    "ID": "SS:LUZON1911-ZONE2",
+    "Name": "Philippine Zones - Luzon 1911 (Clarke 1866) Zone 2",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 749,
+    "LocationKey": 157,
+    "ID": "SS:LUZON1911-ZONE3",
+    "Name": "Philippine Zones - Luzon 1911 (Clarke 1866) Zone 3",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 750,
+    "LocationKey": 157,
+    "ID": "SS:LUZON1911-ZONE4",
+    "Name": "Philippine Zones - Luzon 1911 (Clarke 1866) Zone 4",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 751,
+    "LocationKey": 157,
+    "ID": "SS:LUZON1911-ZONE5",
+    "Name": "Philippine Zones - Luzon 1911 (Clarke 1866) Zone 5",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 752,
+    "LocationKey": 157,
+    "ID": "SS:PRS92-ZONE1",
+    "Name": "Philippine Zones - PRS92 (Clarke 1866) Zone 1",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 753,
+    "LocationKey": 157,
+    "ID": "SS:PRS92-ZONE2",
+    "Name": "Philippine Zones - PRS92 (Clarke 1866) Zone 2",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 754,
+    "LocationKey": 157,
+    "ID": "SS:PRS92-ZONE3",
+    "Name": "Philippine Zones - PRS92 (Clarke 1866) Zone 3",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 755,
+    "LocationKey": 157,
+    "ID": "SS:PRS92-ZONE4",
+    "Name": "Philippine Zones - PRS92 (Clarke 1866) Zone 4",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 756,
+    "LocationKey": 157,
+    "ID": "SS:PRS92-ZONE5",
+    "Name": "Philippine Zones - PRS92 (Clarke 1866) Zone 5",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 757,
+    "LocationKey": 9,
+    "ID": "SS:PNG94",
+    "Name": "Papua New Guinea Map Grid 1994 Zone 54",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 758,
+    "LocationKey": 149,
+    "ID": "SS:VIETNAM111",
+    "Name": "Vietnam - WGS72 BE (BP) (CM: 111), Meters",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 759,
+    "LocationKey": 70,
+    "ID": "SS:LIBYA12E",
+    "Name": "Libya (12 East)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 760,
+    "LocationKey": 150,
+    "ID": "SS:KRASSOVSKY-9TRUNC",
+    "Name": "Krassovsky (1942), Zone 9 (Truncated) (CM: 51)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 1,
+    "LocationKey": 1,
+    "ID": "AK83-1",
+    "Name": "NAD83, Zone 1",
+    "EPSG Code": 26931
+  },
+  {
+    "PrimaryKey": 2,
+    "LocationKey": 1,
+    "ID": "AK83-2",
+    "Name": "NAD83, Zone 2",
+    "EPSG Code": 26932
+  },
+  {
+    "PrimaryKey": 3,
+    "LocationKey": 1,
+    "ID": "AK83-3",
+    "Name": "NAD83, Zone 3",
+    "EPSG Code": 26933
+  },
+  {
+    "PrimaryKey": 4,
+    "LocationKey": 1,
+    "ID": "AK83-4",
+    "Name": "NAD83, Zone 4",
+    "EPSG Code": 26934
+  },
+  {
+    "PrimaryKey": 5,
+    "LocationKey": 1,
+    "ID": "AK83-5",
+    "Name": "NAD83, Zone 5",
+    "EPSG Code": 26935
+  },
+  {
+    "PrimaryKey": 6,
+    "LocationKey": 1,
+    "ID": "AK83-6",
+    "Name": "NAD83, Zone 6",
+    "EPSG Code": 26936
+  },
+  {
+    "PrimaryKey": 7,
+    "LocationKey": 1,
+    "ID": "AK83-7",
+    "Name": "NAD83, Zone 7",
+    "EPSG Code": 26937
+  },
+  {
+    "PrimaryKey": 8,
+    "LocationKey": 1,
+    "ID": "AK83-8",
+    "Name": "NAD83, Zone 8",
+    "EPSG Code": 26938
+  },
+  {
+    "PrimaryKey": 9,
+    "LocationKey": 1,
+    "ID": "AK83-9",
+    "Name": "NAD83, Zone 9",
+    "EPSG Code": 26939
+  },
+  {
+    "PrimaryKey": 10,
+    "LocationKey": 1,
+    "ID": "AK83-10",
+    "Name": "NAD83, Zone 10",
+    "EPSG Code": 24940
+  },
+  {
+    "PrimaryKey": 11,
+    "LocationKey": 1,
+    "ID": "AKMS27",
+    "Name": "Modified Stereographic",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 12,
+    "LocationKey": 2,
+    "ID": "AL83-E",
+    "Name": "NAD83, Eastern Zone",
+    "EPSG Code": 26929
+  },
+  {
+    "PrimaryKey": 13,
+    "LocationKey": 2,
+    "ID": "AL83-W",
+    "Name": "NAD83, Western Zone",
+    "EPSG Code": 26930
+  },
+  {
+    "PrimaryKey": 14,
+    "LocationKey": 2,
+    "ID": "ALHP-E",
+    "Name": "HPGN, Eastern Zone",
+    "EPSG Code": 2759
+  },
+  {
+    "PrimaryKey": 15,
+    "LocationKey": 2,
+    "ID": "ALHP-W",
+    "Name": "HPGN, Western Zone",
+    "EPSG Code": 2760
+  },
+  {
+    "PrimaryKey": 16,
+    "LocationKey": 3,
+    "ID": "AR83-N",
+    "Name": "NAD83, Northern Zone",
+    "EPSG Code": 26951
+  },
+  {
+    "PrimaryKey": 17,
+    "LocationKey": 3,
+    "ID": "AR83-S",
+    "Name": "NAD83, Southern Zone",
+    "EPSG Code": 26952
+  },
+  {
+    "PrimaryKey": 18,
+    "LocationKey": 4,
+    "ID": "AZ83-C",
+    "Name": "NAD83, Central Zone",
+    "EPSG Code": 26949
+  },
+  {
+    "PrimaryKey": 19,
+    "LocationKey": 4,
+    "ID": "AZ83-E",
+    "Name": "NAD83, Eastern Zone",
+    "EPSG Code": 26948
+  },
+  {
+    "PrimaryKey": 20,
+    "LocationKey": 4,
+    "ID": "AZ83-W",
+    "Name": "NAD83, Western Zone",
+    "EPSG Code": 26950
+  },
+  {
+    "PrimaryKey": 21,
+    "LocationKey": 5,
+    "ID": "BPCNC",
+    "Name": "Bipolar Oblique Conformal Conic",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 22,
+    "LocationKey": 6,
+    "ID": "CA83-I",
+    "Name": "NAD83, Zone I",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 23,
+    "LocationKey": 6,
+    "ID": "CA83-II",
+    "Name": "NAD83, Zone II",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 24,
+    "LocationKey": 6,
+    "ID": "CA83-III",
+    "Name": "NAD83, Zone III",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 25,
+    "LocationKey": 6,
+    "ID": "CA83-IV",
+    "Name": "NAD83, Zone IV",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 26,
+    "LocationKey": 6,
+    "ID": "CA83-V",
+    "Name": "NAD83, Zone V",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 27,
+    "LocationKey": 6,
+    "ID": "CA83-VI",
+    "Name": "NAD83, Zone VI",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 28,
+    "LocationKey": 7,
+    "ID": "CO83-C",
+    "Name": "NAD83, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 29,
+    "LocationKey": 7,
+    "ID": "CO83-N",
+    "Name": "NAD83, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 30,
+    "LocationKey": 7,
+    "ID": "CO83-S",
+    "Name": "NAD83, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 31,
+    "LocationKey": 7,
+    "ID": "COHP-C",
+    "Name": "HPGN, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 32,
+    "LocationKey": 7,
+    "ID": "COHP-N",
+    "Name": "HPGN, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 33,
+    "LocationKey": 7,
+    "ID": "COHP-S",
+    "Name": "HPGN, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 34,
+    "LocationKey": 8,
+    "ID": "CT83",
+    "Name": "NAD83",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 35,
+    "LocationKey": 9,
+    "ID": "DE83",
+    "Name": "NAD83",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 36,
+    "LocationKey": 9,
+    "ID": "DEHP",
+    "Name": "HPGN",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 37,
+    "LocationKey": 11,
+    "ID": "FL83-E",
+    "Name": "NAD83, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 38,
+    "LocationKey": 11,
+    "ID": "FL83-N",
+    "Name": "NAD83, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 39,
+    "LocationKey": 11,
+    "ID": "FL83-W",
+    "Name": "NAD83, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 40,
+    "LocationKey": 11,
+    "ID": "FLHP-E",
+    "Name": "HPGN, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 41,
+    "LocationKey": 11,
+    "ID": "FLHP-N",
+    "Name": "HPGN, Norther Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 42,
+    "LocationKey": 11,
+    "ID": "FLHP-W",
+    "Name": "HPGN, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 43,
+    "LocationKey": 12,
+    "ID": "GA83-E",
+    "Name": "NAD83, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 44,
+    "LocationKey": 12,
+    "ID": "GA83-W",
+    "Name": "NAD83, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 45,
+    "LocationKey": 13,
+    "ID": "GHANA-NG",
+    "Name": "Ghana National Grid",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 46,
+    "LocationKey": 14,
+    "ID": "GUAM",
+    "Name": "Guam Grid",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 47,
+    "LocationKey": 15,
+    "ID": "HI83-1",
+    "Name": "NAD83, Zone 1",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 48,
+    "LocationKey": 15,
+    "ID": "HI83-2",
+    "Name": "NAD83, Zone 2",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 49,
+    "LocationKey": 15,
+    "ID": "HI83-3",
+    "Name": "NAD83, Zone 3",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 50,
+    "LocationKey": 15,
+    "ID": "HI83-4",
+    "Name": "NAD83, Zone 4",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 51,
+    "LocationKey": 15,
+    "ID": "HI83-5",
+    "Name": "NAD83, Zone 5",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 52,
+    "LocationKey": 10,
+    "ID": "HURON",
+    "Name": "Lake Huron",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 53,
+    "LocationKey": 17,
+    "ID": "IA83-N",
+    "Name": "NAD83, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 54,
+    "LocationKey": 17,
+    "ID": "IA83-S",
+    "Name": "NAD83, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 55,
+    "LocationKey": 18,
+    "ID": "ID83-C",
+    "Name": "NAD83, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 56,
+    "LocationKey": 18,
+    "ID": "ID83-E",
+    "Name": "NAD83, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 57,
+    "LocationKey": 18,
+    "ID": "ID83-W",
+    "Name": "NAD83, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 58,
+    "LocationKey": 19,
+    "ID": "IGN-EURO",
+    "Name": "NGI, EUROLAMBERT",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 59,
+    "LocationKey": 19,
+    "ID": "IGN-I",
+    "Name": "NGI, LAMBERT I NORD",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 60,
+    "LocationKey": 19,
+    "ID": "IGN-II",
+    "Name": "NGI, LAMBERT II CENTRE",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 61,
+    "LocationKey": 19,
+    "ID": "IGN-IIE",
+    "Name": "NGI, LAMBERT II ETENDU",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 62,
+    "LocationKey": 19,
+    "ID": "IGN-III",
+    "Name": "NGI, LAMBERT III SUD",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 63,
+    "LocationKey": 19,
+    "ID": "IGN-IV",
+    "Name": "NGI, LAMBERT IV CORSE",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 64,
+    "LocationKey": 19,
+    "ID": "IGNC-I",
+    "Name": "NGI, LAMBERT I CARTO",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 65,
+    "LocationKey": 19,
+    "ID": "IGNC-II",
+    "Name": "NGI, LAMBERT II CARTO",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 66,
+    "LocationKey": 19,
+    "ID": "IGNC-III",
+    "Name": "NGI, LAMBERT III CARTO",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 67,
+    "LocationKey": 19,
+    "ID": "IGNC-IV",
+    "Name": "NGI, LAMBERT IV CARTO",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 68,
+    "LocationKey": 20,
+    "ID": "IL83-E",
+    "Name": "NAD83, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 69,
+    "LocationKey": 20,
+    "ID": "IL83-W",
+    "Name": "NAD83, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 70,
+    "LocationKey": 21,
+    "ID": "IN83-E",
+    "Name": "NAD83, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 71,
+    "LocationKey": 21,
+    "ID": "IN83-W",
+    "Name": "NAD83, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 72,
+    "LocationKey": 22,
+    "ID": "KS83-N",
+    "Name": "NAD83, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 73,
+    "LocationKey": 22,
+    "ID": "KS83-S",
+    "Name": "NAD83, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 74,
+    "LocationKey": 23,
+    "ID": "KY83-N",
+    "Name": "NAD83, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 75,
+    "LocationKey": 23,
+    "ID": "KY83-S",
+    "Name": "NAD83, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 76,
+    "LocationKey": 24,
+    "ID": "LA83-N",
+    "Name": "NAD83, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 77,
+    "LocationKey": 24,
+    "ID": "LA83-O",
+    "Name": "NAD83, Offshore",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 78,
+    "LocationKey": 24,
+    "ID": "LA83-S",
+    "Name": "NAD83, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 79,
+    "LocationKey": 25,
+    "ID": "MA83",
+    "Name": "NAD83, Mainland Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 80,
+    "LocationKey": 25,
+    "ID": "MA83-IS",
+    "Name": "NAD83, Island Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 81,
+    "LocationKey": 26,
+    "ID": "MAJURO",
+    "Name": "Majuro Atoll, Marshal Islands",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 82,
+    "LocationKey": 27,
+    "ID": "MD83",
+    "Name": "NAD83",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 83,
+    "LocationKey": 27,
+    "ID": "MDHP",
+    "Name": "HPGN",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 84,
+    "LocationKey": 28,
+    "ID": "ME83-E",
+    "Name": "NAD83, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 85,
+    "LocationKey": 28,
+    "ID": "ME83-W",
+    "Name": "NAD83, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 86,
+    "LocationKey": 29,
+    "ID": "MI83-C",
+    "Name": "NAD83, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 87,
+    "LocationKey": 29,
+    "ID": "MI83-N",
+    "Name": "NAD83, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 88,
+    "LocationKey": 29,
+    "ID": "MI83-S",
+    "Name": "NAD83, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 89,
+    "LocationKey": 10,
+    "ID": "MICHIGAN",
+    "Name": "Lake Michigan",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 90,
+    "LocationKey": 30,
+    "ID": "MN83-C",
+    "Name": "NAD83, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 91,
+    "LocationKey": 30,
+    "ID": "MN83-N",
+    "Name": "NAD83, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 92,
+    "LocationKey": 30,
+    "ID": "MN83-S",
+    "Name": "NAD83, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 93,
+    "LocationKey": 31,
+    "ID": "MO83-C",
+    "Name": "NAD83, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 94,
+    "LocationKey": 31,
+    "ID": "MO83-E",
+    "Name": "NAD83, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 95,
+    "LocationKey": 31,
+    "ID": "MO83-W",
+    "Name": "NAD83, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 96,
+    "LocationKey": 32,
+    "ID": "MS83-E",
+    "Name": "NAD83, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 97,
+    "LocationKey": 32,
+    "ID": "MS83-W",
+    "Name": "NAD83, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 98,
+    "LocationKey": 33,
+    "ID": "MT83",
+    "Name": "NAD83",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 99,
+    "LocationKey": 33,
+    "ID": "MTHP",
+    "Name": "HPGN",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 100,
+    "LocationKey": 34,
+    "ID": "NC83",
+    "Name": "NAD83",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 101,
+    "LocationKey": 35,
+    "ID": "ND83-N",
+    "Name": "NAD83, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 102,
+    "LocationKey": 35,
+    "ID": "ND83-S",
+    "Name": "NAD83, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 103,
+    "LocationKey": 36,
+    "ID": "NE83",
+    "Name": "NAD83",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 104,
+    "LocationKey": 37,
+    "ID": "NH83",
+    "Name": "NAD83",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 105,
+    "LocationKey": 38,
+    "ID": "NJ83",
+    "Name": "NAD83",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 106,
+    "LocationKey": 39,
+    "ID": "NM83-C",
+    "Name": "NAD83, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 107,
+    "LocationKey": 39,
+    "ID": "NM83-E",
+    "Name": "NAD83, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 108,
+    "LocationKey": 39,
+    "ID": "NM83-W",
+    "Name": "NAD83, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 109,
+    "LocationKey": 40,
+    "ID": "NV83-C",
+    "Name": "NAD83, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 110,
+    "LocationKey": 40,
+    "ID": "NV83-E",
+    "Name": "NAD83, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 111,
+    "LocationKey": 40,
+    "ID": "NV83-W",
+    "Name": "NAD83, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 112,
+    "LocationKey": 41,
+    "ID": "NY83-C",
+    "Name": "NAD83, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 113,
+    "LocationKey": 41,
+    "ID": "NY83-E",
+    "Name": "NAD83, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 114,
+    "LocationKey": 41,
+    "ID": "NY83-LI",
+    "Name": "NAD83,  Long Island",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 115,
+    "LocationKey": 41,
+    "ID": "NY83-W",
+    "Name": "NAD83, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 116,
+    "LocationKey": 42,
+    "ID": "NZEALAND",
+    "Name": "GD1949, National Grid",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 117,
+    "LocationKey": 43,
+    "ID": "OH83-N",
+    "Name": "NAD83, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 118,
+    "LocationKey": 43,
+    "ID": "OH83-S",
+    "Name": "NAD83, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 119,
+    "LocationKey": 44,
+    "ID": "OK83-N",
+    "Name": "NAD83, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 120,
+    "LocationKey": 44,
+    "ID": "OK83-S",
+    "Name": "NAD83, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 121,
+    "LocationKey": 45,
+    "ID": "OR83-N",
+    "Name": "NAD83, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 122,
+    "LocationKey": 45,
+    "ID": "OR83-S",
+    "Name": "NAD83, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 123,
+    "LocationKey": 45,
+    "ID": "ORHP-N",
+    "Name": "HPGN, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 124,
+    "LocationKey": 45,
+    "ID": "ORHP-S",
+    "Name": "HPGN, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 125,
+    "LocationKey": 46,
+    "ID": "PA83-N",
+    "Name": "NAD83, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 126,
+    "LocationKey": 46,
+    "ID": "PA83-S",
+    "Name": "NAD83, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 127,
+    "LocationKey": 26,
+    "ID": "PALAU",
+    "Name": "Palau, Caroline Islands",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 128,
+    "LocationKey": 26,
+    "ID": "PONAPE",
+    "Name": "Ponape, Caroline Islands",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 129,
+    "LocationKey": 47,
+    "ID": "PR83",
+    "Name": "Pueto Rico and Virgin Islands",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 130,
+    "LocationKey": 48,
+    "ID": "RI83",
+    "Name": "NAD83",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 131,
+    "LocationKey": 26,
+    "ID": "ROTA",
+    "Name": "Rota, Mariana Islands",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 132,
+    "LocationKey": 26,
+    "ID": "SAIPAN",
+    "Name": "Saipan, Mariana Islands",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 133,
+    "LocationKey": 49,
+    "ID": "SAMOA",
+    "Name": "National Grid",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 134,
+    "LocationKey": 50,
+    "ID": "SC83",
+    "Name": "NAD83",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 135,
+    "LocationKey": 51,
+    "ID": "SD83-N",
+    "Name": "NAD83, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 136,
+    "LocationKey": 51,
+    "ID": "SD83-S",
+    "Name": "NAD83, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 137,
+    "LocationKey": 10,
+    "ID": "SUPERIOR",
+    "Name": "Lake Superior",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 138,
+    "LocationKey": 10,
+    "ID": "ERIE",
+    "Name": "Lake Erie",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 139,
+    "LocationKey": 52,
+    "ID": "TN83",
+    "Name": "NAD83",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 140,
+    "LocationKey": 52,
+    "ID": "TNHP",
+    "Name": "HPGN",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 141,
+    "LocationKey": 26,
+    "ID": "TRUK",
+    "Name": "Truk Atoll, Caroline Islands",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 142,
+    "LocationKey": 53,
+    "ID": "TX83-C",
+    "Name": "NAD83, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 143,
+    "LocationKey": 53,
+    "ID": "TX83-N",
+    "Name": "NAD83, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 144,
+    "LocationKey": 53,
+    "ID": "TX83-NC",
+    "Name": "NAD83, North Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 145,
+    "LocationKey": 53,
+    "ID": "TX83-S",
+    "Name": "NAD83, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 146,
+    "LocationKey": 53,
+    "ID": "TX83-SC",
+    "Name": "NAD83, South Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 147,
+    "LocationKey": 54,
+    "ID": "US48",
+    "Name": "NAD27, Albers Equal Area",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 148,
+    "LocationKey": 1,
+    "ID": "USAK",
+    "Name": "NAD27, Albers Equal Area",
+    "EPSG Code": 2964
+  },
+  {
+    "PrimaryKey": 149,
+    "LocationKey": 15,
+    "ID": "USHI",
+    "Name": "NAD27, Albers Equal Area",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 150,
+    "LocationKey": 55,
+    "ID": "UT83-C",
+    "Name": "NAD83, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 151,
+    "LocationKey": 55,
+    "ID": "UT83-N",
+    "Name": "NAD83, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 152,
+    "LocationKey": 55,
+    "ID": "UT83-S",
+    "Name": "NAD83, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 153,
+    "LocationKey": 56,
+    "ID": "VA83-N",
+    "Name": "NAD83, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 154,
+    "LocationKey": 56,
+    "ID": "VA83-S",
+    "Name": "NAD83, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 155,
+    "LocationKey": 57,
+    "ID": "VT83",
+    "Name": "NAD83",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 156,
+    "LocationKey": 58,
+    "ID": "WA83-N",
+    "Name": "NAD83, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 157,
+    "LocationKey": 58,
+    "ID": "WA83-S",
+    "Name": "NAD83, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 158,
+    "LocationKey": 58,
+    "ID": "WAHP-N",
+    "Name": "HPGN, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 159,
+    "LocationKey": 58,
+    "ID": "WAHP-S",
+    "Name": "HPGN, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 160,
+    "LocationKey": 59,
+    "ID": "WI83-C",
+    "Name": "NAD83, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 161,
+    "LocationKey": 59,
+    "ID": "WI83-N",
+    "Name": "NAD83, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 162,
+    "LocationKey": 59,
+    "ID": "WI83-S",
+    "Name": "NAD83, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 163,
+    "LocationKey": 59,
+    "ID": "WIHP-C",
+    "Name": "HPGN, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 164,
+    "LocationKey": 59,
+    "ID": "WIHP-N",
+    "Name": "HPGN, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 165,
+    "LocationKey": 59,
+    "ID": "WIHP-S",
+    "Name": "HPGN, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 166,
+    "LocationKey": 60,
+    "ID": "WV83-N",
+    "Name": "NAD83, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 167,
+    "LocationKey": 60,
+    "ID": "WV83-S",
+    "Name": "NAD83, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 168,
+    "LocationKey": 61,
+    "ID": "WY83-E",
+    "Name": "NAD83, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 169,
+    "LocationKey": 61,
+    "ID": "WY83-EC",
+    "Name": "NAD83, East Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 170,
+    "LocationKey": 61,
+    "ID": "WY83-W",
+    "Name": "NAD83, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 171,
+    "LocationKey": 61,
+    "ID": "WY83-WC",
+    "Name": "NAD83, West Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 172,
+    "LocationKey": 26,
+    "ID": "YAP",
+    "Name": "Yap, Caroline Islands",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 173,
+    "LocationKey": 1,
+    "ID": "AK-1",
+    "Name": "NAD27, Zone 1",
+    "EPSG Code": 26731
+  },
+  {
+    "PrimaryKey": 174,
+    "LocationKey": 1,
+    "ID": "AK-2",
+    "Name": "NAD27, Zone 2",
+    "EPSG Code": 26732
+  },
+  {
+    "PrimaryKey": 175,
+    "LocationKey": 1,
+    "ID": "AK-3",
+    "Name": "NAD27, Zone 3",
+    "EPSG Code": 26733
+  },
+  {
+    "PrimaryKey": 176,
+    "LocationKey": 1,
+    "ID": "AK-4",
+    "Name": "NAD27, Zone 4",
+    "EPSG Code": 26734
+  },
+  {
+    "PrimaryKey": 177,
+    "LocationKey": 1,
+    "ID": "AK-5",
+    "Name": "NAD27, Zone 5",
+    "EPSG Code": 26735
+  },
+  {
+    "PrimaryKey": 178,
+    "LocationKey": 1,
+    "ID": "AK-6",
+    "Name": "NAD27, Zone 6",
+    "EPSG Code": 26736
+  },
+  {
+    "PrimaryKey": 179,
+    "LocationKey": 1,
+    "ID": "AK-7",
+    "Name": "NAD27, Zone 7",
+    "EPSG Code": 26737
+  },
+  {
+    "PrimaryKey": 180,
+    "LocationKey": 1,
+    "ID": "AK-8",
+    "Name": "NAD27, Zone 8",
+    "EPSG Code": 26738
+  },
+  {
+    "PrimaryKey": 181,
+    "LocationKey": 1,
+    "ID": "AK-9",
+    "Name": "NAD27, Zone 9",
+    "EPSG Code": 26739
+  },
+  {
+    "PrimaryKey": 182,
+    "LocationKey": 1,
+    "ID": "AK-10",
+    "Name": "NAD27, Zone 10",
+    "EPSG Code": 26740
+  },
+  {
+    "PrimaryKey": 184,
+    "LocationKey": 2,
+    "ID": "AL-E",
+    "Name": "NAD27, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 185,
+    "LocationKey": 2,
+    "ID": "AL-W",
+    "Name": "NAD27, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 186,
+    "LocationKey": 3,
+    "ID": "AR-N",
+    "Name": "NAD27, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 187,
+    "LocationKey": 3,
+    "ID": "AR-S",
+    "Name": "NAD27, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 188,
+    "LocationKey": 4,
+    "ID": "AZ-C",
+    "Name": "NAD27, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 189,
+    "LocationKey": 4,
+    "ID": "AZ-E",
+    "Name": "NAD27, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 190,
+    "LocationKey": 4,
+    "ID": "AZ-W",
+    "Name": "NAD27, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 191,
+    "LocationKey": 6,
+    "ID": "CA-I",
+    "Name": "NAD27, Zone I",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 192,
+    "LocationKey": 6,
+    "ID": "CA-II",
+    "Name": "NAD27, Zone II",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 193,
+    "LocationKey": 6,
+    "ID": "CA-III",
+    "Name": "NAD27, Zone III",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 194,
+    "LocationKey": 6,
+    "ID": "CA-IV",
+    "Name": "NAD27, Zone IV",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 195,
+    "LocationKey": 6,
+    "ID": "CA-V",
+    "Name": "NAD27, Zone V",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 196,
+    "LocationKey": 6,
+    "ID": "CA-VI",
+    "Name": "NAD27, Zone VI",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 197,
+    "LocationKey": 7,
+    "ID": "CO-C",
+    "Name": "NAD27, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 198,
+    "LocationKey": 7,
+    "ID": "CO-N",
+    "Name": "NAD27, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 199,
+    "LocationKey": 7,
+    "ID": "CO-S",
+    "Name": "NAD27, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 200,
+    "LocationKey": 8,
+    "ID": "CT",
+    "Name": "NAD27",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 201,
+    "LocationKey": 9,
+    "ID": "DE",
+    "Name": "NAD27",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 204,
+    "LocationKey": 11,
+    "ID": "FL-E",
+    "Name": "NAD27, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 205,
+    "LocationKey": 11,
+    "ID": "FL-N",
+    "Name": "NAD27, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 206,
+    "LocationKey": 11,
+    "ID": "FL-W",
+    "Name": "NAD27, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 207,
+    "LocationKey": 12,
+    "ID": "GA-E",
+    "Name": "NAD27, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 208,
+    "LocationKey": 12,
+    "ID": "GA-W",
+    "Name": "NAD27, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 209,
+    "LocationKey": 15,
+    "ID": "HI-1",
+    "Name": "NAD27, Zone 1",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 210,
+    "LocationKey": 15,
+    "ID": "HI-2",
+    "Name": "NAD27, Zone 2",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 211,
+    "LocationKey": 15,
+    "ID": "HI-3",
+    "Name": "NAD27, Zone 3",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 212,
+    "LocationKey": 15,
+    "ID": "HI-4",
+    "Name": "NAD27, Zone 4",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 213,
+    "LocationKey": 15,
+    "ID": "HI-5",
+    "Name": "NAD27, Zone 5",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 214,
+    "LocationKey": 17,
+    "ID": "IA-N",
+    "Name": "NAD27, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 215,
+    "LocationKey": 17,
+    "ID": "IA-S",
+    "Name": "NAD27, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 216,
+    "LocationKey": 18,
+    "ID": "ID-C",
+    "Name": "NAD27, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 217,
+    "LocationKey": 18,
+    "ID": "ID-E",
+    "Name": "NAD27, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 218,
+    "LocationKey": 18,
+    "ID": "ID-W",
+    "Name": "NAD27, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 219,
+    "LocationKey": 20,
+    "ID": "IL-E",
+    "Name": "NAD27, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 220,
+    "LocationKey": 20,
+    "ID": "IL-W",
+    "Name": "NAD27, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 221,
+    "LocationKey": 21,
+    "ID": "IN-E",
+    "Name": "NAD27, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 222,
+    "LocationKey": 21,
+    "ID": "IN-W",
+    "Name": "NAD27, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 223,
+    "LocationKey": 22,
+    "ID": "KS-N",
+    "Name": "NAD27, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 224,
+    "LocationKey": 22,
+    "ID": "KS-S",
+    "Name": "NAD27, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 225,
+    "LocationKey": 23,
+    "ID": "KY-N",
+    "Name": "NAD27, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 226,
+    "LocationKey": 23,
+    "ID": "KY-S",
+    "Name": "NAD27, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 227,
+    "LocationKey": 24,
+    "ID": "LA-N",
+    "Name": "NAD27, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 228,
+    "LocationKey": 24,
+    "ID": "LA-O",
+    "Name": "NAD27, Offshore",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 229,
+    "LocationKey": 24,
+    "ID": "LA-S",
+    "Name": "NAD27, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 230,
+    "LocationKey": 25,
+    "ID": "MA",
+    "Name": "NAD27, Mainland Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 231,
+    "LocationKey": 25,
+    "ID": "MA-IS",
+    "Name": "NAD27, Island Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 232,
+    "LocationKey": 27,
+    "ID": "MD",
+    "Name": "NAD27",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 233,
+    "LocationKey": 28,
+    "ID": "ME-E",
+    "Name": "NAD27, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 234,
+    "LocationKey": 28,
+    "ID": "ME-W",
+    "Name": "NAD27, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 235,
+    "LocationKey": 29,
+    "ID": "MI-C",
+    "Name": "NAD27, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 236,
+    "LocationKey": 29,
+    "ID": "MI-N",
+    "Name": "NAD27, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 237,
+    "LocationKey": 29,
+    "ID": "MI-S",
+    "Name": "NAD27, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 238,
+    "LocationKey": 30,
+    "ID": "MN-C",
+    "Name": "NAD27, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 239,
+    "LocationKey": 30,
+    "ID": "MN-N",
+    "Name": "NAD27, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 240,
+    "LocationKey": 30,
+    "ID": "MN-S",
+    "Name": "NAD27, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 241,
+    "LocationKey": 31,
+    "ID": "MO-C",
+    "Name": "NAD27, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 242,
+    "LocationKey": 31,
+    "ID": "MO-E",
+    "Name": "NAD27, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 243,
+    "LocationKey": 31,
+    "ID": "MO-W",
+    "Name": "NAD27, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 244,
+    "LocationKey": 32,
+    "ID": "MS-E",
+    "Name": "NAD27, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 245,
+    "LocationKey": 32,
+    "ID": "MS-W",
+    "Name": "NAD27, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 246,
+    "LocationKey": 33,
+    "ID": "MT-C",
+    "Name": "NAD27, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 247,
+    "LocationKey": 34,
+    "ID": "NC",
+    "Name": "NAD27",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 248,
+    "LocationKey": 35,
+    "ID": "ND-N",
+    "Name": "NAD27, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 249,
+    "LocationKey": 35,
+    "ID": "ND-S",
+    "Name": "NAD27, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 250,
+    "LocationKey": 36,
+    "ID": "NE-N",
+    "Name": "NAD27, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 251,
+    "LocationKey": 37,
+    "ID": "NH",
+    "Name": "NAD27",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 252,
+    "LocationKey": 38,
+    "ID": "NJ",
+    "Name": "NAD27",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 253,
+    "LocationKey": 39,
+    "ID": "NM-C",
+    "Name": "NAD27, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 254,
+    "LocationKey": 39,
+    "ID": "NM-E",
+    "Name": "NAD27, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 255,
+    "LocationKey": 39,
+    "ID": "NM-W",
+    "Name": "NAD27, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 256,
+    "LocationKey": 40,
+    "ID": "NV-C",
+    "Name": "NAD27, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 257,
+    "LocationKey": 40,
+    "ID": "NV-E",
+    "Name": "NAD27, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 258,
+    "LocationKey": 40,
+    "ID": "NV-W",
+    "Name": "NAD27, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 259,
+    "LocationKey": 41,
+    "ID": "NY-C",
+    "Name": "NAD27, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 260,
+    "LocationKey": 41,
+    "ID": "NY-E",
+    "Name": "NAD27, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 261,
+    "LocationKey": 41,
+    "ID": "NY-LI",
+    "Name": "NAD27,  Long Island",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 262,
+    "LocationKey": 41,
+    "ID": "NY-W",
+    "Name": "NAD27, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 263,
+    "LocationKey": 43,
+    "ID": "OH-N",
+    "Name": "NAD27, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 264,
+    "LocationKey": 43,
+    "ID": "OH-S",
+    "Name": "NAD27, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 265,
+    "LocationKey": 44,
+    "ID": "OK-N",
+    "Name": "NAD27, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 266,
+    "LocationKey": 44,
+    "ID": "OK-S",
+    "Name": "NAD27, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 267,
+    "LocationKey": 45,
+    "ID": "OR-N",
+    "Name": "NAD27, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 268,
+    "LocationKey": 45,
+    "ID": "OR-S",
+    "Name": "NAD27, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 269,
+    "LocationKey": 47,
+    "ID": "PR-1",
+    "Name": "Pueto Rico and Virgin Islands, Zone 1",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 270,
+    "LocationKey": 47,
+    "ID": "PR-2",
+    "Name": "Pueto Rico, St. Croix Virgin Islands, Zone 2",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 271,
+    "LocationKey": 48,
+    "ID": "RI",
+    "Name": "NAD27",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 272,
+    "LocationKey": 50,
+    "ID": "SC-N",
+    "Name": "NAD27, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 273,
+    "LocationKey": 51,
+    "ID": "SD-N",
+    "Name": "NAD27, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 274,
+    "LocationKey": 51,
+    "ID": "SD-S",
+    "Name": "NAD27, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 275,
+    "LocationKey": 52,
+    "ID": "TN",
+    "Name": "NAD27",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 276,
+    "LocationKey": 53,
+    "ID": "TX-C",
+    "Name": "NAD27, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 277,
+    "LocationKey": 53,
+    "ID": "TX-N",
+    "Name": "NAD27, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 278,
+    "LocationKey": 53,
+    "ID": "TX-NC",
+    "Name": "NAD27, North Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 279,
+    "LocationKey": 53,
+    "ID": "TX-S",
+    "Name": "NAD27, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 280,
+    "LocationKey": 53,
+    "ID": "TX-SC",
+    "Name": "NAD27, South Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 281,
+    "LocationKey": 55,
+    "ID": "UT-C",
+    "Name": "NAD27, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 282,
+    "LocationKey": 55,
+    "ID": "UT-N",
+    "Name": "NAD27, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 283,
+    "LocationKey": 55,
+    "ID": "UT-S",
+    "Name": "NAD27, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 284,
+    "LocationKey": 56,
+    "ID": "VA-N",
+    "Name": "NAD27, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 285,
+    "LocationKey": 56,
+    "ID": "VA-S",
+    "Name": "NAD27, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 286,
+    "LocationKey": 57,
+    "ID": "VT",
+    "Name": "NAD27",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 287,
+    "LocationKey": 58,
+    "ID": "WA-N",
+    "Name": "NAD27, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 288,
+    "LocationKey": 58,
+    "ID": "WA-S",
+    "Name": "NAD27, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 289,
+    "LocationKey": 59,
+    "ID": "WI-C",
+    "Name": "NAD27, Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 290,
+    "LocationKey": 59,
+    "ID": "WI-N",
+    "Name": "NAD27, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 291,
+    "LocationKey": 59,
+    "ID": "WI-S",
+    "Name": "NAD27, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 292,
+    "LocationKey": 60,
+    "ID": "WV-N",
+    "Name": "NAD27, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 293,
+    "LocationKey": 60,
+    "ID": "WV-S",
+    "Name": "NAD27, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 294,
+    "LocationKey": 61,
+    "ID": "WY-E",
+    "Name": "NAD27, Eastern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 295,
+    "LocationKey": 61,
+    "ID": "WY-EC",
+    "Name": "NAD27, East Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 296,
+    "LocationKey": 61,
+    "ID": "WY-W",
+    "Name": "NAD27, Western Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 297,
+    "LocationKey": 61,
+    "ID": "WY-WC",
+    "Name": "NAD27, West Central Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 298,
+    "LocationKey": 6,
+    "ID": "CA-VII",
+    "Name": "NAD27, Zone VII",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 299,
+    "LocationKey": 6,
+    "ID": "CA83-VII",
+    "Name": "NAD83, Zone VII",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 300,
+    "LocationKey": 24,
+    "ID": "LAHP-N",
+    "Name": "HPGN, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 301,
+    "LocationKey": 24,
+    "ID": "LAHP-O",
+    "Name": "HPGN, Offshore",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 302,
+    "LocationKey": 24,
+    "ID": "LAHP-S",
+    "Name": "HPGN, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 303,
+    "LocationKey": 33,
+    "ID": "MT-N",
+    "Name": "NAD27, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 304,
+    "LocationKey": 33,
+    "ID": "MT-S",
+    "Name": "NAD27, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 305,
+    "LocationKey": 36,
+    "ID": "NE-S",
+    "Name": "NAD27, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 306,
+    "LocationKey": 46,
+    "ID": "PA-N",
+    "Name": "NAD27, Northern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 307,
+    "LocationKey": 46,
+    "ID": "PA-S",
+    "Name": "NAD27, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 308,
+    "LocationKey": 50,
+    "ID": "SC-S",
+    "Name": "NAD27, Southern Zone",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 309,
+    "LocationKey": 62,
+    "ID": "SS:ARGENGK1",
+    "Name": "Gauss-Kruger, Zone 1",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 310,
+    "LocationKey": 63,
+    "ID": "SS:PERUEAST",
+    "Name": "Peru East - SA69",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 311,
+    "LocationKey": 64,
+    "ID": "SS:BOGOTA",
+    "Name": "Bogota Main",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 312,
+    "LocationKey": 64,
+    "ID": "SS:BOGOTA3E",
+    "Name": "Bogota East",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 313,
+    "LocationKey": 64,
+    "ID": "SS:BOGOTA3W",
+    "Name": "Bogota West",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 314,
+    "LocationKey": 62,
+    "ID": "SS:ARGENGK2",
+    "Name": "Gauss-Kruger, Zone 2",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 315,
+    "LocationKey": 62,
+    "ID": "SS:ARGENGK3",
+    "Name": "Gauss-Kruger, Zone 3",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 316,
+    "LocationKey": 62,
+    "ID": "SS:ARGENGK4",
+    "Name": "Gauss-Kruger, Zone 4",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 317,
+    "LocationKey": 62,
+    "ID": "SS:ARGENGK5",
+    "Name": "Gauss-Kruger, Zone 5",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 318,
+    "LocationKey": 62,
+    "ID": "SS:ARGENGK6",
+    "Name": "Gauss-Kruger, Zone 6",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 319,
+    "LocationKey": 62,
+    "ID": "SS:ARGENGK7",
+    "Name": "Gauss-Kruger, Zone 7",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 320,
+    "LocationKey": 65,
+    "ID": "SS:QNG-72",
+    "Name": "Qatar National Grid (1972)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 321,
+    "LocationKey": 66,
+    "ID": "SS:BAHRAIN",
+    "Name": "Bahrain State Survey",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 322,
+    "LocationKey": 67,
+    "ID": "SS:IRAQNG",
+    "Name": "Iraq National Grid",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 323,
+    "LocationKey": 68,
+    "ID": "SS:EGYGBWE",
+    "Name": "Green Belt WEBCO-ELF",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 324,
+    "LocationKey": 68,
+    "ID": "SS:EGYPBWE",
+    "Name": "Purple Belt WEBCO-ELF",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 325,
+    "LocationKey": 68,
+    "ID": "SS:EGYEPBWE",
+    "Name": "Extended Purple Belt WEBCO-ELF",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 326,
+    "LocationKey": 68,
+    "ID": "SS:EGYRBWE",
+    "Name": "Red Belt WEBCO-ELF",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 327,
+    "LocationKey": 69,
+    "ID": "SS:UK-OS",
+    "Name": "Ordnance Survey of Great Britain",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 328,
+    "LocationKey": 70,
+    "ID": "SS:LIBYA17E",
+    "Name": "Libya (17 East)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 329,
+    "LocationKey": 70,
+    "ID": "SS:LIBYA19E",
+    "Name": "Libya (19 East)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 330,
+    "LocationKey": 70,
+    "ID": "SS:LIBYA21E",
+    "Name": "Libya (21 East)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 331,
+    "LocationKey": 70,
+    "ID": "SS:LIBYA23E",
+    "Name": "Libya (23 east)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 332,
+    "LocationKey": 70,
+    "ID": "SS:LIBYA13E",
+    "Name": "Libya (13 East)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 333,
+    "LocationKey": 70,
+    "ID": "SS:LIBYA15E",
+    "Name": "Libya (15 East)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 334,
+    "LocationKey": 75,
+    "ID": "SS:ADNDNS33",
+    "Name": "Adindan Datum Sudan (CM 33)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 335,
+    "LocationKey": 71,
+    "ID": "SS:INDIA75",
+    "Name": "Indian Datum (CM 75)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 337,
+    "LocationKey": 68,
+    "ID": "SS:EGYEPB",
+    "Name": "Extended Purple Belt S650",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 338,
+    "LocationKey": 68,
+    "ID": "SS:EGYRB",
+    "Name": "Red Belt S650",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 339,
+    "LocationKey": 68,
+    "ID": "SS:EGYGB",
+    "Name": "Green Belt S650",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 340,
+    "LocationKey": 68,
+    "ID": "SS:EGYPB",
+    "Name": "Purple Belt S650",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 341,
+    "LocationKey": 72,
+    "ID": "SS:OMAN57",
+    "Name": "Oman Datum (CM 57)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 342,
+    "LocationKey": 73,
+    "ID": "SS:NHRWN-U7",
+    "Name": "Nehrwan Datum (CM 57)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 343,
+    "LocationKey": 73,
+    "ID": "SS:NHRWN-U1",
+    "Name": "Nehrwan Datum (CM 51)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 344,
+    "LocationKey": 74,
+    "ID": "SS:AEASA51",
+    "Name": "Ain El Abd Datum (CM 51)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 345,
+    "LocationKey": 74,
+    "ID": "SS:AEASA45",
+    "Name": "Ain El Abd Datum (CM 45)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 346,
+    "LocationKey": 91,
+    "ID": "SS:UTM8419",
+    "Name": "UTM Zone 19 - WGS84 (CM: 291)",
+    "EPSG Code": 32619
+  },
+  {
+    "PrimaryKey": 347,
+    "LocationKey": 81,
+    "ID": "SS:VEN20",
+    "Name": "La Conoa PSAD 1956, Zone 20",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 348,
+    "LocationKey": 77,
+    "ID": "SS:NS-32",
+    "Name": "UTM Zone 32 on ED50 Datum",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 349,
+    "LocationKey": 91,
+    "ID": "SS:UTM8431",
+    "Name": "UTM Zone 31 - WGS84 (CM: 3)",
+    "EPSG Code": 32631
+  },
+  {
+    "PrimaryKey": 350,
+    "LocationKey": 77,
+    "ID": "SS:NS-30",
+    "Name": "UTM Zone 30 on ED50 Datum",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 351,
+    "LocationKey": 77,
+    "ID": "SS:NS-31",
+    "Name": "UTM Zone 31 on ED50 Datum",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 352,
+    "LocationKey": 78,
+    "ID": "SS:TM-NL1",
+    "Name": "Dutch National (approx TM)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 353,
+    "LocationKey": 78,
+    "ID": "SS:TM-NL",
+    "Name": "TM CM 5E on Dutch ED50",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 354,
+    "LocationKey": 78,
+    "ID": "SS:NOR1",
+    "Name": "TM CE 6E on ED50 Datum",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 355,
+    "LocationKey": 79,
+    "ID": "SS:AUSTRIA1",
+    "Name": "TM CM 9E on ED50 Datum",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 356,
+    "LocationKey": 80,
+    "ID": "SS:ITAL1",
+    "Name": "TM CM 15E on ED50 Datum",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 357,
+    "LocationKey": 77,
+    "ID": "SS:NS-30X",
+    "Name": "UTM CM Greenwich on ED50 Datum",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 358,
+    "LocationKey": 69,
+    "ID": "SS:UK-30",
+    "Name": "UK UTM Zone 30 on ED50-GB Datum",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 359,
+    "LocationKey": 69,
+    "ID": "SS:UK-31",
+    "Name": "UK-UTM Zone 31 on ED50-GB Datum",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 361,
+    "LocationKey": 82,
+    "ID": "SS:NIGERIEB",
+    "Name": "Nigeria East Belt - Minna",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 362,
+    "LocationKey": 82,
+    "ID": "SS:NIGERIMB",
+    "Name": "Nigeria Mid Belt - Minna",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 363,
+    "LocationKey": 82,
+    "ID": "SS:NIGERIWB",
+    "Name": "Nigeria West Belt - Minna",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 364,
+    "LocationKey": 82,
+    "ID": "SS:NIGER31N",
+    "Name": "UTM Zone 31N - Minna",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 365,
+    "LocationKey": 82,
+    "ID": "SS:NIGER32N",
+    "Name": "UTM Zone 32N - Minna",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 366,
+    "LocationKey": 82,
+    "ID": "SS:NIGER33N",
+    "Name": "UTM Zone 33N - Minna",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 367,
+    "LocationKey": 83,
+    "ID": "SS:BARBADOS",
+    "Name": "Barbados National Grid",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 368,
+    "LocationKey": 84,
+    "ID": "SS:INDTV",
+    "Name": "Everest (Thailand & Vietnam)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 369,
+    "LocationKey": 85,
+    "ID": "SS:AUS-49",
+    "Name": "UTM Zone 49S on Australian Datum 1984",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 370,
+    "LocationKey": 85,
+    "ID": "SS:AUS-50",
+    "Name": "UTM Zone 50S on Australian Datum 1984",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 371,
+    "LocationKey": 85,
+    "ID": "SS:AUS-51",
+    "Name": "UTM Zone 51S on Australian Datum 1984",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 372,
+    "LocationKey": 85,
+    "ID": "SS:AUS-52",
+    "Name": "UTM Zone 52S on Australian Datum 1984",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 373,
+    "LocationKey": 85,
+    "ID": "SS:AUS-53",
+    "Name": "UTM Zone 53S on Australian Datum 1984",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 374,
+    "LocationKey": 85,
+    "ID": "SS:AUS-54",
+    "Name": "UTM Zone 54S on Australian Datum 1984",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 375,
+    "LocationKey": 85,
+    "ID": "SS:AUS-55",
+    "Name": "UTM Zone 55S on Australian Datum 1984",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 376,
+    "LocationKey": 85,
+    "ID": "SS:AUS-56",
+    "Name": "UTM Zone 56S on Australian Datum 1984",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 377,
+    "LocationKey": 86,
+    "ID": "SS:GERMGK2",
+    "Name": "TM Germany 6E (Gauss Kruger Zone 2)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 378,
+    "LocationKey": 86,
+    "ID": "SS:GERMGK3",
+    "Name": "TM Germany 9E (Gauss Kruger Zone 3)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 379,
+    "LocationKey": 86,
+    "ID": "SS:GERMGK4",
+    "Name": "TM Germany 12E (Gauss Kruger Zone 4)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 380,
+    "LocationKey": 87,
+    "ID": "SS:GERMGK6",
+    "Name": "TM Poland (Gauss Kruger Zone 6)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 382,
+    "LocationKey": 88,
+    "ID": "SS:YUGO7",
+    "Name": "Yugoslavia (Gauss-Kruger Zone 7) - Bessel 41",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 383,
+    "LocationKey": 91,
+    "ID": "SS:UTM8450",
+    "Name": "UTM Zone 50 - WGS84 (CM: 117)",
+    "EPSG Code": 32650
+  },
+  {
+    "PrimaryKey": 384,
+    "LocationKey": 92,
+    "ID": "SS:UTM8420S",
+    "Name": "UTM Zone 20 - WGS84 South (CM: 297)",
+    "EPSG Code": 32720
+  },
+  {
+    "PrimaryKey": 385,
+    "LocationKey": 91,
+    "ID": "SS:UTM8420",
+    "Name": "UTM Zone 20 - WGS84 (CM: 297)",
+    "EPSG Code": 32620
+  },
+  {
+    "PrimaryKey": 386,
+    "LocationKey": 91,
+    "ID": "SS:UTM8439",
+    "Name": "UTM Zone 39 - WGS84 (CM: 51)",
+    "EPSG Code": 32639
+  },
+  {
+    "PrimaryKey": 387,
+    "LocationKey": 93,
+    "ID": "SS:BANGLDSH",
+    "Name": "Everest 1830 (Bangladesh)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 388,
+    "LocationKey": 89,
+    "ID": "SS:BRSO",
+    "Name": "Timbalai 1948 (NW. Borneo RSO)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 389,
+    "LocationKey": 63,
+    "ID": "SS:PERUWEST",
+    "Name": "Peru West - SA69",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 390,
+    "LocationKey": 63,
+    "ID": "SS:PERUCENT",
+    "Name": "Peru Central - SA69",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 391,
+    "LocationKey": 63,
+    "ID": "SS:PERUC56",
+    "Name": "Peru Central - PSA56",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 392,
+    "LocationKey": 63,
+    "ID": "SS:PERUE56",
+    "Name": "Peru East - PSA56",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 393,
+    "LocationKey": 63,
+    "ID": "SS:PERUW56",
+    "Name": "Peru West - PSA56",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 394,
+    "LocationKey": 91,
+    "ID": "SS:UTM8415",
+    "Name": "UTM Zone 15 - WGS84 (CM: 267)",
+    "EPSG Code": 32615
+  },
+  {
+    "PrimaryKey": 395,
+    "LocationKey": 91,
+    "ID": "SS:UTM8437",
+    "Name": "UTM Zone 37 - WGS84 (CM: 39)",
+    "EPSG Code": 32637
+  },
+  {
+    "PrimaryKey": 396,
+    "LocationKey": 91,
+    "ID": "SS:UTM8460",
+    "Name": "UTM Zone 60 - WGS84 (CM: 177)",
+    "EPSG Code": 32660
+  },
+  {
+    "PrimaryKey": 397,
+    "LocationKey": 91,
+    "ID": "SS:UTM8426",
+    "Name": "UTM Zone 26 - WGS84 (CM: 333)",
+    "EPSG Code": 32626
+  },
+  {
+    "PrimaryKey": 398,
+    "LocationKey": 91,
+    "ID": "SS:UTM8435",
+    "Name": "UTM Zone 35 - WGS84 (CM: 27)",
+    "EPSG Code": 32635
+  },
+  {
+    "PrimaryKey": 399,
+    "LocationKey": 91,
+    "ID": "SS:UTM8436",
+    "Name": "UTM Zone 36 - WGS84 (CM: 33)",
+    "EPSG Code": 32636
+  },
+  {
+    "PrimaryKey": 400,
+    "LocationKey": 92,
+    "ID": "SS:UTM8460S",
+    "Name": "UTM Zone 60 - WGS84 South (CM: 177)",
+    "EPSG Code": 32760
+  },
+  {
+    "PrimaryKey": 401,
+    "LocationKey": 71,
+    "ID": "SS:INDIA81",
+    "Name": "Indian Datum (CM 81)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 402,
+    "LocationKey": 92,
+    "ID": "SS:UTM8450S",
+    "Name": "UTM Zone 50 - WGS84 South (CM: 117)",
+    "EPSG Code": 32750
+  },
+  {
+    "PrimaryKey": 403,
+    "LocationKey": 91,
+    "ID": "SS:UTM8449",
+    "Name": "UTM Zone 49 - WGS84 (CM: 111)",
+    "EPSG Code": 32649
+  },
+  {
+    "PrimaryKey": 404,
+    "LocationKey": 94,
+    "ID": "SS:CLRK45",
+    "Name": "UTM Clarke 1880 (CM 45)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 405,
+    "LocationKey": 94,
+    "ID": "SS:CLRK51",
+    "Name": "UTM Clarke 1880 (CM 51)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 406,
+    "LocationKey": 94,
+    "ID": "SS:CLRK57",
+    "Name": "UTM Clarke 1880 (CM 57)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 408,
+    "LocationKey": 92,
+    "ID": "SS:UTM8436S",
+    "Name": "UTM Zone 36 - WGS84 South (CM: 33)",
+    "EPSG Code": 32736
+  },
+  {
+    "PrimaryKey": 409,
+    "LocationKey": 96,
+    "ID": "SS:JAPAN",
+    "Name": "Japanese UTM",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 410,
+    "LocationKey": 97,
+    "ID": "SS:3TM111W",
+    "Name": "3TM - Zone 111 West",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 411,
+    "LocationKey": 98,
+    "ID": "SS:EKALIMANTAN",
+    "Name": "DJakarta Datum, East Kalimantan, Indonesia",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 412,
+    "LocationKey": 78,
+    "ID": "SS:AMERSFOORT",
+    "Name": "Amersfoort - Dutch National Grid",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 413,
+    "LocationKey": 99,
+    "ID": "SS:CROATIA",
+    "Name": "Croatia Gauss-Kruger Zone 6 - Bessel 41",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 414,
+    "LocationKey": 94,
+    "ID": "SS:CLRK-5",
+    "Name": "UTM Clarke 1880 (CM -5)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 415,
+    "LocationKey": 94,
+    "ID": "SS:CLRK21",
+    "Name": "UTM Clarke 1880 (CM 21)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 416,
+    "LocationKey": 95,
+    "ID": "SS:CLRK21S",
+    "Name": "UTM Clarke 1880 (CM 21) South",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 417,
+    "LocationKey": 91,
+    "ID": "SS:UTM8427",
+    "Name": "UTM Zone 27 - WGS84 (CM: 339)",
+    "EPSG Code": 32627
+  },
+  {
+    "PrimaryKey": 418,
+    "LocationKey": 91,
+    "ID": "SS:UTM8428",
+    "Name": "UTM Zone 28 - WGS84 (CM: 345)",
+    "EPSG Code": 32628
+  },
+  {
+    "PrimaryKey": 419,
+    "LocationKey": 91,
+    "ID": "SS:UTM8429",
+    "Name": "UTM Zone 29 - WGS84 (CM: 351)",
+    "EPSG Code": 32629
+  },
+  {
+    "PrimaryKey": 420,
+    "LocationKey": 91,
+    "ID": "SS:UTM8430",
+    "Name": "UTM Zone 30 - WGS84 (CM: 357)",
+    "EPSG Code": 32630
+  },
+  {
+    "PrimaryKey": 421,
+    "LocationKey": 91,
+    "ID": "SS:UTM8432",
+    "Name": "UTM Zone 32 - WGS84 (CM: 9)",
+    "EPSG Code": 32632
+  },
+  {
+    "PrimaryKey": 422,
+    "LocationKey": 91,
+    "ID": "SS:UTM8433",
+    "Name": "UTM Zone 33 - WGS84 (CM: 15)",
+    "EPSG Code": 32633
+  },
+  {
+    "PrimaryKey": 423,
+    "LocationKey": 91,
+    "ID": "SS:UTM8434",
+    "Name": "UTM Zone 34 - WGS84 (CM: 21)",
+    "EPSG Code": 32634
+  },
+  {
+    "PrimaryKey": 424,
+    "LocationKey": 91,
+    "ID": "SS:UTM8440",
+    "Name": "UTM Zone 40 - WGS84 (CM: 57)",
+    "EPSG Code": 32640
+  },
+  {
+    "PrimaryKey": 425,
+    "LocationKey": 91,
+    "ID": "SS:UTM8438",
+    "Name": "UTM Zone 38 - WGS84 (CM: 45)",
+    "EPSG Code": 32638
+  },
+  {
+    "PrimaryKey": 426,
+    "LocationKey": 86,
+    "ID": "SS:GEB6BES",
+    "Name": "Gauss Europe Belt 6 - Bessel 1841",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 427,
+    "LocationKey": 80,
+    "ID": "SS:MONTIMARIO",
+    "Name": "MontiMario Gauss-Boaga- CM15 - Internatonal",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 428,
+    "LocationKey": 99,
+    "ID": "SS:CROATIA15",
+    "Name": "Croatia Gauss-Kruger - CM15 - Bessel 41",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 429,
+    "LocationKey": 91,
+    "ID": "SS:UTM8448",
+    "Name": "UTM Zone 48 - WGS84 (CM: 105)",
+    "EPSG Code": 32648
+  },
+  {
+    "PrimaryKey": 430,
+    "LocationKey": 80,
+    "ID": "SS:UTM33-AGIP",
+    "Name": "UTM Zone 33 for Agip Ivana - FE = 2520000",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 431,
+    "LocationKey": 76,
+    "ID": "SS:UTM-15",
+    "Name": "UTM Zone 15 - Mexcio",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 432,
+    "LocationKey": 100,
+    "ID": "SS:TURKMENISTAN",
+    "Name": "Turkmenistan Gauss-Kruger - CM51 - Krassovsky 1940",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 448,
+    "LocationKey": 91,
+    "ID": "SS:UTM8444",
+    "Name": "UTM Zone 44 - WGS84 (CM: 81)",
+    "EPSG Code": 32644
+  },
+  {
+    "PrimaryKey": 449,
+    "LocationKey": 85,
+    "ID": "SS:GDA94-49",
+    "Name": "GDA94, Zone 49",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 450,
+    "LocationKey": 85,
+    "ID": "SS:GDA94-50",
+    "Name": "GDA94, Zone 50",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 451,
+    "LocationKey": 85,
+    "ID": "SS:GDA94-51",
+    "Name": "GDA94, Zone 51",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 452,
+    "LocationKey": 85,
+    "ID": "SS:GDA94-52",
+    "Name": "GDA94, Zone 52",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 453,
+    "LocationKey": 85,
+    "ID": "SS:GDA94-53",
+    "Name": "GDA94, Zone 53",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 454,
+    "LocationKey": 85,
+    "ID": "SS:GDA94-54",
+    "Name": "GDA94, Zone 54",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 455,
+    "LocationKey": 85,
+    "ID": "SS:GDA94-55",
+    "Name": "GDA94, Zone 55",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 456,
+    "LocationKey": 85,
+    "ID": "SS:GDA94-56",
+    "Name": "GDA94, Zone 56",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 457,
+    "LocationKey": 71,
+    "ID": "SS:INDIA69",
+    "Name": "Indian Datum (CM 69)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 458,
+    "LocationKey": 87,
+    "ID": "SS:PULKOVO42",
+    "Name": "Pulkovo 1942 - Krassovsky, Zone 39 (CM 51)",
+    "EPSG Code": 2592
+  },
+  {
+    "PrimaryKey": 459,
+    "LocationKey": 101,
+    "ID": "SS:CAMACUPA",
+    "Name": "Camacupa - Clarke 1880 - WGS84 (CM 11.5) South",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 460,
+    "LocationKey": 94,
+    "ID": "SS:CLRK9",
+    "Name": "UTM Clarke 1880 (CM 9)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 461,
+    "LocationKey": 77,
+    "ID": "SS:NS-29",
+    "Name": "UTM Zone 29 on ED50 Datum",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 462,
+    "LocationKey": 95,
+    "ID": "SS:CLRK57S",
+    "Name": "UTM Clarke 1880 (CM 57) South",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 468,
+    "LocationKey": 81,
+    "ID": "SS:VEN19",
+    "Name": "La Conoa PSAD 1956, Zone 19",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 469,
+    "LocationKey": 94,
+    "ID": "SS:CLRK03",
+    "Name": "UTM Clarke 1880 (CM 3)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 470,
+    "LocationKey": 102,
+    "ID": "SS:CHINA115",
+    "Name": "UTM Zone 49 - WGS84, (CM 115)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 471,
+    "LocationKey": 103,
+    "ID": "UD:AIRY1830",
+    "Name": "UTM - Airy 1830",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 472,
+    "LocationKey": 104,
+    "ID": "UD:AIRY1849",
+    "Name": "UTM - Airy 1849",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 473,
+    "LocationKey": 105,
+    "ID": "UD:AUST1965",
+    "Name": "UTM - Australian 1965",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 474,
+    "LocationKey": 106,
+    "ID": "UD:BESL1841",
+    "Name": "UTM - Bessel 1841",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 475,
+    "LocationKey": 107,
+    "ID": "UD:CLRK1866",
+    "Name": "UTM - Clarke 1866",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 476,
+    "LocationKey": 108,
+    "ID": "UD:CLRK1880",
+    "Name": "UTM - Clarke 1880",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 477,
+    "LocationKey": 109,
+    "ID": "UD:EVST1830",
+    "Name": "UTM - Everest 1830",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 478,
+    "LocationKey": 110,
+    "ID": "UD:INTL1924",
+    "Name": "UTM - International 1924",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 479,
+    "LocationKey": 111,
+    "ID": "UD:KRAS1940",
+    "Name": "UTM - Krasovsky 1940",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 480,
+    "LocationKey": 112,
+    "ID": "UD:WGS1960",
+    "Name": "UTM - World Geodetic 1960",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 481,
+    "LocationKey": 113,
+    "ID": "UD:WGS1972",
+    "Name": "UTM - World Geodetic 1972",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 482,
+    "LocationKey": 114,
+    "ID": "UD:WGS1984",
+    "Name": "UTM - World Geodetic 1984",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 483,
+    "LocationKey": 115,
+    "ID": "UD:GRS1967",
+    "Name": "UTM - Geodetic Reference System 1967",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 484,
+    "LocationKey": 116,
+    "ID": "UD:GRS1980",
+    "Name": "UTM - Geodetic Reference System 1980",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 485,
+    "LocationKey": 117,
+    "ID": "UD:AIRY1830S",
+    "Name": "UTM - Airy 1830 - South",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 486,
+    "LocationKey": 118,
+    "ID": "UD:AIRY1849S",
+    "Name": "UTM - Airy 1849 - South",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 487,
+    "LocationKey": 119,
+    "ID": "UD:AUST1965S",
+    "Name": "UTM - Australian 1965 - South",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 488,
+    "LocationKey": 120,
+    "ID": "UD:BESL1841S",
+    "Name": "UTM - Bessel 1841 - South",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 489,
+    "LocationKey": 121,
+    "ID": "UD:CLRK1866S",
+    "Name": "UTM - Clarke 1866 - South",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 490,
+    "LocationKey": 122,
+    "ID": "UD:CLRK1880S",
+    "Name": "UTM - Clarke 1880 - South",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 491,
+    "LocationKey": 123,
+    "ID": "UD:EVST1830S",
+    "Name": "UTM - Everest 1830 - South",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 492,
+    "LocationKey": 124,
+    "ID": "UD:INTL1924S",
+    "Name": "UTM - International 1924 - South",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 493,
+    "LocationKey": 125,
+    "ID": "UD:KRAS1940S",
+    "Name": "UTM - Krasovsky 1940 - South",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 494,
+    "LocationKey": 126,
+    "ID": "UD:WGS1960S",
+    "Name": "UTM - World Geodetic 1960 - South",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 495,
+    "LocationKey": 127,
+    "ID": "UD:WGS1972S",
+    "Name": "UTM - World Geodetic 1972 - South",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 496,
+    "LocationKey": 128,
+    "ID": "UD:WGS1984S",
+    "Name": "UTM - World Geodetic 1984 - South",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 497,
+    "LocationKey": 129,
+    "ID": "UD:GRS1967S",
+    "Name": "UTM - Geodetic Reference System 1967 - South",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 498,
+    "LocationKey": 130,
+    "ID": "UD:GRS1980S",
+    "Name": "UTM - Geodetic Reference System 1980 - South",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 499,
+    "LocationKey": 102,
+    "ID": "SS:CHINA111",
+    "Name": "UTM Zone 49 - WGS84, (CM 111)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 500,
+    "LocationKey": 131,
+    "ID": "SS:KUWAIT38",
+    "Name": "UTM Zone 38 - WGS72, (CM 45)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 501,
+    "LocationKey": 98,
+    "ID": "SS:ASIA-069S-BESSEL",
+    "Name": "UTM Zone 42 South, Bessel 1841 (CM 69)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 502,
+    "LocationKey": 98,
+    "ID": "SS:ASIA-099N-WGS72",
+    "Name": "UTM Zone 47 North, WGS 1972 (CM 99)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 503,
+    "LocationKey": 98,
+    "ID": "SS:ASIA-099S-WGS72",
+    "Name": "UTM Zone 47 South, WGS 1972 (CM 99)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 504,
+    "LocationKey": 98,
+    "ID": "SS:ASIA-105N-BESSEL",
+    "Name": "UTM Zone 48 North, Bessel 1841 (CM 105)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 505,
+    "LocationKey": 98,
+    "ID": "SS:ASIA-105S-BESSEL",
+    "Name": "UTM Zone 48 South, Bessel 1841 (CM 105)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 506,
+    "LocationKey": 98,
+    "ID": "SS:ASIA-105S-GRS80",
+    "Name": "UTM Zone 48 South, GRS 1980 (CM 105)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 507,
+    "LocationKey": 98,
+    "ID": "SS:ASIA-105S-INT24",
+    "Name": "UTM Zone 48 South, International 1924 (CM 105)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 508,
+    "LocationKey": 98,
+    "ID": "SS:ASIA-105S-WGS72",
+    "Name": "UTM Zone 48 South, WGS 1972 (CM 105)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 509,
+    "LocationKey": 98,
+    "ID": "SS:ASIA-108S-BESSEL",
+    "Name": "UTM Zone 48 South, Bessel 1841 (CM 108)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 510,
+    "LocationKey": 98,
+    "ID": "SS:ASIA-111S-WGS72",
+    "Name": "UTM Zone 49 South, WGS 1972 (CM 111)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 511,
+    "LocationKey": 98,
+    "ID": "SS:ASIA-116S-GRS80",
+    "Name": "UTM Zone 49 South, GRS 1980 (CM 116)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 512,
+    "LocationKey": 98,
+    "ID": "SS:ASIA-116S-WGS72",
+    "Name": "UTM Zone 49 South, WGS 1972 (CM 116)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 513,
+    "LocationKey": 98,
+    "ID": "SS:ASIA-117N-BESSEL",
+    "Name": "UTM Zone 50 North, Bessel 1841 (CM 117)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 514,
+    "LocationKey": 98,
+    "ID": "SS:ASIA-117N-WGS72",
+    "Name": "UTM Zone 50 North, WGS 1972 (CM 117)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 515,
+    "LocationKey": 98,
+    "ID": "SS:ASIA-129S-BESSEL",
+    "Name": "UTM Zone 52 South, Bessel 1841 (CM 129)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 516,
+    "LocationKey": 98,
+    "ID": "SS:ASIA-129S-WGS72",
+    "Name": "UTM Zone 52 South, WGS72 (CM 129)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 517,
+    "LocationKey": 98,
+    "ID": "SS:ASIA-135S-GRS80",
+    "Name": "UTM Zone 53 South, GRS80 (CM 135)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 518,
+    "LocationKey": 98,
+    "ID": "SS:ASIA-135S-WGS72",
+    "Name": "UTM Zone 53 South, WGS72 (CM 135)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 519,
+    "LocationKey": 132,
+    "ID": "SS:IGN-LSA",
+    "Name": "Lambert Algerie Projection (Clark 1880, LSA)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 520,
+    "LocationKey": 133,
+    "ID": "SS:NS-29",
+    "Name": "UTM Zone 29 on ED50 Datum",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 521,
+    "LocationKey": 62,
+    "ID": "SS:ARGENTINA1",
+    "Name": "Argentina, Campo Inchauspe Zone 1",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 522,
+    "LocationKey": 62,
+    "ID": "SS:ARGENTINA2",
+    "Name": "Argentina, Campo Inchauspe Zone 2",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 523,
+    "LocationKey": 62,
+    "ID": "SS:ARGENTINA3",
+    "Name": "Argentina, Campo Inchauspe Zone 3",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 524,
+    "LocationKey": 62,
+    "ID": "SS:ARGENTINA4",
+    "Name": "Argentina, Campo Inchauspe Zone 4",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 525,
+    "LocationKey": 62,
+    "ID": "SS:ARGENTINA5",
+    "Name": "Argentina, Campo Inchauspe Zone 5",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 526,
+    "LocationKey": 134,
+    "ID": "SS:GREECE27E",
+    "Name": "Greece - Gauss-Kruger, Bessel 41 (CM 27)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 527,
+    "LocationKey": 135,
+    "ID": "SS:KERTAU48",
+    "Name": "Malaysia - UTM Zone 48 North, Kertau 1948 (CM:105)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 528,
+    "LocationKey": 92,
+    "ID": "SS:UTM8433S",
+    "Name": "UTM Zone 33 - WGS84 South (CM: 15)",
+    "EPSG Code": 32733
+  },
+  {
+    "PrimaryKey": 529,
+    "LocationKey": 132,
+    "ID": "SS:ALGERIE-SUD",
+    "Name": "Sud Algerie Projection (ancienne) Clark IGN",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 530,
+    "LocationKey": 132,
+    "ID": "SS:ALGERIE-NORD",
+    "Name": "Nord Algerie Projection (ancienne) Clark IGN",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 531,
+    "LocationKey": 91,
+    "ID": "SS:UTM8453",
+    "Name": "UTM Zone 53 - WGS84 (CM 135)",
+    "EPSG Code": 32653
+  },
+  {
+    "PrimaryKey": 532,
+    "LocationKey": 91,
+    "ID": "SS:UTM8454",
+    "Name": "UTM Zone 54 - WGS84 (CM 141)",
+    "EPSG Code": 32654
+  },
+  {
+    "PrimaryKey": 533,
+    "LocationKey": 91,
+    "ID": "SS:UTM8455",
+    "Name": "UTM Zone 55 - WGS84 (CM 147)",
+    "EPSG Code": 32655
+  },
+  {
+    "PrimaryKey": 534,
+    "LocationKey": 132,
+    "ID": "SS:ALGERIE-SUD-CFW",
+    "Name": "Sud Algerie Projection (Compass) Clark IGN",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 535,
+    "LocationKey": 132,
+    "ID": "SS:ALGERIE-NORD-CFW",
+    "Name": "Nord Algerie Projection (Compass) Clark IGN",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 536,
+    "LocationKey": 135,
+    "ID": "SS:BRSO-PC",
+    "Name": "Timbalai 1830, BRSO (Petronas Carigali)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 537,
+    "LocationKey": 136,
+    "ID": "SGB-19",
+    "Name": "Sistema Geografico Brasileiro, Fuze 19",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 538,
+    "LocationKey": 136,
+    "ID": "SGB-20",
+    "Name": "Sistema Geografico Brasileiro, Fuze 20",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 539,
+    "LocationKey": 136,
+    "ID": "SGB-21",
+    "Name": "Sistema Geografico Brasileiro, Fuze 21",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 540,
+    "LocationKey": 136,
+    "ID": "SGB-22",
+    "Name": "Sistema Geografico Brasileiro, Fuze 22",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 541,
+    "LocationKey": 136,
+    "ID": "SGB-23",
+    "Name": "Sistema Geografico Brasileiro, Fuze 23",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 542,
+    "LocationKey": 136,
+    "ID": "SGB-24",
+    "Name": "Sistema Geografico Brasileiro, Fuze 24",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 543,
+    "LocationKey": 136,
+    "ID": "SGB-25",
+    "Name": "Sistema Geografico Brasileiro, Fuze 25",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 544,
+    "LocationKey": 102,
+    "ID": "SS:BEIJING54-13N",
+    "Name": "Beijing 1954, Gauss-Kruger Zone 13N (CM:75)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 545,
+    "LocationKey": 102,
+    "ID": "SS:BEIJING54-14N",
+    "Name": "Beijing 1954, Gauss-Kruger Zone 14N (CM:81)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 546,
+    "LocationKey": 102,
+    "ID": "SS:BEIJING54-15N",
+    "Name": "Beijing 1954, Gauss-Kruger Zone 15N (CM:87)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 547,
+    "LocationKey": 102,
+    "ID": "SS:BEIJING54-16N",
+    "Name": "Beijing 1954, Gauss-Kruger Zone 16N (CM:93)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 548,
+    "LocationKey": 102,
+    "ID": "SS:BEIJING54-17N",
+    "Name": "Beijing 1954, Gauss-Kruger Zone 17N (CM:99)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 549,
+    "LocationKey": 102,
+    "ID": "SS:BEIJING54-18N",
+    "Name": "Beijing 1954, Gauss-Kruger Zone 18N (CM:105)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 550,
+    "LocationKey": 102,
+    "ID": "SS:BEIJING54-19N",
+    "Name": "Beijing 1954, Gauss-Kruger Zone 19N (CM:111)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 551,
+    "LocationKey": 102,
+    "ID": "SS:BEIJING54-20N",
+    "Name": "Beijing 1954, Gauss-Kruger Zone 20N (CM:117)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 552,
+    "LocationKey": 102,
+    "ID": "SS:BEIJING54-21N",
+    "Name": "Beijing 1954, Gauss-Kruger Zone 21N (CM:123)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 553,
+    "LocationKey": 102,
+    "ID": "SS:BEIJING54-22N",
+    "Name": "Beijing 1954, Gauss-Kruger Zone 22N (CM:129)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 554,
+    "LocationKey": 102,
+    "ID": "SS:BEIJING54-23N",
+    "Name": "Beijing 1954, Gauss-Kruger Zone 23N (CM:135)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 555,
+    "LocationKey": 137,
+    "ID": "SS:ECUADOR18",
+    "Name": "La Conoa PSAD 1956, Zone 18 (CM:285)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 556,
+    "LocationKey": 137,
+    "ID": "SS:UTM8478S",
+    "Name": "UTM Zone 18 South - WGS84 (CM:285)",
+    "EPSG Code": 32718
+  },
+  {
+    "PrimaryKey": 557,
+    "LocationKey": 137,
+    "ID": "SS:UTM8478",
+    "Name": "UTM Zone 18 North - WGS84 (CM:285)",
+    "EPSG Code": 32618
+  },
+  {
+    "PrimaryKey": 558,
+    "LocationKey": 138,
+    "ID": "SS:KHARYAGA",
+    "Name": "Russia - Kharyaga 2000",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 559,
+    "LocationKey": 135,
+    "ID": "SS:TIMBALAI49",
+    "Name": "Timbalai 1830 - Zone 49 (Petronas Carigali)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 560,
+    "LocationKey": 135,
+    "ID": "SS:TIMBALAI50",
+    "Name": "Timbalai 1830 - Zone 50 (Petronas Carigali)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 561,
+    "LocationKey": 135,
+    "ID": "SS:TIMBALAI49X",
+    "Name": "Timbalai 1830 - CM:114 (Petronas Carigali)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 562,
+    "LocationKey": 135,
+    "ID": "SS:UTM8449X",
+    "Name": "WGS84, CM:114 (Petronas Carigali)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 563,
+    "LocationKey": 101,
+    "ID": "SS:CAMACUPA15",
+    "Name": "Camacupa - Clarke 1880 - WGS84 (CM 15) South",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 564,
+    "LocationKey": 139,
+    "ID": "UD:AGD66S",
+    "Name": "AGD66 (Australian Geodetic Datum) - South",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 565,
+    "LocationKey": 85,
+    "ID": "SS:AGD66-49",
+    "Name": "AGD66 - Zone 49S (CM 111)",
+    "EPSG Code": 20249
+  },
+  {
+    "PrimaryKey": 566,
+    "LocationKey": 85,
+    "ID": "SS:AGD66-50",
+    "Name": "AGD66 - Zone 50S (CM 117)",
+    "EPSG Code": 20250
+  },
+  {
+    "PrimaryKey": 567,
+    "LocationKey": 85,
+    "ID": "SS:AGD66-51",
+    "Name": "AGD66 - Zone 51S (CM 123)",
+    "EPSG Code": 20251
+  },
+  {
+    "PrimaryKey": 568,
+    "LocationKey": 85,
+    "ID": "SS:AGD66-52",
+    "Name": "AGD66 - Zone 52S (CM 129)",
+    "EPSG Code": 20252
+  },
+  {
+    "PrimaryKey": 569,
+    "LocationKey": 85,
+    "ID": "SS:AGD66-53",
+    "Name": "AGD66 - Zone 53S (CM 135)",
+    "EPSG Code": 20253
+  },
+  {
+    "PrimaryKey": 570,
+    "LocationKey": 85,
+    "ID": "SS:AGD66-54",
+    "Name": "AGD66 - Zone 54S (CM 141)",
+    "EPSG Code": 20254
+  },
+  {
+    "PrimaryKey": 571,
+    "LocationKey": 85,
+    "ID": "SS:AGD66-55",
+    "Name": "AGD66 - Zone 55S (CM 147)",
+    "EPSG Code": 20255
+  },
+  {
+    "PrimaryKey": 572,
+    "LocationKey": 85,
+    "ID": "SS:AGD66-56",
+    "Name": "AGD66 - Zone 56S (CM 153)",
+    "EPSG Code": 20256
+  },
+  {
+    "PrimaryKey": 573,
+    "LocationKey": 82,
+    "ID": "SS:TM6-NE",
+    "Name": "Nigeria TM6 (NE) - WGS84 (CM: 6)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 574,
+    "LocationKey": 42,
+    "ID": "SS:NZGD2000",
+    "Name": "New Zealand Geodetic Datum 2000",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 575,
+    "LocationKey": 85,
+    "ID": "SS:WGS84-49S",
+    "Name": "WGS84 - Zone 49S (CM 111)",
+    "EPSG Code": 32749
+  },
+  {
+    "PrimaryKey": 576,
+    "LocationKey": 85,
+    "ID": "SS:WGS84-50S",
+    "Name": "WGS84 - Zone 50S (CM 117)",
+    "EPSG Code": 32750
+  },
+  {
+    "PrimaryKey": 577,
+    "LocationKey": 85,
+    "ID": "SS:WGS84-51S",
+    "Name": "WGS84 - Zone 51S (CM 123)",
+    "EPSG Code": 32751
+  },
+  {
+    "PrimaryKey": 578,
+    "LocationKey": 85,
+    "ID": "SS:WGS84-52S",
+    "Name": "WGS84 - Zone 52S (CM 129)",
+    "EPSG Code": 32752
+  },
+  {
+    "PrimaryKey": 579,
+    "LocationKey": 85,
+    "ID": "SS:WGS84-53S",
+    "Name": "WGS84 - Zone 53S (CM 135)",
+    "EPSG Code": 32753
+  },
+  {
+    "PrimaryKey": 580,
+    "LocationKey": 85,
+    "ID": "SS:WGS84-54S",
+    "Name": "WGS84 - Zone 54S (CM 141)",
+    "EPSG Code": 32754
+  },
+  {
+    "PrimaryKey": 581,
+    "LocationKey": 85,
+    "ID": "SS:WGS84-55S",
+    "Name": "WGS84 - Zone 55S (CM 147)",
+    "EPSG Code": 32755
+  },
+  {
+    "PrimaryKey": 582,
+    "LocationKey": 85,
+    "ID": "SS:WGS84-56S",
+    "Name": "WGS84 - Zone 56S (CM 153)",
+    "EPSG Code": 32756
+  },
+  {
+    "PrimaryKey": 583,
+    "LocationKey": 42,
+    "ID": "SS:NZGD1949",
+    "Name": "New Zealand Geodetic Datum 1949 (Bursa Wolfe)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 584,
+    "LocationKey": 140,
+    "ID": "SS:PULKOVO-4N",
+    "Name": "Pulkovo 1942 - Krassovsky - (CM21)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 585,
+    "LocationKey": 85,
+    "ID": "SS:AGD84-49S",
+    "Name": "AGD84 - Zone 49S (CM 111)",
+    "EPSG Code": 20349
+  },
+  {
+    "PrimaryKey": 586,
+    "LocationKey": 85,
+    "ID": "SS:AGD84-50S",
+    "Name": "AGD84 - Zone 50S (CM 117)",
+    "EPSG Code": 20350
+  },
+  {
+    "PrimaryKey": 587,
+    "LocationKey": 85,
+    "ID": "SS:AGD84-51S",
+    "Name": "AGD84 - Zone 51S (CM 123)",
+    "EPSG Code": 20351
+  },
+  {
+    "PrimaryKey": 588,
+    "LocationKey": 85,
+    "ID": "SS:AGD84-52S",
+    "Name": "AGD84 - Zone 52S (CM 129)",
+    "EPSG Code": 20352
+  },
+  {
+    "PrimaryKey": 589,
+    "LocationKey": 85,
+    "ID": "SS:AGD84-53S",
+    "Name": "AGD84 - Zone 53S (CM 135)",
+    "EPSG Code": 20353
+  },
+  {
+    "PrimaryKey": 590,
+    "LocationKey": 85,
+    "ID": "SS:AGD84-54S",
+    "Name": "AGD84 - Zone 54S (CM 141)",
+    "EPSG Code": 20354
+  },
+  {
+    "PrimaryKey": 591,
+    "LocationKey": 85,
+    "ID": "SS:AGD84-55S",
+    "Name": "AGD84 - Zone 55S (CM 147)",
+    "EPSG Code": 20355
+  },
+  {
+    "PrimaryKey": 592,
+    "LocationKey": 85,
+    "ID": "SS:AGD84-56S",
+    "Name": "AGD84 - Zone 56S (CM 153)",
+    "EPSG Code": 20356
+  },
+  {
+    "PrimaryKey": 593,
+    "LocationKey": 141,
+    "ID": "SS:PAKISTAN",
+    "Name": "Everest 1830 (Pakistan)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 594,
+    "LocationKey": 91,
+    "ID": "SS:UTM8441",
+    "Name": "UTM Zone 41 - WGS84 (CM: 63)",
+    "EPSG Code": 32641
+  },
+  {
+    "PrimaryKey": 595,
+    "LocationKey": 91,
+    "ID": "SS:UTM8442",
+    "Name": "UTM Zone 42 - WGS84 (CM: 69)",
+    "EPSG Code": 32642
+  },
+  {
+    "PrimaryKey": 596,
+    "LocationKey": 91,
+    "ID": "SS:UTM8443",
+    "Name": "UTM Zone 43 - WGS84 (CM: 75)",
+    "EPSG Code": 32643
+  },
+  {
+    "PrimaryKey": 597,
+    "LocationKey": 91,
+    "ID": "SS:UTM8445",
+    "Name": "UTM Zone 45 - WGS84 (CM: 87)",
+    "EPSG Code": 32645
+  },
+  {
+    "PrimaryKey": 598,
+    "LocationKey": 91,
+    "ID": "SS:UTM8446",
+    "Name": "UTM Zone 46 - WGS84 (CM: 93)",
+    "EPSG Code": 32646
+  },
+  {
+    "PrimaryKey": 599,
+    "LocationKey": 91,
+    "ID": "SS:UTM8447",
+    "Name": "UTM Zone 47 - WGS84 (CM: 99)",
+    "EPSG Code": 32647
+  },
+  {
+    "PrimaryKey": 600,
+    "LocationKey": 138,
+    "ID": "SS:KRASSOVSKY-43",
+    "Name": "Krassovsky 1940 - Zone 43 (CM 75)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 601,
+    "LocationKey": 62,
+    "ID": "SS:CHOS-MALAL",
+    "Name": "Chos Malal 1914 / Argentina Zone 2 (CM 291)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 602,
+    "LocationKey": 138,
+    "ID": "SS:KRASSOVSKY-40",
+    "Name": "Krassovsky 1940 - Zone 40 (CM 57)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 603,
+    "LocationKey": 138,
+    "ID": "SS:KRASSOVSKY-41",
+    "Name": "Krassovsky 1940 - Zone 41 (CM 63)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 604,
+    "LocationKey": 138,
+    "ID": "SS:KRASSOVSKY-42",
+    "Name": "Krassovsky 1940 - Zone 42 (CM 69)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 605,
+    "LocationKey": 138,
+    "ID": "SS:KRASSOVSKY-44",
+    "Name": "Krassovsky 1940 - Zone 44 (CM 81)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 606,
+    "LocationKey": 138,
+    "ID": "SS:KRASSOVSKY-45",
+    "Name": "Krassovsky 1940 - Zone 45 (CM 87)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 607,
+    "LocationKey": 138,
+    "ID": "SS:KRASSOVSKY-46",
+    "Name": "Krassovsky 1940 - Zone 46 (CM 93)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 608,
+    "LocationKey": 138,
+    "ID": "SS:KRASSOVSKY-47",
+    "Name": "Krassovsky 1940 - Zone 47 (CM 99)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 609,
+    "LocationKey": 138,
+    "ID": "SS:KRASSOVSKY-48",
+    "Name": "Krassovsky 1940 - Zone 48 (CM 105)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 610,
+    "LocationKey": 142,
+    "ID": "SS:NAPARIMA-20N",
+    "Name": "Naparima 1972 - Zone 20N (CM 297)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 611,
+    "LocationKey": 42,
+    "ID": "SS:NZMAP",
+    "Name": "New Zealand Map Grid 1949",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 612,
+    "LocationKey": 143,
+    "ID": "SS:NAD8323",
+    "Name": "UTM Zone 23 - NAD83 (CM 315)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 613,
+    "LocationKey": 144,
+    "ID": "SS:SEREPCA-ELF",
+    "Name": "Serepca Elf 1962 Manoca (CM 9)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 614,
+    "LocationKey": 145,
+    "ID": "SS:GABON9S",
+    "Name": "Clarke 1880 - Gabon (CM 9) South",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 615,
+    "LocationKey": 98,
+    "ID": "SS:SEMBOJA-117S",
+    "Name": "P2Ex-T9 Semboja (CM:117) South",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 616,
+    "LocationKey": 92,
+    "ID": "SS:UTM8419S",
+    "Name": "UTM Zone 19 - WGS84 South (CM: 291)",
+    "EPSG Code": 32719
+  },
+  {
+    "PrimaryKey": 618,
+    "LocationKey": 62,
+    "ID": "SS:UTM8419S",
+    "Name": "UTM Zone 19 - WGS84 South (CM: 291)",
+    "EPSG Code": 32719
+  },
+  {
+    "PrimaryKey": 619,
+    "LocationKey": 62,
+    "ID": "SS:PDCASTILLO",
+    "Name": "Pampa del Castillo / Argentina Zone 2 (CM 291)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 620,
+    "LocationKey": 146,
+    "ID": "SS:KRASSOVSKY-38",
+    "Name": "Krassovsky 1940 - Zone 38 (CM 45)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 621,
+    "LocationKey": 146,
+    "ID": "SS:KRASSOVSKY-39",
+    "Name": "Krassovsky 1940 - Zone 39 (CM 51)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 624,
+    "LocationKey": 87,
+    "ID": "SS:PULKOVO42-40",
+    "Name": "Pulkovo 1942 - Krassovsky, Zone 40 (CM 57)",
+    "EPSG Code": 2594
+  },
+  {
+    "PrimaryKey": 625,
+    "LocationKey": 85,
+    "ID": "SS:AGD84-49XS",
+    "Name": "AGD84 - Zone 49xS (CM 114)",
+    "EPSG Code": 20349
+  },
+  {
+    "PrimaryKey": 627,
+    "LocationKey": 146,
+    "ID": "SS:PULKOVO42-38",
+    "Name": "Pulkovo 1942 - Krassovsky, Zone 38 (CM: 45)",
+    "EPSG Code": 2590
+  },
+  {
+    "PrimaryKey": 628,
+    "LocationKey": 146,
+    "ID": "SS:PULKOVO42-39",
+    "Name": "Pulkovo 1942 - Krassovsky, Zone 39 (CM: 51)",
+    "EPSG Code": 2592
+  },
+  {
+    "PrimaryKey": 629,
+    "LocationKey": 146,
+    "ID": "SS:PULKOVO42-40",
+    "Name": "Pulkovo 1942 - Krassovsky, Zone 40 (CM: 57)",
+    "EPSG Code": 2594
+  },
+  {
+    "PrimaryKey": 630,
+    "LocationKey": 146,
+    "ID": "SS:PULKOVO42-41",
+    "Name": "Pulkovo 1942 - Krassovsky, Zone 41 (CM: 63)",
+    "EPSG Code": 2596
+  },
+  {
+    "PrimaryKey": 631,
+    "LocationKey": 146,
+    "ID": "SS:KRASSOVSKY-9",
+    "Name": "Krassovsky (1942), Zone 9 (CM: 51)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 632,
+    "LocationKey": 137,
+    "ID": "SS:UTM8417S",
+    "Name": "UTM Zone 17 South - WGS84 (CM:279)",
+    "EPSG Code": 32717
+  },
+  {
+    "PrimaryKey": 634,
+    "LocationKey": 146,
+    "ID": "SS:KRASSOVSKY-11",
+    "Name": "Krassovsky (1942), Zone 11 (CM:63)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 635,
+    "LocationKey": 147,
+    "ID": "SS:NIGER-CM13",
+    "Name": "UTM Clarke 1880 IGN (CM:13)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 636,
+    "LocationKey": 136,
+    "ID": "SS:SGB-22N",
+    "Name": "Sistema Geografico Brasileiro, Zone 22 North",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 637,
+    "LocationKey": 148,
+    "ID": "SS:CONGO-PN",
+    "Name": "Congo Pointe Noire - Clarke 1880 IGN (CM:9S)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 638,
+    "LocationKey": 132,
+    "ID": "SS:NORD-SAHARA-29N",
+    "Name": "Nord Sahara 1959 - UTM Zone 29N",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 639,
+    "LocationKey": 132,
+    "ID": "SS:NORD-SAHARA-30N",
+    "Name": "Nord Sahara 1959 - UTM Zone 30N",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 640,
+    "LocationKey": 132,
+    "ID": "SS:NORD-SAHARA-31N",
+    "Name": "Nord Sahara 1959 - UTM Zone 31N",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 641,
+    "LocationKey": 132,
+    "ID": "SS:NORD-SAHARA-32N",
+    "Name": "Nord Sahara 1959 - UTM Zone 32N",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 642,
+    "LocationKey": 145,
+    "ID": "SS:MPORALOKO",
+    "Name": "M'Poraloko (IGN) - Gabon (CM: 9) South",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 643,
+    "LocationKey": 68,
+    "ID": "SS:EGYRB-HMRT1906",
+    "Name": "Egypt Red Belt, Helmert 1906 (CM: 31N)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 644,
+    "LocationKey": 65,
+    "ID": "SS:NHRWN-Q39",
+    "Name": "Nahrwan 1967 / UTM Zone 39N",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 645,
+    "LocationKey": 98,
+    "ID": "SS:ASIA-106S-WGS84",
+    "Name": "WGS84 Indonesia (CM:106S)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 646,
+    "LocationKey": 98,
+    "ID": "SS:ASIA-105N-WGS72",
+    "Name": "UTM Zone 48 North, WGS72 (CM: 105N)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 647,
+    "LocationKey": 64,
+    "ID": "SS:PUTUMAYO",
+    "Name": "Putumayo - Bogota Observatory (CM: -77.0809)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 648,
+    "LocationKey": 102,
+    "ID": "SS:CHINA120N",
+    "Name": "China TM:120N - WGS84 (CM:120)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 649,
+    "LocationKey": 102,
+    "ID": "SS:CHINA123N",
+    "Name": "UTM Zone 51N WGS84 (CM:123)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 650,
+    "LocationKey": 90,
+    "ID": "SS:BOLIVIA19S",
+    "Name": "PSAD 1956, UTM Zone 19 South (CM 291), Bolivia",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 651,
+    "LocationKey": 90,
+    "ID": "SS:BOLIVIA20S",
+    "Name": "PSAD 1956, UTM Zone 20 South (CM 297), Bolivia",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 652,
+    "LocationKey": 149,
+    "ID": "SS:VIETNAM109",
+    "Name": "Vietnam - WGS72 (CM: 109N)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 653,
+    "LocationKey": 150,
+    "ID": "SS:KRASSOVSKY-9",
+    "Name": "Krassovsky (1942), Zone 9 (CM: 51)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 654,
+    "LocationKey": 146,
+    "ID": "SS:KAZAKHSTAN-G-63",
+    "Name": "Kazakhstan G-63 - Zone 4, Shagyrly-Shomyshty",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 655,
+    "LocationKey": 151,
+    "ID": "SS:YEMEN39",
+    "Name": "WGS 1972, Zone 39 North (CM:51)",
+    "EPSG Code": ""
+  },
+  {
+    "PrimaryKey": 656,
+    "LocationKey": 138,
+    "ID": "SS:PULKOVO42-42",
+    "Name": "Pulkovo 1942 - Krassovsky, Zone 42 (CM: 69)",
+    "EPSG Code": 2598
+  },
+  {
+    "PrimaryKey": 657,
+    "LocationKey": 138,
+    "ID": "SS:PULKOVO42-43",
+    "Name": "Pulkovo 1942 - Krassovsky, Zone 43 (CM: 75)",
+    "EPSG Code": 2601
+  },
+  {
+    "PrimaryKey": 658,
+    "LocationKey": 98,
+    "ID": "SS:BUKIT-RIMPAH",
+    "Name": "Bukit Rimpah - Bangka, Beltung Is. (CM:108)",
+    "EPSG Code": 4219
+  },
+  {
+    "PrimaryKey": 659,
+    "LocationKey": 92,
+    "ID": "SS:UTM8417S",
+    "Name": "UTM Zone 17 - WGS84 South (CM: 279)",
+    "EPSG Code": 32717
+  },
+  {
+    "PrimaryKey": 660,
+    "LocationKey": 92,
+    "ID": "SS:UTM8418S",
+    "Name": "UTM Zone 18 - WGS84 South (CM: 285)",
+    "EPSG Code": 32718
+  },
+  {
+    "PrimaryKey": 661,
+    "LocationKey": 92,
+    "ID": "SS:UTM8421S",
+    "Name": "UTM Zone 21 - WGS84 South (CM: 303)",
+    "EPSG Code": 32721
+  },
+  {
+    "PrimaryKey": 662,
+    "LocationKey": 92,
+    "ID": "SS:UTM8422S",
+    "Name": "UTM Zone 22 - WGS84 South (CM: 309)",
+    "EPSG Code": 32722
+  },
+  {
+    "PrimaryKey": 663,
+    "LocationKey": 92,
+    "ID": "SS:UTM8423S",
+    "Name": "UTM Zone 23 - WGS84 South (CM: 315)",
+    "EPSG Code": 32723
+  },
+  {
+    "PrimaryKey": 664,
+    "LocationKey": 92,
+    "ID": "SS:UTM8424S",
+    "Name": "UTM Zone 24 - WGS84 South (CM: 321)",
+    "EPSG Code": 32724
+  },
+  {
+    "PrimaryKey": 665,
+    "LocationKey": 92,
+    "ID": "SS:UTM8425S",
+    "Name": "UTM Zone 25 - WGS84 South (CM: 327)",
+    "EPSG Code": 32725
+  },
+  {
+    "PrimaryKey": 666,
+    "LocationKey": 92,
+    "ID": "SS:UTM8426S",
+    "Name": "UTM Zone 26 - WGS84 South (CM: 333)",
+    "EPSG Code": 32726
+  },
+  {
+    "PrimaryKey": 667,
+    "LocationKey": 92,
+    "ID": "SS:UTM8427S",
+    "Name": "UTM Zone 27 - WGS84 South (CM: 339)",
+    "EPSG Code": 32727
+  },
+  {
+    "PrimaryKey": 668,
+    "LocationKey": 92,
+    "ID": "SS:UTM8428S",
+    "Name": "UTM Zone 28 - WGS84 South (CM: 345)",
+    "EPSG Code": 32728
+  },
+  {
+    "PrimaryKey": 669,
+    "LocationKey": 92,
+    "ID": "SS:UTM8429S",
+    "Name": "UTM Zone 29 - WGS84 South (CM: 351)",
+    "EPSG Code": 32729
+  },
+  {
+    "PrimaryKey": 670,
+    "LocationKey": 92,
+    "ID": "SS:UTM8430S",
+    "Name": "UTM Zone 30 - WGS84 South (CM: 357)",
+    "EPSG Code": 32730
+  },
+  {
+    "PrimaryKey": 671,
+    "LocationKey": 92,
+    "ID": "SS:UTM8431S",
+    "Name": "UTM Zone 31 - WGS84 South (CM: 3)",
+    "EPSG Code": 32731
+  },
+  {
+    "PrimaryKey": 672,
+    "LocationKey": 92,
+    "ID": "SS:UTM8432S",
+    "Name": "UTM Zone 32 - WGS84 South (CM: 9)",
+    "EPSG Code": 32732
+  },
+  {
+    "PrimaryKey": 673,
+    "LocationKey": 92,
+    "ID": "SS:UTM8434S",
+    "Name": "UTM Zone 34 - WGS84 South (CM: 21)",
+    "EPSG Code": 32734
+  },
+  {
+    "PrimaryKey": 674,
+    "LocationKey": 92,
+    "ID": "SS:UTM8435S",
+    "Name": "UTM Zone 35 - WGS84 South (CM: 27)",
+    "EPSG Code": 32735
+  },
+  {
+    "PrimaryKey": 675,
+    "LocationKey": 92,
+    "ID": "SS:UTM8447S",
+    "Name": "UTM Zone 47 - WGS84 South (CM: 99)",
+    "EPSG Code": 32747
+  },
+  {
+    "PrimaryKey": 676,
+    "LocationKey": 92,
+    "ID": "SS:UTM8448S",
+    "Name": "UTM Zone 48 - WGS84 South (CM: 105)",
+    "EPSG Code": 32748
+  },
+  {
+    "PrimaryKey": 677,
+    "LocationKey": 92,
+    "ID": "SS:UTM8449S",
+    "Name": "UTM Zone 49 - WGS84 South (CM: 111)",
+    "EPSG Code": 32749
+  },
+  {
+    "PrimaryKey": 678,
+    "LocationKey": 91,
+    "ID": "SS:UTM8414",
+    "Name": "UTM Zone 14 - WGS84 (CM: 261)",
+    "EPSG Code": 32614
+  },
+  {
+    "PrimaryKey": 679,
+    "LocationKey": 91,
+    "ID": "SS:UTM8413",
+    "Name": "UTM Zone 13 - WGS84 (CM: 255)",
+    "EPSG Code": 32613
+  },
+  {
+    "PrimaryKey": 680,
+    "LocationKey": 91,
+    "ID": "SS:UTM8412",
+    "Name": "UTM Zone 12 - WGS84 (CM: 249)",
+    "EPSG Code": 32612
+  },
+  {
+    "PrimaryKey": 681,
+    "LocationKey": 91,
+    "ID": "SS:UTM8411",
+    "Name": "UTM Zone 11 - WGS84 (CM: 243)",
+    "EPSG Code": 32611
+  },
+  {
+    "PrimaryKey": 682,
+    "LocationKey": 91,
+    "ID": "SS:UTM8410",
+    "Name": "UTM Zone 10 - WGS84 (CM: 237)",
+    "EPSG Code": 32610
+  },
+  {
+    "PrimaryKey": 683,
+    "LocationKey": 91,
+    "ID": "SS:UTM8409",
+    "Name": "UTM Zone 9 - WGS84 (CM: 231)",
+    "EPSG Code": 32609
+  },
+  {
+    "PrimaryKey": 684,
+    "LocationKey": 91,
+    "ID": "SS:UTM8408",
+    "Name": "UTM Zone 8 - WGS84 (CM: 225)",
+    "EPSG Code": 32608
+  },
+  {
+    "PrimaryKey": 685,
+    "LocationKey": 91,
+    "ID": "SS:UTM8407",
+    "Name": "UTM Zone 7 - WGS84 (CM: 219)",
+    "EPSG Code": 32607
+  },
+  {
+    "PrimaryKey": 686,
+    "LocationKey": 91,
+    "ID": "SS:UTM8406",
+    "Name": "UTM Zone 6 - WGS84 (CM: 213)",
+    "EPSG Code": 32606
+  },
+  {
+    "PrimaryKey": 687,
+    "LocationKey": 91,
+    "ID": "SS:UTM8405",
+    "Name": "UTM Zone 5 - WGS84 (CM: 207)",
+    "EPSG Code": 32605
+  },
+  {
+    "PrimaryKey": 688,
+    "LocationKey": 91,
+    "ID": "SS:UTM8404",
+    "Name": "UTM Zone 4 - WGS84 (CM: 201)",
+    "EPSG Code": 32604
+  },
+  {
+    "PrimaryKey": 689,
+    "LocationKey": 91,
+    "ID": "SS:UTM8403",
+    "Name": "UTM Zone 3 - WGS84 (CM: 195)",
+    "EPSG Code": 32603
+  },
+  {
+    "PrimaryKey": 690,
+    "LocationKey": 91,
+    "ID": "SS:UTM8402",
+    "Name": "UTM Zone 2 - WGS84 (CM: 189)",
+    "EPSG Code": 32602
+  },
+  {
+    "PrimaryKey": 691,
+    "LocationKey": 91,
+    "ID": "SS:UTM8401",
+    "Name": "UTM Zone 1 - WGS84 (CM: 183)",
+    "EPSG Code": 32601
+  },
+  {
+    "PrimaryKey": 692,
+    "LocationKey": 91,
+    "ID": "SS:UTM8421",
+    "Name": "UTM Zone 21 - WGS84 (CM: 303)",
+    "EPSG Code": 32621
+  },
+  {
+    "PrimaryKey": 693,
+    "LocationKey": 91,
+    "ID": "SS:UTM8422",
+    "Name": "UTM Zone 22 - WGS84 (CM: 309)",
+    "EPSG Code": 32622
+  },
+  {
+    "PrimaryKey": 694,
+    "LocationKey": 91,
+    "ID": "SS:UTM8416",
+    "Name": "UTM Zone 16 - WGS84 (CM: 273)",
+    "EPSG Code": 32616
+  },
+  {
+    "PrimaryKey": 695,
+    "LocationKey": 91,
+    "ID": "SS:UTM8417",
+    "Name": "UTM Zone 17 - WGS84 (CM: 279)",
+    "EPSG Code": 32617
+  },
+  {
+    "PrimaryKey": 696,
+    "LocationKey": 91,
+    "ID": "SS:UTM8418",
+    "Name": "UTM Zone 18 - WGS84 (CM: 285)",
+    "EPSG Code": 32618
+  },
+  {
+    "PrimaryKey": 697,
+    "LocationKey": 91,
+    "ID": "SS:UTM8423",
+    "Name": "UTM Zone 23 - WGS84 (CM: 315)",
+    "EPSG Code": 32623
+  },
+  {
+    "PrimaryKey": 698,
+    "LocationKey": 91,
+    "ID": "SS:UTM8424",
+    "Name": "UTM Zone 24 - WGS84 (CM: 321)",
+    "EPSG Code": 32624
+  },
+  {
+    "PrimaryKey": 699,
+    "LocationKey": 91,
+    "ID": "SS:UTM8425",
+    "Name": "UTM Zone 25 - WGS84 (CM: 327)",
+    "EPSG Code": 32625
+  },
+  {
+    "PrimaryKey": 700,
+    "LocationKey": 91,
+    "ID": "SS:UTM8451",
+    "Name": "UTM Zone 51 - WGS84 (CM: 123)",
+    "EPSG Code": 32651
+  },
+  {
+    "PrimaryKey": 701,
+    "LocationKey": 91,
+    "ID": "SS:UTM8452",
+    "Name": "UTM Zone 52 - WGS84 (CM: 129)",
+    "EPSG Code": 32652
+  },
+  {
+    "PrimaryKey": 702,
+    "LocationKey": 91,
+    "ID": "SS:UTM8456",
+    "Name": "UTM Zone 56 - WGS84 (CM: 153)",
+    "EPSG Code": 32656
+  },
+  {
+    "PrimaryKey": 703,
+    "LocationKey": 91,
+    "ID": "SS:UTM8457",
+    "Name": "UTM Zone 57 - WGS84 (CM: 159)",
+    "EPSG Code": 32657
+  },
+  {
+    "PrimaryKey": 704,
+    "LocationKey": 91,
+    "ID": "SS:UTM8458",
+    "Name": "UTM Zone 58 - WGS84 (CM: 165)",
+    "EPSG Code": 32658
+  },
+  {
+    "PrimaryKey": 705,
+    "LocationKey": 91,
+    "ID": "SS:UTM8459",
+    "Name": "UTM Zone 59 - WGS84 (CM: 171)",
+    "EPSG Code": 32659
+  },
+  {
+    "PrimaryKey": 706,
+    "LocationKey": 138,
+    "ID": "SS:GK-POLKOVO",
+    "Name": "Pulkovo 1942, GK-13N (CM: 75)",
+    "EPSG Code": 28413
+  },
+  {
+    "PrimaryKey": 707,
+    "LocationKey": 138,
+    "ID": "SS:PULKOVO42-37",
+    "Name": "Pulkovo 1942 - Krassovsky, Zone 37 (CM: 39)",
+    "EPSG Code": 28467
+  },
+  {
+    "PrimaryKey": 708,
+    "LocationKey": 64,
+    "ID": "SS:MAGNA-SIRGAS",
+    "Name": "Magna Sirgas (CM: 74 04 39.03W)",
+    "EPSG Code": 0
+  },
+  {
+    "PrimaryKey": 710,
+    "LocationKey": 79,
+    "ID": "SS:RAG-AUS",
+    "Name": "Austria (RAG) Gauss Kruger",
+    "EPSG Code": 0
+  },
+  {
+    "PrimaryKey": 711,
+    "LocationKey": 72,
+    "ID": "SS:NHRWN-O40",
+    "Name": "Nahrwan 1967 / UTM Zone 40 (CM:57)",
+    "EPSG Code": 0
+  },
+  {
+    "PrimaryKey": 712,
+    "LocationKey": 92,
+    "ID": "SS:UTM8432XS",
+    "Name": "UTM Zone 32.5 - WGS84 South (CM: 12)",
+    "EPSG Code": 0
+  },
+  {
+    "PrimaryKey": 713,
+    "LocationKey": 64,
+    "ID": "SS:MAGNA-SIRGAS-6W",
+    "Name": "Colombia Magna Sirgas - Colombia Far West Zone",
+    "EPSG Code": 3114
+  },
+  {
+    "PrimaryKey": 714,
+    "LocationKey": 64,
+    "ID": "SS:MAGNA-SIRGAS-3W",
+    "Name": "Colombia Magna Sirgas - Colombia West Zone",
+    "EPSG Code": 3115
+  },
+  {
+    "PrimaryKey": 715,
+    "LocationKey": 64,
+    "ID": "SS:MAGNA-SIRGAS-0E",
+    "Name": "Colombia Magna Sirgas - Colombia Bogota Zone",
+    "EPSG Code": 3116
+  },
+  {
+    "PrimaryKey": 716,
+    "LocationKey": 64,
+    "ID": "SS:MAGNA-SIRGAS-3E",
+    "Name": "Colombia Magna Sirgas - Colombia East Central Zone",
+    "EPSG Code": 3117
+  },
+  {
+    "PrimaryKey": 717,
+    "LocationKey": 64,
+    "ID": "SS:MAGNA-SIRGAS-6E",
+    "Name": "Colombia Magna Sirgas - Colombia East Zone",
+    "EPSG Code": 3118
+  }
+]

@@ -1,0 +1,35 @@
+﻿<UserControl x:Class="Halliburton.Visualization.Dialogs.HalWizard"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"         
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+        mc:Ignorable="d"    
+        xmlns:local="clr-namespace:Halliburton.Visualization"   
+         d:DesignHeight="300" d:DesignWidth="500">
+    <Grid>  
+        <DockPanel LastChildFill="True">
+            <StackPanel DockPanel.Dock="Bottom" Margin="20,10,20,10" Orientation="Vertical">
+                <Border  BorderThickness="0,0,0,1" Margin="0,0,0,10" BorderBrush="Gray"/>
+                <DockPanel>                 
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right">
+                        <local:HalPreviousButton Margin="0,0,10,0" Click="HalPreviousButton_Click"
+                                                    Visibility="{Binding PrevButtonVisibility,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}"
+                                                />
+                        <local:HalNextButton Margin="0,0,10,0" x:Name="halNext" Click="halNext_Click"
+                                             IsEnabled="{Binding EnableNext, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}"
+                                                Visibility="{Binding NextButtonVisibility,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}"/>
+                        <local:HalFinishButton Margin="0,0,10,0" Click="HalFinishButton_Click" 
+                                               IsEnabled="{Binding EnableFinish, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}"
+                                             />
+                        <local:HalCancelButton  Margin="0,0,10,0"  x:Name="halCancel" Click="halCancel_Click" 
+                                        IsEnabled="{Binding EnableCancel, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}"/>
+                    </StackPanel>
+                </DockPanel>
+            </StackPanel>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" DockPanel.Dock="Top">
+                <Grid Background="Transparent" x:Name="grid">
+                </Grid>
+            </ScrollViewer>
+    </DockPanel>
+    </Grid>
+</UserControl>

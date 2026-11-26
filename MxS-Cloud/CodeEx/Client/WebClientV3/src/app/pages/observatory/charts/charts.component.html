@@ -1,0 +1,125 @@
+
+    <div class="observatory-content-wrapper" [class.with-horizontal-menu]="_internalUserCommonService.isHorizontalMenuVisible">
+      <div class="observatory-btns">
+          <button nz-button nzType="default" (click)="onShowChart()">Charts</button>
+          <button nz-button nzType="default" (click)="onShowData()">Data</button>
+      </div>
+    
+    
+      <div class="context-charts" *ngIf="_observatoryService.isChartVisible && _observatoryService.mergerdSeries.length > 0">
+        <nz-form-item>
+            <nz-form-control [nzSpan]="2">
+                <nz-select [(ngModel)]="selectedChartName" (ngModelChange)="changeChart(selectedChartName)"
+                    [disabled]="!_observatoryService.isChartSelectEnabled">
+                    <nz-option *ngFor="let item of chartNameArr" [nzValue]="item.value" [nzLabel]="item.name"></nz-option>
+                </nz-select>
+            </nz-form-control>
+            <span *ngIf="showToolbar" nz-icon nzType="copy" nzTheme="outline" (click)="saveChartAsImage()" title="Copy Chart" class="context-icon"></span>
+            <span *ngIf="showToolbar" nz-icon nzType="reload" nzTheme="outline" (click)="reloadChartZoom()" title="Reset" class="context-icon"></span>
+            <label *ngIf="showToolbar" nz-checkbox [ngModel]="showLegend" (ngModelChange)="toggleLegend()" style="margin-left: 8px; vertical-align: middle;">Show legends</label>
+            <span *ngIf="showToolbar" nz-icon nzType="setting" nzTheme="outline" (click)="showChartProperties()" title="View Chart Properties" class="context-icon"></span>
+        </nz-form-item> 
+        <div class="chart-message-container">
+          <span class="chart-description">{{ _observatoryService.selOption}} : {{ _observatoryService.selDescription }}</span>
+        </div>
+      </div>
+    
+    
+    
+      <div class="chart-wrapper" *ngIf="_observatoryService.isChartVisible && _observatoryService.mergerdSeries.length > 0">
+         <div echarts [options]="_allChartOptions" class="chart-container" id="charts" (chartInit)="allChartInit($event)" (contextmenu)="onChartRightClick($event)"></div>
+      </div>
+    
+      <div class="data-wrapper" *ngIf="_observatoryService.isDataVisible && _observatoryService.observatoryReadings.length > 0">
+          <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="24" (contextmenu)="onRightClick($event)"
+              [nzData]="sortedObservatoryReadings" [nzVirtualForTrackBy]="trackByIndex"
+              [nzFrontPagination]="false" [nzShowPagination]="false" nzSize="small" 
+              [nzScroll]="{ x: '1200px', y: tableScrollHeight }"
+              (keydown)="onKeyDown($event)"
+              (nzQueryParams)="sortObservatoryData($event)">
+              <thead>
+                  <tr>
+                      <th nzWidth="80px" [style.cursor]="'pointer'" (click)="selectAllRows()">Sl.No</th>          
+                      <th nzColumnKey="DateTime" [nzSortFn]="true">Time&Date [UTC {{localTimeZone}}]</th>
+                      <th nzColumnKey="Dip" [nzSortFn]="true">Dip(°)</th>
+                      <th nzColumnKey="BTotal" [nzSortFn]="true">BTotal(nT)</th>
+                      <th nzColumnKey="Declination" [nzSortFn]="true">Dec(°)</th>
+                      <th nzColumnKey="BgsWebSiteName" [nzSortFn]="true">Source</th>
+                      <th nzColumnKey="Id" [nzSortFn]="true">Observatory Reading Id</th>
+                  </tr>
+              </thead>
+              <tbody>
+                  <ng-template nz-virtual-scroll let-data let-index="index">
+                      <tr [class.selected]="isSelected(data)" (click)="onSelectRow($event, data, index)">
+                          <td nzWidth="80px">{{index + 1}}</td>
+                          <td>{{_internalUserCommonService.formatDateToDDMMMYY(data.DateTime)}}</td>
+                          <td>{{data.Dip?.toFixed(3)}}</td>
+                          <td>{{data.BTotal?.toFixed(0)}} </td>
+                          <td>{{data.Declination?.toFixed(3)}}</td>
+                          <td>{{data.BgsWebSiteName}}</td>
+                          <td>{{data.Id}}</td>
+                      </tr>
+                  </ng-template>
+              </tbody>
+          </nz-table>
+      </div>
+    </div>
+
+
+<div class="context-menu" *ngIf="chartContextMenuVisible" [ngStyle]="chartContextMenuPosition">
+    <div class="context-menu-item" (click)="toggleSeriesSelection()">
+        Series Selection
+    </div>
+    <div class="context-menu-item" (click)="toggleToolbar()">
+        <span nz-icon [nzType]="showToolbar ? 'check' : ''" class="menu-icon"></span>
+        Toolbar
+    </div>
+    <div class="context-menu-item" (click)="toggleTooltip()">
+        <span nz-icon [nzType]="showTooltip ? 'check' : ''" class="menu-icon"></span>
+        Tooltip
+    </div>
+    <div class="context-menu-item" (click)="toggleLegend()">
+        <span nz-icon [nzType]="showLegend ? 'check' : ''" class="menu-icon"></span>
+        Legend
+    </div>
+    <div class="context-menu-divider"></div>
+    <div class="context-menu-item disabled">Select Azimuth Format</div>
+    <div class="context-menu-divider"></div>
+    <div class="context-menu-item" (click)="openChartProperties()">Properties</div>
+    <div class="context-menu-item disabled">Full Precision Copy</div>
+</div>
+<div class="context-menu" *ngIf="contextMenuVisible" [ngStyle]="contextMenuPosition">
+    <div class="context-menu-item" (click)="copySelectedData()">Copy</div>
+    <div class="context-menu-item" (click)="selectAllRows()">Select All</div>
+</div>
+
+
+<nz-modal appDraggableModal [(nzVisible)]="isObservatoryChartPropModalVisible" nzTitle="General Properties" (nzOnCancel)="closeChartPropertiesModal()" nzWidth="800px"  [nzMaskClosable]="false">
+        <div>
+      <ng-container *nzModalContent>
+         <app-chart-properties [defaultXAxisConfiguration]="defaultXAxisConfiguration"
+         [ChartYAxisScale1]="ChartYAxisScale1" [yAxisTitle]="selChartStr + ' ' + getYAxisUnit()"></app-chart-properties>
+      </ng-container>
+    </div>
+    <div *nzModalFooter>
+      <button nz-button nzType="default" (click)="applyChartProperties()">Apply</button>
+      <button nz-button nzType="primary" (click)="submitChartProperties()">OK</button>
+      <button nz-button nzType="default" (click)="closeChartPropertiesModal()">Cancel</button>
+    </div>
+  </nz-modal>
+
+  <nz-modal appDraggableModal [(nzVisible)]="isSeriesSelectionModalVisible" nzTitle="Select series" (nzOnCancel)="closeSeriesSelectionModal()" nzWidth="300px" [nzMaskClosable]="false">
+    <div *nzModalContent>
+      <nz-tree
+        #seriesTree
+        [nzData]="seriesTreeNodes"
+        nzCheckable
+        nzExpandAll
+        (nzCheckBoxChange)="onSeriesTreeCheck($event)"
+      ></nz-tree>
+    </div>
+    <div *nzModalFooter>
+      <button nz-button nzType="primary" (click)="applySeriesSelection()">OK</button>
+      <button nz-button nzType="default" (click)="closeSeriesSelectionModal()">Cancel</button>
+    </div>
+  </nz-modal>

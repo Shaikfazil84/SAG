@@ -1,0 +1,8 @@
+{
+  "IsProcessMSA": true,
+  "IsProcessPositionOnly": false,
+  "IsProcessUncertainityOnly": false,
+  "RunASA": false,
+  "UseTieIn": false,
+  "ProcessingCaller": 1
+}

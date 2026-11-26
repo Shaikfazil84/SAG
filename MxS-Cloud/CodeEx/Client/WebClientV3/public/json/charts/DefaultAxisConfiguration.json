@@ -1,0 +1,2165 @@
+{
+	"ArrayOfChartAxisConfiguration": {
+		"ChartAxisConfiguration": [
+			{
+				"Category": "SurveyManagement",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "XXX",
+				"AxisTitle": "Measured Depth",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "5",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "SurveyManagement",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "X",
+				"AxisName": "DefaultXAxis",
+				"AxisTitle": "Measured Depth",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "5",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"UnitLabel": "ft",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "Observatory",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "X",
+				"AxisName": "DefaultXAxis",
+				"AxisTitle": "Date/Time",
+				"Step": "0.25",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "2",
+				"ShowGridlines": "false",
+				"Tickmark": "Outside",
+				"UnitLabel": "",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal",
+				"IsDateTime": "true"
+			},
+			{
+				"Category": "Sandbox",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "X",
+				"AxisName": "DefaultXAxis",
+				"AxisTitle": "Measured Depth",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "5",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"UnitLabel": "ft",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "SurveyManagement",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "DefaultYAxis",
+				"AnnoFormat": "F2",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "5",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "SurveyManagement",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "MWDInclination",
+				"AxisTitle": "Inclination",
+				"UnitLabel": "",
+				"AnnoFormat": "F2",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "2",
+				"ShowGridlines": "false",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "SurveyManagement",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "Inclination",
+				"AxisTitle": "Inclination",
+				"UnitLabel": "",
+				"AnnoFormat": "F2",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "2",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "SurveyManagement",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "Temperature",
+				"AxisTitle": "Temperature",
+				"UnitLabel": "",
+				"AnnoFormat": "F2",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "2",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "SurveyManagement",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "X",
+				"AxisName": "GtHsg-X",
+				"IgnoreUnit": "true",
+				"AxisTitle": "Hsg",
+				"Step": "90.0",
+				"FixMin": "0.0",
+				"FixMax": "360.0",
+				"Decimals": "5",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "Sandbox",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "X",
+				"AxisName": "GtHsg-X",
+				"IgnoreUnit": "true",
+				"AxisTitle": "Hsg",
+				"Step": "90.0",
+				"FixMin": "0.0",
+				"FixMax": "360.0",
+				"Decimals": "5",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "SurveyManagement",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "GtHsg",
+				"AxisTitle": "Gt",
+				"UnitLabel": "g",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "4",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "Sandbox",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "GtHsg",
+				"AxisTitle": "Gt",
+				"UnitLabel": "g",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "4",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "SurveyManagement",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "BtDip",
+				"AxisTitle": "BtDip",
+				"UnitLabel": "nT",
+				"Step": "NaN",
+				"FixMin": "0.0",
+				"Decimals": "0",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "SurveyManagement",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "Azimuth",
+				"AxisTitle": "Azimuth",
+				"UnitLabel": "deg",
+				"Step": "NaN",
+				"FixMin": "0.0",
+				"FixMax": "360.0",
+				"Decimals": "2",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "SurveyManagement",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "GTotal",
+				"AxisTitle": "Gt",
+				"UnitLabel": "g",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "4",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "SurveyManagement",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "BTotal",
+				"AxisTitle": "Bt",
+				"UnitLabel": "nt",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "0",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "SurveyManagement",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "Inc",
+				"AxisTitle": "Inclination",
+				"UnitLabel": "deg",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "3",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "SurveyManagement",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "Dec",
+				"AxisTitle": "Declination",
+				"UnitLabel": "deg",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "3",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "SurveyManagement",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "Dip",
+				"AxisTitle": "Dip",
+				"UnitLabel": "deg",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "3",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "Observatory",
+				"GridlineColor": {
+					"A": "255",
+					"R": "105",
+					"G": "105",
+					"B": "105",
+					"ScA": "1",
+					"ScR": "0.141263291",
+					"ScG": "0.141263291",
+					"ScB": "0.141263291"
+				},
+				"AxisType": "Y",
+				"AxisName": "Dip",
+				"AxisTitle": "Dip",
+				"UnitLabel": "deg",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "3",
+				"ShowGridlines": "false",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "Observatory",
+				"GridlineColor": {
+					"A": "255",
+					"R": "105",
+					"G": "105",
+					"B": "105",
+					"ScA": "1",
+					"ScR": "0.141263291",
+					"ScG": "0.141263291",
+					"ScB": "0.141263291"
+				},
+				"AxisType": "Y",
+				"AxisName": "BTotal",
+				"AxisTitle": "BTotal",
+				"UnitLabel": "nt",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "0",
+				"ShowGridlines": "false",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "Observatory",
+				"GridlineColor": {
+					"A": "255",
+					"R": "105",
+					"G": "105",
+					"B": "105",
+					"ScA": "1",
+					"ScR": "0.141263291",
+					"ScG": "0.141263291",
+					"ScB": "0.141263291"
+				},
+				"AxisType": "Y",
+				"AxisName": "Dec",
+				"AxisTitle": "Declination",
+				"UnitLabel": "deg",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "3",
+				"ShowGridlines": "false",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "Sandbox",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "dGx",
+				"AxisTitle": "dGx",
+				"UnitLabel": "milliG",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "3",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "Sandbox",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "dGy",
+				"AxisTitle": "dGy",
+				"UnitLabel": "milliG",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "3",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "Sandbox",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "dGz",
+				"AxisTitle": "dGz",
+				"UnitLabel": "milliG",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "3",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "Sandbox",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "GTotal",
+				"AxisTitle": "Gt",
+				"UnitLabel": "g",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "4",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "Sandbox",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "Inclination",
+				"AxisTitle": "Inclination",
+				"UnitLabel": "",
+				"AnnoFormat": "F2",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "2",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "SurveyManagement",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "Bv",
+				"AxisTitle": "Bv",
+				"UnitLabel": "",
+				"AnnoFormat": "F2",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "2",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "SurveyManagement",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "Bh",
+				"AxisTitle": "Bh",
+				"UnitLabel": "",
+				"AnnoFormat": "F2",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "2",
+				"ShowGridlines": "false",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "Sandbox",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "dBx",
+				"AxisTitle": "dBx",
+				"UnitLabel": "nT",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "3",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "Sandbox",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "dBy",
+				"AxisTitle": "dBy",
+				"UnitLabel": "nT",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "3",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "Sandbox",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "dBz",
+				"AxisTitle": "dBz",
+				"UnitLabel": "nT",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "3",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "Sandbox",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "Azimuth",
+				"AxisTitle": "Azimuth",
+				"UnitLabel": "deg",
+				"Step": "NaN",
+				"FixMin": "0.0",
+				"FixMax": "360.0",
+				"Decimals": "2",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "Sandbox",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "Dip",
+				"AxisTitle": "Dip",
+				"UnitLabel": "deg",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "2",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "Sandbox",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "BtDip",
+				"AxisTitle": "Bt Dip",
+				"UnitLabel": "nT",
+				"Step": "NaN",
+				"FixMin": "0.0",
+				"Decimals": "3",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "Sandbox",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "MAvBtDip",
+				"AxisTitle": "Bt Dip MAv",
+				"UnitLabel": "nT",
+				"Step": "NaN",
+				"FixMin": "0.0",
+				"Decimals": "3",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "Sandbox",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "WBBTotal",
+				"AxisTitle": "Bt",
+				"UnitLabel": "nt",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "0",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "Sandbox",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "MAvBTotal",
+				"AxisTitle": "Bt",
+				"UnitLabel": "nt",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "0",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "Sandbox",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "BGmis",
+				"AxisTitle": "BG Misalignment",
+				"UnitLabel": "deg",
+				"Step": "NaN",
+				"FixMin": "NaN",
+				"FixMax": "NaN",
+				"Decimals": "2",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "Sandbox",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "Sxy",
+				"AxisTitle": "",
+				"UnitLabel": "",
+				"AnnoFormat": "F2",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "2",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "Sandbox",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "dDsp",
+				"AxisTitle": "Delta Displacement",
+				"UnitLabel": "deg",
+				"AnnoFormat": "F2",
+				"Step": "NaN",
+				"FixMin": "0.0",
+				"Max": "NaN",
+				"Decimals": "2",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "Sandbox",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "DeltaPosition",
+				"AxisTitle": "Northings",
+				"UnitLabel": "",
+				"AnnoFormat": "F2",
+				"Decimals": "2",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "Sandbox",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "X",
+				"AxisName": "Eastings",
+				"IgnoreUnit": "false",
+				"AxisTitle": "Eastings",
+				"Decimals": "2",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "SurveyManagement",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "SecondaryInclination",
+				"AxisTitle": "Inclination",
+				"UnitLabel": "",
+				"AnnoFormat": "F2",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "2",
+				"ShowGridlines": "false",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "SurveyManagement",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "SecondaryAzimuth",
+				"AxisTitle": "Azimuth",
+				"UnitLabel": "deg",
+				"Step": "NaN",
+				"FixMin": "0.0",
+				"FixMax": "360.0",
+				"Decimals": "2",
+				"ShowGridlines": "false",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "SurveyManagement",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "SecondaryTemperature",
+				"AxisTitle": "Temperature",
+				"UnitLabel": "",
+				"AnnoFormat": "F2",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "2",
+				"ShowGridlines": "false",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"Category": "SurveyManagement",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "AziRSSLimit",
+				"AxisTitle": "Azi RSS Limit",
+				"UnitLabel": "",
+				"AnnoFormat": "F2",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"Decimals": "2",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			},
+			{
+				"IsDateTime": "false",
+				"AxisType": "Y",
+				"UseFixedBoundaryValue": "false",
+				"AxisName": "AzimuthError",
+				"AxisTitle": "Azimuth Error",
+				"Visible": "true",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"FixMin": "NaN",
+				"FixMax": "NaN",
+				"Decimals": "2",
+				"UnitLabel": "deg",
+				"AlignAnnoTemplate": "false",
+				"AnnoFormat": "F2",
+				"CalculatePhase": "false",
+				"ShowGridlines": "true",
+				"IgnoreUnit": "false",
+				"Tickmark": "Outside",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"InterlacedColor": {
+					"A": "0",
+					"R": "0",
+					"G": "0",
+					"B": "0",
+					"ScA": "0",
+					"ScR": "0",
+					"ScG": "0",
+					"ScB": "0"
+				},
+				"Logarithmic": "false",
+				"Category": "Sandbox"
+			},
+			{
+				"IsDateTime": "false",
+				"AxisType": "Y",
+				"UseFixedBoundaryValue": "false",
+				"AxisName": "DipAngleError",
+				"AxisTitle": "Dip Angle Error",
+				"Visible": "true",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"FixMin": "NaN",
+				"FixMax": "NaN",
+				"Decimals": "2",
+				"UnitLabel": "deg",
+				"AlignAnnoTemplate": "false",
+				"AnnoFormat": "F2",
+				"CalculatePhase": "false",
+				"ShowGridlines": "true",
+				"IgnoreUnit": "false",
+				"Tickmark": "Outside",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"InterlacedColor": {
+					"A": "0",
+					"R": "0",
+					"G": "0",
+					"B": "0",
+					"ScA": "0",
+					"ScR": "0",
+					"ScG": "0",
+					"ScB": "0"
+				},
+				"Logarithmic": "false",
+				"Category": "Sandbox"
+			},
+			{
+				"IsDateTime": "false",
+				"AxisType": "Y",
+				"UseFixedBoundaryValue": "false",
+				"AxisName": "BtotalError",
+				"AxisTitle": "Btotal Error",
+				"Visible": "true",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"FixMin": "NaN",
+				"FixMax": "NaN",
+				"Decimals": "2",
+				"UnitLabel": "nT",
+				"AlignAnnoTemplate": "false",
+				"AnnoFormat": "F2",
+				"CalculatePhase": "false",
+				"ShowGridlines": "true",
+				"IgnoreUnit": "false",
+				"Tickmark": "Outside",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"InterlacedColor": {
+					"A": "0",
+					"R": "0",
+					"G": "0",
+					"B": "0",
+					"ScA": "0",
+					"ScR": "0",
+					"ScG": "0",
+					"ScB": "0"
+				},
+				"Logarithmic": "false",
+				"Category": "Sandbox"
+			},
+			{
+				"IsDateTime": "false",
+				"AxisType": "Y",
+				"UseFixedBoundaryValue": "false",
+				"AxisName": "NorthingError",
+				"AxisTitle": "Northing Error",
+				"Visible": "true",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"FixMin": "NaN",
+				"FixMax": "NaN",
+				"Decimals": "2",
+				"UnitLabel": "ft",
+				"AlignAnnoTemplate": "false",
+				"AnnoFormat": "F2",
+				"CalculatePhase": "false",
+				"ShowGridlines": "true",
+				"IgnoreUnit": "false",
+				"Tickmark": "Outside",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"InterlacedColor": {
+					"A": "0",
+					"R": "0",
+					"G": "0",
+					"B": "0",
+					"ScA": "0",
+					"ScR": "0",
+					"ScG": "0",
+					"ScB": "0"
+				},
+				"Logarithmic": "false",
+				"Category": "Sandbox"
+			},
+			{
+				"IsDateTime": "false",
+				"AxisType": "Y",
+				"UseFixedBoundaryValue": "false",
+				"AxisName": "EastingError",
+				"AxisTitle": "Easting Error",
+				"Visible": "true",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"FixMin": "NaN",
+				"FixMax": "NaN",
+				"Decimals": "2",
+				"UnitLabel": "ft",
+				"AlignAnnoTemplate": "false",
+				"AnnoFormat": "F2",
+				"CalculatePhase": "false",
+				"ShowGridlines": "true",
+				"IgnoreUnit": "false",
+				"Tickmark": "Outside",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"InterlacedColor": {
+					"A": "0",
+					"R": "0",
+					"G": "0",
+					"B": "0",
+					"ScA": "0",
+					"ScR": "0",
+					"ScG": "0",
+					"ScB": "0"
+				},
+				"Logarithmic": "false",
+				"Category": "Sandbox"
+			},
+			{
+				"IsDateTime": "false",
+				"AxisType": "Y",
+				"UseFixedBoundaryValue": "false",
+				"AxisName": "LateralError",
+				"AxisTitle": "Lateral Error",
+				"Visible": "true",
+				"Step": "NaN",
+				"Min": "NaN",
+				"Max": "NaN",
+				"FixMin": "NaN",
+				"FixMax": "NaN",
+				"Decimals": "2",
+				"UnitLabel": "ft",
+				"AlignAnnoTemplate": "false",
+				"AnnoFormat": "F2",
+				"CalculatePhase": "false",
+				"ShowGridlines": "true",
+				"IgnoreUnit": "false",
+				"Tickmark": "Outside",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"InterlacedColor": {
+					"A": "0",
+					"R": "0",
+					"G": "0",
+					"B": "0",
+					"ScA": "0",
+					"ScR": "0",
+					"ScG": "0",
+					"ScB": "0"
+				},
+				"Logarithmic": "false",
+				"Category": "Sandbox"
+			},
+			{
+				"Category": "SurveyManagement",
+				"GridlineColor": {
+					"A": "255",
+					"R": "169",
+					"G": "169",
+					"B": "169",
+					"ScA": "1",
+					"ScR": "0.396755219",
+					"ScG": "0.396755219",
+					"ScB": "0.396755219"
+				},
+				"AxisType": "Y",
+				"AxisName": "Uncertainty",
+				"AxisTitle": "Axis Radius",
+				"UnitLabel": "",
+				"AnnoFormat": "F2",
+				"Step": "NaN",
+				"FixMin": "0.0",
+				"Max": "NaN",
+				"Decimals": "2",
+				"ShowGridlines": "true",
+				"Tickmark": "Outside",
+				"CalculatePhase": "false",
+				"GridlineStrokeDashArray": {
+					"double": [
+						"2",
+						"1",
+						"1",
+						"1",
+						"1",
+						"1"
+					]
+				},
+				"GridlineStrokeThickness": "1",
+				"Interlaced": "false",
+				"Logarithmic": "false",
+				"ChartAxisAngle": "Horizontal"
+			}
+		],
+		"_xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+		"_xmlns:xsd": "http://www.w3.org/2001/XMLSchema"
+	}
+}

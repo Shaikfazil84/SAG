@@ -1,0 +1,572 @@
+
+// Fix component layout to prevent page scrolling
+:host {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+.site-page-header-ghost-wrapper {
+    flex-shrink: 0;
+    z-index: 100;
+    background-color: var(--background-color, #22313a);
+}
+
+// Textbox-like styling for editable text spans
+.editable-text {
+    display: inline-block;
+    padding: 0;
+    background-color: #0a1820;
+    border: 1px solid #41404096;
+    border-radius: 2px;
+    width: 100%;
+    box-sizing: border-box;
+    color: inherit;
+    cursor: pointer;
+    vertical-align: middle;
+    
+    &:hover {
+        border-color: #40a9ff;
+    }
+    
+    // Disabled state styling - minimal, just background and color
+    &.disabled {
+        background: #354c5a !important;
+        color: #9b9999 !important;
+        cursor: not-allowed;
+        border: none !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+        
+        &:hover {
+            background: #354c5a !important;
+            color: #9b9999 !important;
+            border: none !important;
+        }
+    }
+}
+input.custom-select.selected-row:focus {
+  background-color: white !important;
+  color: black !important;
+}
+// Disabled input and select styling for consistency with ASA component
+.content {
+    nz-table {
+        input[disabled],
+        nz-select[nz-disabled] {
+            background: #354c5a !important;
+            color: #9b9999 !important;
+            border-color: #41404096 !important;
+             height: 100%;
+        }
+        
+        // Ant Design select disabled styling
+        .ant-select-disabled {
+            .ant-select-selector {
+                background: #354c5a !important;
+                color: #9b9999 !important;
+                border-color: #41404096 !important;
+                  height: 100%;
+            }
+        }
+        
+        // Ant Design input disabled styling
+        .ant-input[disabled] {
+            background: #354c5a !important;
+            color: #9b9999 !important;
+            border-color: #41404096 !important;
+             height: 100%;
+        }
+    }
+}
+
+.main-content,
+.correction {
+    margin: 10px 0px;
+}
+.flex {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 5px;
+}
+.center{
+    text-align: center;
+    width: 120px;
+}
+
+
+.yellowbg,
+.yellowbg:hover{
+    background-color: #528fc4 !important;
+    color: #fff !important;
+}
+
+.cal-values{
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 8px;
+}
+// .nz-table-container {
+//     height: 500px; /* Set a fixed height for the content area */
+//     overflow: auto; /* Add a scrollbar when content overflows */
+//   }
+nz-table .ant-select{
+    width: 130px;
+}
+
+
+.main-content,
+.correction {
+    margin: 10px 0px;
+}
+
+.flex {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+}
+
+.redbg {
+    background-color: #ff0000 !important;
+}
+
+.yellowbg {
+    background-color: #FFFF00 !important;
+    color: #000 !important;
+}
+
+// .content{
+//     max-height: 300px;
+//     overflow: auto;
+// }
+
+.select-well-label {
+    margin-right: 5px;
+}
+
+.page-header {
+    background-color: #0d202b;
+
+    .ant-page-header {
+        padding: 5px 10px;
+    }
+}
+
+.tab-heading {
+    display: flex;
+    justify-content: flex-end;
+    background: #0d202b;
+    align-items: center;
+    padding: 5px 5px;
+    margin: 5px 0px;
+
+    h3 {
+        margin: 0px;
+    }
+}
+
+.well-information {
+    width: 100%;
+
+    td {
+        padding: 5px 10px;
+    }
+
+    td:nth-child(1),
+    td:nth-child(3) {
+        width: 180px;
+        font-weight: 600;
+    }
+}
+
+.actions {
+    position: absolute;
+    right: 0px;
+    z-index: 99;
+    margin: 10px;
+
+    .download,
+    .upload {
+        margin-right: 10px;
+    }
+
+
+}
+
+.demo-chart {
+    padding: 9px;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.demo-chart div {
+    width: 100% !important;
+}
+
+// th:first-child, td:first-child{
+//     width: 80px;
+// }
+
+
+
+#correctionSurveyTable {
+    overflow: auto;
+
+    th,
+    td {
+        width: 120px;
+    }
+}
+
+.soluntion-properties {
+    .sol-IFR2 {
+        overflow: auto;
+        height: 470px;
+    }
+
+    .sol-values {
+        display: flex;
+        justify-content: flex-end;
+
+        .sol-btn{
+          margin-right: 5px;
+        }
+    }
+   .ant-form-item{
+    margin-bottom: 15px;
+   }
+
+    .divider {
+        .ant-divider-plain.ant-divider-with-text {
+            margin-top: 0;
+        }
+    }
+.survey-acceptance{
+    margin-top: 10px;
+}
+   .dynamic-limits{
+    padding: 5px;
+   }
+}
+
+
+// .content  {
+//     nz-table {
+//         max-height: 650px; 
+//     }
+// }
+
+.surveys-tab{
+    margin-top: 20px;
+}
+
+.actions {
+    position: absolute;
+    right: 0px;
+    z-index: 99;
+    margin: 10px;
+
+    .download,
+    .upload {
+        margin-right: 10px;
+    }
+
+}
+.original-table{
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin: 0px 0px;
+
+    ::ng-deep {
+        // Enforce row height to exactly match [nzVirtualItemSize]="24"
+        // Prevents gap at bottom when virtual scroll spacer height mismatches actual content
+        // Use .table-row to target only data rows, not the virtual scroll spacer <tr>
+        .ant-table-tbody > tr.table-row {
+            height: 24px;
+            > td {
+                padding: 0 4px !important;
+                line-height: 24px;
+                height: 24px;
+                box-sizing: border-box;
+            }
+        }
+        .ant-table {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ant-table-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+
+            .ant-table-header {
+                flex-shrink: 0;
+                z-index: 100;
+                // Use auto so that nzLeft sticky columns work inside the header
+                overflow-x: auto !important;
+                // Hide the header's own scrollbar — only the body scrollbar should show
+                scrollbar-width: none; // Firefox
+                -ms-overflow-style: none; // IE/Edge
+                &::-webkit-scrollbar {
+                    display: none; // Chrome/Safari
+                }
+               // background: var(--background-color, #22313a);
+            }
+
+            // nzLeft sticky columns in the header need higher z-index to stay above other headers
+            .ant-table-thead > tr > th[style*="left"] {
+                z-index: 101 !important;
+            }
+
+            .ant-table-body {
+                flex: 1;
+                overflow-y: auto !important;
+                overflow-x: scroll !important;
+            }
+
+            // Style scrollbars for better visibility
+            .ant-table-body::-webkit-scrollbar,
+            &::-webkit-scrollbar {
+                width: 10px;
+                height: 10px;
+            }
+
+            .ant-table-body::-webkit-scrollbar-track,
+            &::-webkit-scrollbar-track {
+                background: #1a2830;
+                border-radius: 5px;
+            }
+
+            .ant-table-body::-webkit-scrollbar-thumb,
+            &::-webkit-scrollbar-thumb {
+                background: #4a5c68;
+                border-radius: 5px;
+
+                &:hover {
+                    background: #5a6c78;
+                }
+            }
+        }
+    }
+}
+
+.center{
+    text-align: center;
+    width: 120px;
+}
+
+.no-data{
+    min-height: 500px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mag-models{
+    margin-top: 10px;
+    padding: 20px;
+}
+.cal-values{
+    display: flex;
+    justify-content: flex-end;
+}
+.totalCorrectionVal{
+    display: flex;
+    justify-content: flex-end;
+    margin-right: 6px !important;
+}
+.default{
+    position: absolute;
+    display: flex;
+}
+.nz-resizable-preview {
+    border-width: 0;
+    border-right-width: 1px;
+  }
+
+// Resize trigger styles for column headers
+.resize-trigger {
+  width: 3px;
+  height: 100%;
+  background: transparent;
+  transition: background 0.3s;
+  cursor: col-resize;
+}
+
+nz-resize-handle[nzDirection="right"]:hover .resize-trigger {
+  background: rgba(24, 144, 255, 0.6);
+}
+
+nz-resize-handle[nzDirection="right"] {
+  top: 0;
+  right: -2px;
+  bottom: 0;
+  width: 8px;
+  cursor: col-resize;
+}
+  
+  
+::ng-deep .nz-table td,
+::ng-deep .nz-table th {
+  user-select: none;
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+}
+
+
+
+.nz-resizable-preview {
+  border-width: 0;
+  border-right-width: 1px;
+}
+
+
+
+.custom-select{
+    border: 1px solid #1A1B1B;
+    background:#080909;
+    width: 100%;
+    color: inherit;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    vertical-align: middle;
+}
+
+.custom-select:hover, .custom-select:focus, .custom-select:active{
+    border: 1px solid #1A1B1B;
+    background:#080909;
+    outline:0px;
+}
+
+// Disabled state for custom-select - minimal styling
+.custom-select:disabled,
+.custom-select[disabled] {
+    background: #354c5a !important;
+    color: #9b9999 !important;
+    cursor: not-allowed;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.custom-select:disabled:hover,
+.custom-select[disabled]:hover,
+.custom-select:disabled:focus,
+.custom-select[disabled]:focus,
+.custom-select:disabled:active,
+.custom-select[disabled]:active {
+    background: #354c5a !important;
+    color: #9b9999 !important;
+    outline: none;
+}
+
+
+nz-table td{
+    -webkit-user-select: none; /* Safari */
+  -ms-user-select: none; /* IE 10 and IE 11 */
+  user-select: none; /* Standard syntax */
+  padding: 0 !important;
+  vertical-align: middle !important;
+  }
+
+// Ensure all inputs and selects inside table cells have no extra padding/margin
+nz-table td input,
+nz-table td select,
+nz-table td .editable-text,
+nz-table td .custom-select {
+  margin: 0;
+  display: block;
+  width: 100%;
+}
+  
+  
+
+  .right-header{
+    .category-options{
+        min-width: 100px !important;
+        width: 100px !important;
+      }
+      .import-export-options{
+        min-width: 180px !important;
+        width: 180px !important;
+      }
+  
+  }
+
+  .underline{
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .error{
+    background-color:  #990000 !important;
+  }
+
+  .warning{
+    background-color:  #9d7903 !important;
+  }
+
+  .skeleton-row {
+    display: flex;
+    margin-bottom: 8px; /* Space between rows */
+  }
+  
+  .skeleton-row nz-skeleton {
+    margin-right: 8px; /* Space between columns */
+  }
+
+.disabled-red {
+    background-color: #24343d;
+    border-color: #4c6162;
+    color: #4c6162;
+    opacity: 0.7;
+    cursor: not-allowed;
+
+    &:hover,
+    &:focus,
+    &:active {
+        background-color: #24343d;
+        border-color: #4c6162;
+        color: #4c6162;
+    }
+}
+  
+
+// Column drag and drop styles
+.cdk-drag-preview {
+    opacity: 0.8;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    border: 1px solid #d9d9d9;
+    // cursor: move;
+}
+
+.cdk-drag-placeholder {
+    opacity: 0.4;
+}
+
+.cdk-drag-animating {
+    transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+// .table-column.cdk-drag {
+//     cursor: move;
+// }
+
+.cdk-drop-list-dragging .table-column:not(.cdk-drag-placeholder) {
+    transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+

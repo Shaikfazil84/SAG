@@ -1,0 +1,39 @@
+<div class="ifr1-config">
+  <form nz-form>
+    <nz-form-item>
+      <nz-form-label nzSpan="3">BGS Website</nz-form-label>
+      <nz-form-control nzSpan="21">
+        <nz-select [(ngModel)]="model.websiteId" name="website" nzPlaceHolder="Select website"
+                   [nzLoading]="loading" [nzDisabled]="loading || websites.length === 0">
+          <nz-option *ngFor="let w of websites" [nzLabel]="websiteLabel(w)" [nzValue]="w.Id"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+        <div class="explanatory">
+          <p *ngIf="loadError" class="load-error">{{ loadError }}</p>
+          <p *ngIf="!loadError && !loading && websites.length === 0">
+            No BGS websites have been configured. Please ask an administrator to add one under Admin &gt; BGS Website.
+          </p>
+          <p>
+            * These settings are only used for pulling IFR1 waypoints from the BGS website, they are NOT used for
+            IFR2 data. IFR2 settings should be configured using the MaxSurvey admin settings.
+          </p>
+          <p>
+            * BGS sign-in details are held securely on the server and are maintained by an administrator.
+          </p>
+        </div>
+    <nz-form-item>
+      <nz-form-control nzSpan="24">
+        <div class="actions">
+          <button nz-button (click)="onCancel()">Cancel</button>
+          <button nz-button nzType="primary" (click)="onOk()" [disabled]="verifying || loading || !model.websiteId">
+            <i nz-icon nzType="sync" nzTheme="outline" *ngIf="verifying"></i>
+            OK
+          </button>
+        </div>
+        <!-- verification errors are shown as a modal popup -->
+      </nz-form-control>
+    </nz-form-item>
+  </form>
+</div>

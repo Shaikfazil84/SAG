@@ -1,0 +1,186 @@
+trigger: none
+#  branches:
+#     include:
+#     - master 
+#     - Release/*
+
+variables:
+  MxSSetupPath: $(Build.SourcesDirectory)\Installer\AgentEx
+  mxs_agentex_setup: \\sds-storage\Teams\MxS-Cloud\MxSAgentSetup\$(Build.SourceBranchName)
+  Major: 6
+  Minor: 2
+  Patch: 0
+  # Build: 1
+name: $(major).$(minor).$(patch)$(Rev:.r)
+# name: $(Major).$(Minor).$(Patch).$(Build)
+
+stages:
+- stage: build_backend
+  jobs:
+  - job: build_backend_job
+    pool:
+      #name: 'VSC'
+      vmImage: 'windows-latest'
+    steps:
+    - checkout: self
+    - task: NuGetToolInstaller@1
+      displayName: 'NuGet Install'
+      inputs:
+        versionSpec:
+    - task: NuGetCommand@2
+      displayName: 'NuGet Restore'
+      continueOnError: true
+      inputs:
+        command: 'restore'
+        restoreSolution: '**/*.sln'
+        feedsToUse: 'select'
+    - task: UseDotNet@2
+      displayName: 'sdk Install'
+      inputs:
+        packageType: 'sdk'
+        version: '7.x'
+    - task: Assembly-Info-NetFramework@3
+      inputs:
+        Path: '$(Build.SourcesDirectory)'
+        FileNames: |
+          **/AssemblyInfo.cs
+          **/AssemblyInfo.vb
+        InsertAttributes: false
+        FileEncoding: 'auto'
+        WriteBOM: false
+        VersionNumber: '$(Build.BuildNumber)'
+        FileVersionNumber: '$(Build.BuildNumber)'
+        LogLevel: 'verbose'
+        FailOnWarning: false
+        DisableTelemetry: false
+    - task: Assembly-Info-NetCore@2
+      inputs:
+        Path: '$(Build.SourcesDirectory)'
+        FileNames: '**/*.csproj'
+        InsertAttributes: true
+        FileEncoding: 'auto'
+        WriteBOM: false
+        VersionNumber: '$(Build.BuildNumber)'
+        FileVersionNumber: '$(Build.BuildNumber)'
+        LogLevel: 'verbose'
+        FailOnWarning: false
+        DisableTelemetry: false
+    - task: MSBuild@1
+      displayName: 'Sperry.MxS.Agent'
+      inputs:
+        solution: 'CodeEx/Agent/Server/Sperry.MxS.Agent.Server.sln'
+        platform: 'x86'
+        configuration: 'release'
+        clean: true
+        maximumCpuCount: true
+        msbuildArguments: /restore /property:langversion=latest
+    - task: CopyFiles@2
+      inputs:
+       SourceFolder: 'CodeEx/Agent/Server/Sperry.MxS.Agent.Launcher/bin/x86/Release'
+       Contents: '**'
+       TargetFolder: '$(Build.SourcesDirectory)/CodeEx/Agent/Server/Sperry.MxS.Agent.Server/bin/x86/Release/net48'
+    - task: CopyFiles@2
+      inputs:
+       SourceFolder: 'CodeEx/Agent/Server/Sperry.MxS.Agent.Launcher'
+       Contents: '*.ico'
+       TargetFolder: '$(Build.SourcesDirectory)/CodeEx/Agent/Server/Sperry.MxS.Agent.Server/bin/x86/Release/net48'
+    - task: PublishBuildArtifacts@1
+      displayName: 'Sperry.MxS.Agent.Server'
+      inputs:
+        PathtoPublish: '$(Build.SourcesDirectory)/CodeEx/Agent/Server/Sperry.MxS.Agent.Server/bin/x86/Release/net48'
+        ArtifactName: 'Agent'
+        publishLocation: 'Container'
+    - task: PublishBuildArtifacts@1
+      displayName: 'Sperry.MaxSurvey.Agent.Ex.xml'
+      inputs:
+        PathtoPublish: '$(Build.SourcesDirectory)/CodeEx/Agent/Server/Sperry.MxS.Agent.Launcher/MaxSurvey.Agent.Ex.xml'
+        ArtifactName: 'MaxSurvey.Agent.Ex.xml'
+        publishLocation: 'Container'
+    - task: PublishBuildArtifacts@1
+      displayName: 'MxsIFSResults txt'
+      inputs:
+        PathtoPublish: '$(Build.SourcesDirectory)/DataBase/Scripts'
+        ArtifactName: 'MxsIFSResultstxt'
+        publishLocation: 'Container' 
+
+  - job: build_frontend_job
+    pool:
+      vmImage: 'ubuntu-latest'
+      demands:
+      - npm
+    steps:
+    - task: NodeTool@0
+      displayName: 'Install Node.js'
+      inputs:
+        versionSpec: '18.18.x'
+    - task: Npm@1
+      inputs:
+        command: 'install'
+        workingDir: 'CodeEx/Agent/WebClient'
+    - task: Npm@1
+      inputs:
+        command: 'custom'
+        workingDir: 'CodeEx/Agent/WebClient'
+        customCommand: 'run build --prod'
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish wwwroot'
+      inputs:
+        PathtoPublish: '$(Build.SourcesDirectory)/CodeEx/Agent/WebClient/dist/base-template-with-auth'
+        ArtifactName: 'wwwroot'
+        publishLocation: 'Container'
+
+- stage: build_installer
+  jobs:
+  - job: build_installer_job
+    workspace:
+      clean: all
+    pool:
+      name: 'VSC'
+      demands:
+        - Agent.Name -equals Az1VSCBuild03
+    steps:
+    - checkout: self
+      clean: true
+    - task: DownloadPipelineArtifact@2
+      inputs:
+        buildType: 'current'
+        targetPath: '$(Build.ArtifactStagingDirectory)'
+    - task: CopyFiles@2
+      inputs:
+        SourceFolder: '$(Build.ArtifactStagingDirectory)'
+        Contents: '**'
+        TargetFolder: 'C:/Installer/MxS Agent Installer/Sperry.MxS.Agent'
+        CleanTargetFolder: true
+    - task: PowerShell@2
+      displayName: 'Build MxS Installer'
+      inputs:
+        targetType: filePath
+        filePath: ./Installer/AgentEx/BuildInstaller.ps1
+        failOnStderr: true
+        workingDirectory: '$(Build.SourcesDirectory)'
+    - task: CopyFiles@2
+      displayName: 'Copy Installer to ArtifactsStaging'
+      inputs:
+        SourceFolder: '$(MxSSetupPath)'
+        Contents: |
+          MxSAgent_Setup*.exe
+        TargetFolder: '$(Build.ArtifactStagingDirectory)/.'
+        CleanTargetFolder: true
+        OverWrite: true
+    - task: PublishBuildArtifacts@1
+      enabled: true
+      inputs:
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+        ArtifactName: 'MxSAgentExSetup'
+        publishLocation: 'Container'
+    # - task: PublishBuildArtifacts@1
+    #   enabled: true
+    #   continueOnError: true
+    #   displayName: 'Publish Artifacts:$(Build.BuildNumber)'
+    #   inputs:
+    #     ArtifactName: 'Build_$(Build.BuildNumber)'
+    #     publishLocation: 'FilePath'
+    #     TargetPath: '$(mxs_agentex_setup)'
+    #     Parallel: true
+    #     ParallelCount: 8
+    #     FileCopyOptions: '/IS /IT'

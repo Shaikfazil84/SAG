@@ -1,0 +1,382 @@
+[
+  {
+    "seriesName": "BvMeasured",
+    "name": "Bv Measured",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup": 0,
+    "Hidden": false,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#00CC66",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "BhMeasured",
+    "name": "Bh Measured",
+    "type": "line",
+    "yAxisIndex": 1,
+    "symbol": "circle",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup": 0,
+    "Hidden": false,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#A0BF61",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "MFMBvBzCalc",
+    "name": "MFM Bv Bz Calc",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "square",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": false,
+    "connectNulls": true,
+    "SolutionServiceGroup": 1,
+    "Hidden": false,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#D9D9D9",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "MFMBhBzCalc",
+    "name": "MFM Bh Bz Calc",
+    "type": "line",
+    "yAxisIndex": 1,
+    "symbol": "square",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": false,
+    "connectNulls": true,
+    "SolutionServiceGroup": 1,
+    "Hidden": false,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#948A54",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "IFR1BvBzCalc",
+    "name": "IFR1 Bv Bz Calc",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "square",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": false,
+    "connectNulls": true,
+    "SolutionServiceGroup": 2,
+    "Hidden": false,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#00B0F0",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "IFR1BhBzCalc",
+    "name": "IFR1 Bh Bz Calc",
+    "type": "line",
+    "yAxisIndex": 1,
+    "symbol": "square",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": false,
+    "connectNulls": true,
+    "SolutionServiceGroup": 2,
+    "Hidden": false,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#B8CCE4",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "IFR2BvBzCalc",
+    "name": "IFR2 Bv Bz Calc",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "square",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup": 3,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#EE6ED6",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "IFR2BhBzCalc",
+    "name": "IFR2 Bh Bz Calc",
+    "type": "line",
+    "yAxisIndex": 1,
+    "symbol": "square",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup": 3,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#E6B8B7",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "CazandraBh",
+    "name": "Caz Bh",
+    "type": "line",
+    "yAxisIndex": 1,
+    "symbol": "plus",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": false,
+    "connectNulls": true,
+    "SolutionServiceGroup": 0,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#61D6FF",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "CazandraBv",
+    "name": "Caz Bv",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "plus",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": false,
+    "connectNulls": true,
+    "SolutionServiceGroup": 0,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#95B3D7",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "IFR1Bh",
+    "name": "IFR1 Bh",
+    "type": "line",
+    "yAxisIndex": 1,
+    "symbol": "circle",
+    "symbolSize": 0.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup": 2,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#00B0F0",
+      "width": 0.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "IFR1Bv",
+    "name": "IFR1 Bv",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 0.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup": 2,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#00B0F0",
+      "width": 0.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "IFR2Bh",
+    "name": "IFR2 Bh",
+    "type": "line",
+    "yAxisIndex": 1,
+    "symbol": "diamond",
+    "symbolSize": 0.0,
+    "data": [],
+    "smooth": false,
+    "connectNulls": true,
+    "SolutionServiceGroup": 3,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#EE6ED6",
+      "width": 0.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "IFR2Bv",
+    "name": "IFR2 Bv",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "diamond",
+    "symbolSize": 0.0,
+    "data": [],
+    "smooth": false,
+    "connectNulls": true,
+    "SolutionServiceGroup": 3,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#95B3D7",
+      "width": 0.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "MFMBh",
+    "name": "MFM Bh",
+    "type": "line",
+    "yAxisIndex": 1,
+    "symbol": "diamond",
+    "symbolSize": 0.0,
+    "data": [],
+    "smooth": false,
+    "connectNulls": true,
+    "SolutionServiceGroup": 1,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#D9D9D9",
+      "width": 0.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "MFMBv",
+    "name": "MFM Bv",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "diamond",
+    "symbolSize": 0.0,
+    "data": [],
+    "smooth": false,
+    "connectNulls": true,
+    "SolutionServiceGroup": 1,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#D9D9D9",
+      "width": 0.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "SolBv",
+    "name": "Solution Bv",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "diamond",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": false,
+    "connectNulls": true,
+    "SolutionServiceGroup": 0,
+    "Hidden": false,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#E26B0A",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "SolBh",
+    "name": "Solution Bh",
+    "type": "line",
+    "yAxisIndex": 1,
+    "symbol": "star",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup": 0,
+    "Hidden": false,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#D9D9D9",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "NomBv",
+    "name": "Nom Bv",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "square",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": false,
+    "connectNulls": true,
+    "SolutionServiceGroup": 0,
+    "Hidden": false,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#00B0F0",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "NomBh",
+    "name": "Nom Bh",
+    "type": "line",
+    "yAxisIndex": 1,
+    "symbol": "circle",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": false,
+    "connectNulls": true,
+    "SolutionServiceGroup": 0,
+    "Hidden": false,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#FF0000",
+      "width": 3.0,
+      "type": "solid"
+    }
+  }
+]

@@ -1,0 +1,106 @@
+<nz-spin [nzSpinning]="isLoading" nzTip="Processing Observatory Charts" nzSize="large">
+    <div class="observatory-container">
+        <div class="form-container observatoryData">
+            <div class="fullscreen-header">
+                <h3>Observatory Query</h3>
+                <span nz-icon [nzType]="isFullscreen ? 'compress' : 'expand'" nzTheme="outline" (click)="toggleFullscreen()"
+                    [title]="isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'" style="font-size: 18px; cursor: pointer;">
+                </span>
+            </div>
+            <form nz-form [formGroup]="observatoryForm">
+            <nz-form-item>
+                <nz-form-label>Observatory Query </nz-form-label>
+                <nz-form-control>
+
+                    <label nz-checkbox (ngModelChange)="onShowObservatory($event)"
+                        formControlName="showActiveObservatory">
+                        Show Active Only</label>
+                </nz-form-control>
+                <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="24" class="table-container"
+                    [nzData]="observatoryStations" [nzVirtualForTrackBy]="trackByIndex" [nzFrontPagination]="false"
+                    [nzShowPagination]="false" nzSize="small"
+                    [nzScroll]="{ y: isFullscreen ? 'calc(100vh - 450px)' : '140px', x: null }"
+                    [nzVirtualMinBufferPx]="1000" [nzVirtualMaxBufferPx]="2000">
+                    <thead>
+                        <tr>
+                            <th nzWidth="50px">Sl.No</th>
+                            <th>Observatory Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-template nz-virtual-scroll let-data let-index="index">
+                            <tr [class.selected]="isSelected(data)" (click)="onSelectRow($event, data, index)">
+                                <td nzWidth="50px">{{index + 1}}</td>
+                                <td>{{data.Description }}</td>
+                            </tr>
+                        </ng-template>
+                    </tbody>
+                </nz-table>
+            </nz-form-item>
+            <nz-form-item>
+                <nz-form-label></nz-form-label>
+                <nz-form-control [nzSpan]="18">
+                    <div nz-row nzGutter="18">
+                        <div nz-col nzSpan="8">
+                            <nz-date-picker class="w-full" formControlName="StartDate" nzFormat="dd-MMM-yy"
+                                [nzAllowClear]="false"></nz-date-picker>
+                        </div>
+                        <div nz-col nzSpan="8">
+                            <input nz-input formControlName="UTCStartTime" nzSize="small" type="text"
+                                style="margin-right: 8px;" />
+                        </div>
+                        <div nz-col nzSpan="8">
+                            <div class="observatory-time">
+                                <button
+                                    [disabled]="!observatoryForm.valid || !observatoryForm.get('ObservatoryId').value"
+                                    (click)="getFirstValue(observatoryForm.get('ObservatoryId').value)" nz-button
+                                    nzType="primary"> Get First Value
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </nz-form-control>
+            </nz-form-item>
+            <nz-form-item>
+                <nz-form-label></nz-form-label>
+                <nz-form-control [nzSpan]="18">
+                    <div nz-row nzGutter="18">
+                        <div nz-col nzSpan="8">
+                            <nz-date-picker class="w-full" formControlName="EndDate" nzFormat="dd-MMM-yy"
+                                [nzAllowClear]="false"></nz-date-picker>
+                        </div>
+                        <div nz-col nzSpan="8">
+                            <input nz-input formControlName="UTCEndTime" nzSize="small" type="text"
+                                style="margin-right: 8px;" />
+                        </div>
+                        <div nz-col nzSpan="8">
+                            <div class="observatory-time">
+                                <button
+                                    [disabled]="!observatoryForm.valid ||!observatoryForm.get('ObservatoryId').value"
+                                    (click)="getLastValue(observatoryForm.get('ObservatoryId').value)" nz-button
+                                    nzType="primary">Get Last Value</button>
+                            </div>
+                        </div>
+                    </div>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item class="footer-actions">
+                <nz-form-control [nzSpan]="24">
+                    <div class="context-utton">
+                        <button
+                            [disabled]="!observatoryForm.valid || !observatoryForm.get('ObservatoryId').value"
+                            (click)="onOkButtonClick()" nz-button nzType="primary">
+                            Ok
+                        </button>
+                        <button (click)="onCancelButtonClick()" nz-button nzType="default"
+                            style="margin-left: 8px;">
+                            Cancel
+                        </button>
+                    </div>
+                </nz-form-control>
+            </nz-form-item>
+        </form>
+    </div>
+</div>
+</nz-spin>

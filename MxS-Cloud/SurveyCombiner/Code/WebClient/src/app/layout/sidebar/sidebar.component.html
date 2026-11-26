@@ -1,0 +1,128 @@
+<div class="wrapper">
+
+  <!-- <div class="sidebar-logo" style="display:flex;justify-content:space-between;width:100%">
+    <a href="">
+      <img src="icon.png" alt="logo">
+      <h1 class="sidebar-h1">Survey Combiner<br />
+      </h1>
+    </a>
+  </div>
+
+  <div class="status" style="z-index: 99;">
+    <div *ngIf="!!serverConnectionLight" class="server-status green"></div>
+    <div *ngIf="!serverConnectionLight" class="server-status red"></div>
+  </div> -->
+
+
+
+  <div class="survey-container">
+    <div class="filters">
+      <div class="filters-btn">
+        <button nz-button nzType="primary" [disabled]="isStartMemoryButtonDisabled" (click)="startMemoryProcess()">Start Memory Process</button>
+      </div>
+    
+      
+
+
+      <form nz-form [formGroup]="surveyForm">
+        
+        <div class="form-container">
+          <h4>Well / Run Selection</h4>
+        <nz-form-item>
+          <nz-form-label [nzSpan]="8" nzRequired>Well:</nz-form-label>
+          <nz-form-control>
+            <nz-select formControlName="well" (ngModelChange)="onWellChange()">
+              <nz-option *ngFor="let well of wells" [nzValue]="well.wellId" [nzLabel]="well.wellId"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label [nzSpan]="8" nzRequired>Run:</nz-form-label>
+          <nz-form-control>
+            <nz-select formControlName="run" (ngModelChange)="onRunChange()">
+              <nz-option *ngFor="let run of selectedWellRuns" [nzValue]="run.run" [nzLabel]="run.run"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+        </div>
+       
+      <div [ngClass]="isStartMemoryButtonDisabled ? 'error-border' : '' ">
+      <div class="form-container" >
+        <h4>Primary Survey [Input]</h4>
+        <nz-form-item>
+          <nz-form-label [nzSpan]="8" nzRequired>Record:</nz-form-label>
+          <nz-form-control>
+            <nz-select formControlName="primarySurveyRecord" (ngModelChange)="onRecordChange('primary')">
+              <nz-option *ngFor="let record of selectedRunPrimaryRecords" [nzValue]="record.record"
+                [nzLabel]="record.record"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label [nzSpan]="8" nzRequired>Description:</nz-form-label>
+          <nz-form-control>
+            <nz-select formControlName="primarySurveyDescription">
+              <nz-option *ngFor="let description of selectedRecordPrimaryDescriptions" [nzValue]="description"
+                [nzLabel]="description"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+      
+      <div class="form-container" >
+        <h4>Secondary Survey [Input]</h4>
+        <nz-form-item>
+          <nz-form-label [nzSpan]="8" nzRequired>Record:</nz-form-label>
+          <nz-form-control>
+            <nz-select formControlName="secondarySurveyRecord" (ngModelChange)="onRecordChange('secondary')">
+              <nz-option *ngFor="let record of selectedRunSecondaryRecords" [nzValue]="record.record"
+                [nzLabel]="record.record"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label [nzSpan]="8" nzRequired>Description:</nz-form-label>
+          <nz-form-control>
+            <nz-select formControlName="secondarySurveyDescription">
+              <nz-option *ngFor="let description of selectedRecordSecondaryDescriptions" [nzValue]="description"
+                [nzLabel]="description"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+        
+    </div>
+    
+      <div *ngIf="isStartMemoryButtonDisabled">
+        <label class="error-label">Both the record and description are the same for primary and secondary records.</label>
+      </div>
+      
+      <div  class="form-container">
+        <h4>Result Survey [Output]</h4>
+        <nz-form-item>
+          <nz-form-label [nzSpan]="8" nzRequired>Record:</nz-form-label>
+          <nz-form-control>
+            <nz-select formControlName="resultSurveyRecord" (ngModelChnage)="onRecordChange('result')">
+              <nz-option *ngFor="let record of selectedRunResultRecords" [nzValue]="record.record"
+                [nzLabel]="record.record"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label [nzSpan]="8" nzRequired>Description:</nz-form-label>
+          <nz-form-control [nzErrorTip]="'Result Description is required'">
+            <input nz-input formControlName="resultSurveyDescription" nzSize="small" type="text" />
+          </nz-form-control>
+        </nz-form-item>
+
+      </div>
+       
+      </form>
+    </div>
+
+
+  </div>

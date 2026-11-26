@@ -1,0 +1,114 @@
+      <ul *ngIf="contextMenuVisible"  
+    class="custom-context-menu"
+    [ngStyle]="{ top: contextMenuPosition.y + 'px', left: contextMenuPosition.x + 'px' }">
+  <li (click)="cutText()">Cut <span>Ctrl+X</span></li>
+  <li (click)="copyText()">Copy <span>Ctrl+C</span></li>
+  <li (click)="pasteText()">Paste <span>Ctrl+V</span></li>
+</ul>
+<form nz-form [formGroup]="validateQCLimitsForm">
+    <nz-form-item>
+        <nz-form-control [nzSpan]="24">
+            <!-- <label nz-checkbox formControlName="IsEnableStaticQc" (ngModelChange)="onEnableStaticQCChange()"
+                   [disabled]= "checkUIDisable()" >Enable Static QC</label> -->
+            <nz-form-item>
+             <label nz-checkbox formControlName="IsEnableStaticQc" (ngModelChange)="onEnableStaticQCChange()">Enable Static QC</label>
+            </nz-form-item>
+        </nz-form-control>
+    </nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="12" nzLabelAlign="left">Gt QC: +/-</nz-form-label>
+  <nz-form-control [nzSpan]="12">
+    <nz-input-group nzAddOnAfter="g">
+      <input
+        nz-input
+        type="number"
+        [value]="_internalUserCommonService.selectedWellDataForInternalUser.GtQcLimit"
+        (input)="_internalUserCommonService.selectedWellDataForInternalUser.GtQcLimit = $any($event.target).value"
+        (blur)="setDefaultIfEmpty('GtQcLimit'); formatToDecimal('GtQcLimit',4);" (input)="_internalUserCommonService.updateEditedWellStatus()"
+        [disabled]="!isStaticQCEnabled || _internalUserCommonService.isWellPropertiesLocked()"(contextmenu)="onRightClick($event)"
+      />
+    </nz-input-group>
+  </nz-form-control>
+</nz-form-item>
+
+    <nz-form-item>
+  <nz-form-label [nzSpan]="12" nzLabelAlign="left">Bt QC: +/-</nz-form-label>
+  <nz-form-control [nzSpan]="12">
+    <nz-input-group nzAddOnAfter="nT">
+      <input
+        nz-input
+        type="number"
+        [value]="_internalUserCommonService.selectedWellDataForInternalUser.BtQcLimit"
+        (input)="_internalUserCommonService.selectedWellDataForInternalUser.BtQcLimit = $any($event.target).value"
+        (blur)="setDefaultIfEmpty('BtQcLimit'); formatToDecimal('BtQcLimit',3);" (input)="_internalUserCommonService.updateEditedWellStatus()"
+        [disabled]="!isStaticQCEnabled || _internalUserCommonService.isWellPropertiesLocked()"(contextmenu)="onRightClick($event)"
+      />
+    </nz-input-group>
+  </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="12" nzLabelAlign="left">Dip QC: +/-</nz-form-label>
+  <nz-form-control [nzSpan]="12">
+    <nz-input-group nzAddOnAfter="°">
+      <input
+        nz-input
+        type="number"
+        [value]="_internalUserCommonService.selectedWellDataForInternalUser.DipQcLimit"
+        (input)="_internalUserCommonService.selectedWellDataForInternalUser.DipQcLimit = $any($event.target).value"
+        (blur)="setDefaultIfEmpty('DipQcLimit'); formatToDecimal('DipQcLimit',3);" (input)="_internalUserCommonService.updateEditedWellStatus()"
+        [disabled]="!isStaticQCEnabled || _internalUserCommonService.isWellPropertiesLocked()"(contextmenu)="onRightClick($event)"
+      />
+    </nz-input-group>
+  </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="12" nzLabelAlign="left">BtDip QC: +/-</nz-form-label>
+  <nz-form-control [nzSpan]="12">
+    <nz-input-group nzAddOnAfter="nT">
+      <input
+        nz-input
+        type="number"
+        [value]="_internalUserCommonService.selectedWellDataForInternalUser.BtDipQcLimit"
+        (input)="_internalUserCommonService.selectedWellDataForInternalUser.BtDipQcLimit = $any($event.target).value"
+        (blur)="setDefaultIfEmpty('BtDipQcLimit'); formatToDecimal('BtDipQcLimit',3);" (input)="_internalUserCommonService.updateEditedWellStatus()"
+        [disabled]="!isStaticQCEnabled || _internalUserCommonService.isWellPropertiesLocked()"(contextmenu)="onRightClick($event)"
+      />
+    </nz-input-group>
+  </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="12" nzLabelAlign="left">Low Azi/Inc QC: +/-</nz-form-label>
+  <nz-form-control [nzSpan]="12">
+    <nz-input-group nzAddOnAfter="°">
+      <input
+        nz-input
+        type="number"
+        [value]="_internalUserCommonService.selectedWellDataForInternalUser.LowAzimuthQcLimit"
+        (input)="_internalUserCommonService.selectedWellDataForInternalUser.LowAzimuthQcLimit = $any($event.target).value"
+        (blur)="setDefaultIfEmpty('LowAzimuthQcLimit'); formatToDecimal('LowAzimuthQcLimit',2);" (input)="_internalUserCommonService.updateEditedWellStatus()"
+        [disabled]="!isStaticQCEnabled || _internalUserCommonService.isWellPropertiesLocked()"(contextmenu)="onRightClick($event)"
+      />
+    </nz-input-group>
+  </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="12" nzLabelAlign="left">High Azi/Inc QC: +/-</nz-form-label>
+  <nz-form-control [nzSpan]="12">
+    <nz-input-group nzAddOnAfter="°">
+      <input
+        nz-input
+        type="number"
+        [value]="_internalUserCommonService.selectedWellDataForInternalUser.HighAzimuthQcLimit"
+        (input)="_internalUserCommonService.selectedWellDataForInternalUser.HighAzimuthQcLimit = $any($event.target).value"
+        (blur)="setDefaultIfEmpty('HighAzimuthQcLimit'); formatToDecimal('HighAzimuthQcLimit',2);" (input)="_internalUserCommonService.updateEditedWellStatus()"
+        [disabled]="!isStaticQCEnabled || _internalUserCommonService.isWellPropertiesLocked()"(contextmenu)="onRightClick($event)"
+      />
+    </nz-input-group>
+  </nz-form-control>
+</nz-form-item>
+</form>

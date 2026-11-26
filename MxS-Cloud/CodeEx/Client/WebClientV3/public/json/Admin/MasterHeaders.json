@@ -1,0 +1,46 @@
+[
+  {
+    "Order": 0,
+    "FriendlyName": "Name",
+    "Visible": true,
+    "Variable": "TemplateName",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 300,
+    "columnKey" : "TemplateName"
+  },
+  {
+    "Order": 1,
+    "FriendlyName": "Description",
+    "Visible": true,
+    "Variable": "Description",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 250,
+    "columnKey" : "Description"
+  },
+  {
+    "Order": 2,
+    "FriendlyName": "Type",
+    "Visible": true,
+    "Variable": "TemplateType",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 200,
+    "columnKey" : "TemplateType"
+  },
+  {
+    "Order": 3,
+    "FriendlyName": "Action",
+    "Visible": true,
+    "Variable": "Action",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 100,
+    "columnKey" : "Action"
+  }
+]

@@ -1,0 +1,53 @@
+<div style="padding: 10px">
+  <div class="header">
+    <div style="width: 250px">
+      <label>Log Type: </label>
+      <nz-select (ngModelChange)="getAvailableLogs($event)" [(ngModel)]="selectedLogs">
+        <nz-option *ngFor="let item of logTypeArr" [nzLabel]="item.label" [nzValue]="item.value">
+        </nz-option>
+      </nz-select>
+    </div>
+
+    <div style="width: 150px;">
+      <nz-input-group nzAddOnAfter="Hours">
+        <input type="number" nz-input [(ngModel)]="selectedLogTime" (ngModelChange)="checkMaxTime()" />
+      </nz-input-group>
+    </div>
+    <div>
+      <button nz-button nzType="primary" (click)="getAvailableLogs(this.selectedLogs)" [disabled]="disableLogBtn">Get
+        Latest Logs</button>
+    </div>
+
+    <div style="width: 250px;display: flex;gap: 5px;">
+      <nz-select [(ngModel)]="selectedDownloadFileExt">
+        <nz-option *ngFor="let item of downloadLogArr" [nzLabel]="item.label" [nzValue]="item.value">
+        </nz-option>
+      </nz-select>
+      <button nz-button nzType="primary" (click)="exportToFile(selectedDownloadFileExt)"
+        [disabled]="disableLogBtn">Download Logs</button>
+    </div>
+  </div>
+
+  <div class="logs">
+    <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="1" [nzData]="LogsDataArrTemp"
+      [nzVirtualForTrackBy]="trackByIndex" [nzFrontPagination]="false" [nzShowPagination]="false"
+      [nzScroll]="{ x: '100%', y: '79vh' }" nzSize="small">
+      <thead>
+        <tr>
+          <th nzLeft nzWidth="100px">Date & Time</th>
+          <th nzLeft nzWidth="350px">Logs</th>
+          <th nzLeft nzWidth="500px">Path</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-template nz-virtual-scroll let-data let-index="index">
+          <tr>
+            <td nzLeft>{{ data[0] | date: 'dd/MM/YYYY hh:mm:ss aa'}}</td>
+            <td nzLeft>{{ data[1] }}</td>
+            <td nzLeft>{{ data[2] }}</td>
+          </tr>
+        </ng-template>
+      </tbody>
+    </nz-table>
+  </div>
+</div>

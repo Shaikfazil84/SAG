@@ -1,0 +1,93 @@
+.flex-container {
+    display: flex;
+    align-items: center;
+}
+
+.align-label {
+    width: 60px;
+    margin-right: 8px;
+    display: inline-block;
+}
+
+.align-input {
+    width: 80px;
+}
+
+.menu-container {
+    padding: 0px 5px;
+}
+
+.customer-data {
+    padding-top: 15px;
+}
+
+.right-header {
+    nz-select {
+        min-width: 150px !important;
+        width: 150px !important;
+    }
+    
+    .well-select-item {
+        min-width: 400px;
+        margin-right: 25px;
+        
+        .wide-select {
+            min-width: 350px !important;
+            width: 100% !important;
+        }
+    }
+    
+    .template-form {
+        .template-select-item {
+            min-width: 450px;
+            margin-right: 25px;
+            
+            .wide-select {
+                min-width: 400px !important;
+                width: 100% !important;
+            }
+            .wide-selects {
+                width: 100% !important;
+            }
+        }
+    }
+}
+
+.flex {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+}
+
+.td-width {
+    width: 200px;
+}
+
+.customerLabel-width {
+    width: 250px;
+}
+
+.err-message {
+    color: red;
+}
+
+.customerImage-width {
+    max-width: 40px;
+    max-height: 40px;
+}
+/* Make select full width */
+.wide-select {
+  width: 100%;
+}
+
+/* 🔑 FIX: Allow arrow click */
+nz-select .ant-select-arrow {
+  pointer-events: auto !important;
+  cursor: pointer;
+}
+
+/* Prevent label overlay blocking clicks */
+.template-select-item nz-form-label {
+  pointer-events: none;
+}

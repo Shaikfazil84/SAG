@@ -1,0 +1,1361 @@
+<nz-tabset class="properties-form" (nzSelectChange)="onTabChange($event)">
+  <!-- <nz-tab nzTitle="Series">
+    <h4>All Series</h4>
+    <div>
+      <form nz-form [formGroup]="seriesForm">
+        <div class="checkbox-container">
+          <label formControlName="pointLabels" nz-checkbox>Point Labels</label>
+          <label formControlName="showPumpStatus" nz-checkbox
+            >Show Pump Status</label
+          >
+        </div>
+        <div nz-row [nzGutter]="10">
+          <div nz-col nzSpan="12">
+            <nz-divider nzText="Line" nzOrientation="left"></nz-divider>
+          </div>
+          <div nz-col nzSpan="12">
+            <nz-divider nzText="Marker" nzOrientation="left"></nz-divider>
+          </div>
+        </div>
+        <div nz-row [nzGutter]="16">
+          <div nz-col nzSpan="12">
+            <nz-form-item>
+              <nz-form-label [nzSpan]="5">Color</nz-form-label>
+              <nz-form-control [nzSpan]="19">
+                <nz-select
+                  formControlName="color"
+                  [nzSuffixIcon]="extraLockIcon"
+                  nzSize="small"
+                >
+                  <nz-option></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div nz-col nzSpan="12">
+            <nz-form-item>
+              <nz-form-label [nzSpan]="5">Shape</nz-form-label>
+              <nz-form-control [nzSpan]="19">
+                <nz-select
+                  formControlName="shape"
+                  [nzSuffixIcon]="extraLockIcon"
+                  nzSize="small"
+                >
+                  <nz-option></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+        <div nz-row [nzGutter]="16">
+          <div nz-col nzSpan="12">
+            <nz-form-item>
+              <nz-form-label [nzSpan]="5">Style</nz-form-label>
+              <nz-form-control [nzSpan]="19">
+                <nz-select
+                  formControlName="style"
+                  [nzSuffixIcon]="extraLockIcon"
+                  nzSize="small"
+                >
+                  <nz-option></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div nz-col nzSpan="12">
+            <nz-form-item>
+              <nz-form-label [nzSpan]="5">Size</nz-form-label>
+              <nz-form-control [nzSpan]="19">
+                <nz-input-number
+                  formControlName="size"
+                  [nzMin]="1"
+                  [nzStep]="1"
+                  [nzSize]="'small'"
+                ></nz-input-number>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+        <div nz-row [nzGutter]="16">
+          <div nz-col nzSpan="12">
+            <nz-form-item>
+              <nz-form-label [nzSpan]="5">Weight</nz-form-label>
+              <nz-form-control [nzSpan]="19">
+                <nz-select
+                  formControlName="weight"
+                  [nzSuffixIcon]="extraLockIcon"
+                  nzSize="small"
+                >
+                  <nz-option></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div nz-col nzSpan="12"></div>
+        </div>
+      </form>
+    </div>
+  </nz-tab> -->
+  <nz-tab nzTitle="X Axis"  *ngIf="checkIfNaN(defaultXAxisConfiguration.min)">
+    <ng-template nz-tab>
+    <div nz-row [nzGutter]="10">
+      <div nz-col nzSpan="12">
+        <nz-divider nzText="Scale" nzOrientation="left"></nz-divider>
+      </div>
+      <div nz-col nzSpan="12">
+        <nz-divider nzText="Gridlines/Tickmarkssssss" nzOrientation="left"></nz-divider>
+      </div>
+    </div>
+    <form class="properties-form" nz-form [formGroup]="xAxisForm">
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Step</nz-form-label>
+            <nz-form-control [nzSpan]="12">
+              <input nzSize="small" type="number" nz-input formControlName="step" placeholder="Auto">
+            </nz-form-control>
+            <nz-form-label  *ngIf="!showXAxisResetBtn['step']"  [nzNoColon]="true" [nzSpan]="4">Auto</nz-form-label>
+            <nz-form-label  *ngIf="showXAxisResetBtn['step']"  (click)="handleResetButtonClick('step', 'xAxis')"  [nzNoColon]="true" [nzSpan]="4">Reset</nz-form-label>
+          </nz-form-item>
+        </div>
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-control>
+              <label formControlName="showGridlines" nz-checkbox>Show Gridlines</label>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Minimum</nz-form-label>
+            <nz-form-control [nzSpan]="12">
+              <input nzSize="small" type="number" nz-input formControlName="minimum" placeholder="Auto">
+            </nz-form-control>
+            <nz-form-label *ngIf="!showXAxisResetBtn['minimum']" [nzNoColon]="true" [nzSpan]="4">Auto</nz-form-label>
+            <nz-form-label *ngIf="showXAxisResetBtn['minimum']" (click)="handleResetButtonClick('minimum', 'xAxis')"  [nzNoColon]="true" [nzSpan]="4">Reset</nz-form-label>
+          </nz-form-item>
+        </div>
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Tickmark</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <nz-select formControlName="tickMark" nzSize="small">
+                <nz-option *ngFor="let option of mxSTickMark | enumKeyValueList | alphabeticalSort:'name'" [nzValue]="option.index" [nzLabel]="option.name"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Maximum</nz-form-label>
+            <nz-form-control [nzSpan]="12">
+              <input nzSize="small" type="number" nz-input formControlName="maximum" placeholder="Auto">
+            </nz-form-control>
+            <nz-form-label *ngIf="!showXAxisResetBtn['maximum']" [nzNoColon]="true" [nzSpan]="4">Auto</nz-form-label>
+            <nz-form-label *ngIf="showXAxisResetBtn['maximum']" (click)="handleResetButtonClick('maximum', 'xAxis')"  [nzNoColon]="true" [nzSpan]="4">Reset</nz-form-label>
+          </nz-form-item>
+        </div>
+
+        <!-- <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Color</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <nz-select [nzCustomTemplate]="xColorTemplate" nzSize="small" formControlName="color" [nzOptionHeightPx]="300">
+                <ng-container *ngIf="!isAdvanced else advancedContainer">
+                  <nz-option nzCustomContent nzLabel="" nzValue="xAxisColorCode">
+                    <div class="color-container">
+                      <div nz-button *ngFor="let color of colors" nzType="text" nz-tooltip [nzTooltipTitle]="color.name" class="color-box" [style.background]="color.hexCode" (click)="getColorCode('xAxisColorCode', color.hexCode)" ></div>
+                    </div>
+                    <nz-divider class="divider"></nz-divider>
+                    <button (click)="onColorBtnClick('isAdvanced', $event, true)" nz-button nzSize="small" nzBlock nzType="primary">Advanced</button>
+                  </nz-option>
+                </ng-container>
+                <ng-template #advancedContainer>
+                  <nz-option nzCustomContent nzLabel="" (click)="onNgxPickerClick($event)">
+                    <span [(colorPicker)]="ngxPickerColor" cpWidth="170px" (colorPickerChange)="onNgxChangeColor('xAxisColorCode', $event)" [style.background]="ngxPickerColor" [cpToggle]="true"
+                          [cpDialogDisplay]="'inline'" ></span>
+                    <nz-divider class="divider"></nz-divider>
+                    <button nz-button (click)="onColorBtnClick('isAdvanced', $event, false)" nzSize="small" nzBlock nzType="primary">Standard</button>
+                  </nz-option>
+                </ng-template>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+          <ng-template #xColorTemplate let-selected>
+            <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+              <line [attr.x1]="currAttributes.x1" [attr.y1]="currAttributes.y1" [attr.x2]="currAttributes.x2" [attr.y2]="currAttributes.y2" [attr.stroke]="xAxisColorCode" stroke-width="7"  />
+            </svg>
+          </ng-template>
+        </div> -->
+
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Color</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <nz-color-picker nzShowText nzSize="small" formControlName="color"></nz-color-picker>
+              <!-- <nz-select [nzCustomTemplate]="xColorTemplate" nzSize="small" formControlName="color" [nzOptionHeightPx]="300">
+                <ng-container *ngIf="!isAdvanced else advancedContainer">
+                  <nz-option nzCustomContent nzLabel="" nzValue="1">
+                    <div class="color-container">
+                      <div nz-button *ngFor="let color of colors" nzType="text" nz-tooltip [nzTooltipTitle]="color.name" class="color-box" [style.background]="color.hexCode" (click)="getColorCode('xAxisColorCode', color.hexCode)"></div>
+                    </div>
+                    <nz-divider class="divider"></nz-divider>
+                    <button (click)="onColorBtnClick('isAdvanced', $event, true)" nz-button nzSize="small" nzBlock nzType="primary">Advanced</button>
+                  </nz-option>
+                </ng-container>
+                <ng-template #advancedContainer>
+                  <nz-option nzCustomContent nzLabel="" (click)="onNgxPickerClick($event)">
+                    <span [(colorPicker)]="ngxPickerColor" cpWidth="170px" (colorPickerChange)="onNgxChangeColor('xAxisColorCode', $event)" [style.background]="ngxPickerColor" [cpToggle]="true"
+                          [cpDialogDisplay]="'inline'" ></span>
+                    <nz-divider class="divider"></nz-divider>
+                    <button nz-button (click)="onColorBtnClick('isAdvanced', $event, false)" nzSize="small" nzBlock nzType="primary">Standard</button>
+                  </nz-option>
+                </ng-template>
+              </nz-select> -->
+            </nz-form-control>
+          </nz-form-item>
+          <!-- <ng-template #xColorTemplate let-selected>
+            <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+              <line [attr.x1]="currAttributes.x1" [attr.y1]="currAttributes.y1" [attr.x2]="currAttributes.x2" [attr.y2]="currAttributes.y2" [attr.stroke]="xAxisColorCode" stroke-width="7"  />
+            </svg>
+          </ng-template> -->
+       </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Decimals</nz-form-label>
+            <nz-form-control [nzSpan]="12">
+              <nz-input-number [nzSize]="'small'" [nzMin]="1" [nzStep]="1" formControlName="decimals"></nz-input-number>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Style</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <nz-select formControlName="style" nzSize="small" (ngModelChange)="onStyleChange($event)">
+                <nz-option *ngFor="let item of defaultXYAxisFormStyle | alphabeticalSort:'name'" [nzLabel]="item.name" [nzValue]="item.value"></nz-option>
+              </nz-select>
+              <!-- <nz-select formControlName="style" nzSize="small" [nzCustomTemplate]="xAxisStyleTemplate" (ngModelChange)="onStyleChange($event)">
+                <nz-option nzCustomContent nzLabel="" nzValue="1">
+                  <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="1" x2="30" y2="1" [attr.stroke]="xAxisColorCode" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="2">
+                  <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="1" x2="30" y2="1" stroke-dasharray="4" [attr.stroke]="xAxisColorCode" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="3">
+                  <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="1" x2="30" y2="1" stroke-dasharray="1 1" [attr.stroke]="xAxisColorCode" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="4">
+                  <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="1" x2="30" y2="1" stroke-dasharray="2 1" [attr.stroke]="xAxisColorCode" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="5">
+                  <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="1" x2="30" y2="1" stroke-dasharray="2 1 1" [attr.stroke]="xAxisColorCode" />
+                  </svg>
+                </nz-option>
+              </nz-select> -->
+            </nz-form-control>
+          </nz-form-item>
+          <!-- <ng-template #xAxisStyleTemplate let-selected>
+            <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+              <line [attr.x1]="currAttributes.x1" [attr.y1]="currAttributes.y1" [attr.x2]="currAttributes.x2" [attr.y2]="currAttributes.y2" [attr.stroke-dasharray]="currAttributes.strokeDasharray" [attr.stroke]="xAxisColorCode" />
+            </svg>
+          </ng-template> -->
+        </div>
+
+
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12" nzOffset="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Weight</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <input type="number" nz-input formControlName="weight" nzSize="small" (ngModelChange)="onWidthChange($event)" />
+              <!-- <nz-select formControlName="weight" nzSize="small" [nzCustomTemplate]="xWeightTemplate" (ngModelChange)="onWidthChange($event)">
+                <nz-option nzCustomContent nzLabel="" nzValue="1">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="xAxisColorCode" stroke-width="0.1" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="2">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="xAxisColorCode" stroke-width="0.5" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="3">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="xAxisColorCode" stroke-width="0.5" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="4">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="xAxisColorCode" stroke-width="1" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="5">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="xAxisColorCode" stroke-width="2" />
+                  </svg>
+                </nz-option>
+
+                <nz-option nzCustomContent nzLabel="" nzValue="10">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="xAxisColorCode" stroke-width="2" />
+                  </svg>
+                </nz-option>
+
+              </nz-select> -->
+            </nz-form-control>
+          </nz-form-item>
+          <!-- <ng-template #xWeightTemplate let-selected>
+            <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+              <line [attr.x1]="currWidthAttributes.x1" [attr.y1]="currWidthAttributes.y1" [attr.x2]="currWidthAttributes.x2" [attr.y2]="currWidthAttributes.y2" [attr.stroke-width]="currWidthAttributes.strokeWidth" [attr.stroke]="xAxisColorCode" />
+            </svg>
+          </ng-template> -->
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12" nzOffset="12">
+          <nz-form-item>
+            <nz-form-control [nzSpan]="12">
+              <label formControlName="interlaced"  nz-checkbox>Interlaced</label>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12" nzOffset="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Color</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <nz-select [nzCustomTemplate]="interlacedColorTemplate" nzSize="small" [nzOptionHeightPx]="300" formControlName="interlacedColor">
+                <ng-container *ngIf="!xIsInterlacedAdvanced else interlacedAdvanced">
+                  <nz-option nzCustomContent [nzValue]="xAxisInterlacedColorCode" nzLabel="">
+                    <div class="color-container">
+                      <div nz-button *ngFor="let color of colors" nzType="text" nz-tooltip [nzTooltipTitle]="color.name" class="color-box" [style.background]="color.hexCode" (click)="getColorCode('xAxisInterlacedColorCode',color.hexCode)"></div>
+                    </div>
+                    <nz-divider class="divider"></nz-divider>
+                    <button (click)="onColorBtnClick('xIsInterlacedAdvanced', $event, true)" nz-button nzSize="small" nzBlock nzType="primary">Advanced</button>
+                  </nz-option>
+                </ng-container>
+                <ng-template #interlacedAdvanced>
+                  <nz-option [nzValue]="xAxisInterlacedColorCode" [nzLabel]="'Custom'" nzCustomContent (click)="onNgxPickerClick($event)">
+                    <span [(colorPicker)]="xAxisInterlacedColorCode" cpWidth="170px" (colorPickerChange)="onNgxChangeColor('xAxisInterlacedColorCode', $event)" [style.background]="xAxisInterlacedColorCode" [cpToggle]="true"
+                          [cpDialogDisplay]="'inline'" ></span>
+                    <nz-divider class="divider"></nz-divider>
+                    <button nz-button (click)="onColorBtnClick('xIsInterlacedAdvanced', $event, false)" nzSize="small" nzBlock nzType="primary">Standard</button>
+                  </nz-option>
+                </ng-template>
+              </nz-select>
+
+            </nz-form-control>
+          </nz-form-item>
+          <ng-template #interlacedColorTemplate let-selected>
+            <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+              <line [attr.x1]="currAttributes.x1" [attr.y1]="currAttributes.y1" [attr.x2]="currAttributes.x2" [attr.y2]="currAttributes.y2" [attr.stroke]="xAxisInterlacedColorCode" stroke-width="7" />
+            </svg>
+          </ng-template>
+        </div>
+      </div>
+
+      <div class="reset-btn">
+        <button nz-button (click)="resetForm($event,xAxisForm)">Default</button>
+      </div>
+    </form> 
+  </ng-template>
+  </nz-tab>
+  <nz-tab nzTitle="Y Axis"  *ngIf="checkIfNaN(defaultYAxisConfiguration.min)">
+    <ng-template nz-tab>
+    <button nz-button nzType="primary" nzSize="small">{{yAxisTitle}}</button>
+    <div nz-row [nzGutter]="10">
+      <div nz-col nzSpan="12">
+        <nz-divider nzText="Scale" nzOrientation="left"></nz-divider>
+      </div>
+      <div nz-col nzSpan="12">
+        <nz-divider nzText="Gridlines/Tickmarks" nzOrientation="left"></nz-divider>
+      </div>
+    </div>
+    <form class="properties-form" nz-form [formGroup]="yAxisForm">
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Step</nz-form-label>
+            <nz-form-control [nzSpan]="12">
+              <input nzSize="small" type="number" nz-input formControlName="step" placeholder="Auto">
+            </nz-form-control>
+            <nz-form-label *ngIf="!showYAxisResetBtn['step']" [nzNoColon]="true" [nzSpan]="4">Auto</nz-form-label>
+            <nz-form-label *ngIf="showYAxisResetBtn['step']" (click)="handleResetButtonClick('step', 'yAxis')"  [nzNoColon]="true" [nzSpan]="4">Reset</nz-form-label>
+          </nz-form-item>
+        </div>
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-control>
+              <label formControlName="showGridlines" nz-checkbox>Show Gridlines</label>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Minimum</nz-form-label>
+            <nz-form-control [nzSpan]="12">
+              <input (change)="onYAxisMinChange()" nzSize="small" type="number" nz-input formControlName="minimum" placeholder="Auto">
+            </nz-form-control>
+            <nz-form-label *ngIf="!showYAxisResetBtn['minimum']" [nzNoColon]="true" [nzSpan]="4">Auto</nz-form-label>
+            <nz-form-label *ngIf="showYAxisResetBtn['minimum']" (click)="handleResetButtonClick('minimum', 'yAxis')"  [nzNoColon]="true" [nzSpan]="4">Reset</nz-form-label>
+          </nz-form-item>
+        </div>
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Tickmark</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <nz-select formControlName="tickMark" nzSize="small">
+                <nz-option *ngFor="let option of mxSTickMark | enumKeyValueList | alphabeticalSort:'name'" [nzValue]="option.index" [nzLabel]="option.name"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Maximum</nz-form-label>
+            <nz-form-control [nzSpan]="12">
+              <input nzSize="small" type="number" nz-input formControlName="maximum" placeholder="Auto">
+            </nz-form-control>
+            <nz-form-label *ngIf="!showYAxisResetBtn['maximum']" [nzNoColon]="true" [nzSpan]="4">Auto</nz-form-label>
+            <nz-form-label *ngIf="showYAxisResetBtn['maximum']" (click)="handleResetButtonClick('maximum', 'yAxis')"  [nzNoColon]="true" [nzSpan]="4">Reset</nz-form-label>
+          </nz-form-item>
+        </div>
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Color</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <nz-color-picker nzShowText nzSize="small" formControlName="color"></nz-color-picker>
+              <!-- <nz-select [nzCustomTemplate]="yColorTemplate" nzSize="small" formControlName="color" [nzOptionHeightPx]="300">
+                <ng-container *ngIf="!isAdvanced else advancedContainer">
+                  <nz-option nzCustomContent nzLabel="" nzValue="1">
+                    <div class="color-container">
+                      <div nz-button *ngFor="let color of colors" nzType="text" nz-tooltip [nzTooltipTitle]="color.name" class="color-box" [style.background]="color.hexCode" (click)="getColorCode('yAxisColorCode', color.hexCode)"></div>
+                    </div>
+                    <nz-divider class="divider"></nz-divider>
+                    <button (click)="onColorBtnClick('isAdvanced', $event, true)" nz-button nzSize="small" nzBlock nzType="primary">Advanced</button>
+                  </nz-option>
+                </ng-container>
+                <ng-template #advancedContainer>
+                  <nz-option nzCustomContent nzLabel="" (click)="onNgxPickerClick($event)">
+                    <span [(colorPicker)]="ngxPickerColor" cpWidth="170px" (colorPickerChange)="onNgxChangeColor('yAxisColorCode', $event)" [style.background]="ngxPickerColor" [cpToggle]="true"
+                          [cpDialogDisplay]="'inline'" ></span>
+                    <nz-divider class="divider"></nz-divider>
+                    <button nz-button (click)="onColorBtnClick('isAdvanced', $event, false)" nzSize="small" nzBlock nzType="primary">Standard</button>
+                  </nz-option>
+                </ng-template>
+              </nz-select> -->
+            </nz-form-control>
+          </nz-form-item>
+          <!-- <ng-template #yColorTemplate let-selected>
+            <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+              <line [attr.x1]="currAttributes.x1" [attr.y1]="currAttributes.y1" [attr.x2]="currAttributes.x2" [attr.y2]="currAttributes.y2" [attr.stroke]="yAxisColorCode" stroke-width="7"  />
+            </svg>
+          </ng-template> -->
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Decimals</nz-form-label>
+            <nz-form-control [nzSpan]="12">
+              <nz-input-number [nzSize]="'small'" [nzMin]="1" [nzStep]="1" formControlName="decimals"></nz-input-number>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Style</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <nz-select formControlName="style" nzSize="small" (ngModelChange)="onStyleChange($event)">
+                <nz-option *ngFor="let item of defaultXYAxisFormStyle | alphabeticalSort:'name'" [nzLabel]="item.name" [nzValue]="item.value"></nz-option>
+              </nz-select>
+              <!-- <nz-select formControlName="style" nzSize="small" [nzCustomTemplate]="yAxisStyleTemplate" (ngModelChange)="onStyleChange($event)">
+                <nz-option nzCustomContent nzLabel="" nzValue="1">
+                  <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="1" x2="30" y2="1" [attr.stroke]="yAxisColorCode" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="2">
+                  <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="1" x2="30" y2="1" stroke-dasharray="4" [attr.stroke]="yAxisColorCode" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="3">
+                  <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="1" x2="30" y2="1" stroke-dasharray="1 1" [attr.stroke]="yAxisColorCode" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="4">
+                  <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="1" x2="30" y2="1" stroke-dasharray="2 1" [attr.stroke]="yAxisColorCode" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="5">
+                  <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="1" x2="30" y2="1" stroke-dasharray="2 1 1" [attr.stroke]="yAxisColorCode" />
+                  </svg>
+                </nz-option>
+              </nz-select> -->
+            </nz-form-control>
+          </nz-form-item>
+          <!-- <ng-template #yAxisStyleTemplate let-selected>
+            <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+              <line [attr.x1]="currAttributes.x1" [attr.y1]="currAttributes.y1" [attr.x2]="currAttributes.x2" [attr.y2]="currAttributes.y2" [attr.stroke-dasharray]="currAttributes.strokeDasharray" [attr.stroke]="yAxisColorCode" />
+            </svg>
+          </ng-template> -->
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12" nzOffset="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Weight</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <input type="number" nz-input formControlName="weight" nzSize="small" (ngModelChange)="onWidthChange($event)" />
+              <!-- <nz-select formControlName="weight" nzSize="small" [nzCustomTemplate]="yWeightTemplate" (ngModelChange)="onWidthChange($event)">
+                <nz-option nzCustomContent nzLabel="" nzValue="1">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="yAxisColorCode" stroke-width="0.1" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="2">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="yAxisColorCode" stroke-width="0.5" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="3">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="yAxisColorCode" stroke-width="0.5" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="4">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="yAxisColorCode" stroke-width="1" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="5">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="yAxisColorCode" stroke-width="2" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="10">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="yAxisColorCode" stroke-width="2" />
+                  </svg>
+                </nz-option>
+              </nz-select> -->
+            </nz-form-control>
+          </nz-form-item>
+          <!-- <ng-template #yWeightTemplate let-selected>
+            <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+              <line [attr.x1]="currWidthAttributes.x1" [attr.y1]="currWidthAttributes.y1" [attr.x2]="currWidthAttributes.x2" [attr.y2]="currWidthAttributes.y2" [attr.stroke-width]="currWidthAttributes.strokeWidth" [attr.stroke]="yAxisColorCode" />
+            </svg>
+          </ng-template> -->
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12" nzOffset="12">
+          <nz-form-item>
+            <nz-form-control [nzSpan]="12">
+              <label formControlName="interlaced"  nz-checkbox>Interlaced</label>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12" nzOffset="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Color</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <nz-select [nzCustomTemplate]="yInterlacedColorTemplate" nzSize="small" [nzOptionHeightPx]="300" formControlName="interlacedColor">
+                <ng-container *ngIf="!yIsInterlacedAdvanced else yInterlacedAdvanced">
+                  <nz-option nzCustomContent [nzValue]="yAxisInterlacedColorCode" nzLabel="">
+                    <div class="color-container">
+                      <div nz-button *ngFor="let color of colors" nzType="text" nz-tooltip [nzTooltipTitle]="color.name" class="color-box" [style.background]="color.hexCode" (click)="getColorCode('yAxisInterlacedColorCode',color.hexCode)"></div>
+                    </div>
+                    <nz-divider class="divider"></nz-divider>
+                    <button (click)="onColorBtnClick('yIsInterlacedAdvanced', $event, true)" nz-button nzSize="small" nzBlock nzType="primary">Advanced</button>
+                  </nz-option>
+                </ng-container>
+                <ng-template #yInterlacedAdvanced>
+                  <nz-option [nzValue]="yAxisInterlacedColorCode" [nzLabel]="'Custom'" nzCustomContent (click)="onNgxPickerClick($event)">
+                    <span [(colorPicker)]="yAxisInterlacedColorCode" cpWidth="170px" (colorPickerChange)="onNgxChangeColor('yAxisInterlacedColorCode', $event)" [style.background]="yAxisInterlacedColorCode" [cpToggle]="true"
+                          [cpDialogDisplay]="'inline'" ></span>
+                    <nz-divider class="divider"></nz-divider>
+                    <button nz-button (click)="onColorBtnClick('yIsInterlacedAdvanced', $event, false)" nzSize="small" nzBlock nzType="primary">Standard</button>
+                  </nz-option>
+                </ng-template>
+              </nz-select>
+
+            </nz-form-control>
+          </nz-form-item>
+          <ng-template #yInterlacedColorTemplate let-selected>
+            <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+              <line [attr.x1]="currAttributes.x1" [attr.y1]="currAttributes.y1" [attr.x2]="currAttributes.x2" [attr.y2]="currAttributes.y2" [attr.stroke]="yAxisInterlacedColorCode" stroke-width="7" />
+            </svg>
+          </ng-template>
+        </div>
+      </div>
+      <div class="reset-btn">
+        <button nz-button (click)="resetForm($event,yAxisForm)">Default</button>
+      </div>
+    </form> 
+    </ng-template>
+  </nz-tab>
+
+  <nz-tab nzTitle="Second Y Axis"   *ngIf="checkIfNaN(defaultSecondYAxisConfiguration.min)">
+    <ng-template nz-tab>
+    <button nz-button nzType="primary" nzSize="small">{{y2AxisTitle}}</button>
+    <div nz-row [nzGutter]="10">
+      <div nz-col nzSpan="12">
+        <nz-divider nzText="Scale" nzOrientation="left"></nz-divider>
+      </div>
+      <div nz-col nzSpan="12">
+        <nz-divider nzText="Gridlines/Tickmarks" nzOrientation="left"></nz-divider>
+      </div>
+    </div>
+    <form class="properties-form" nz-form [formGroup]="secondYAxisForm">
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Step</nz-form-label>
+            <nz-form-control [nzSpan]="12">
+              <input nzSize="small" type="number" nz-input formControlName="step">
+            </nz-form-control>
+            <nz-form-label *ngIf="!showSecondYAxisResetBtn['step']" [nzNoColon]="true" [nzSpan]="4">Auto</nz-form-label>
+            <nz-form-label *ngIf="showSecondYAxisResetBtn['step']" (click)="handleResetButtonClick('step', 'secondYAxis')"  [nzNoColon]="true" [nzSpan]="4">Reset</nz-form-label>
+          </nz-form-item>
+        </div>
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-control>
+              <label formControlName="showGridlines" nz-checkbox>Show Gridlines</label>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Minimum</nz-form-label>
+            <nz-form-control [nzSpan]="12">
+              <input (change)="onYAxisMinChange()" nzSize="small" type="number" nz-input formControlName="minimum">
+            </nz-form-control>
+            <nz-form-label *ngIf="!showSecondYAxisResetBtn['minimum']" [nzNoColon]="true" [nzSpan]="4">Auto</nz-form-label>
+            <nz-form-label *ngIf="showSecondYAxisResetBtn['minimum']" (click)="handleResetButtonClick('minimum', 'secondYAxis')"  [nzNoColon]="true" [nzSpan]="4">Reset</nz-form-label>
+          </nz-form-item>
+        </div>
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Tickmark</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <nz-select formControlName="tickMark" nzSize="small">
+                <nz-option *ngFor="let option of mxSTickMark | enumKeyValueList | alphabeticalSort:'name'" [nzValue]="option.index" [nzLabel]="option.name"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Maximum</nz-form-label>
+            <nz-form-control [nzSpan]="12">
+              <input nzSize="small" type="number" nz-input formControlName="maximum">
+            </nz-form-control>
+            <nz-form-label *ngIf="!showSecondYAxisResetBtn['maximum']" [nzNoColon]="true" [nzSpan]="4">Auto</nz-form-label>
+            <nz-form-label *ngIf="showSecondYAxisResetBtn['maximum']" (click)="handleResetButtonClick('maximum', 'secondYAxis')"  [nzNoColon]="true" [nzSpan]="4">Reset</nz-form-label>
+          </nz-form-item>
+        </div>
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Color</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <nz-color-picker nzShowText nzSize="small" formControlName="color"></nz-color-picker>
+              <!-- <nz-select [nzCustomTemplate]="yColorTemplate" nzSize="small" formControlName="color" [nzOptionHeightPx]="300">
+                <ng-container *ngIf="!isAdvanced else advancedContainer">
+                  <nz-option nzCustomContent nzLabel="" nzValue="1">
+                    <div class="color-container">
+                      <div nz-button *ngFor="let color of colors" nzType="text" nz-tooltip [nzTooltipTitle]="color.name" class="color-box" [style.background]="color.hexCode" (click)="getColorCode('yAxisColorCode', color.hexCode)"></div>
+                    </div>
+                    <nz-divider class="divider"></nz-divider>
+                    <button (click)="onColorBtnClick('isAdvanced', $event, true)" nz-button nzSize="small" nzBlock nzType="primary">Advanced</button>
+                  </nz-option>
+                </ng-container>
+                <ng-template #advancedContainer>
+                  <nz-option nzCustomContent nzLabel="" (click)="onNgxPickerClick($event)">
+                    <span [(colorPicker)]="ngxPickerColor" cpWidth="170px" (colorPickerChange)="onNgxChangeColor('yAxisColorCode', $event)" [style.background]="ngxPickerColor" [cpToggle]="true"
+                          [cpDialogDisplay]="'inline'" ></span>
+                    <nz-divider class="divider"></nz-divider>
+                    <button nz-button (click)="onColorBtnClick('isAdvanced', $event, false)" nzSize="small" nzBlock nzType="primary">Standard</button>
+                  </nz-option>
+                </ng-template>
+              </nz-select> -->
+            </nz-form-control>
+          </nz-form-item>
+          <!-- <ng-template #yColorTemplate let-selected>
+            <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+              <line [attr.x1]="currAttributes.x1" [attr.y1]="currAttributes.y1" [attr.x2]="currAttributes.x2" [attr.y2]="currAttributes.y2" [attr.stroke]="yAxisColorCode" stroke-width="7"  />
+            </svg>
+          </ng-template> -->
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Decimals</nz-form-label>
+            <nz-form-control [nzSpan]="12">
+              <nz-input-number [nzSize]="'small'" [nzMin]="1" [nzStep]="1" formControlName="decimals"></nz-input-number>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Style</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <nz-select formControlName="style" nzSize="small" (ngModelChange)="onStyleChange($event)">
+                <nz-option *ngFor="let item of defaultXYAxisFormStyle | alphabeticalSort:'name'" [nzLabel]="item.name" [nzValue]="item.value"></nz-option>
+              </nz-select>
+              <!-- <nz-select formControlName="style" nzSize="small" [nzCustomTemplate]="yAxisStyleTemplate" (ngModelChange)="onStyleChange($event)">
+                <nz-option nzCustomContent nzLabel="" nzValue="1">
+                  <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="1" x2="30" y2="1" [attr.stroke]="yAxisColorCode" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="2">
+                  <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="1" x2="30" y2="1" stroke-dasharray="4" [attr.stroke]="yAxisColorCode" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="3">
+                  <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="1" x2="30" y2="1" stroke-dasharray="1 1" [attr.stroke]="yAxisColorCode" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="4">
+                  <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="1" x2="30" y2="1" stroke-dasharray="2 1" [attr.stroke]="yAxisColorCode" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="5">
+                  <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="1" x2="30" y2="1" stroke-dasharray="2 1 1" [attr.stroke]="yAxisColorCode" />
+                  </svg>
+                </nz-option>
+              </nz-select> -->
+            </nz-form-control>
+          </nz-form-item>
+          <!-- <ng-template #yAxisStyleTemplate let-selected>
+            <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+              <line [attr.x1]="currAttributes.x1" [attr.y1]="currAttributes.y1" [attr.x2]="currAttributes.x2" [attr.y2]="currAttributes.y2" [attr.stroke-dasharray]="currAttributes.strokeDasharray" [attr.stroke]="yAxisColorCode" />
+            </svg>
+          </ng-template> -->
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12" nzOffset="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Weight</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <input type="number" nz-input formControlName="weight" nzSize="small" (ngModelChange)="onWidthChange($event)" />
+              <!-- <nz-select formControlName="weight" nzSize="small" [nzCustomTemplate]="yWeightTemplate" (ngModelChange)="onWidthChange($event)">
+                <nz-option nzCustomContent nzLabel="" nzValue="1">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="yAxisColorCode" stroke-width="0.1" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="2">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="yAxisColorCode" stroke-width="0.5" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="3">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="yAxisColorCode" stroke-width="0.5" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="4">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="yAxisColorCode" stroke-width="1" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="5">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="yAxisColorCode" stroke-width="2" />
+                  </svg>
+                </nz-option>
+
+                <nz-option nzCustomContent nzLabel="" nzValue="10">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="yAxisColorCode" stroke-width="4" />
+                  </svg>
+                </nz-option>
+
+              </nz-select> -->
+            </nz-form-control>
+          </nz-form-item>
+          <!-- <ng-template #yWeightTemplate let-selected>
+            <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+              <line [attr.x1]="currWidthAttributes.x1" [attr.y1]="currWidthAttributes.y1" [attr.x2]="currWidthAttributes.x2" [attr.y2]="currWidthAttributes.y2" [attr.stroke-width]="currWidthAttributes.strokeWidth" [attr.stroke]="yAxisColorCode" />
+            </svg>
+          </ng-template> -->
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12" nzOffset="12">
+          <nz-form-item>
+            <nz-form-control [nzSpan]="12">
+              <label formControlName="interlaced"  nz-checkbox>Interlaced</label>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12" nzOffset="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Color</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <nz-select [nzCustomTemplate]="yInterlacedColorTemplate" nzSize="small" [nzOptionHeightPx]="300" formControlName="interlacedColor">
+                <ng-container *ngIf="!yIsInterlacedAdvanced else yInterlacedAdvanced">
+                  <nz-option nzCustomContent nzLabel="" nzValue="1">
+                    <div class="color-container">
+                      <div nz-button *ngFor="let color of colors" nzType="text" nz-tooltip [nzTooltipTitle]="color.name" class="color-box" [style.background]="color.hexCode" (click)="getColorCode('yAxisInterlacedColorCode',color.hexCode)"></div>
+                    </div>
+                    <nz-divider class="divider"></nz-divider>
+                    <button (click)="onColorBtnClick('yIsInterlacedAdvanced', $event, true)" nz-button nzSize="small" nzBlock nzType="primary">Advanced</button>
+                  </nz-option>
+                </ng-container>
+                <ng-template #yInterlacedAdvanced>
+                  <nz-option nzCustomContent nzLabel="" (click)="onNgxPickerClick($event)">
+                    <span [(colorPicker)]="ngxPickerColor" cpWidth="170px" (colorPickerChange)="onNgxChangeColor('yAxisInterlacedColorCode', $event)" [style.background]="ngxPickerColor" [cpToggle]="true"
+                          [cpDialogDisplay]="'inline'" ></span>
+                    <nz-divider class="divider"></nz-divider>
+                    <button nz-button (click)="onColorBtnClick('yIsInterlacedAdvanced', $event, false)" nzSize="small" nzBlock nzType="primary">Standard</button>
+                  </nz-option>
+                </ng-template>
+              </nz-select>
+
+            </nz-form-control>
+          </nz-form-item>
+          <ng-template #yInterlacedColorTemplate let-selected>
+            <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+              <line [attr.x1]="currAttributes.x1" [attr.y1]="currAttributes.y1" [attr.x2]="currAttributes.x2" [attr.y2]="currAttributes.y2" [attr.stroke]="yAxisInterlacedColorCode" stroke-width="7" />
+            </svg>
+          </ng-template>
+        </div>
+      </div>
+      <div class="reset-btn">
+        <button nz-button (click)="resetForm($event,secondYAxisForm)">Reset</button>
+      </div>
+    </form> 
+    </ng-template>
+  </nz-tab>
+
+  <nz-tab nzTitle="Third Y Axis"  *ngIf="checkIfNaN(defaultThirdYAxisConfiguration.min)">
+    <ng-template nz-tab>
+    <button nz-button nzType="primary" nzSize="small">{{y3AxisTitle}}</button>
+    <div nz-row [nzGutter]="10">
+      <div nz-col nzSpan="12">
+        <nz-divider nzText="Scale" nzOrientation="left"></nz-divider>
+      </div>
+      <div nz-col nzSpan="12">
+        <nz-divider nzText="Gridlines/Tickmarks" nzOrientation="left"></nz-divider>
+      </div>
+    </div>
+    <form class="properties-form" nz-form [formGroup]="thirdYAxisForm">
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Step</nz-form-label>
+            <nz-form-control [nzSpan]="12">
+              <input nzSize="small" type="number" nz-input formControlName="step">
+            </nz-form-control>
+            <nz-form-label *ngIf="!showThirdYAxisResetBtn['step']" [nzNoColon]="true" [nzSpan]="4">Auto</nz-form-label>
+            <nz-form-label *ngIf="showThirdYAxisResetBtn['step']" (click)="handleResetButtonClick('step', 'thirdYAxis')"  [nzNoColon]="true" [nzSpan]="4">Reset</nz-form-label>
+          </nz-form-item>
+        </div>
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-control>
+              <label formControlName="showGridlines" nz-checkbox>Show Gridlines</label>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Minimum</nz-form-label>
+            <nz-form-control [nzSpan]="12">
+              <input (change)="onYAxisMinChange()" nzSize="small" type="number" nz-input formControlName="minimum">
+            </nz-form-control>
+            <nz-form-label *ngIf="!showThirdYAxisResetBtn['minimum']" [nzNoColon]="true" [nzSpan]="4">Auto</nz-form-label>
+            <nz-form-label *ngIf="showThirdYAxisResetBtn['minimum']" (click)="handleResetButtonClick('minimum', 'thirdYAxis')"  [nzNoColon]="true" [nzSpan]="4">Reset</nz-form-label>
+          </nz-form-item>
+        </div>
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Tickmark</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <nz-select formControlName="tickMark" nzSize="small">
+                <nz-option *ngFor="let option of mxSTickMark | enumKeyValueList | alphabeticalSort:'name'" [nzValue]="option.index" [nzLabel]="option.name"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Maximum</nz-form-label>
+            <nz-form-control [nzSpan]="12">
+              <input nzSize="small" type="number" nz-input formControlName="maximum">
+            </nz-form-control>
+            <nz-form-label *ngIf="!showThirdYAxisResetBtn['maximum']" [nzNoColon]="true" [nzSpan]="4">Auto</nz-form-label>
+            <nz-form-label *ngIf="showThirdYAxisResetBtn['maximum']" (click)="handleResetButtonClick('maximum', 'thirdYAxis')"  [nzNoColon]="true" [nzSpan]="4">Reset</nz-form-label>
+          </nz-form-item>
+        </div>
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Color</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <nz-color-picker nzShowText nzSize="small" formControlName="color"></nz-color-picker>
+              <!-- <nz-select [nzCustomTemplate]="yColorTemplate" nzSize="small" formControlName="color" [nzOptionHeightPx]="300">
+                <ng-container *ngIf="!isAdvanced else advancedContainer">
+                  <nz-option nzCustomContent nzLabel="" nzValue="1">
+                    <div class="color-container">
+                      <div nz-button *ngFor="let color of colors" nzType="text" nz-tooltip [nzTooltipTitle]="color.name" class="color-box" [style.background]="color.hexCode" (click)="getColorCode('yAxisColorCode', color.hexCode)"></div>
+                    </div>
+                    <nz-divider class="divider"></nz-divider>
+                    <button (click)="onColorBtnClick('isAdvanced', $event, true)" nz-button nzSize="small" nzBlock nzType="primary">Advanced</button>
+                  </nz-option>
+                </ng-container>
+                <ng-template #advancedContainer>
+                  <nz-option nzCustomContent nzLabel="" (click)="onNgxPickerClick($event)">
+                    <span [(colorPicker)]="ngxPickerColor" cpWidth="170px" (colorPickerChange)="onNgxChangeColor('yAxisColorCode', $event)" [style.background]="ngxPickerColor" [cpToggle]="true"
+                          [cpDialogDisplay]="'inline'" ></span>
+                    <nz-divider class="divider"></nz-divider>
+                    <button nz-button (click)="onColorBtnClick('isAdvanced', $event, false)" nzSize="small" nzBlock nzType="primary">Standard</button>
+                  </nz-option>
+                </ng-template>
+              </nz-select> -->
+            </nz-form-control>
+          </nz-form-item>
+          <!-- <ng-template #yColorTemplate let-selected>
+            <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+              <line [attr.x1]="currAttributes.x1" [attr.y1]="currAttributes.y1" [attr.x2]="currAttributes.x2" [attr.y2]="currAttributes.y2" [attr.stroke]="yAxisColorCode" stroke-width="7"  />
+            </svg>
+          </ng-template> -->
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Decimals</nz-form-label>
+            <nz-form-control [nzSpan]="12">
+              <nz-input-number [nzSize]="'small'" [nzMin]="1" [nzStep]="1" formControlName="decimals"></nz-input-number>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Style</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <nz-select formControlName="style" nzSize="small" (ngModelChange)="onStyleChange($event)">
+                <nz-option *ngFor="let item of defaultXYAxisFormStyle | alphabeticalSort:'name'" [nzLabel]="item.name" [nzValue]="item.value"></nz-option>
+              </nz-select>
+              <!-- <nz-select formControlName="style" nzSize="small" [nzCustomTemplate]="yAxisStyleTemplate" (ngModelChange)="onStyleChange($event)">
+                <nz-option nzCustomContent nzLabel="" nzValue="1">
+                  <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="1" x2="30" y2="1" [attr.stroke]="yAxisColorCode" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="2">
+                  <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="1" x2="30" y2="1" stroke-dasharray="4" [attr.stroke]="yAxisColorCode" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="3">
+                  <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="1" x2="30" y2="1" stroke-dasharray="1 1" [attr.stroke]="yAxisColorCode" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="4">
+                  <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="1" x2="30" y2="1" stroke-dasharray="2 1" [attr.stroke]="yAxisColorCode" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="5">
+                  <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="1" x2="30" y2="1" stroke-dasharray="2 1 1" [attr.stroke]="yAxisColorCode" />
+                  </svg>
+                </nz-option>
+              </nz-select> -->
+            </nz-form-control>
+          </nz-form-item>
+          <!-- <ng-template #yAxisStyleTemplate let-selected>
+            <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+              <line [attr.x1]="currAttributes.x1" [attr.y1]="currAttributes.y1" [attr.x2]="currAttributes.x2" [attr.y2]="currAttributes.y2" [attr.stroke-dasharray]="currAttributes.strokeDasharray" [attr.stroke]="yAxisColorCode" />
+            </svg>
+          </ng-template> -->
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12" nzOffset="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Weight</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <input type="number" nz-input formControlName="weight" nzSize="small" (ngModelChange)="onWidthChange($event)" />
+              <!-- <nz-select formControlName="weight" nzSize="small" [nzCustomTemplate]="yWeightTemplate" (ngModelChange)="onWidthChange($event)">
+                <nz-option nzCustomContent nzLabel="" nzValue="1">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="yAxisColorCode" stroke-width="0.1" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="2">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="yAxisColorCode" stroke-width="0.5" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="3">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="yAxisColorCode" stroke-width="0.5" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="4">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="yAxisColorCode" stroke-width="1" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="5">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="yAxisColorCode" stroke-width="2" />
+                  </svg>
+                </nz-option>
+              </nz-select> -->
+            </nz-form-control>
+          </nz-form-item>
+          <!-- <ng-template #yWeightTemplate let-selected>
+            <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+              <line [attr.x1]="currWidthAttributes.x1" [attr.y1]="currWidthAttributes.y1" [attr.x2]="currWidthAttributes.x2" [attr.y2]="currWidthAttributes.y2" [attr.stroke-width]="currWidthAttributes.strokeWidth" [attr.stroke]="yAxisColorCode" />
+            </svg>
+          </ng-template> -->
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12" nzOffset="12">
+          <nz-form-item>
+            <nz-form-control [nzSpan]="12">
+              <label formControlName="interlaced"  nz-checkbox>Interlaced</label>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12" nzOffset="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Color</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <nz-select [nzCustomTemplate]="yInterlacedColorTemplate" nzSize="small" [nzOptionHeightPx]="300" formControlName="interlacedColor">
+                <ng-container *ngIf="!yIsInterlacedAdvanced else yInterlacedAdvanced">
+                  <nz-option nzCustomContent nzLabel="" nzValue="1">
+                    <div class="color-container">
+                      <div nz-button *ngFor="let color of colors" nzType="text" nz-tooltip [nzTooltipTitle]="color.name" class="color-box" [style.background]="color.hexCode" (click)="getColorCode('yAxisInterlacedColorCode',color.hexCode)"></div>
+                    </div>
+                    <nz-divider class="divider"></nz-divider>
+                    <button (click)="onColorBtnClick('yIsInterlacedAdvanced', $event, true)" nz-button nzSize="small" nzBlock nzType="primary">Advanced</button>
+                  </nz-option>
+                </ng-container>
+                <ng-template #yInterlacedAdvanced>
+                  <nz-option nzCustomContent nzLabel="" (click)="onNgxPickerClick($event)">
+                    <span [(colorPicker)]="ngxPickerColor" cpWidth="170px" (colorPickerChange)="onNgxChangeColor('yAxisInterlacedColorCode', $event)" [style.background]="ngxPickerColor" [cpToggle]="true"
+                          [cpDialogDisplay]="'inline'" ></span>
+                    <nz-divider class="divider"></nz-divider>
+                    <button nz-button (click)="onColorBtnClick('yIsInterlacedAdvanced', $event, false)" nzSize="small" nzBlock nzType="primary">Standard</button>
+                  </nz-option>
+                </ng-template>
+              </nz-select>
+
+            </nz-form-control>
+          </nz-form-item>
+          <ng-template #yInterlacedColorTemplate let-selected>
+            <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+              <line [attr.x1]="currAttributes.x1" [attr.y1]="currAttributes.y1" [attr.x2]="currAttributes.x2" [attr.y2]="currAttributes.y2" [attr.stroke]="yAxisInterlacedColorCode" stroke-width="7" />
+            </svg>
+          </ng-template>
+        </div>
+      </div>
+      <div class="reset-btn">
+        <button nz-button (click)="resetForm($event,thirdYAxisForm)">Reset</button>
+      </div>
+    </form> 
+    </ng-template>
+  </nz-tab>
+
+  <nz-tab nzTitle="Fourth Y Axis" *ngIf="checkIfNaN(defaultFourthYAxisConfiguration.min)" >
+    <ng-template nz-tab>
+    <button nz-button nzType="primary" nzSize="small">{{y4AxisTitle}}</button>
+    <div nz-row [nzGutter]="10">
+      <div nz-col nzSpan="12">
+        <nz-divider nzText="Scale" nzOrientation="left"></nz-divider>
+      </div>
+      <div nz-col nzSpan="12">
+        <nz-divider nzText="Gridlines/Tickmarks" nzOrientation="left"></nz-divider>
+      </div>
+    </div>
+    <form class="properties-form" nz-form [formGroup]="fourthYAxisForm">
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Step</nz-form-label>
+            <nz-form-control [nzSpan]="12">
+              <input nzSize="small" type="number" nz-input formControlName="step">
+            </nz-form-control>
+            <nz-form-label *ngIf="!showFourthYAxisResetBtn['step']" [nzNoColon]="true" [nzSpan]="4">Auto</nz-form-label>
+            <nz-form-label *ngIf="showFourthYAxisResetBtn['step']" (click)="handleResetButtonClick('step', 'fourthYAxis')"  [nzNoColon]="true" [nzSpan]="4">Reset</nz-form-label>
+          </nz-form-item>
+        </div>
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-control>
+              <label formControlName="showGridlines" nz-checkbox>Show Gridlines</label>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Minimum</nz-form-label>
+            <nz-form-control [nzSpan]="12">
+              <input (change)="onYAxisMinChange()" nzSize="small" type="number" nz-input formControlName="minimum">
+            </nz-form-control>
+            <nz-form-label *ngIf="!showFourthYAxisResetBtn['minimum']" [nzNoColon]="true" [nzSpan]="4">Auto</nz-form-label>
+            <nz-form-label *ngIf="showFourthYAxisResetBtn['minimum']" (click)="handleResetButtonClick('minimum', 'fourthYAxis')"  [nzNoColon]="true" [nzSpan]="4">Reset</nz-form-label>
+          </nz-form-item>
+        </div>
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Tickmark</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <nz-select formControlName="tickMark" nzSize="small">
+                <nz-option *ngFor="let option of mxSTickMark | enumKeyValueList | alphabeticalSort:'name'" [nzValue]="option.index" [nzLabel]="option.name"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Maximum</nz-form-label>
+            <nz-form-control [nzSpan]="12">
+              <input nzSize="small" type="number" nz-input formControlName="maximum">
+            </nz-form-control>
+            <nz-form-label *ngIf="!showFourthYAxisResetBtn['maximum']" [nzNoColon]="true" [nzSpan]="4">Auto</nz-form-label>
+            <nz-form-label *ngIf="showFourthYAxisResetBtn['maximum']" (click)="handleResetButtonClick('maximum', 'fourthYAxis')"  [nzNoColon]="true" [nzSpan]="4">Reset</nz-form-label>
+          </nz-form-item>
+        </div>
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Color</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <nz-color-picker nzShowText nzSize="small" formControlName="color"></nz-color-picker>
+              <!-- <nz-select [nzCustomTemplate]="yColorTemplate" nzSize="small" formControlName="color" [nzOptionHeightPx]="300">
+                <ng-container *ngIf="!isAdvanced else advancedContainer">
+                  <nz-option nzCustomContent nzLabel="" nzValue="1">
+                    <div class="color-container">
+                      <div nz-button *ngFor="let color of colors" nzType="text" nz-tooltip [nzTooltipTitle]="color.name" class="color-box" [style.background]="color.hexCode" (click)="getColorCode('yAxisColorCode', color.hexCode)"></div>
+                    </div>
+                    <nz-divider class="divider"></nz-divider>
+                    <button (click)="onColorBtnClick('isAdvanced', $event, true)" nz-button nzSize="small" nzBlock nzType="primary">Advanced</button>
+                  </nz-option>
+                </ng-container>
+                <ng-template #advancedContainer>
+                  <nz-option nzCustomContent nzLabel="" (click)="onNgxPickerClick($event)">
+                    <span [(colorPicker)]="ngxPickerColor" cpWidth="170px" (colorPickerChange)="onNgxChangeColor('yAxisColorCode', $event)" [style.background]="ngxPickerColor" [cpToggle]="true"
+                          [cpDialogDisplay]="'inline'" ></span>
+                    <nz-divider class="divider"></nz-divider>
+                    <button nz-button (click)="onColorBtnClick('isAdvanced', $event, false)" nzSize="small" nzBlock nzType="primary">Standard</button>
+                  </nz-option>
+                </ng-template>
+              </nz-select> -->
+            </nz-form-control>
+          </nz-form-item>
+          <!-- <ng-template #yColorTemplate let-selected>
+            <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+              <line [attr.x1]="currAttributes.x1" [attr.y1]="currAttributes.y1" [attr.x2]="currAttributes.x2" [attr.y2]="currAttributes.y2" [attr.stroke]="yAxisColorCode" stroke-width="7"  />
+            </svg>
+          </ng-template> -->
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Decimals</nz-form-label>
+            <nz-form-control [nzSpan]="12">
+              <nz-input-number [nzSize]="'small'" [nzMin]="1" [nzStep]="1" formControlName="decimals"></nz-input-number>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        <div nz-col nzSpan="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Style</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <nz-select formControlName="style" nzSize="small" (ngModelChange)="onStyleChange($event)">
+                <nz-option *ngFor="let item of defaultXYAxisFormStyle | alphabeticalSort:'name'" [nzLabel]="item.name" [nzValue]="item.value"></nz-option>
+              </nz-select>
+              <!-- <nz-select formControlName="style" nzSize="small" [nzCustomTemplate]="yAxisStyleTemplate" (ngModelChange)="onStyleChange($event)">
+                <nz-option nzCustomContent nzLabel="" nzValue="1">
+                  <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="1" x2="30" y2="1" [attr.stroke]="yAxisColorCode" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="2">
+                  <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="1" x2="30" y2="1" stroke-dasharray="4" [attr.stroke]="yAxisColorCode" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="3">
+                  <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="1" x2="30" y2="1" stroke-dasharray="1 1" [attr.stroke]="yAxisColorCode" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="4">
+                  <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="1" x2="30" y2="1" stroke-dasharray="2 1" [attr.stroke]="yAxisColorCode" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="5">
+                  <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="1" x2="30" y2="1" stroke-dasharray="2 1 1" [attr.stroke]="yAxisColorCode" />
+                  </svg>
+                </nz-option>
+              </nz-select> -->
+            </nz-form-control>
+          </nz-form-item>
+          <!-- <ng-template #yAxisStyleTemplate let-selected>
+            <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+              <line [attr.x1]="currAttributes.x1" [attr.y1]="currAttributes.y1" [attr.x2]="currAttributes.x2" [attr.y2]="currAttributes.y2" [attr.stroke-dasharray]="currAttributes.strokeDasharray" [attr.stroke]="yAxisColorCode" />
+            </svg>
+          </ng-template> -->
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12" nzOffset="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Weight</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <input type="number" nz-input formControlName="weight" nzSize="small" (ngModelChange)="onWidthChange($event)" />
+              <!-- <nz-select formControlName="weight" nzSize="small" [nzCustomTemplate]="yWeightTemplate" (ngModelChange)="onWidthChange($event)">
+                <nz-option nzCustomContent nzLabel="" nzValue="1">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="yAxisColorCode" stroke-width="0.1" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="2">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="yAxisColorCode" stroke-width="0.5" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="3">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="yAxisColorCode" stroke-width="0.5" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="4">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="yAxisColorCode" stroke-width="1" />
+                  </svg>
+                </nz-option>
+                <nz-option nzCustomContent nzLabel="" nzValue="5">
+                  <svg viewBox="0 0 30 1" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="0.1" x2="30" y2="0.1" [attr.stroke]="yAxisColorCode" stroke-width="2" />
+                  </svg>
+                </nz-option>
+              </nz-select> -->          
+            </nz-form-control>
+          </nz-form-item>
+          <!-- <ng-template #yWeightTemplate let-selected>
+            <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+              <line [attr.x1]="currWidthAttributes.x1" [attr.y1]="currWidthAttributes.y1" [attr.x2]="currWidthAttributes.x2" [attr.y2]="currWidthAttributes.y2" [attr.stroke-width]="currWidthAttributes.strokeWidth" [attr.stroke]="yAxisColorCode" />
+            </svg>
+          </ng-template> -->
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12" nzOffset="12">
+          <nz-form-item>
+            <nz-form-control [nzSpan]="12">
+              <label formControlName="interlaced"  nz-checkbox>Interlaced</label>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+      </div>
+      <div nz-row [nzGutter]="16">
+        <div nz-col nzSpan="12" nzOffset="12">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="7">Color</nz-form-label>
+            <nz-form-control [nzSpan]="17">
+              <nz-select [nzCustomTemplate]="yInterlacedColorTemplate" nzSize="small" [nzOptionHeightPx]="300" formControlName="interlacedColor">
+                <ng-container *ngIf="!yIsInterlacedAdvanced else yInterlacedAdvanced">
+                  <nz-option nzCustomContent nzLabel="" nzValue="1">
+                    <div class="color-container">
+                      <div nz-button *ngFor="let color of colors" nzType="text" nz-tooltip [nzTooltipTitle]="color.name" class="color-box" [style.background]="color.hexCode" (click)="getColorCode('yAxisInterlacedColorCode',color.hexCode)"></div>
+                    </div>
+                    <nz-divider class="divider"></nz-divider>
+                    <button (click)="onColorBtnClick('yIsInterlacedAdvanced', $event, true)" nz-button nzSize="small" nzBlock nzType="primary">Advanced</button>
+                  </nz-option>
+                </ng-container>
+                <ng-template #yInterlacedAdvanced>
+                  <nz-option nzCustomContent nzLabel="" (click)="onNgxPickerClick($event)">
+                    <span [(colorPicker)]="ngxPickerColor" cpWidth="170px" (colorPickerChange)="onNgxChangeColor('yAxisInterlacedColorCode', $event)" [style.background]="ngxPickerColor" [cpToggle]="true"
+                          [cpDialogDisplay]="'inline'" ></span>
+                    <nz-divider class="divider"></nz-divider>
+                    <button nz-button (click)="onColorBtnClick('yIsInterlacedAdvanced', $event, false)" nzSize="small" nzBlock nzType="primary">Standard</button>
+                  </nz-option>
+                </ng-template>
+              </nz-select>
+
+            </nz-form-control>
+          </nz-form-item>
+          <ng-template #yInterlacedColorTemplate let-selected>
+            <svg viewBox="0 0 30 2" xmlns="http://www.w3.org/2000/svg">
+              <line [attr.x1]="currAttributes.x1" [attr.y1]="currAttributes.y1" [attr.x2]="currAttributes.x2" [attr.y2]="currAttributes.y2" [attr.stroke]="yAxisInterlacedColorCode" stroke-width="7" />
+            </svg>
+          </ng-template>
+        </div>
+      </div>
+      <div class="reset-btn">
+        <button nz-button (click)="resetForm($event,fourthYAxisForm)">Reset</button>
+      </div>
+    </form> 
+    </ng-template>
+  </nz-tab>
+
+</nz-tabset>
+<ng-template #extraLockIcon>
+  <span nz-icon nzType="lock" nzTheme="outline"></span>
+</ng-template>

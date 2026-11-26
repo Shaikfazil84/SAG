@@ -1,0 +1,1 @@
+helm install webapp-release-dev webapp/ --values .\webapp\values.yaml -f .\webapp\values-dev.yaml -n mxs-helm

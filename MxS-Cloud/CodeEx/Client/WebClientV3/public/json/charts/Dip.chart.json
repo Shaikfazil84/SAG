@@ -1,0 +1,439 @@
+[
+    {
+        "seriesName": "MMDipNom",
+        "name": "MFM Dip",
+        "type": "line",
+        "yAxisIndex": 0,
+        "symbol": "none",
+        "symbolSize": 0.0,
+        "data": [],
+        "smooth": false,
+        "connectNulls": true,
+        "SolutionServiceGroup": 1,
+        "Hidden": true,
+        "ExcludeFromAutoScale":false,
+        "lineStyle": {
+            "color": "#D9D9D9",
+            "width": 3.0,
+            "type": "solid"
+        }
+    },
+    {
+        "seriesName": "MMDipBzC",
+        "name": "MFM Dip BzC",
+        "type": "line",
+        "yAxisIndex": 0,
+        "symbol": "square",
+        "symbolSize": 10.0,
+        "data": [],
+        "smooth": true,
+        "connectNulls": true,
+        "SolutionServiceGroup": 1,
+        "Hidden": true,
+        "ExcludeFromAutoScale":false,
+        "lineStyle": {
+            "color": "#D9D9D9",
+            "width": 3.0,
+            "type": "solid"
+        }
+    },
+    {
+        "seriesName": "DipMeasured",
+        "name": "Dip Measured",
+        "type": "line",
+        "yAxisIndex": 0,
+        "symbol": "diamond",
+        "symbolSize": 10.0,
+        "data": [],
+        "smooth": true,
+        "connectNulls": true,
+        "SolutionServiceGroup": 0,
+        "Hidden": false,
+        "ExcludeFromAutoScale":false,
+        "lineStyle": {
+            "color": "#00CC66",
+            "width": 3.0,
+            "type": "solid"
+        }
+    },
+    {
+        "seriesName": "IFRDipNom",
+        "name": "IFR1 Dip",
+        "type": "line",
+        "yAxisIndex": 0,
+        "symbol": "none",
+        "symbolSize": 0.0,
+        "data": [],
+        "smooth": false,
+        "connectNulls": true,
+        "SolutionServiceGroup": 2,
+        "Hidden": true,
+        "ExcludeFromAutoScale":false,
+        "lineStyle": {
+            "color": "#00B0F0",
+            "width": 3.0,
+            "type": "solid"
+        }
+    },
+    {
+        "seriesName": "IFRDipBzC",
+        "name": "IFR1 Dip BzC",
+        "type": "line",
+        "yAxisIndex": 0,
+        "symbol": "square",
+        "symbolSize": 10.0,
+        "data": [],
+        "smooth": false,
+        "connectNulls": true,
+        "SolutionServiceGroup": 2,
+        "Hidden": true,
+        "ExcludeFromAutoScale":false,
+        "lineStyle": {
+            "color": "#00B0F0",
+            "width": 3.0,
+            "type": "solid"
+        }
+    },
+    {
+        "seriesName": "IIFRDipNom",
+        "name": "IFR2 Dip",
+        "type": "line",
+        "yAxisIndex": 0,
+        "symbol": "none",
+        "symbolSize": 0.0,
+        "data": [],
+        "smooth": false,
+        "connectNulls": true,
+        "SolutionServiceGroup": 3,
+        "Hidden": true,
+        "ExcludeFromAutoScale":false,
+        "lineStyle": {
+            "color": "#EE6ED6",
+            "width": 3.0,
+            "type": "solid"
+        }
+    },
+    {
+        "seriesName": "IIFRDipBzC",
+        "name": "IFR2 Dip BzC",
+        "type": "line",
+        "yAxisIndex": 0,
+        "symbol": "square",
+        "symbolSize": 10.0,
+        "data": [],
+        "smooth": false,
+        "connectNulls": true,
+        "SolutionServiceGroup": 3,
+        "Hidden": true,
+        "ExcludeFromAutoScale":false,
+        "lineStyle": {
+            "color": "#EE6ED6",
+            "width": 3.0,
+            "type": "solid"
+        }
+    },
+    {
+        "seriesName": "CazDipCalc",
+        "name": "Caz Dip",
+        "type": "line",
+        "yAxisIndex": 0,
+        "symbol": "star",
+        "symbolSize": 10.0,
+        "data": [],
+        "smooth": false,
+        "connectNulls": true,
+        "SolutionServiceGroup": 0,
+        "Hidden": true,
+        "ExcludeFromAutoScale":false,
+        "lineStyle": {
+            "color": "#61D6FF",
+            "width": 3.0,
+            "type": "solid"
+        }
+    },
+    {
+        "seriesName": "CazDip",
+        "name": "Dip Caz",
+        "type": "line",
+        "yAxisIndex": 0,
+        "symbol": "star",
+        "symbolSize": 10.0,
+        "data": [],
+        "smooth": false,
+        "connectNulls": true,
+        "SolutionServiceGroup": 0,
+        "Hidden": false,
+        "ExcludeFromAutoScale":false,
+        "lineStyle": {
+            "color": "#61D6FF",
+            "width": 3.0,
+            "type": "solid"
+        }
+    },
+    {
+        "seriesName": "DipGxyzInc",
+        "name": "Gxyz Inc",
+        "type": "line",
+        "yAxisIndex": 1,
+        "symbol": "square",
+        "symbolSize": 10.0,
+        "data": [],
+        "smooth": false,
+        "connectNulls": true,
+        "SolutionServiceGroup": 0,
+        "Hidden": true,
+        "ExcludeFromAutoScale":false,
+        "lineStyle": {
+            "color": "#DBD5B4",
+            "width": 3.0,
+            "type": "solid"
+        }
+    },
+    {
+        "seriesName": "DipMMSC",
+        "name": "MFM SC",
+        "type": "line",
+        "yAxisIndex": 2,
+        "symbol": "square",
+        "symbolSize": 10.0,
+        "data": [],
+        "smooth": false,
+        "connectNulls": true,
+        "SolutionServiceGroup": 0,
+        "Hidden": true,
+        "ExcludeFromAutoScale":false,
+        "lineStyle": {
+            "color": "#EEECE1",
+            "width": 3.0,
+            "type": "solid"
+        }
+    },
+    {
+        "seriesName": "DipMMLC",
+        "name": "MFM LC",
+        "type": "line",
+        "yAxisIndex": 2,
+        "symbol": "circle",
+        "symbolSize": 10.0,
+        "data": [],
+        "smooth": false,
+        "connectNulls": true,
+        "SolutionServiceGroup": 0,
+        "Hidden": true,
+        "ExcludeFromAutoScale":false,
+        "lineStyle": {
+            "color": "#00CC66",
+            "width": 3.0,
+            "type": "solid"
+        }
+    },
+    {
+        "seriesName": "DipTemperature",
+        "name": "Temp",
+        "type": "line",
+        "yAxisIndex": 3,
+        "symbol": "diamond",
+        "symbolSize": 10.0,
+        "data": [],
+        "smooth": false,
+        "connectNulls": true,
+        "SolutionServiceGroup": 0,
+        "Hidden": true,
+        "ExcludeFromAutoScale":false,
+        "lineStyle": {
+            "color": "#FFC000",
+            "width": 3.0,
+            "type": "solid"
+        }
+    },
+    {
+        "seriesName": "DipNom",
+        "name": "Nom Dip",
+        "type": "line",
+        "yAxisIndex": 0,
+        "symbol": "none",
+        "symbolSize": 0.0,
+        "data": [],
+        "smooth": false,
+        "connectNulls": true,
+        "SolutionServiceGroup": 0,
+        "Hidden": false,
+        "ExcludeFromAutoScale":false,
+        "lineStyle": {
+            "color": "#FFC000",
+            "width": 3.0,
+            "type": "solid"
+        }
+    },
+    {
+        "seriesName": "DipSolution",
+        "name": "Solution Dip",
+        "type": "line",
+        "yAxisIndex": 0,
+        "symbol": "circle",
+        "symbolSize": 10.0,
+        "data": [],
+        "smooth": true,
+        "connectNulls": true,
+        "SolutionServiceGroup": 0,
+        "Hidden": false,
+        "ExcludeFromAutoScale":false,
+        "lineStyle": {
+            "color": "#FFC000",
+            "width": 3.0,
+            "type": "solid"
+        }
+    },
+    {
+        "seriesName": "DipNomQCMin",
+        "name": "Nom Dip _QC",
+        "type": "line",
+        "yAxisIndex": 0,
+        "symbol": "circle",
+        "symbolSize": 0.0,
+        "data": [],
+        "smooth": false,
+        "connectNulls": true,
+        "SolutionServiceGroup": 0,
+        "Hidden": false,
+        "ExcludeFromAutoScale":false,
+        "lineStyle": {
+            "color": "#FF0000",
+            "width": 3.0,
+            "type": "dotted"
+        }
+    },
+    {
+        "seriesName": "DipNomQCMax",
+        "name": "Nom Dip +QC",
+        "type": "line",
+        "yAxisIndex": 0,
+        "symbol": "circle",
+        "symbolSize": 0.0,
+        "data": [],
+        "smooth": false,
+        "connectNulls": true,
+        "SolutionServiceGroup": 0,
+        "Hidden": false,
+        "ExcludeFromAutoScale":false,
+        "lineStyle": {
+            "color": "#FF0000",
+            "width": 3.0,
+            "type": "dotted"
+        }
+    },
+    {
+        "seriesName": "MMDipQCMin",
+        "name": "MFM Dip _QC",
+        "type": "line",
+        "yAxisIndex": 0,
+        "symbol": "circle",
+        "symbolSize": 0.0,
+        "data": [],
+        "smooth": false,
+        "connectNulls": true,
+        "SolutionServiceGroup": 0,
+        "Hidden": true,
+        "ExcludeFromAutoScale":true,
+        "lineStyle": {
+            "color": "#FF0000",
+            "width": 3.0,
+            "type": "dotted"
+        }
+    },
+    {
+        "seriesName": "MMDipQCMax",
+        "name": "MFM Dip +QC",
+        "type": "line",
+        "yAxisIndex": 0,
+        "symbol": "circle",
+        "symbolSize": 0.0,
+        "data": [],
+        "smooth": false,
+        "connectNulls": true,
+        "SolutionServiceGroup": 0,
+        "Hidden": true,
+        "ExcludeFromAutoScale":true,
+        "lineStyle": {
+            "color": "#FF0000",
+            "width": 3.0,
+            "type": "dotted"
+        }
+    },
+    {
+        "seriesName": "IFRDipQCMin",
+        "name": "IFR1 Dip _QC",
+        "type": "line",
+        "yAxisIndex": 0,
+        "symbol": "circle",
+        "symbolSize": 0.0,
+        "data": [],
+        "smooth": false,
+        "connectNulls": true,
+        "SolutionServiceGroup": 0,
+        "Hidden": true,
+        "ExcludeFromAutoScale":true,
+        "lineStyle": {
+            "color": "#FF0000",
+            "width": 3.0,
+            "type": "dotted"
+        }
+    },
+    {
+        "seriesName": "IFRDipQCMax",
+        "name": "IFR1 Dip +QC",
+        "type": "line",
+        "yAxisIndex": 0,
+        "symbol": "circle",
+        "symbolSize": 0.0,
+        "data": [],
+        "smooth": false,
+        "connectNulls": true,
+        "SolutionServiceGroup": 0,
+        "Hidden": true,
+        "ExcludeFromAutoScale":true,
+        "lineStyle": {
+            "color": "#FF0000",
+            "width": 3.0,
+            "type": "dotted"
+        }
+    },
+    {
+        "seriesName": "IIFRDipQCMin",
+        "name": "IFR2 Dip _QC",
+        "type": "line",
+        "yAxisIndex": 0,
+        "symbol": "circle",
+        "symbolSize": 0.0,
+        "data": [],
+        "smooth": false,
+        "connectNulls": true,
+        "SolutionServiceGroup": 3,
+        "Hidden": true,
+        "ExcludeFromAutoScale":true,
+        "lineStyle": {
+            "color": "#FF0000",
+            "width": 3.0,
+            "type": "dotted"
+        }
+    },
+    {
+        "seriesName": "IIFRDipQCMax",
+        "name": "IFR2 Dip +QC",
+        "type": "line",
+        "yAxisIndex": 0,
+        "symbol": "circle",
+        "symbolSize": 0.0,
+        "data": [],
+        "smooth": false,
+        "connectNulls": true,
+        "SolutionServiceGroup": 3,
+        "Hidden": true,
+        "ExcludeFromAutoScale":true,
+        "lineStyle": {
+            "color": "#FF0000",
+            "width": 3.0,
+            "type": "dotted"
+        }
+    }
+]

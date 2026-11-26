@@ -1,0 +1,20 @@
+{
+    "RunNumber": 0,
+    "ToolType": 0,
+    "SerialNumber": 0,
+    "PrimaryOrSecondary": 0,
+    "StartTime": 0,
+    "EndTime": 0,
+    "StartDepth": 1,
+    "EndDepth": 1,
+    "NonMagAboveSensor": 1,
+    "NonMagBelowSensor": 1,
+    "DistanceToBit": 1,
+    "ToolfaceOffset": 0,
+    "InclinationTolerance": 0,
+    "AzimuthLongCollarTolerance": 0,
+    "CreatedTime": 0,
+    "CreatedBy": 0,
+    "LastEditedBy": 0,
+    "LastEditedTime": 0
+  }

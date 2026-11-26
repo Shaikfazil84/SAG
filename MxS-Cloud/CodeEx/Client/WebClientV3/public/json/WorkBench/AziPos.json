@@ -1,0 +1,91 @@
+[
+  {
+    "Order": 0,
+    "FriendlyName": "Depth",
+    "Visible": true,
+    "Variable": "depth",
+   "UnitName": "ft",
+    "FormatType": 2,
+    "IsFrozen": true,
+    "IsDisabledInColumnOptions": true,
+    "DecPlaces":2,
+    "ColumnWidth": "80px",
+    "RequiresUnitConversion": true
+  },
+  {
+    "Order": 1,
+    "FriendlyName": "Inc",
+    "Visible": false,
+    "Variable": "aziErrorInclination",
+    "UnitName": "°",
+    "FormatType": null,
+    "IsFrozen": true,
+    "IsDisabledInColumnOptions": true,
+    "DecPlaces":2,
+    "ColumnWidth": "50px",
+    "RequiresUnitConversion": false
+  },
+  {
+    "Order": 2,
+    "FriendlyName": "Azi<Grid>",
+    "Visible": false,
+    "Variable": "aziErrorAzimuth",
+    "ColorVariable":"aziErrorAzimuth",
+    "ColorCodes":["bg-purple"],
+    "UnitName": "°",
+    "FormatType": null,
+    "IsFrozen": true,
+    "IsDisabledInColumnOptions": true,
+    "DecPlaces":2,
+    "ColumnWidth": "87px",
+    "RequiresUnitConversion": false
+  },
+  {
+    "Order": 3,
+    "FriendlyName": "North",
+    "Visible": false,
+    "Variable": "north",
+   "UnitName": "ft",
+    "FormatType": 2,
+    "IsFrozen": false,
+    "DecPlaces":2,
+    "ColumnWidth": "64px",
+    "RequiresUnitConversion": true
+  },
+  {
+    "Order": 4,
+    "FriendlyName": "East",
+    "Visible": false,
+    "Variable": "east",
+   "UnitName": "ft",
+    "FormatType": 2,
+    "IsFrozen": false,
+    "DecPlaces":2,
+    "ColumnWidth": "64px",
+    "RequiresUnitConversion": true
+  },
+  {
+    "Order": 5,
+    "FriendlyName": "Vertical",
+    "Visible": false,
+    "Variable": "vertical",
+    "UnitName": "ft",
+    "FormatType": 2,
+    "IsFrozen": false,
+    "DecPlaces":2,
+    "ColumnWidth": "74px",
+    "RequiresUnitConversion": true
+  },
+  {
+    "Order": 6,
+    "FriendlyName": "Lateral",
+    "Visible": false,
+    "Variable": "lateral",
+    "UnitName": "ft",
+    "FormatType": 2,
+    "IsFrozen": false,
+    "DecPlaces":2,
+    "ColumnWidth": "71px",
+    "RequiresUnitConversion": true
+  }
+]

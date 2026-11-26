@@ -1,0 +1,49 @@
+<div class="site-page-header-ghost-wrapper">
+    <nz-page-header [nzGhost]="false">
+        <nz-page-header-extra>
+            <div class="flex left-header">
+                <div class="upload-btn-wrapper settings">
+                    <button nz-popconfirm nzPopconfirmTitle="Are you sure you want to clear all the wells in the Cache?"
+                        nzPopconfirmPlacement="bottom" (nzOnConfirm)="clearWellsCache()"
+                        [disabled]="selectedWells.length > 0 || _adminJsonService.cacheWellList?.length === 0" nz-button
+                        nzType="primary"> Clear All Cache </button>
+                </div>
+                <div class="upload-btn-wrapper settings">
+                    <button nz-popconfirm
+                        nzPopconfirmTitle="Are you sure you want to delete the selected well(s) from Cache?"
+                        nzPopconfirmPlacement="bottom" (nzOnConfirm)="deleteSelectedCacheWells()"
+                        [disabled]="selectedWells.length === 0" nz-button nzType="primary"> Delete Selected Cache </button>
+                </div>
+            </div>
+        </nz-page-header-extra>
+    </nz-page-header>
+</div>
+
+<div *ngIf="_adminJsonService.cacheWellList.length > 0" class="cache_table">
+    <nz-table #basicTable [nzData]="_adminJsonService.cacheWellList" nzSize="small" nzFrontPagination="false"
+        [nzBordered]="true" [nzScroll]="{ x: '1600', y: '600px' }">
+        <thead>
+            <tr>
+                <th>Sl.No</th>
+                <th class="welldata" nzShowSort (nzSortOrderChange)="sortData('Name', $event)">Well Name</th>
+                <th class="welldata" nzShowSort (nzSortOrderChange)="sortData('LockedBy', $event)">LockedBy</th>
+                <th class="welldata" nzShowSort (nzSortOrderChange)="sortData('LastEditedBy', $event)">LastEditedBy</th>
+                <th class="welldata" nzShowSort (nzSortOrderChange)="sortData('LastEditedTime', $event)">LastEditedTime
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let data of _adminJsonService.cacheWellList;let i = index"
+                (click)="onSelectRow($event, data, i)" [class.selected]="isCacheManagerSelected(data)">
+                <td>{{ serialNumber + i + 1 }}</td>
+                <td class="welldata">{{data.Name}}</td>
+                <td class="welldata">{{data.LockedBy}}</td>
+                <td class="welldata">{{data.LastEditedBy}}</td>
+                <td class="welldata">{{_internalUserCommonService.formatDateToDDMMMYY(data.LastEditedTime)}}</td>
+            </tr>
+        </tbody>
+    </nz-table>
+</div>
+<div *ngIf="_adminJsonService.cacheWellList?.length == 0" class="no-data">
+    <h2>No Wells Are Available</h2>
+</div>

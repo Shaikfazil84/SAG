@@ -1,0 +1,44 @@
+﻿<Application x:Class="Sperry.TempMgr.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Sperry.TempMgr.App"
+             xmlns:converter="clr-namespace:MaxSurvey.Client.Infrastructure.Converter;assembly=MaxSurvey.Client.Infrastructure">
+    <Application.Resources>
+        
+        <ResourceDictionary>
+           
+            <!-- 1) Merge in external dictionaries -->
+            <ResourceDictionary.MergedDictionaries>
+               
+                <!-- <ResourceDictionary Source="Themes/GenericChartTheme.xaml"/>
+                 -->                
+                <ResourceDictionary Source="Themes/DarkTheme.xaml"/>
+                <ResourceDictionary Source="Themes/Generic.xaml"/>
+                <ResourceDictionary Source="Themes/LightTheme.xaml"/>               
+            </ResourceDictionary.MergedDictionaries>
+
+             <!-- Override HalMessageBox background & foreground -->
+            <!-- 2) Now declare your own keyed resources 
+            <conv:NullToVisibilityConverter x:Key="NullToVisibilityConverter"/>
+            <SolidColorBrush x:Key="BackgroundBrush" Color="White" />  -->
+            <!-- 3) Any additional global styles or converters -->
+            <SolidColorBrush x:Key="BackgroundBrush" Color="#36454F"/>
+            <SolidColorBrush x:Key="ForegroundBrush" Color="White"/>
+            
+            <Style TargetType="ToolTip">
+                <Setter Property="Background" Value="SlateGray"/>
+                <Setter Property="Foreground" Value="White"/>
+                <!-- or LightGray -->
+                <Setter Property="BorderBrush" Value="Gray"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Padding" Value="5"/>
+                <Setter Property="FontSize" Value="12"/>
+            </Style>
+            <Style TargetType="DataGridColumnHeader">
+                <Setter Property="Foreground" Value="White"/>
+                <!-- Optional dark background -->
+                <Setter Property="Background" Value="#2C2C2C"/>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,554 @@
+<div class="site-page-header-ghost-wrapper">
+  <nz-page-header [nzGhost]="false">
+    <nz-page-header-title>{{_internalUserCommonService.selectedWellDataForInternalUser.Name}}</nz-page-header-title>
+    <nz-page-header-extra>
+      <div class="flex right-header">
+        <nz-form-label>Run :</nz-form-label>
+        <nz-select [(ngModel)]="selectedRunNumber" [nzSize]="'small'" (ngModelChange)="filterByRun()"
+          class="run-options">
+          <nz-option [nzValue]="'All'" [nzLabel]="'All'"></nz-option>
+          <nz-option *ngFor="let runItem of filteredRunsWithDisplay" [nzValue]="runItem.value"
+            [nzLabel]="runItem.label">
+          </nz-option>
+        </nz-select>
+        <nz-form-label>Category</nz-form-label>
+        <nz-select [(ngModel)]="selectedOriginalCategory"
+          [nzSize]="'small'" (ngModelChange)="filterByCategory()" class="category-options">
+          <nz-option *ngFor="let data of categoryOptions | enumKeyValueList | alphabeticalSort:'name' "
+            [nzValue]="data.index" [nzLabel]="data.name">
+          </nz-option>
+        </nz-select>
+
+        <nz-form-label>Import Template</nz-form-label>
+        <nz-select (click)="$event.stopPropagation()" class="import-template-options" [nzSize]="'small'"
+          [(ngModel)]="_originalsHeaderService.selectedImportTemplate"
+          *ngIf="_originalsHeaderService.selectedImportTemplate"
+          (ngModelChange)="onImportTemplateChange()" [nzShowSearch]="true">
+          <nz-option
+            *ngFor="let value of _originalsHeaderService.selectedDisplayTemplateinformation | alphabeticalSort:'TemplateName'"
+            [nzValue]="value.Id" [nzLabel]="value.TemplateName"></nz-option>
+        </nz-select>
+
+        <label nz-checkbox [(ngModel)]="isAutoProcessEnabled">Auto Process</label>
+        <button nz-button nzType="primary"
+          (click)="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() == _commonService.userInfo.email?.toLowerCase() ? onClickImportTemplate() : $event.preventDefault()"
+          [nzSize]="'small'"
+          [disabled]="_internalUserCommonService.selectedWellDataForInternalUser.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()">Import</button>
+
+        <label nz-checkbox [(ngModel)]="isSkipPreviewEnabled">Skip Preview</label>
+        <div class="upload-btn-wrapper settings">
+          <button nz-button nzType="primary" [nzSize]="'small'" title="Column Options"
+            (click)="onSettingsColumns()"><span nz-icon nzType="setting" nzTheme="outline"></span></button>
+        </div>
+      </div>
+    </nz-page-header-extra>
+  </nz-page-header>
+</div>
+
+<div class="original-table" #parentDiv
+        id="parentDiv">
+  <nz-table #virtualTable [nzBordered]="true" (keydown)="onKeyDown($event)" [nzVirtualItemSize]="24"
+    [nzVirtualMinBufferPx]="1000" [nzVirtualMaxBufferPx]="2000" [nzData]="filteredRawSurveyArr"
+    (nzQueryParams)="sortTableData($event, 'filteredRawSurvey')" [nzVirtualForTrackBy]="trackByIndex"
+    [nzFrontPagination]="false" [nzShowPagination]="false" [nzScroll]="_internalUserCommonService.tableScroll"
+    (contextmenu)="onRightClick($event,null,null,'selectedRawSurveysData',filteredRawSurveyArr,'showMenu')"
+    nzSize="small" nzTableLayout="fixed">
+    <thead>
+      <tr class="table-row" cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="drop($event)">
+        <th [style.width.px]="50" nzLeft [style.min-width.px]="50" [style.cursor]="'pointer'" (click)="selectAllRawSurveys()">Sl.No</th>
+
+        <ng-container *ngFor="let header of originalsHeadersArr; let i = index;">
+          <th *ngIf="header.Visible" class="table-column" cdkDrag nz-resizable nzBounds="window" nzPreview
+            [nzWidth]="header.ColumnWidth" (nzResizeEnd)="onResize($event, header.FriendlyName)"
+            [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+            nzColumnKey="{{header.columnKey}}" (nzFilterChange)="onFiltersChange(header.columnKey,$event)"
+            [nzSortFn]="true" [nzFilterFn]="header.isFilterIconVisible" [nzFilters]="this[header.filterVariable]"
+            [nzFilterMultiple]="false" nzEllipsis>
+            <div class="drag-header-content">
+              {{header.FriendlyName}}
+              <span *ngIf="header.UnitName !== ''">
+                ( {{ getUnitLabel(header) }} )
+              </span>
+            </div>
+            <div class="drag-placeholder" *cdkDragPlaceholder></div>
+            <nz-resize-handle nzDirection="right" (click)="$event.stopPropagation()" (mousedown)="$event.stopPropagation()">
+              <div class="right-wrap">
+                <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+              </div>
+            </nz-resize-handle>
+          </th>
+        </ng-container>
+      </tr>
+    </thead>
+    <tbody>
+      <ng-template nz-virtual-scroll let-well let-index="index">
+        <tr [ngClass]="{
+                    'yellowbg': well === _internalUserCommonService.selectedWellDataForInternalUser?.BackgroundColorOfSelectedWell,
+                    'blue-text': well.isAddToDashboardBtnDisable,
+                    'greenbg': well.isWellUpdatedWithin24hours}"
+          [class.selected]="isSelected(well,'selectedRawSurveysData')"
+          (click)="onSelectRow($event, well, index,'selectedRawSurveysData',filteredRawSurveyArr,'showMenu')"
+          (mousedown)="onRowMouseDown($event, well, index, 'selectedRawSurveysData', filteredRawSurveyArr)"
+          (mouseenter)="onRowMouseEnter($event, well, index, 'selectedRawSurveysData', filteredRawSurveyArr)"
+          class="table-row">
+
+          <td nzEllipsis [style.width.px]="50" nzLeft [style.min-width.px]="50" [title]="index + 1">{{ index + 1 }}</td>
+
+          <ng-container *ngFor="let header of originalsHeadersArr; let i = index">
+            <td *ngIf="header.Visible && header.FriendlyName == 'Enabled'" nzEllipsis
+              [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+              (contextmenu)="onRightClickEnabledColumn($event,well,index,'selectedRawSurveysData',filteredRawSurveyArr)"
+              [title]="well[header.Variable] ? 'True' : 'False'">
+              <input type="checkbox" [(ngModel)]="well[header.Variable]"
+                (change)="_internalUserCommonService.updateEditedWellStatus()"
+                [disabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()|| filteredRawSurveyArr.length === 0"
+                (ngModelChange)="onChangeUpdateRawSurvey(well)">
+            </td>
+
+            <td *ngIf="header.Visible && header.FriendlyName !== 'Enabled'" nzEllipsis
+              [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+              (contextmenu)="onRightClick($event,well,index,'selectedRawSurveysData',filteredRawSurveyArr,'showMenu')"
+              class="table-column">
+              <ng-container>
+                <span *ngIf="!header.RequiresUnitConversion && header.Variable !== 'RigTimeOffset'"
+                  [title]="well | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset">
+                  {{ well |
+                  variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset
+                  }}
+                </span>
+                <span *ngIf="!header.RequiresUnitConversion && header.Variable === 'RigTimeOffset'"
+                  [title]="well.FormattedRigTimeOffset ?? (well | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset)">
+                  {{ well.FormattedRigTimeOffset ?? (well |
+                  variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset)
+                  }}
+                </span>
+                <span *ngIf="header.RequiresUnitConversion">
+                  <span>
+                    {{ formatValueNoCommas(
+                    (well[header.Variable]
+                    | unitFromat:header.Variable:
+                    (_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 1 ? 'Metric' : 'English')
+                    | async),
+                    header
+                    ) }}
+                  </span>
+
+                </span>
+              </ng-container>
+
+            </td>
+          </ng-container>
+        </tr>
+      </ng-template>
+    </tbody>
+  </nz-table>
+</div>
+
+<ul nz-menu *ngIf="showMenu" [style.left.px]="menuPosition.x" [style.top.px]="menuPosition.y" class="right-menu">
+
+  <li nz-menu-item (click)="!isDisabledOriginals() ? processSurvey() : null" [nzDisabled]="isDisabledOriginals()">
+    Process Survey(s)</li>
+
+    <li nz-menu-item  [nzDisabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()" (click)="(isLocalServerConnected && _internalUserCommonService.selectedWellDataForInternalUser?.LockedBy.toLowerCase() === _commonService.userInfo?.email?.toLowerCase()) ? onQueryInsite() : $event.preventDefault()" >
+      Import Survey(s) From Insite
+    </li>
+
+<li nz-menu-item
+  (click)="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() == _commonService.userInfo.email?.toLowerCase() ? onClickImportTemplate() : $event.preventDefault()"
+  [nzDisabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()">
+  Import Survey(s) From Spreadsheet
+</li>
+
+<li nz-menu-item
+  [nzDisabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()"
+  (click)="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() == _commonService.userInfo.email?.toLowerCase() ? showImportTemplateSurveyFomFileModal() : $event.preventDefault()">
+  Import Survey(s) From File
+</li>
+
+<li nz-menu-item
+  [nzDisabled]="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()"
+  (click)="_internalUserCommonService.selectedWellDataForInternalUser?.LockedBy?.toLowerCase() == _commonService.userInfo.email?.toLowerCase() ? showImportSurveyFomDatagridModal() : $event.preventDefault()">
+  Import Survey(s) From Datagrid
+</li>
+
+
+  <li nz-menu-item (click)="!isDisabledOriginals() ? deleteSurveys() : null" [nzDisabled]="isDisabledOriginals()">Delete
+  </li>
+
+  <li nz-menu-item (click)="!isCopyOrFullPrecisionEnabled() ? copySurveys(true) : null"
+    [nzDisabled]="isCopyOrFullPrecisionEnabled()">Copy</li>
+
+  <li nz-menu-item (click)="!isCopyOrFullPrecisionEnabled() ? copySurveys(false) : null"
+    [nzDisabled]="isCopyOrFullPrecisionEnabled()">Full Precision Copy</li>
+
+</ul>
+
+<ul nz-menu *ngIf="showEnabledMenu" [style.left.px]="menuPosition.x" [style.top.px]="menuPosition.y" class="right-menu">
+  <li nz-menu-item (click)="!isCheckUncheckDisabled() ? checkSelectedSurveys() : null" 
+    [nzDisabled]="isCheckUncheckDisabled()">Check</li>
+
+  <li nz-menu-item (click)="!isCheckUncheckDisabled() ? uncheckSelectedSurveys() : null" 
+    [nzDisabled]="isCheckUncheckDisabled()">Uncheck</li>
+</ul>
+
+<nz-modal appDraggableModal [(nzVisible)]="isonColumnOptionVissible" nzTitle="Column Options" nzMask="false"
+  (nzOnCancel)="onColumnOptionCancel()">
+  <div *nzModalContent class="transfer-check column-options-content">
+    <div class="transfer-wrapper">
+      <nz-transfer *ngIf="usersList?.length > 0" [nzDataSource]="usersList" [nzTitles]="['Available', 'Selected']"
+        [nzDisabled]="disabled" [nzShowSearch]="showSearch" (nzChange)="change($event)" class="transfer-check"
+        nzSearchPlaceholder="Search Here" [nzFilterOption]="filterOption">
+      </nz-transfer>
+      <div class="transfer-ud-actions">
+        <button nz-button class="ud-btn" [disabled]="!exactlyOneSelectedRightItem" (click)="moveUp()">U</button>
+        <button nz-button class="ud-btn" [disabled]="!exactlyOneSelectedRightItem" (click)="moveDown()">D</button>
+      </div>
+    </div>
+    <div style="margin-top: 8px;">
+      <nz-switch [(ngModel)]="showSearch" (ngModelChange)="onSearchToggleChange($event)" nzCheckedChildren="Show Search"
+        nzUnCheckedChildren="Show Search"></nz-switch>
+    </div>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="default" class="default" [disabled]="!isMainTransferListModified()"
+      [class.disabled-red]="!isMainTransferListModified()"
+      (click)="isMainTransferListModified() && defaultColumnOptions()">Default</button>
+    <button nz-button nzType="primary" (click)="onSubmitColumOptions()">Ok</button>
+    <button nz-button nzType="default" (click)="onColumnOptionCancel()">Cancel</button>
+  </div>
+</nz-modal>
+
+<nz-modal appDraggableModal [(nzVisible)]="isImportTemplateVissibleforInternalUser" nzTitle="Import Template" nzWidth="80%"
+  (nzOnCancel)="uploadedModalDataCancel()" nzMask="false">
+  <div *nzModalContent class="transfer-check">
+    <div class="template-header">
+      <div class="template-data">
+        <span>Template Name :</span>
+        <span
+          *ngIf="_originalsHeaderService.selectedImportTemplate">{{_originalsHeaderService.selectedImportTemplateName}}</span>
+      </div>
+
+      <div class="template-data">
+        <span>Import File : </span>
+        <div class="upload-btn-wrapper upload">
+          <button nz-button nzType="primary" [nzSize]="'small'">
+            <input type="file" (mouseenter)="checkFileExist($event)"
+              accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel,.xlsm"
+              (change)="uploadSurvey($event,_internalUserCommonService.selectedWellDataForInternalUser.Id);"
+              (click)="reset($event)" /> Browse
+          </button>
+        </div>
+      </div>
+
+      <div class="template-data">
+        <span>Total Correction : </span>
+        <div>
+          <nz-input-group nzAddOnAfter="deg">
+            <input nz-input [(ngModel)]="defaultValues" nzSize="small" disabled />
+          </nz-input-group>
+        </div>
+      </div>
+    </div>
+
+    <div class="import-template original-table">
+      <nz-table #virtualTable [nzBordered]="true" [nzHideOnSinglePage]="true" [nzVirtualItemSize]="1"
+        [nzScroll]="{ x: '100%', y: '400px' }" [nzData]="uploadedResultData?.ImportGridData?.Rows"
+        [nzFrontPagination]="false" [nzShowPagination]="false" nzSize="small" (keydown)="onKeyDown($event)">
+        <thead>
+          <tr>
+            <th [style.width.px]="50" [style.min-width.px]="50"></th>
+            <th *ngFor="let uploadedResultDataHeading of uploadedResultData?.ImportGridData?.Columns let i=index"
+              [style.width.px]="150" [style.min-width.px]="150">
+              <label nz-checkbox *ngIf="i == 0" [(ngModel)]="selectedAllUploadedSurveys"
+                (ngModelChange)="selectAllRows(uploadedResultData.ImportGridData?.Rows,selectedAllUploadedSurveys)"></label>
+              {{i == 0 ? '' : uploadedResultDataHeading}}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-template nz-virtual-scroll let-data let-index="index">
+            <tr #headerRow [class.selected]="isSelected(data,'selectedImportTemplateData')"
+              (mousedown)="onRowMouseDown($event, data, index, 'selectedImportTemplateData', uploadedResultData?.ImportGridData?.Rows)"
+              (mouseenter)="onRowMouseEnter($event, data, index, 'selectedImportTemplateData', uploadedResultData?.ImportGridData?.Rows)"
+              (click)="onSelectRow($event, data, index,'selectedImportTemplateData',uploadedResultData?.ImportGridData?.Rows)">
+              <td nzEllipsis [style.width.px]="50" [style.min-width.px]="50" [title]="index + 1">
+                {{index + 1 }}
+              </td>
+              <td *ngFor="let data of data.Values; let i=index"
+                [ngClass]="[(data.State== 3)? 'redbg' : (data.State== 2) ? 'yellowbg' : '' ]" [style.width.px]="150"
+                [style.min-width.px]="150" [title]="data.ToolTip || ''">
+                <label nz-checkbox *ngIf="i == 0" [(ngModel)]="data.Value"
+                  (ngModelChange)="onChangeCheckuploadedSurveyEnableStatus()"></label>
+                {{i == 0 ? '' : data.Value}}
+              </td>
+            </tr>
+          </ng-template>
+        </tbody>
+      </nz-table>
+    </div>
+  </div>
+
+  <div *nzModalFooter>
+    <!-- <div class="logs-section">
+        <span> Logs : </span>
+        <textarea rows="2" nz-input [(ngModel)]="uploadedResultsLog" readonly></textarea>
+      </div> -->
+    <button nz-button nzType="primary"
+      (click)="submitUploadedModalData(_internalUserCommonService.selectedWellDataForInternalUser.Id,uploadedResultData)"
+      [disabled]="!uploadedResultData?.ImportGridData?.Rows?.length" [disabled]="!anySurveyChecked()">Import</button>
+    <button nz-button nzType="primary" (click)="uploadedModalDataCancel()">Close</button>
+  </div>
+</nz-modal>
+
+<nz-modal appDraggableModal [(nzVisible)]="isImportSurveyFromFileModalVisible" nzTitle="Import Surveys From File" nzWidth="80%"
+  (nzOnCancel)="closeImportTemplateSurveyFomFileModal()" nzMask="false">
+  <div *nzModalContent class="transfer-check">
+    <div class="template-header">
+
+      <div style="display: flex;gap:10px">
+        <label>Select Run </label>
+        <nz-select [(ngModel)]="selectedRunForImportFromFile" style="width: 200px;">
+          <nz-option *ngFor="let run of runNumberWithSlNoArr | alphabeticalSort:'name'" [nzValue]="run.value"
+            [nzLabel]="run.text"></nz-option>
+        </nz-select>
+      </div>
+
+      <div class="template-data">
+        <span>Import File : </span>
+        <div class="upload-btn-wrapper upload">
+          <button nz-button nzType="primary" [nzSize]="'small'">
+            <input type="file" (mouseenter)="uploadSurveyFromFile($event)" accept=".mrd,.pmd,.pms,.sv"
+              (change)="uploadSurveyFromFile($event);" (click)="reset($event)" /> Browse
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="original-table">
+      <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="24" [nzVirtualMinBufferPx]="750"
+        [nzVirtualMaxBufferPx]="1600" [nzData]="uploadedRawSurveyFromFile"
+        (nzQueryParams)="sortTableData($event, 'uploadedRawSurvey')" [nzVirtualForTrackBy]="trackByIndex"
+        [nzFrontPagination]="false" [nzShowPagination]="false" [nzScroll]="{ x: '1600px', y: '400px' }" nzSize="small"
+        nzTableLayout="fixed" (keydown)="onKeyDown($event)">
+        <thead>
+          <tr class="table-row" cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="dropUploadFromFile($event)">
+            <th [style.width.px]="50" [style.min-width.px]="50" [style.cursor]="'pointer'" (click)="selectAllUploadFromFileSurveys()">Sl.No</th>
+
+            <ng-container *ngFor="let header of _originalsHeaderService.headersForSurveyUploadFromFile; let i = index;">
+              <th *ngIf="header.Visible" class="table-column" cdkDrag nz-resizable nzBounds="window" nzPreview
+                [nzWidth]="header.ColumnWidth" (nzResizeEnd)="onResizeUploadFromFile($event, header.FriendlyName)"
+                [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                nzColumnKey="{{header.columnKey}}" (nzFilterChange)="onFiltersChange(header.columnKey,$event)"
+                [nzSortFn]="true" nzEllipsis>
+                {{header.FriendlyName}}
+                <span *ngIf="header.UnitName !== ''">
+                  ( {{ getUnitLabel(header) }} )
+                </span>
+                <nz-resize-handle nzDirection="right">
+                  <div class="resize-trigger"></div>
+                </nz-resize-handle>
+              </th>
+            </ng-container>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- <ng-container *ngFor="let data of uploadedRawSurveyFromFile"> -->
+          <ng-template nz-virtual-scroll let-well let-index="index">
+            <tr [class.selected]="isSelected(well,'selectedRawSurveysDataForUploadFromFile')"
+              (mousedown)="onRowMouseDown($event, well, index, 'selectedRawSurveysDataForUploadFromFile', uploadedRawSurveyFromFile)"
+              (mouseenter)="onRowMouseEnter($event, well, index, 'selectedRawSurveysDataForUploadFromFile', uploadedRawSurveyFromFile)"
+              (click)="onSelectRow($event, well, index,'selectedRawSurveysDataForUploadFromFile',uploadedRawSurveyFromFile)"
+              class="table-row">
+
+              <td nzEllipsis [style.width.px]="50" [style.min-width.px]="50" [title]="index + 1">{{ index + 1 }}</td>
+              <ng-container
+                *ngFor="let header of _originalsHeaderService.headersForSurveyUploadFromFile; let i = index">
+                <td *ngIf="header.Visible" nzEllipsis [style.width.px]="header.ColumnWidth"
+                  [style.min-width.px]="header.ColumnWidth" class="table-column"
+                  (contextmenu)="onRightClick($event, well, index,'selectedRawSurveysDataForUploadFromFile',uploadedRawSurveyFromFile,'showUploadFromFileMenu')">
+                  <ng-container>
+                    <span *ngIf="!header.RequiresUnitConversion && header.Variable !== 'RigTimeOffset'"
+                      [title]="well | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset">
+                      {{ well |
+                      variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset
+                      }}
+                    </span>
+                    <span *ngIf="!header.RequiresUnitConversion && header.Variable === 'RigTimeOffset'"
+                      [title]="well.CorrectedSurvey?.FormattedRigTimeOffset ?? well.FormattedRigTimeOffset ?? (well | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset)">
+                      {{ well.CorrectedSurvey?.FormattedRigTimeOffset ?? well.FormattedRigTimeOffset ?? (well |
+                      variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset)
+                      }}
+                    </span>
+                    <span *ngIf="header.RequiresUnitConversion">
+                      <span>
+                        {{ formatValueNoCommas(
+                        (well[header.Variable]
+                        | unitFromat:header.Variable:
+                        (_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 1 ? 'Metric' :
+                        'English')
+                        | async),
+                        header
+                        ) }}
+                      </span>
+                    </span>
+                  </ng-container>
+                </td>
+              </ng-container>
+            </tr>
+          </ng-template>
+          <!-- </ng-container> -->
+          <!-- <td></td> -->
+        </tbody>
+      </nz-table>
+    </div>
+  </div>
+
+  <div *nzModalFooter>
+    <div class="logs-section">
+      <span> Logs : </span>
+      <textarea rows="2" nz-input [(ngModel)]="uploadedResultsLog" readonly></textarea>
+    </div>
+    <button nz-button nzType="primary"
+      [disabled]="(uploadedRawSurveyFromFile.length === 0 && !isFileUploaded) || selectedRawSurveysDataForUploadFromFile.length === 0"
+      (click)="submitUploadedModalDataForUploadSurveyFromFile()">Import</button>
+    <button nz-button nzType="primary" (click)="closeImportTemplateSurveyFomFileModal()">Close</button>
+  </div>
+</nz-modal>
+
+<!-- Context Menu for Upload From File Modal -->
+<ul nz-menu *ngIf="showUploadFromFileMenu" [style.left.px]="menuPosition.x" [style.top.px]="menuPosition.y" class="right-menu importMenu-right-menu">
+  <li nz-menu-item (click)="copySurveysFromUploadFile()" [nzDisabled]="selectedRawSurveysDataForUploadFromFile.length === 0">
+    Copy
+  </li>
+</ul>
+
+<nz-modal appDraggableModal [(nzVisible)]="isImportSurveyFomDatagridVisible" nzTitle="Import Survey(s) From Datagrid"
+  (nzOnCancel)="onCancelImportSurveyFomDatagrid()" nzWidth="1200px" class="transfer-check" nzMask="false">
+  <ng-container *nzModalContent>
+    <nz-divider nzText="Surveys:" nzOrientation="left"></nz-divider>
+    <div class="original-table">
+      <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="24" [nzVirtualMinBufferPx]="750"
+        [nzVirtualMaxBufferPx]="1600" [nzData]="filteredImportSurveyArr"
+        (nzQueryParams)="sortTableData($event, 'filteredImportSurvey')" [nzVirtualForTrackBy]="trackByIndex"
+        [nzFrontPagination]="false" [nzShowPagination]="false" [nzScroll]="{ x: '2100px', y: '200px' }"
+        (contextmenu)="onRightClick($event,null,null,'selectedImportSurveyDatagrid',filteredImportSurveyArr,'showImportSurveyFomDatagridMenu')"
+        nzSize="small" nzTableLayout="fixed" (keydown)="onKeyDown($event)">
+        <thead>
+          <tr class="table-row" cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="dropImportDatagrid($event)">
+            <th [style.width.px]="50" [style.min-width.px]="50">Sl.No</th>
+
+            <ng-container *ngFor="let header of filteredHeadersArr; let i = index;">
+              <th *ngIf="header.Visible" class="table-column" cdkDrag nz-resizable nzBounds="window" nzPreview
+                [nzWidth]="header.ColumnWidth"
+                (nzResizeEnd)="onImportSurveyFomDatagridResize($event, header.FriendlyName)"
+                [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                nzColumnKey="{{header.columnKey}}"
+                (contextmenu)="onRightClick($event,null,null,'',filteredImportSurveyArr,'importGridMenu')"
+                [nzSortFn]="true" nzEllipsis>
+                {{header.FriendlyName}}
+                <span *ngIf="header.UnitName !== ''">
+                  ( {{ getUnitLabel(header) }} )
+                </span>
+                <nz-resize-handle nzDirection="right">
+                  <div class="resize-trigger"></div>
+                </nz-resize-handle>
+              </th>
+            </ng-container>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- <ng-container *ngFor="let data of filteredImportSurveyArr"> -->
+          <ng-template nz-virtual-scroll let-well let-index="index">
+            <tr class="table-row" [class.selected]="isSelected(well,'selectedImportSurveyDatagrid')"
+              (mousedown)="onRowMouseDown($event, well, index, 'selectedImportSurveyDatagrid', filteredImportSurveyArr)"
+              (mouseenter)="onRowMouseEnter($event, well, index, 'selectedImportSurveyDatagrid', filteredImportSurveyArr)"
+              (click)="onSelectRow($event, well, index,'selectedImportSurveyDatagrid',filteredImportSurveyArr,'showImportSurveyFomDatagridMenu')">
+              <td nzEllipsis [style.width.px]="50" [style.min-width.px]="50" [title]="index + 1">
+                {{ index + 1 }} </td>
+
+              <ng-container *ngFor="let header of filteredHeadersArr; let i = index">
+                <td *ngIf="header.Visible && header.FriendlyName == 'Enabled'" nzEllipsis
+                  [style.width.px]="header.ColumnWidth"
+                  (contextmenu)="onRightClick($event,well,index,'selectedImportSurveyDatagrid',filteredImportSurveyArr,'showImportSurveyFomDatagridMenu')"
+                  [style.min-width.px]="header.ColumnWidth">{{well[header.FriendlyName]}}
+                </td>
+
+                <td *ngIf="header.Visible && header.FriendlyName !== 'Enabled'" nzEllipsis
+                  [style.width.px]="header.ColumnWidth"
+                  (contextmenu)="onRightClick($event,well,index,'selectedImportSurveyDatagrid',filteredImportSurveyArr,'showImportSurveyFomDatagridMenu')"
+                  [style.min-width.px]="header.ColumnWidth" class="table-column">
+                  <ng-container>
+                    <span *ngIf="header.FriendlyName === 'Pumps'"
+                      [title]="getPumpStatusDisplay(well[header.FriendlyName])">
+                      {{ getPumpStatusDisplay(well[header.FriendlyName]) }}
+                    </span>
+                    <span *ngIf="header.FriendlyName !== 'Pumps'"
+                      [title]=" well | variableValue:header.FriendlyName:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset">
+                      {{ well |
+                      variableValue:header.FriendlyName:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset
+                      }}
+                    </span>
+                  </ng-container>
+                </td>
+              </ng-container>
+            </tr>
+          </ng-template>
+          <!-- </ng-container> -->
+          <!-- <td></td> -->
+        </tbody>
+      </nz-table>
+    </div>
+    <!-- <nz-divider nzText="Logs:" nzOrientation="left"></nz-divider>
+        <textarea rows="3" nz-input readonly></textarea> -->
+  </ng-container>
+  <ng-container *nzModalFooter>
+    <button nz-button nzType="primary" (click)="onSubmitImportSurveyFomDatagrid()"
+      [disabled]="filteredImportSurveyArr.length === 0 || selectedImportSurveyDatagrid.length === 0">Import</button>
+    <button nz-button nzType="default" (click)="onCancelImportSurveyFomDatagrid()">Cancel</button>
+  </ng-container>
+</nz-modal>
+
+<ul nz-menu *ngIf="showImportSurveyFomDatagridMenu" [style.left.px]="menuPosition.x" [style.top.px]="menuPosition.y"
+  class="right-menu importMenu-right-menu">
+  <li nz-menu-item (click)="onPasteImportSurveyFomDatagrid()">Paste</li>
+  <li nz-menu-item (click)="deleteImportSurveyFomDatagrid()"
+    [nzDisabled]="filteredImportSurveyArr.length === 0 || selectedImportSurveyDatagrid.length === 0">Delete Selected
+  </li>
+  <li nz-menu-item (click)="deleteAllImportSurveysFomDatagrid()"
+    [nzDisabled]="filteredImportSurveyArr.length === 0 || selectedImportSurveyDatagrid.length === 0">Delete All</li>
+</ul>
+
+<ul nz-menu *ngIf="importGridMenu" [style.left.px]="menuPosition.x" [style.top.px]="menuPosition.y"
+  class="right-menu importMenu-right-menu">
+  <li nz-menu-item (click)="importGridColumnModal()">Column Options...</li>
+</ul>
+
+<nz-modal appDraggableModal [(nzVisible)]="importGridHeaderMenu" nzTitle="Column Options" nzMask="false"
+  (nzOnCancel)="onCancelImportGridColumnOption()">
+  <div *nzModalContent class="transfer-check">
+    <nz-transfer *ngIf="importheaderList.length > 0" [nzDataSource]="importheaderList"
+      [nzTitles]="['Available', 'Selected']" [nzDisabled]="disabled" [nzShowSearch]="showSearch"
+      nzSearchPlaceholder="Search Here" [nzFilterOption]="filterOption" (nzChange)="onChangeImport($event)"
+      class="transfer-check">
+    </nz-transfer>
+
+    <div style="margin-top: 8px;">
+      <nz-switch [(ngModel)]="showSearch" nzCheckedChildren="Show Search" nzUnCheckedChildren="Show Search"></nz-switch>
+    </div>
+  </div>
+
+  <div *nzModalFooter>
+    <button nz-button nzType="default" class="default" [disabled]="!isImportGridTransferListModified()"
+      [class.disabled-red]="!isImportGridTransferListModified()"
+      (click)="isImportGridTransferListModified() && defaultImportGridColumnOptions()">Default</button>
+    <button nz-button nzType="primary" (click)="onSubmitImportGridColumOptions()"
+      [disabled]="!isTransferChanged">Ok</button>
+    <button nz-button nzType="default" (click)="onCancelImportGridColumnOption()">Cancel</button>
+  </div>
+</nz-modal>
+
+<!-- InSite Import Component -->
+<app-original-insite-query 
+  [(visible)]="isImportFromInsiteModalVisible"
+  [existingSurveys]="filteredRawSurveyArr"
+  (importComplete)="onInsiteImportComplete($event)">
+</app-original-insite-query>

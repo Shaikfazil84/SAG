@@ -1,0 +1,19 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.Serialization;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace MaxSurvey.Agent.Common.Enums
+{
+    public enum MxSWaypointMode
+    {
+        [Description("MFM Static")]
+        WayPoint = 1,
+       
+        [Description("MFM DC")]
+        DownwardContinuation = 2
+    }
+}

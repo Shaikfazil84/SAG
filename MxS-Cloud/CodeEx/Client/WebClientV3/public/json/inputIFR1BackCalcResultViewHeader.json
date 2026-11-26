@@ -1,0 +1,129 @@
+[
+  {
+    "FriendlyName": "Sl.No",
+    "Visible": true,
+    "Variable": "SerialNumber",
+    "UnitName": "",
+    "FormatType": null,
+    "IsFrozen": false,
+    "ColumnWidth": 60,
+    "columnKey": "SerialNumber"
+  },
+  {
+    "Order": 0,
+    "FriendlyName": "Depth",
+    "Visible": true,
+    "Variable": "depth",
+    "UnitName": "ft",
+    "ColumnWidth": 120,
+    "FormatType": 2
+  },
+  {
+    "Order": 1,
+    "FriendlyName": "Gx Raw",
+    "Visible": true,
+    "Variable": "gx",
+    "UnitName": "g",
+    "ColumnWidth": 100,
+    "FormatType": 5
+  },
+  {
+    "Order": 2,
+    "FriendlyName": "Gy Raw",
+    "Visible": true,
+    "Variable": "gy",
+    "UnitName": "g",
+    "ColumnWidth": 100,
+    "FormatType": 5
+  },
+  {
+    "Order": 3,
+    "FriendlyName": "Gz Raw",
+    "Visible": true,
+    "Variable": "gz",
+    "UnitName": "g",
+    "ColumnWidth": 100,
+    "FormatType": 5
+  },
+  {
+    "Order": 4,
+    "FriendlyName": "Bx Raw",
+    "Visible": true,
+    "Variable": "bx",
+    "UnitName": "nT",
+    "ColumnWidth": 100,
+    "FormatType": 0
+  },
+  {
+    "Order": 5,
+    "FriendlyName": "By Raw",
+    "Visible": true,
+    "Variable": "by",
+    "UnitName": "nT",
+    "ColumnWidth": 100,
+    "FormatType": 0
+  },
+  {
+    "Order": 6,
+    "FriendlyName": "Bz Raw",
+    "Visible": true,
+    "Variable": "bz",
+    "UnitName": "nT",
+    "ColumnWidth": 100,
+    "FormatType": 0
+  },
+  {
+    "Order": 7,
+    "FriendlyName": "Nom Dip",
+    "Visible": true,
+    "Variable": "nomDip",
+    "UnitName": "°",
+    "ColumnWidth": 100,
+    "FormatType": 0
+  },
+  {
+    "Order": 8,
+    "FriendlyName": "Nom Bt",
+    "Visible": true,
+    "Variable": "nomBt",
+    "UnitName": "nT",
+    "ColumnWidth": 100,
+    "FormatType": 0
+  },
+  {
+    "Order": 9,
+    "FriendlyName": "Nom Dec",
+    "Visible": true,
+    "Variable": "nomDeclination",
+    "UnitName": "°",
+    "ColumnWidth": 100,
+    "FormatType": 3
+  },
+  {
+    "Order": 10,
+    "FriendlyName": "Solution dBx",
+    "Visible": true,
+    "Variable": "soldBx",
+    "UnitName": "",
+    "ColumnWidth": 100,
+    "FormatType": 0
+  },
+  {
+    "Order": 11,
+    "FriendlyName": "Solution dBy",
+    "Visible": true,
+    "Variable": "soldBy",
+    "UnitName": "",
+    "ColumnWidth": 100,
+    "FormatType": 0
+  },
+  {
+    "Order": 12,
+    "FriendlyName": "Solution dBz",
+    "Visible": true,
+    "Variable": "soldBz",
+    "UnitName": "",
+    "ColumnWidth": 100,
+    "FormatType": 0
+  }
+]

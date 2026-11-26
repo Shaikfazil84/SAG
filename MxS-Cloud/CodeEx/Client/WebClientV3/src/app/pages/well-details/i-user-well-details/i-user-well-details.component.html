@@ -1,0 +1,164 @@
+<div [ngStyle]="{'height': '100%', 'margin-right': (verticalTabs && verticalTabs.length > 0) ? '25px' : '0px'}" #wellPageDiv id="wellPageDiv" 
+  *ngIf="_internalUserCommonService.selectedWellDataForInternalUser">
+  <nz-layout *ngIf="_internalUserCommonService.selectedWellDataForInternalUser.isActiveWell">
+
+    <nz-layout>
+      <nz-sider [nzWidth]="siderWidth" nz-resizable [nzMinWidth]="50" [nzMaxWidth]="450"
+        (nzResize)="onSideResize($event)"
+        *ngIf="_internalUserCommonService.internalUserdashboardCardCount > 0 && _internalUserCommonService.selectedDashboardView == 'Left'">
+        <nz-resize-handle nzDirection="right" nzCursorType="grid">
+          <div class="sider-resize-line"></div>
+        </nz-resize-handle>
+        <div style="position: relative; height: 100%; overflow: auto; width: 100%; margin:0"
+          class="dashboard-left-view">
+          <app-i-user-dashboard></app-i-user-dashboard>
+        </div>
+      </nz-sider>
+      <nz-content>
+        <div
+          *ngIf="_internalUserCommonService.internalUserdashboardCardCount > 0 && _internalUserCommonService.selectedDashboardView == 'Top'"
+          nz-resizable class="resizable-box" [style.height.px]="contentHeight" [nzMaxHeight]="800" [nzMinHeight]="50"
+          (nzResize)="onContentResize($event)">
+          <nz-resize-handle nzDirection="bottom" nzCursorType="grid">
+            <div class="content-resize-line"></div>
+          </nz-resize-handle>
+
+          <div style="position: relative; height: 100%; overflow: auto; width: 100%; margin: 0">
+            <app-i-user-dashboard></app-i-user-dashboard>
+          </div>
+
+        </div>
+        <div class="well-content-container">
+
+          <div class="welldetails-header" #parentDiv
+        id="parentDiv">
+            <div class="tabs">
+              <button class="tab-button"  [class.active]="selectedTabIndex === i" *ngFor="let tab of tabs; let i = index" 
+                      (click)="selectTab(i)">
+                {{ tab.title }}
+              </button>
+            </div>
+            
+            <div class="save-btn">
+              <button nz-button 
+                      (click)="_internalUserCommonService.saveWell()" 
+                      [disabled]="isSaveRestricted && isSaveRestricted()"
+                      [nz-tooltip]="(isSaveRestricted && isSaveRestricted()) ? 'No Changes' : ''"
+                      nzTooltipPlacement="top">Save</button>
+            </div>
+          </div>
+          
+
+          <div class="tab-content">
+            <div appDynamicTabs #mainTabs="appDynamicTabs" [tabs]="tabs" [selectedTabIndex]="selectedTabIndex"></div>
+          </div>
+         
+
+        </div>
+
+        <div
+          *ngIf="_internalUserCommonService.internalUserdashboardCardCount > 0 && _internalUserCommonService.selectedDashboardView == 'Bottom'"
+          nz-resizable class="resizable-box" [style.height.px]="contentHeight" [nzMaxHeight]="800" [nzMinHeight]="50"
+          (nzResize)="onContentResize($event)">
+          <nz-resize-handle nzDirection="top" nzCursorType="grid">
+            <div class="content-resize-line"></div>
+          </nz-resize-handle>
+
+          <div style="position: relative; height: 100%; overflow: auto; width: 100%; margin: 0">
+            <app-i-user-dashboard></app-i-user-dashboard>
+          </div>
+        </div>
+      </nz-content>
+      <nz-sider [nzWidth]="siderWidth" nz-resizable [nzMinWidth]="50" [nzMaxWidth]="450"
+        (nzResize)="onSideResize($event)"
+        *ngIf="_internalUserCommonService.internalUserdashboardCardCount > 0 && _internalUserCommonService.selectedDashboardView == 'Right'">
+        <nz-resize-handle nzDirection="left" nzCursorType="grid">
+          <div class="sider-resize-line"></div>
+        </nz-resize-handle>
+        <div style="position: relative; height: 100%; overflow: auto; width: 100%; margin:0"
+          class="dashboard-left-view">
+          <app-i-user-dashboard></app-i-user-dashboard>
+        </div>
+      </nz-sider>
+    </nz-layout>
+
+
+    <!-- Right sidebar-->
+
+    <nz-sider [nzWidth]="siderWidth" nz-resizable [nzCollapsedWidth]="0" [nzMinWidth]="0" [nzMaxWidth]="500"
+    (nzResize)="onSideResize($event)"
+    nzCollapsible [(nzCollapsed)]="isPropertiesPanelCollapsed" [nzTrigger]="null"
+    *ngIf="_internalUserCommonService.internalUserdashboardCardCount > 0 && verticalTabs && verticalTabs.length > 0">
+    <nz-resize-handle nzDirection="left" nzCursorType="grid">
+      <div class="sider-resize-line"></div>
+    </nz-resize-handle>
+    <div style="position: relative; height: 100%; overflow: auto; width: 100%; margin:0"
+      class="dashboard-left-view">
+ 
+      
+      <div>
+        <div class="selected-heading" *ngIf="verticalTabs[_internalUserCommonService.verticalTabselectedTabIndex]">
+          <h4>{{verticalTabs[_internalUserCommonService.verticalTabselectedTabIndex].title}}</h4>
+          <div class="action">
+            <span nz-icon nzType="question-circle" nzTheme="fill" class="help" (click)="openUserGuide()" style="cursor: pointer;" title="Help"></span>
+            <span nz-icon nzType="right-square" nzTheme="fill"  class="close" (click)="closePropertiesPanel()"></span>
+          </div>
+        </div>
+       
+        <div class="properties-panel sidebar" *ngIf="verticalTabs && verticalTabs.length > 0">
+          <div appDynamicTabs [tabs]="verticalTabs" [selectedTabIndex]="_internalUserCommonService.verticalTabselectedTabIndex"></div>
+        </div>
+
+      
+      </div>
+
+      
+
+
+    </div>
+  </nz-sider>
+
+  </nz-layout>
+
+  <div *ngIf="!_internalUserCommonService.selectedWellDataForInternalUser || !_internalUserCommonService.selectedWellDataForInternalUser.isActiveWell"
+    style="display: flex; align-items: center; justify-content: center; height: 100%;">
+    <nz-spin nzSimple nzSize="large" nzTip="Loading Well Details Page..."></nz-spin>
+  </div>
+</div>
+
+
+<div class="tabs-vertical" *ngIf="verticalTabs && verticalTabs.length > 0">
+  <button class="tab-button" [class.active]="_internalUserCommonService.verticalTabselectedTabIndex === i" 
+          *ngFor="let tab of verticalTabs; let i = index" 
+          (click)="verticalSelectedTab(i);isPropertiesPanelCollapsed = !isPropertiesPanelCollapsed"
+          [attr.title]="tab.title" >
+    {{ tab.title }}
+  </button>
+</div>
+
+
+<ng-template #extraTemplate>
+  <div class="saveWell">
+    <button nz-button (click)="_internalUserCommonService.saveWell()">Save</button>
+
+    <span class="trigger" nz-icon [nzType]="isCollapsed ? 'menu-unfold' : 'menu-fold'"
+      (click)="isCollapsed = !isCollapsed"></span>
+
+    <!-- <button nz-button (click)="toggleScreen()" class="transparent-button">
+  
+        <i *ngIf="!isFullscreen" nz-icon nzType="fullscreen" nzTheme="outline" class="fullscreenTabsHeader"
+          Title="View Full Screen" nzTooltipPlacement="topCenter" nz-tooltip></i>
+  
+        <i *ngIf="!!isFullscreen" nz-icon nzType="fullscreen-exit" nzTheme="outline" class="fullscreenTabsHeader"
+          Title="Exit Full Screen" nzTooltipPlacement="topCenter" nz-tooltip></i>
+      </button> -->
+  </div>
+</ng-template>
+
+<!-- PDF Help Viewer Component -->
+<app-pdf-help-viewer
+  [(visible)]="isHelpModalVisible"
+  [pdfUrl]="helpPdfUrl"
+  [modalTitle]="'MaxSurvey Client User Guide'"
+  [modalWidth]="1200">
+</app-pdf-help-viewer>

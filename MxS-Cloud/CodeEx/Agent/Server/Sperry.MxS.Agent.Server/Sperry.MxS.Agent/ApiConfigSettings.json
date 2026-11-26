@@ -1,0 +1,43 @@
+{
+    "ProxyUrl": "",
+    "EnableRealTime": true,
+    "DefaultServerName": "Maxsurvey.halliburton.com",
+    "Heartbeat": 240,
+    "Serilog": {
+        "Enrich": [ "FromLogContext" ],
+        "MinimumLevel": {
+            "Default": "Debug",
+            "Override": {
+                "Microsoft": "Debug"
+            }
+        },
+        "WriteTo": [
+            {
+                "Name": "RollingFile",
+                "Args": {
+                    "pathFormat": "MaxSurveyAgent-{Date}.log",
+                    "retainedFileCountLimit": 5
+                }
+            }
+        ]
+    },
+    "Servers": [
+        {
+            "Name": "AzureCloud",
+            "Port": 80,
+            "HostUrl": "localhost",
+            "BaseResource": "/Server/api/v3",
+            "Username": "",
+            "Password": "",
+            "BgsUserName": "sperryRT",
+            "BgsPassword": "tiny_bubble",
+            "BgsObservatoryUrl": "http://www.geomag.bgs.ac.uk/IIFR/sperry/IFRdata/",
+            "ProxyUrl": "",
+            "SignalRUrl": "http://localhost:80/Server",
+            "IsProductionServer": 0,
+            "LoginUrl": "/Server/Login?Source=Internal",
+            "LoggedInUrl": "/Server/Internal",
+            "LogoutUrl": "/Server/Logout"
+        }
+    ]
+}

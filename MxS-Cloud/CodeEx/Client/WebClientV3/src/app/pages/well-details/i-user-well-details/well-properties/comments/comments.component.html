@@ -1,0 +1,8 @@
+<nz-form-item>
+    <nz-form-control [nzSpan]="24">
+        <textarea rows="8" nz-input [disabled]="_internalUserCommonService.isWellPropertiesLocked()"
+        (blur)="_internalUserCommonService.updateEditedWellStatus()"
+        [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.Comments"
+          (input)="_internalUserCommonService.updateEditedWellStatus()"></textarea>
+    </nz-form-control>
+</nz-form-item>

@@ -1,0 +1,81 @@
+<div class="logs" *ngIf="_commonService.logListArr.length > 0" #parentDiv>
+    <div class="log-headers">
+        <div>
+            <label>Log Notification Options :</label>
+            <nz-select [(ngModel)]="selectedLogNotificationOption" nzSize="small">
+                <nz-option *ngFor="let logNotificationOption of logNotificationOptionArr; let i=index" [nzValue]="logNotificationOption.value" [nzLabel]="logNotificationOption.label"></nz-option>
+            </nz-select>
+        </div>
+
+        <div>
+            <label>Sort Logs : </label>
+            <nz-select [(ngModel)]="selectedSortType" (ngModelChange)="sortData()" nzSize="small">
+                <nz-option *ngFor="let sortType of sortTypeArr; let i=index" [nzValue]="sortType.value" [nzLabel]="sortType.label"></nz-option>
+            </nz-select>
+        </div>
+        
+        <div>
+          <button nz-button nzType="primary" (click)="getPath()" title="Show Log files in folder" nzSize="small" class="view-btn">
+            <span nz-icon nzType="folder" nzTheme="outline"></span>
+          </button>
+        </div>
+
+
+        <div>
+            <button nz-button nzType="primary" (click)="downloadLogs()" title="Only the latest 6 hours of log messages will be downloaded. Full logs located at C:\Program Files (x86)\Halliburton\Sperry.MxS.Agent\Logs" nzSize="small" class="download-btn">          
+              <span nz-icon nzType="download" nzTheme="outline"></span>
+            </button>
+        </div>
+
+        <div>
+            <button nz-button nzType="primary" (click)="clearLogs()" title="Clear Logs" nzSize="small" class="reset-btn">
+              <span nz-icon nzType="rest" nzTheme="outline"></span>
+            </button>
+          
+        </div>
+
+       
+    </div>
+
+    <div class="log-content" >
+
+            <nz-table
+            #virtualTable
+            [nzBordered]="true"
+            [nzVirtualItemSize]="24"
+            [nzData]="_commonService.logListArr"
+            [nzVirtualForTrackBy]="trackByIndex"
+            [nzFrontPagination]="false"
+            [nzShowPagination]="false"
+            [nzScroll]="tableScroll">
+
+            <thead>
+              <tr>
+                <th nzWidth="200px">Date & Time</th>
+                <th>Logs <span nz-icon nzType="info-circle" nzTheme="fill" style="color: rgb(39, 136, 247);" title="Only the latest 6 hours of log messages will be display. Full logs located at C:\Program Files (x86)\Halliburton\Sperry.MxS.Agent\Logs"></span></th>
+    
+              </tr>
+            </thead>
+            <tbody>
+              <ng-template nz-virtual-scroll let-data let-index="index">
+                <tr>
+                  <td>{{ data.dateTime | date: 'M/d/yyyy hh:mm:ss a' }}
+                  </td>
+                  <td [innerHTML]="data.message"></td>
+                </tr>
+              </ng-template>
+              
+            </tbody>
+          </nz-table>
+
+        <!-- <div class="single-log" *ngFor="let log of logListArr; let i=index">
+            {{log}}
+        </div> -->
+    </div>
+</div>
+
+    <div class="no-logs" *ngIf="_commonService.logListArr.length == 0">
+            <h1>No Logs Are Available !</h1>
+    </div>
+
+    

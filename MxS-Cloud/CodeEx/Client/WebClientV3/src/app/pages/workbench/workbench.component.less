@@ -1,0 +1,76 @@
+.work-bench ::ng-deep.ant-layout:first-child {
+    flex-direction: row;
+    gap: 10px;
+}
+
+.workbench {
+    height: 100%;
+}
+
+.ant-layout-has-sider {
+    height: 100%;
+}
+
+.layout {
+    display: flex;
+    gap: 10px;
+}
+
+.tabset ::ng-deep .ant-tabs-tabpane {
+    padding: 0;
+}
+
+.tabset {
+    flex: none;
+}
+
+.msa-select {
+    width: 100%;
+    max-width: 200px;
+}
+
+.calc-btns {
+    display: flex;
+    gap: 6px;
+}
+
+.loading {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    h2 {
+        margin-top: 10px;
+    }
+}
+
+.ant-layout-content {
+    overflow: hidden !important;
+    display: flex;
+    flex-direction: column;
+    height: calc(104vh - 100px);
+
+    h2 {
+        flex-shrink: 0;
+        margin: 5px 0;
+    }
+
+    >div {
+        flex-shrink: 0;
+    }
+
+    >div:last-child {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+    }
+}
+
+app-chart {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}

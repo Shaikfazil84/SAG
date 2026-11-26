@@ -1,0 +1,21 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary
+            Source="/MaxSurvey.Client.Infrastructure;component/Controls/MagneticValues/MagneticValuesControl.xaml" />
+        <ResourceDictionary
+            Source="/MaxSurvey.Client.Infrastructure;component/Controls/LabeledTextBox/LabeledTextBoxControl.xaml" />
+        <ResourceDictionary
+            Source="/MaxSurvey.Client.Infrastructure;component/Controls/TimeOffsetUserControlDictionary.xaml" />
+        <ResourceDictionary
+            Source="/MaxSurvey.Client.Infrastructure;component/Controls/DashboardCardControlDictionary.xaml" />
+        <ResourceDictionary Source="/MaxSurvey.Client.Infrastructure;component/Controls/CustomComboBoxes/ComboBoxControl.xaml" />
+        <ResourceDictionary
+            Source="/MaxSurvey.Client.Infrastructure;component/Controls/SearchTextBox/SearchTextBoxControl.xaml" />
+        <ResourceDictionary
+            Source="/MaxSurvey.Client.Infrastructure;component/Controls/IconButton/IconButtonControl.xaml" />
+        <ResourceDictionary
+            Source="/MaxSurvey.Client.Infrastructure;component/Controls/TimeOffset/TimeOffsetControl.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

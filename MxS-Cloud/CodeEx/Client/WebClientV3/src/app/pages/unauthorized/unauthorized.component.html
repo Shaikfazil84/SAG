@@ -1,0 +1,12 @@
+<div class="unauthorized-container">
+  <nz-result
+    nzStatus="403"
+    nzTitle="Access Denied"
+    [nzSubTitle]="commonService.isInternalUser 
+      ? 'You don\'t have access to MaxSurvey application. Please contact your administrator to request access.'
+      : 'There was an issue accessing the application. Please try again or contact support.'">
+    <div nz-result-extra>
+      <button nz-button nzType="primary" (click)="logout()">Logout</button>
+    </div>
+  </nz-result>
+</div>

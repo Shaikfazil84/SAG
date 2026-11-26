@@ -1,0 +1,16 @@
+{
+  "baseCharts": [
+    { "name": "Inc Sm", "value": 0, "showInvertX": false, "showInvertY": false },
+    { "name": "Inc Comp", "value": 1, "showInvertX": false, "showInvertY": false },
+    { "name": "NMeas", "value": 2, "showInvertX": false, "showInvertY": false },
+    { "name": "Inc Res", "value": 3, "showInvertX": false, "showInvertY": false },
+    { "name": "TVD Comp", "value": 4, "showInvertX": true, "showInvertY": true },
+    { "name": "dPosition", "value": 10, "showInvertX": false, "showInvertY": false },
+    { "name": "Displacement", "value": 11, "showInvertX": false, "showInvertY": false }
+  ],
+  "aziCharts": [
+    { "name": "Azi Sm", "value": 7, "showInvertX": false, "showInvertY": false },
+    { "name": "Azi Comp", "value": 8, "showInvertX": false, "showInvertY": false },
+    { "name": "Azi Res", "value": 9, "showInvertX": false, "showInvertY": false }
+  ]
+}

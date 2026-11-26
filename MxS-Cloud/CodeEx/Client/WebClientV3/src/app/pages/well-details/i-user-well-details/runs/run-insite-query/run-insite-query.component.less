@@ -1,0 +1,35 @@
+::ng-deep .run-insite-query-modal {
+  nz-table {
+    .selected-row {
+      background-color: #36503d !important;
+      
+      &:hover {
+        background-color: #456550 !important;
+      }
+
+      td {
+        color: #fff !important;
+      }
+    }
+
+    tbody tr {
+      cursor: pointer;
+      
+      &:hover:not(.selected-row) {
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+    }
+  }
+}
+
+.selected-row {
+  background-color: #36503d !important;
+  
+  &:hover {
+    background-color: #456550 !important;
+  }
+
+  td {
+    color: #fff !important;
+  }
+}

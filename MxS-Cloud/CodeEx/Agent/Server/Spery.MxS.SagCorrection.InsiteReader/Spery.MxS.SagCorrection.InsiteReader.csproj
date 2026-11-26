@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <!-- INSITE assemblies (ClassAdi.Net, GenericBHAModel, Sperry.Geometry) are x86-only. -->
+    <PlatformTarget>x86</PlatformTarget>
+    <RootNamespace>Spery.MxS.SagCorrection.InsiteReader</RootNamespace>
+    <AssemblyName>Spery.MxS.SagCorrection.InsiteReader</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <!-- Linked legacy source carries warnings; keep the build quiet. -->
+    <NoWarn>0168;0219;0169;0414;0649;0162;1591;0618;0067</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <ThirdPartyDir>$(MSBuildProjectDirectory)\3rdParty</ThirdPartyDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Compile against Newtonsoft (assembly version 11.0.0.0, matching the Agent's binding redirect)
+         but do NOT ship its runtime DLL to consumers, so the host's own Newtonsoft is used. -->
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>3rdParty\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+
+  <!-- INSITE / Sperry native bridge assemblies (x86), vendored under 3rdParty and shipped with the
+       consumer (Copy Local). GenericBHAModel and Sperry.Geometry are NOT referenced as DLLs: their
+       source is vendored under Vendor\ and compiled directly into this library, so strong-named GAC
+       builds can never override them (avoids the MissingMethodException root cause). -->
+  <ItemGroup>
+    <Reference Include="ClassAdi.Net"><HintPath>$(ThirdPartyDir)\ClassAdi.Net.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="GeometryNet"><HintPath>$(ThirdPartyDir)\GeometryNet.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="ToolID"><HintPath>$(ThirdPartyDir)\ToolID.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="DrillingUtilities"><HintPath>$(ThirdPartyDir)\DrillingUtilities.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="NetInsiteBase"><HintPath>$(ThirdPartyDir)\NetInsiteBase.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="NetInsiteWrapper"><HintPath>$(ThirdPartyDir)\NetInsiteWrapper.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="SperryUtils"><HintPath>$(ThirdPartyDir)\SperryUtils.dll</HintPath><Private>true</Private></Reference>
+  </ItemGroup>
+
+</Project>

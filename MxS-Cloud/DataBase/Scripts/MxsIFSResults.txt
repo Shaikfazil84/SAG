@@ -1,0 +1,101 @@
+#-------------------------------------------------------------------------------
+# MxsIFSResults.Txt
+# ADI record table definition for the MxS IFS Results DataProvider.
+#
+# Data flow:
+#   1. MxS Agent sends CI data from the InSite IFS record to MaxSurvey WebApp.
+#   2. WebApp/Processor runs the 5-step IFS algorithm.
+#   3. Results are stored in MaxSurvey DB (MS-SQL).
+#   4. MxS Agent retrieves IFS results and writes them into InSite ADI.
+#
+# This file defines ONE result record (MxsIFSResults) used for both data types,
+# distinguished by description:
+#   MxsIFSResults / IFSFinalResults  — IFS final survey trajectory (CI + MWD merged)
+#   MxsIFSResults / IFSMWDResults    — MWD reference stations used as tie-in anchors
+#
+# Key format for Agent access:
+#   WellID|RunNumber|MxsIFSResults|IFSFinalResults  -> final survey result rows
+#   WellID|RunNumber|MxsIFSResults|IFSMWDResults    -> MWD reference survey rows
+#
+# Deployment: Copy this file into the INSITE ADI tables directory (same folder
+# as MicroDLS.txt, SurveyQC.txt, IFS.txt) and restart INSITE to register the schemas.
+#-------------------------------------------------------------------------------
+
+:Version
+6
+
+:Measurement Classes
+
+:Unit Types
+
+:Variables
+#-------------------------------------------------------------------------------
+# Variables for the MxsIFSResults record.
+# Depth is a standard INSITE variable — referenced in record without redeclaration.
+#
+# Format:
+#   InternalName; Mnemonic; CurveLabel; UnitType; DataType; Special; DecimalPlaces;
+#-------------------------------------------------------------------------------
+
+# IFS Inc — inclination. For IFSFinalResults: smoothed + bias-corrected.
+#           For IFSMWDResults: raw MWD inclination.
+# IName ≤15: "IFS Inc" = 7 chars ✓   Mnemonic ≤4: "IFIN" ✓
+IFS Inc;		IFIN;	IFS Inc;		Hole angle;	F8;	-;	4;
+
+# IFS AZI — azimuth. For IFSFinalResults: interpolated for CI, raw for MWD.
+#           For IFSMWDResults: raw MWD azimuth.
+# IName ≤15: "IFS AZI" = 7 chars ✓   Mnemonic ≤4: "IFAZ" ✓
+IFS AZI;		IFAZ;	IFS AZI;		Hole angle;	F8;	-;	4;
+
+# IFS North — northing from Minimum Curvature.
+# IName ≤15: "IFS North" = 9 chars ✓   Mnemonic ≤4: "IFNO" ✓
+IFS North;		IFNO;	IFS North;		Length;	F8;	-;	4;
+
+# IFS East — easting from Minimum Curvature.
+# IName ≤15: "IFS East" = 8 chars ✓   Mnemonic ≤4: "IFEA" ✓
+IFS East;		IFEA;	IFS East;		Length;	F8;	-;	4;
+
+# IFS TVD — true vertical depth from Minimum Curvature.
+# IName ≤15: "IFS TVD" = 7 chars ✓   Mnemonic ≤4: "IFTV" ✓
+IFS TVD;		IFTV;	IFS TVD;		Length;	F8;	-;	4;
+
+# IFS DL — dogleg angle between this station and the previous station,
+#          as computed by the Minimum-Curvature position pass.
+# IName ≤15: "IFS DL" = 6 chars ✓   Mnemonic ≤4: "IFDL" ✓
+IFS DL;			IFDL;	IFS DL;			Hole angle;	F8;	-;	4;
+
+
+:Option Lists
+
+:Records
+#-------------------------------------------------------------------------------
+# MxsIFSResults
+# TDA-indexed record for IFS survey results. Used for BOTH final survey and
+# MWD reference data — differentiated by the description field:
+#
+#   Description = IFSFinalResults:
+#     Stores the merged final trajectory from IFS processing.
+#     CI-derived stations (smoothed/tied inc + interpolated AZI) and
+#     MWD pass-through stations are combined into one ordered trajectory.
+#
+#   Description = IFSMWDResults:
+#     Stores the MWD reference stations used as tie-in anchor points
+#     during the "Tie to MWD" algorithm step.
+#
+# COLUMNS:
+#   Depth     — measured depth of the station
+#   IFS Inc   — inclination
+#   IFS AZI   — azimuth
+#   IFS North — northing from Minimum Curvature
+#   IFS East  — easting from Minimum Curvature
+#   IFS TVD   — true vertical depth from Minimum Curvature
+#   IFS DL    — dogleg angle (deg) between this and the previous station
+#-------------------------------------------------------------------------------
+MxsIFSResults;	ADI_REC_TDA;	TDA;	None;	2;	2;	2;	8;	0;	0
+	Depth;			0;	;	Depth;
+	IFS Inc;		0;	;	IFS Inc;
+	IFS AZI;		0;	;	IFS AZI;
+	IFS North;		0;	;	IFS North;
+	IFS East;		0;	;	IFS East;
+	IFS TVD;		0;	;	IFS TVD;
+	IFS DL;			0;	;	IFS DL;

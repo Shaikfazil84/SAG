@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reporting
+  labels:
+    app: reporting
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: reporting
+  template:
+    metadata:
+      labels:
+        app: reporting
+    spec:
+      containers:
+      # Pipeline overwrites this tag with the exact build number at deploy time.
+      # 'ltsc2022' (never ':latest') so a manual apply can't land a ltsc2019 image on a win22 node.
+      - image: sdscmndevcr.azurecr.io/maxsurvey/reporting:ltsc2022
+        imagePullPolicy: Always
+        name: reporting
+        resources: 
+          limits:
+            cpu: 2
+            memory: 4Gi
+          requests:
+            cpu: 2
+            memory: 4Gi
+
+        envFrom:
+        - configMapRef:
+            name: mxs-stg-config
+      restartPolicy: Always
+      nodeSelector:
+          kubernetes.io/os: windows
+          kubernetes.azure.com/agentpool: win22
+      tolerations:
+          - key: "os"
+            operator: "Equal"
+            value: "windows"
+            effect: "NoSchedule"

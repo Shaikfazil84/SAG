@@ -1,0 +1,25 @@
+﻿<UserControl x:Class="Halliburton.Visualization.HalEditBox"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             Loaded="UserControl_Loaded"
+             GotFocus="UserControl_GotFocus"
+             Focusable="True"
+             KeyboardNavigation.TabNavigation="Local">
+    <Grid Height="{Binding TextBoxHeight,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}"  Width="{Binding TextBoxWidth,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}">
+        <TextBox    
+                    TextWrapping="NoWrap"
+                    x:Name="_textBox"
+                    Width="{Binding TextBoxWidth,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}"
+                    Height="{Binding TextBoxHeight,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}"
+                    Text="{Binding Text,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}"
+                    BorderBrush="{Binding TextBoxBorderBrush,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}"
+                    MaxLength="{Binding MaxLength,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}"                    
+                    TextChanged="_textBox_TextChanged">            
+        </TextBox>
+        <Image  x:Name="_errorImage" Source="/Sperry.RTS.DataWriter.HalWpfControls;component/Images/ErrorText.png"   Height="16" Width="16"
+                HorizontalAlignment="Right"  VerticalAlignment="Bottom" Margin="0,0,-7,-5" Visibility="Collapsed"  />
+    </Grid>
+</UserControl>

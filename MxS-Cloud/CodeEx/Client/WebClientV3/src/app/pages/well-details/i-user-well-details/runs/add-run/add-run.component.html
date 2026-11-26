@@ -1,0 +1,173 @@
+<form nz-form [formGroup]="_runService.addOrEditRunForm">
+    <nz-form-item>
+        <nz-form-label [nzSpan]="8">End Of Data</nz-form-label>
+        <nz-form-control [nzSpan]="16">
+            <label nz-checkbox formControlName="ShowEnd"></label>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label [nzSpan]="8" nzRequired>Run Number</nz-form-label>
+        <nz-form-control [nzSpan]="16" [nzErrorTip]="runNumbErrorTpl" >
+            <input nz-input formControlName="RunNumber" type="number" (ngModelChange)="runNumberAsyncValidator()" />
+            <ng-template #runNumbErrorTpl let-control>
+                <ng-container *ngIf="control.hasError('required')">Run Number Is Required</ng-container>
+                <ng-container *ngIf="control.hasError('duplicated')">Only One Primary And One Secondary Per Run Is
+                    Allowed</ng-container>
+            </ng-template>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label [nzSpan]="8">Serial Number</nz-form-label>
+        <nz-form-control [nzSpan]="16" [nzErrorTip]="serialNumbErrorTpl">
+            <input nz-input formControlName="SerialNumber" type="number"/>
+            <ng-template #serialNumbErrorTpl let-control>
+                <ng-container *ngIf="control.hasError('required')">Serial Number Is Required</ng-container>
+                <ng-container *ngIf="control.hasError('duplicated')">Serial Number Already Exits</ng-container>
+            </ng-template>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label [nzSpan]="8">Tool Type</nz-form-label>
+        <nz-form-control [nzSpan]="16" >
+            <nz-select formControlName="ToolType">
+                <nz-option *ngFor="let item of toolTypeOptions | enumKeyValueList" [nzValue]="item.index"
+                    [nzLabel]="item.name">
+                </nz-option>
+            </nz-select>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label [nzSpan]="8">P or S</nz-form-label>
+        <nz-form-control [nzSpan]="16" [nzErrorTip]="pOrsErrorTpl">
+            <nz-select formControlName="PrimaryOrSecondary" (ngModelChange)="runNumberAsyncValidator()">
+                <nz-option *ngFor="let item of primaryOrSecondaryOptions | enumKeyValueList | alphabeticalSort:'name'" [nzValue]="item.index"
+                    [nzLabel]="item.name">
+                </nz-option>
+            </nz-select>
+            <ng-template #pOrsErrorTpl let-control>
+                <ng-container *ngIf="control.hasError('duplicated')">P or S</ng-container>
+            </ng-template>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label [nzSpan]="8">Sag Correction Level</nz-form-label>
+        <nz-form-control [nzSpan]="16" >
+            <nz-select formControlName="SagCorrectionLevel">
+                <nz-option *ngFor="let item of sagCorrectionLevelOptions | enumKeyValueList | alphabeticalSort:'name'" [nzValue]="item.index"
+                    [nzLabel]="item.name">
+                </nz-option>
+            </nz-select>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label [nzSpan]="8">Start Time</nz-form-label>
+        <nz-form-control [nzSpan]="16" >
+            <nz-date-picker formControlName="StartTime" nzShowTime nzFormat="dd-MMM-yy HH:mm:ss"></nz-date-picker>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label [nzSpan]="8">End Time</nz-form-label>
+        <nz-form-control [nzSpan]="16" >
+            <nz-date-picker nzShowTime nzFormat="dd-MMM-yy HH:mm:ss" formControlName="EndTime"></nz-date-picker>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label [nzSpan]="8">Start Depth</nz-form-label>
+        <nz-form-control [nzSpan]="16" nzErrorTip="Input value required" >
+            <nz-input-group [nzAddOnAfter]="(_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem | unitLabel)">
+                <input nz-input formControlName="StartDepth" type="number" (blur)="formatDecimals('StartDepth')" />
+            </nz-input-group>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label [nzSpan]="8">End Depth</nz-form-label>
+        <nz-form-control [nzSpan]="16" >
+            <nz-input-group [nzAddOnAfter]="(_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem | unitLabel)">
+                <input nz-input formControlName="EndDepth" (blur)="formatDecimals('EndDepth')" />
+            </nz-input-group>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label [nzSpan]="8">Non Mag Above</nz-form-label>
+        <nz-form-control [nzSpan]="16" nzErrorTip="Input value required" >
+            <nz-input-group [nzAddOnAfter]="(_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem | unitLabel)">
+                <input nz-input formControlName="NonMagAboveSensor" type="number"
+                    (blur)="formatDecimals('NonMagAboveSensor')" />
+            </nz-input-group>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label [nzSpan]="8">Non Mag Below</nz-form-label>
+        <nz-form-control [nzSpan]="16" nzErrorTip="Input value required" >
+            <nz-input-group [nzAddOnAfter]="(_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem | unitLabel)">
+                <input nz-input formControlName="NonMagBelowSensor" type="number"
+                    (blur)="formatDecimals('NonMagBelowSensor')" />
+            </nz-input-group>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label [nzSpan]="8">Distance To Bit</nz-form-label>
+        <nz-form-control [nzSpan]="16" nzErrorTip="Input value required" >
+            <nz-input-group [nzAddOnAfter]="(_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem | unitLabel)">
+                <input nz-input formControlName="DistanceToBit" type="number"
+                    (blur)="formatDecimals('DistanceToBit')" />
+            </nz-input-group>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label [nzSpan]="8">Toolface Offset</nz-form-label>
+        <nz-form-control [nzSpan]="16" nzErrorTip="Input value required" >
+            <nz-input-group nzAddOnAfter="°">
+                <input nz-input formControlName="ToolfaceOffset" type="number" (blur)="formatToTwoDecimal('ToolfaceOffset')"/>
+            </nz-input-group>
+        </nz-form-control>
+    </nz-form-item>
+
+    <div class="divider">
+        <nz-divider nzPlain nzText="Import Delta Limits" nzOrientation="left"></nz-divider>
+    </div>
+
+    <nz-form-item>
+        <nz-form-label [nzSpan]="8">Inclination: +/-</nz-form-label>
+        <nz-form-control [nzSpan]="16" >
+            <nz-input-group nzAddOnAfter="°">
+                <input nz-input formControlName="InclinationTolerance" type="number" (blur)="formatToTwoDecimal('InclinationTolerance')" />
+            </nz-input-group>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label [nzSpan]="8">Azimuth(Long Collar): +/-</nz-form-label>
+        <nz-form-control [nzSpan]="16" >
+            <nz-input-group nzAddOnAfter="°">
+                <input nz-input formControlName="AzimuthLongCollarTolerance"  type="number" (blur)="formatToTwoDecimal('AzimuthLongCollarTolerance')" />
+            </nz-input-group>
+        </nz-form-control>
+     </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label [nzSpan]="8">Comments</nz-form-label>
+        <nz-form-control [nzSpan]="16" >
+            <textarea rows="2" nz-input formControlName="Comments"></textarea>
+        </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+        <nz-form-label [nzSpan]="8">Pending Review</nz-form-label>
+        <nz-form-control [nzSpan]="16">
+            <label nz-checkbox formControlName="IsPending"></label>
+        </nz-form-control>
+    </nz-form-item>
+</form>

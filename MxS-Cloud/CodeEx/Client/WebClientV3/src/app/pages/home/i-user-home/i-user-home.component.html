@@ -1,0 +1,1573 @@
+<nz-layout>
+  <nz-layout>
+    <nz-sider [nzWidth]="siderWidth" nz-resizable [nzMinWidth]="50" [nzMaxWidth]="450" (nzResize)="onSideResize($event)"
+      *ngIf="_internalUserCommonService.internalUserdashboardCardCount > 0 && _internalUserCommonService.selectedDashboardView == 'Left'">
+      <nz-resize-handle nzDirection="right" nzCursorType="grid">
+        <div class="sider-resize-line"></div>
+      </nz-resize-handle>
+      <div style="position: relative; height: 100%; overflow: auto; width: 100%; margin:0" class="dashboard-left-view">
+        <app-i-user-dashboard></app-i-user-dashboard>
+      </div>
+    </nz-sider>
+    <nz-content>
+      <div
+        *ngIf="_internalUserCommonService.internalUserdashboardCardCount > 0 && _internalUserCommonService.selectedDashboardView == 'Top'"
+        nz-resizable class="resizable-box" [style.height.px]="contentHeight" [nzMaxHeight]="800" [nzMinHeight]="50"
+        (nzResize)="onContentResize($event)">
+        <nz-resize-handle nzDirection="bottom" nzCursorType="grid">
+          <div class="content-resize-line"></div>
+        </nz-resize-handle>
+
+        <div style="position: relative; height: 100%; overflow: auto; width: 100%; margin: 0">
+          <app-i-user-dashboard></app-i-user-dashboard>
+        </div>
+
+      </div>
+
+      <div style="position: relative; height: 100%; overflow: auto; width: 100%; padding: 5px;" #parentDiv
+        id="parentDiv">
+        <div class="page-header">
+          <div class="actions">
+            <div class="search">
+              <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton" nzSize="small">
+                <input type="text" [(ngModel)]="searchText" nz-input placeholder="Search All Wells"
+                  (input)="applyFilters()" (paste)="onPaste($event)" />
+              </nz-input-group>
+            </div>
+            <ng-template #suffixIconButton>
+              <button nz-button nzType="primary" nzSearch nzSize="small" (click)="reloadWellList();hideMenu()">
+                <span nz-icon nzType="reload"></span></button>
+            </ng-template>
+            <div class="upload-btn-wrapper download">
+              <button nz-button nzType="primary" [nzSize]="'small'" (click)="addNew_Well();hideMenu()" [disabled]="mxsAuthService.getCurrentUserAuthRole() === 'Basic'">Add New Well</button>
+            </div>
+            <div class="upload-btn-wrapper upload">
+              <button nz-button nzType="primary" [nzSize]="'small'">
+                <input type="file" (mouseenter)="checkFileExist($event)" (change)="uploadWell($event);hideMenu()"
+                  (click)="reset($event);hideMenu()" accept=".json;" #fileInput /> Upload Well
+              </button>
+            </div>
+            <div class="upload-btn-wrapper settings">
+              <button nz-button nzType="primary" [nzSize]="'small'" title="Column Options"
+                (click)="onSettingsColumns();hideMenu()">
+                <span nz-icon nzType="setting" nzTheme="outline"></span>
+              </button>
+            </div>
+            <div class="upload-btn-wrapper help">
+              <button nz-button nzType="primary" [nzSize]="'small'" title="Help" (click)="openUserGuide()">
+                <img src="icons/Help_Blue.png" alt="Help" style="width: 16px; height: 16px;" />
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+
+        <div class="original-table" *ngIf="_commonService.userInfo?.email || !environment.userauthentication" tabindex="0">
+          <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="24" [nzVirtualMinBufferPx]="750"
+            [nzVirtualMaxBufferPx]="1600" [nzData]="filteredWellList" (nzQueryParams)="sortTableData($event)"
+            [nzVirtualForTrackBy]="trackByIndex" [nzFrontPagination]="false" [nzShowPagination]="false"
+            [nzScroll]="tableScroll" nzSize="small" nzTableLayout="fixed">
+            <thead>
+              <tr class="table-row">
+                <ng-container *ngFor="let header of _jsonService.wellSelectorHeaders; let i = index;">
+                  <th *ngIf="header.Visible" class="table-column" nz-resizable nzBounds="window" nzPreview
+                    [nzWidth]="header.ColumnWidth" (nzResizeEnd)="onResize($event, header.FriendlyName)"
+                    [nzMinWidth]="50"
+                    [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                    nzColumnKey="{{header.columnKey}}" (nzFilterChange)="onFiltersChange(header.columnKey,$event)"
+                    [nzSortFn]="header.showSortIcon" [nzFilterFn]="header.isFilterIconVisible"
+                    [nzFilters]="this[header.filterVariable]" [nzFilterMultiple]="false" nzEllipsis
+                    [style.cursor]="header.Variable === 'SerialNumber' ? 'pointer' : 'default'"
+                    (click)="header.Variable === 'SerialNumber' ? selectAllRows() : null">
+                    {{header.FriendlyName}}
+                    <span *ngIf="header.UnitName !== ''">
+                      ( {{
+                      header.RequiresUnitConversion
+                      ? (getUnitSystem() | unitLabel)
+                      : header.RequiresCartesianConversion
+                      ? getAddonAfterValue()
+                      : header.UnitName
+                      }} )
+                    </span>
+                    <nz-resize-handle nzDirection="right">
+                      <div class="right-wrap">
+                        <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                      </div>
+                    </nz-resize-handle>
+                  </th>
+                </ng-container>
+                <!-- <th nzWidth="auto"></th> -->
+              </tr>
+            </thead>
+            <tbody>
+              <ng-template nz-virtual-scroll let-well let-index="index">
+                <tr [ngClass]="{
+                  'yellowbg': well === _internalUserCommonService.selectedWellDataForInternalUser?.BackgroundColorOfSelectedWell,
+                  'blue-text': well.isAddToDashboardBtnDisable,
+                  'greenbg': highlightRecentWells && !isSelected(well, 'selectedWell') && well.isWellUpdatedWithin24hours
+                }" (dblclick)="onDoubleClick($event, well, index)"
+                  (click)="onSelectRow($event, well, index,'selectedWell',filteredWellList)"
+                  [class.selected]="isSelected(well,'selectedWell')"
+                  (contextmenu)="onRightClick($event,well,index,'selectedWell',filteredWellList)"
+                  (mousedown)="onRowMouseDown($event, well, index, 'selectedWell', filteredWellList)"
+                  (mouseenter)="onRowMouseEnter($event, well, index, 'selectedWell', filteredWellList)"
+                  class="table-row">
+                  <ng-container *ngFor="let header of _jsonService.wellSelectorHeaders;">
+                    <ng-container *ngIf="header.Visible">
+                      <td nzEllipsis [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                        class="table-column">
+                        <ng-container *ngIf="header.Variable === 'SerialNumber'; else otherContent">
+                          {{ index + 1 }}
+                        </ng-container>
+                        <ng-template #otherContent>
+                          <span *ngIf="!header.RequiresUnitConversion && !header.RequiresCartesianConversion"
+                            [title]="well | variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset">
+                            {{ well |
+                            variableValue:header.Variable:header.EnumName:header.IsDateFormat:header.FormatType:header.convertProcessTIme:header.isRigTimeOffset
+                            }}
+                          </span>
+                          <span *ngIf="header.RequiresCartesianConversion">
+                            <span>
+                              {{ formatCartesianValue(well[header.Variable], header.Variable, well) }}
+                            </span>
+                          </span>
+                          <span *ngIf="header.RequiresUnitConversion && !header.RequiresCartesianConversion">
+                            <span>
+                              {{ formatValueNoCommas(
+                              (well[header.Variable] | unitFromat:header.Variable:(well.UnitSystem === 1 ? 'Metric' :
+                              'English') | async | number:getDecimalFormat(header,well.UnitSystem)),
+                              header,
+                              well.UnitSystem
+                              )}}
+                            </span>
+                          </span>
+                        </ng-template>
+                      </td>
+                    </ng-container>
+                  </ng-container>
+                </tr>
+              </ng-template>
+            </tbody>
+
+
+
+          </nz-table>
+
+        </div>
+
+      </div>
+
+      <div
+        *ngIf="_internalUserCommonService.internalUserdashboardCardCount > 0 && _internalUserCommonService.selectedDashboardView == 'Bottom'"
+        nz-resizable class="resizable-box" [style.height.px]="contentHeight" [nzMaxHeight]="800" [nzMinHeight]="50"
+        (nzResize)="onContentResize($event)">
+        <nz-resize-handle nzDirection="top" nzCursorType="grid">
+          <div class="content-resize-line"></div>
+        </nz-resize-handle>
+
+        <div style="position: relative; height: 100%; overflow: auto; width: 100%; margin: 0">
+          <app-i-user-dashboard></app-i-user-dashboard>
+        </div>
+
+      </div>
+
+    </nz-content>
+
+    <nz-sider [nzWidth]="siderWidth" nz-resizable [nzMinWidth]="50" [nzMaxWidth]="450" (nzResize)="onSideResize($event)"
+      *ngIf="_internalUserCommonService.internalUserdashboardCardCount > 0 && _internalUserCommonService.selectedDashboardView == 'Right'">
+      <nz-resize-handle nzDirection="left" nzCursorType="grid">
+        <div class="sider-resize-line"></div>
+      </nz-resize-handle>
+      <div style="position: relative; height: 100%; overflow: auto; width: 100%; margin:0" class="dashboard-left-view">
+        <app-i-user-dashboard></app-i-user-dashboard>
+      </div>
+    </nz-sider>
+
+  </nz-layout>
+</nz-layout>
+
+
+
+
+
+<nz-modal appDraggableModal [(nzVisible)]="isModalVisible" nzMask="false" [nzTitle]="wellNameForAddEdit" nzClassName="add-well"
+  (nzOnCancel)="onAddWellhandleCancel()" nzWidth="800px"  [nzMaskClosable]="false">
+  <div *nzModalContent>
+    <form nz-form [formGroup]="validateGeneralForm">
+      <div>
+        <div class="tabs">
+          <button class="tab-button" [class.active]="selectedTabIndex === i" *ngFor="let tab of tabs; let i = index"
+            (click)="selectTab(i)">
+            {{ tab.title }}
+          </button>
+        </div>
+
+        <div class="tab-content" *ngIf="selectedTabIndex === 0">
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8" nzRequired>Name</nz-form-label>
+                <nz-form-control nzErrorTip="Please Enter Name" [nzSpan]="16">
+                  <input nz-input formControlName="Name" pattern="^\s*\S.*$" />
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8">Well ID
+                </nz-form-label>
+                <nz-form-control [nzSpan]="16">
+                  <nz-input-group>
+                    <input nz-input formControlName="InsiteWellId" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8">Well Type</nz-form-label>
+                <nz-form-control [nzSpan]="16">
+
+                  <select formControlName="WellType">
+                    <option *ngFor="let item of wellTypeList | enumKeyValueList" [value]="item.index"
+                      [label]="item.name"></option>
+                  </select>
+                  <!-- 
+                    <nz-select formControlName="WellType" placeholder="Well Type">
+                      <nz-option *ngFor="let item of wellTypeList | enumKeyValueList" [nzValue]="item.index"
+                        [nzLabel]="item.name">
+                      </nz-option>
+                    </nz-select> -->
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8">ROC
+                </nz-form-label>
+                <nz-form-control [nzSpan]="16">
+                  <nz-select formControlName="ROC" placeholder="ROC" [nzAllowClear]="false">
+                    <ng-container *ngFor="let item of rocOptionList | enumKeyValueList">
+                      <nz-option *ngIf="item.name !== 'All'" [nzValue]="item.index" [nzLabel]="item.name"></nz-option>
+                    </ng-container>
+                  </nz-select>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8">Status
+                </nz-form-label>
+                <nz-form-control [nzSpan]="16">
+
+                  <select formControlName="Status">
+                    <option *ngFor="let item of wellStatusList | enumKeyValueList" [value]="item.index"
+                      [label]="item.name"></option>
+                  </select>
+
+                  <!-- <nz-select formControlName="Status" placeholder="Status">
+                      <nz-option *ngFor="let item of wellStatusList | enumKeyValueList" [nzValue]="item.index"
+                        [nzLabel]="item.name">
+                      </nz-option>
+                    </nz-select> -->
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8">Job Number
+                </nz-form-label>
+                <nz-form-control [nzSpan]="16">
+                  <nz-input-group>
+                    <input nz-input formControlName="JobNumber" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8">Region
+                </nz-form-label>
+                <nz-form-control [nzSpan]="16">
+                  <select formControlName="Region" (change)="updateRegion($any($event.target).value)">
+                    <option *ngFor="let item of _jsonService.regions | alphabeticalSort:'name'" [value]="item"
+                      [label]="item"></option>
+                  </select>
+                  <!-- <nz-select formControlName="Region" (ngModelChange)="updateRegion($event)">
+                      <nz-option *ngFor="let item of this.regions" [nzValue]="item" [nzLabel]="item">
+                      </nz-option> -->
+                  <!-- </nz-select> -->
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8">API Number/UWI
+                </nz-form-label>
+                <nz-form-control [nzSpan]="16">
+                  <nz-input-group>
+                    <input nz-input formControlName="APINumber" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8">Country
+                </nz-form-label>
+                <nz-form-control [nzSpan]="16">
+                  <select formControlName="Country" (change)="updateCountry($any($event.target).value, true)">
+                    <option *ngFor="let item of this.countrys | alphabeticalSort:'name'" [value]="item" [label]="item">
+                    </option>
+                  </select>
+                  <!-- <nz-select formControlName="Country" (ngModelChange)="updateCountry($event, true)">
+                      <nz-option *ngFor="let item of this.countrys" [nzValue]="item" [nzLabel]="item"></nz-option>
+                    </nz-select> -->
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+
+            <div nz-col [nzSpan]="12" *ngIf="isEditWellModalVisible">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8">Locked By
+                </nz-form-label>
+                <nz-form-control [nzSpan]="16">
+                  <nz-input-group>
+                    <input nz-input formControlName="LockedBy" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8">District
+                </nz-form-label>
+                <nz-form-control [nzSpan]="16">
+                  <select formControlName="District" (change)="updateOnChangeTaginfoStatus('District')">
+                    <option *ngFor="let item of this.districts | alphabeticalSort:'name'" [value]="item" [label]="item">
+                    </option>
+                  </select>
+                  <!-- 
+                    <nz-select formControlName="District" >
+                      <nz-option *ngFor="let item of this.districts" [nzValue]="item" [nzLabel]="item"></nz-option>
+                    </nz-select> -->
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8">Unit Set
+                </nz-form-label>
+                <nz-form-control [nzSpan]="16">
+                  <nz-select formControlName="UnitSystem" placeholder="Unit Set">
+                    <nz-option *ngFor="let item of unitsSystem | enumKeyValueList" [nzValue]="item.index"
+                      [nzLabel]="item.name">
+                    </nz-option>
+                  </nz-select>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8">Customer
+                </nz-form-label>
+                <nz-form-control [nzSpan]="16">
+                  <nz-input-group>
+                    <input nz-input formControlName="Customer" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8">Time Zone
+                </nz-form-label>
+                <nz-form-control [nzSpan]="16">
+                  <select formControlName="TimeZone">
+                    <option *ngFor="let time of _jsonService.timeZone" [value]="time" [label]="time"></option>
+                  </select>
+                  <!-- <nz-select formControlName="TimeZone" nzShowSearch>
+                      <nz-option *ngFor="let time of timeZone" [nzValue]="time" [nzLabel]="time"></nz-option>
+                    </nz-select> -->
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8">Directional Company
+                </nz-form-label>
+                <nz-form-control [nzSpan]="16">
+                  <nz-input-group>
+                    <input nz-input formControlName="Company" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8">Field
+                </nz-form-label>
+                <nz-form-control [nzSpan]="16">
+                  <nz-input-group>
+                    <input nz-input formControlName="FieldName" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8">Rig
+                </nz-form-label>
+                <nz-form-control [nzSpan]="16">
+                  <nz-input-group>
+                    <input nz-input formControlName="Rig" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="tab-content" *ngIf="selectedTabIndex === 1">
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="24">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="4">Elevation</nz-form-label>
+                <nz-form-control [nzSpan]="20">
+                  <nz-input-group [nzAddOnAfter]="getUnitLabel('Elevation')">
+                    <input nz-input formControlName="Elevation" type="number"
+                      [title]="!this.validateGeneralForm.get('Elevation').value ? 'Value could not be converted' : ''"
+                      (blur)="setDefaultIfEmpty('Elevation');formatToDecimal('Elevation',2)"
+                      (input)="updatePreviousValueOnBlur('Elevation', $event.target)" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="9">Cartesian Coordinates
+                </nz-form-label>
+                <nz-form-label [nzSpan]="3">Unit
+                </nz-form-label>
+                <nz-form-control [nzSpan]="12">
+                  <nz-select formControlName="CartesianCordsUnitOption" nzShowSearch
+                    (ngModelChange)="onOptionSelected()">
+                    <nz-option *ngFor="let item of selectedFetchRigTargetDataEnum | enumKeyValueList"
+                      [nzValue]="item.index" [nzLabel]="item.name"></nz-option>
+                  </nz-select>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="10">Geographic Coordinates
+                </nz-form-label>
+              </nz-form-item>
+            </div>
+
+          </div>
+
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="12">
+                <nz-form-item>
+                  <nz-form-label [nzSpan]="8">Northings/Y
+                  </nz-form-label>
+                  <nz-form-control [nzSpan]="16">
+                    <nz-input-group [nzAddOnAfter]="getAddonAfterValue()">
+                      <input nz-input 
+                             [(ngModel)]="northingDisplayValue"
+                             [ngModelOptions]="{standalone: true}"
+                             type="number"
+                             (focusout)="focusFunctionForCartesian('Northing')"/>
+                    </nz-input-group>
+                  </nz-form-control>
+                </nz-form-item>
+              </div>
+
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8">Latitude
+                </nz-form-label>
+                <nz-form-control [nzSpan]="14">
+                  <div style="display: flex; justify-content:left; align-items: center;">
+                    <input nz-input formControlName="Latitude" (focusout)="focusFunctionForLatitude()" />
+                  </div>
+                </nz-form-control>
+                <button nz-button nzType="primary" [disabled]="isGeoDecimal"
+                  (click)="convertStringToDouble(['Latitude','Longitude'])">.00</button>
+              </nz-form-item>
+            </div>
+
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8">Eastings/X
+                </nz-form-label>
+                <nz-form-control [nzSpan]="16">
+                  <nz-input-group [nzAddOnAfter]="getAddonAfterValue()">
+                    <input nz-input 
+                            [(ngModel)]="eastingDisplayValue"
+                            [ngModelOptions]="{standalone: true}"
+                            type="number"
+                            (focusout)="focusFunctionForCartesian('Easting')"/>
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8">Longitude
+                </nz-form-label>
+                <nz-form-control [nzSpan]="14">
+                  <div style="display: flex; justify-content:left; align-items: center;">
+                    <input nz-input formControlName="Longitude" (focusout)="focusFunctionForLongitude()" />
+                  </div>
+                </nz-form-control>
+                <button nz-button nzType="primary" [disabled]="!isGeoDecimal"
+                  (click)="convertDoubleToString(['Latitude', 'Longitude'])">°</button>
+              </nz-form-item>
+            </div>
+
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="24">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="4">Grid System</nz-form-label>
+                <nz-form-control [nzSpan]="20">
+                  <div style="display: flex; justify-content:left; align-items: center;">
+                    <input nz-input formControlName="ProjectionGridSystem" />
+                    <button nz-button nzType="default" (click)="onSelectGrid()">...</button>
+                  </div>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="24">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="4">Proj Method</nz-form-label>
+                <nz-form-control [nzSpan]="20">
+                  <nz-input-group>
+                    <input nz-input formControlName="ProjectionMethod" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="24">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="4">Reference</nz-form-label>
+                <nz-form-control [nzSpan]="20">
+                  <nz-input-group>
+                    <input nz-input formControlName="ProjectionReference" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="24">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="4">Description</nz-form-label>
+                <nz-form-control [nzSpan]="20">
+                  <nz-input-group>
+                    <input nz-input formControlName="ProjectionDescription" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="24">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="4">Group</nz-form-label>
+                <nz-form-control [nzSpan]="20">
+                  <nz-input-group>
+                    <input nz-input formControlName="ProjectionGroup" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="24">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="4">Central Meridian</nz-form-label>
+                <nz-form-control [nzSpan]="20">
+                  <nz-input-group nzAddOnAfter="°">
+                    <input nz-input formControlName="ProjectionCentralMeridian"
+                      (blur)="formatToDecimal('ProjectionCentralMeridian',3)" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" *ngIf="selectedTabIndex === 2">
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="18">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8">Magnetic Model</nz-form-label>
+                <nz-form-control [nzSpan]="16" nzErrorTip="Input Value is required">
+                  <nz-select formControlName="MagneticModel" nzShowSearch>
+                    <nz-option *ngFor="let data of _jsonService.magneticModelInfo | alphabeticalSort:'Id'"
+                      [nzLabel]="data.Id" [nzValue]="data.Id">
+                    </nz-option>
+                  </nz-select>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+
+            <div nz-col [nzSpan]="6">
+              <nz-form-item>
+                <nz-form-control [nzSpan]="24">
+                  <div class="cal-values"><button nz-button nzType="default" (click)="onMagneticModel()">New Magnetic
+                      Model</button></div>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="24">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="6">Date Of Magnetic Data</nz-form-label>
+                <nz-form-control [nzSpan]="18">
+                  <nz-date-picker formControlName="MagneticCalcDate" nzPlaceHolder="Select Date" nzFormat="dd-MMM-yy"
+                    [nzAllowClear]="false"></nz-date-picker>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="24">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="6">Data Source</nz-form-label>
+                <nz-form-control [nzSpan]="18">
+                  <nz-input-group>
+                    <input nz-input formControlName="MagDataSource" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="24">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="6">Magnetic Field Strength</nz-form-label>
+                <nz-form-control [nzSpan]="18">
+                  <nz-input-group nzAddOnAfter="nT">
+                    <input nz-input formControlName="MagFieldStrength" type="number"
+                      [title]="!this.validateGeneralForm.get('MagFieldStrength').value ? 'Value could not be converted' : ''"
+                      (blur)="formatToDecimal('MagFieldStrength',0)"
+                      (input)="updatePreviousValueOnBlur('MagFieldStrength', $event.target)" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="24">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="6">Magnetic Dip Angle</nz-form-label>
+                <nz-form-control [nzSpan]="18">
+                  <nz-input-group nzAddOnAfter="°">
+                    <input nz-input formControlName="MagDip" type="number"
+                      [title]="!this.validateGeneralForm.get('MagDip').value ? 'Value could not be converted' : ''"
+                      (blur)="formatToDecimal('MagDip',3)"
+                      (input)="updatePreviousValueOnBlur('MagDip', $event.target)" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="24">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="6">North Reference</nz-form-label>
+                <nz-form-control [nzSpan]="18">
+                  <nz-select formControlName="NorthReference" nzShowSearch (ngModelChange)="onChangeNorthReference()">
+                    <nz-option *ngFor="let item of magNorthReference | enumKeyValueList" [nzValue]="item.index"
+                      [nzLabel]="item.name"></nz-option>
+                  </nz-select>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+          <div class="divider">
+            <nz-divider nzPlain nzText="MaxSurvey Calculated Magnetic Reference Values"
+              nzOrientation="left"></nz-divider>
+            <div nz-row [nzGutter]="24">
+              <div nz-col [nzSpan]="7">
+                <nz-form-item>
+                  <nz-form-label [nzSpan]="6">BTotal</nz-form-label>
+                  <nz-form-control [nzSpan]="18">
+                    <nz-input-group nzAddOnAfter="nT">
+                      <input id="bTotalInput" nz-input formControlName="BTotal" readonly oncopy="return false;" />
+                    </nz-input-group>
+                  </nz-form-control>
+                </nz-form-item>
+              </div>
+
+              <div nz-col [nzSpan]="7">
+                <nz-form-item>
+                  <nz-form-label [nzSpan]="6">Dip</nz-form-label>
+                  <nz-form-control [nzSpan]="18">
+                    <nz-input-group nzAddOnAfter="°">
+                      <input nz-input formControlName="Dip" type="number"
+                        (blur)="setDefaultIfEmpty('Dip');formatToDecimal('Dip',2)"
+                        (input)="updatePreviousValueOnBlur('Dip', $event.target)" />
+                    </nz-input-group>
+                  </nz-form-control>
+                </nz-form-item>
+              </div>
+
+              <div nz-col [nzSpan]="10">
+                <nz-form-item>
+                  <nz-form-label [nzSpan]="12">Magnetic Declination</nz-form-label>
+                  <nz-form-control [nzSpan]="12">
+                    <nz-input-group nzAddOnAfter="°">
+                      <input nz-input formControlName="MagneticDeclination" type="number"
+                        [title]="!this.validateGeneralForm.get('MagneticDeclination').value ? 'Value could not be converted' : ''"
+                        (blur)="setDefaultIfEmpty('MagneticDeclination');formatToDecimal('MagneticDeclination',2)"
+                        (input)="updatePreviousValueOnBlur('MagneticDeclination', $event.target)" />
+                    </nz-input-group>
+                  </nz-form-control>
+                </nz-form-item>
+              </div>
+            </div>
+
+            <div class="cal-values">
+              <button nz-button nzType="default" (click)="onCalculateMagValues()">Calculate Mag Values</button>
+            </div>
+          </div>
+
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="8">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="16">Total Correction</nz-form-label>
+                <nz-form-control [nzSpan]="12">
+                  <!-- <nz-input-group nzAddOnAfter="°=Mag dec" > -->
+                  <input nz-input formControlName="TotalCorrection" type="number"
+                    (blur)="formatToDecimal('TotalCorrection',3)" />
+                  <!-- </nz-input-group> -->
+
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+
+            <div nz-col [nzSpan]="6">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="14">°&nbsp; = &nbsp;Mag Dec</nz-form-label>
+                <nz-form-control [nzSpan]="18">
+                  <!-- <nz-input-group nzAddOnAfter="° -Grid Conv"> -->
+                  <!-- <input nz-input formControlName="Declination" #declinationInput (input)="onInputDeclination(declinationInput.value)"/> -->
+                  <input nz-input formControlName="Declination" type="number" (blur)="formatToDecimal('Declination',3)"
+                    #declinationInput
+                    (input)="onInputGridDeclination(declinationInput.value,'Declination');updatePreviousValueOnBlur('Declination', $event.target)" />
+                  <!-- </nz-input-group> -->
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+
+            <div nz-col [nzSpan]="6">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="17">°&nbsp; - &nbsp;Grid Conv</nz-form-label>
+                <nz-form-control [nzSpan]="18">
+                  <nz-input-group nzAddOnAfter="°">
+                    <input nz-input formControlName="GridConvergence" type="number" class="GridConv"
+                      [title]="!this.validateGeneralForm.get('GridConvergence').value ? 'Value could not be converted' : ''"
+                      (blur)="formatToDecimal('GridConvergence',3)" #gridInput
+                      (input)="onInputGridDeclination(gridInput.value,'GridConvergence');updatePreviousValueOnBlur('GridConvergence', $event.target)" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" *ngIf="selectedTabIndex === 3">
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="24">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="6">Measured Depth</nz-form-label>
+                <nz-form-control [nzSpan]="18" nzErrorTip="Input Value is required">
+                  <nz-input-group [nzAddOnAfter]="getUnitLabel('MeasuredDepth')">
+                    <input nz-input type="text" formControlName="MeasuredDepth"
+                      [title]="!this.validateGeneralForm.get('MeasuredDepth').value ? 'Value could not be converted' : ''"
+                      (blur)="formatToDecimal('MeasuredDepth', 2)" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="24">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="6">Inclination</nz-form-label>
+                <nz-form-control [nzSpan]="18" nzErrorTip="Input Value is required">
+                  <nz-input-group nzAddOnAfter="°">
+                    <input nz-input formControlName="Inclination" type="number"
+                      (blur)="formatToDecimal('Inclination',2)"
+                      (input)="updatePreviousValueOnBlur('Inclination', $event)" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="24">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="6">Azimuth</nz-form-label>
+                <nz-form-control [nzSpan]="18">
+                  <nz-input-group nzAddOnAfter="°">
+                    <input nz-input formControlName="Azimuth" type="number" (blur)="formatToDecimal('Azimuth',2)"
+                      (input)="updatePreviousValueOnBlur('Azimuth', $event)" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="24">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="6">TVD</nz-form-label>
+                <nz-form-control [nzSpan]="18">
+                  <nz-input-group [nzAddOnAfter]="getUnitLabel('TVD')">
+                    <input nz-input type="text" formControlName="TVD"
+                      [title]="!this.validateGeneralForm.get('TVD').value ? 'Value could not be converted' : ''"
+                      (blur)="formatToDecimal('TVD', 2)" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="24">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="6">N/S Departure</nz-form-label>
+                <nz-form-control [nzSpan]="18">
+                  <nz-input-group [nzAddOnAfter]="getUnitLabel('NSDeparture')">
+                    <input nz-input type="text" formControlName="NSDeparture"
+                      [title]="!this.validateGeneralForm.get('NSDeparture').value ? 'Value could not be converted' : ''"
+                      (blur)="formatToDecimal('NSDeparture', 2)" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="24">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="6">E/W Departure</nz-form-label>
+                <nz-form-control [nzSpan]="18">
+                  <nz-input-group [nzAddOnAfter]="getUnitLabel('EWDeparture')">
+                    <input nz-input type="text" formControlName="EWDeparture"
+                      [title]="!this.validateGeneralForm.get('EWDeparture').value ? 'Value could not be converted' : ''"
+                      (blur)="formatToDecimal('EWDeparture', 2)" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="24">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="6">Description</nz-form-label>
+                <nz-form-control [nzSpan]="18">
+                  <nz-input-group>
+                    <input nz-input formControlName="tieInDescription" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" *ngIf="selectedTabIndex === 4">
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="24">
+              <nz-form-item>
+                <label nz-checkbox formControlName="IsEnableStaticQc" (ngModelChange)="onEnableStaticQCChange()">Enable
+                  Static QC</label>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8" nzNoColon>Gt QC:+/-
+                </nz-form-label>
+                <nz-form-control nzErrorTip="Please enter valid data" [nzSpan]="16">
+                  <nz-input-group nzAddOnAfter="g">
+                    <input nz-input formControlName="GtQcLimit" type="number"
+                      [title]="!this.validateGeneralForm.get('GtQcLimit').value ? 'Value could not be converted' : ''"
+                      (blur)="formatToDecimal('GtQcLimit',4)"
+                      (input)="updatePreviousValueOnBlur('GtQcLimit', $event)" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8" nzNoColon>BtDip QC:+/-
+                </nz-form-label>
+                <nz-form-control [nzSpan]="16" nzErrorTip="Please enter valid data">
+                  <nz-input-group nzAddOnAfter="nT">
+                    <input nz-input formControlName="BtDipQcLimit" type="number"
+                      (blur)="formatToDecimal('BtDipQcLimit',0)"
+                      [title]="!this.validateGeneralForm.get('BtDipQcLimit').value ? 'Value could not be converted' : ''" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8" nzNoColon>Bt QC:+/-
+                </nz-form-label>
+                <nz-form-control [nzSpan]="16" nzErrorTip="Please enter valid data">
+                  <nz-input-group nzAddOnAfter="nT">
+                    <input nz-input formControlName="BtQcLimit" type="number" (blur)="formatToDecimal('BtQcLimit',0)"
+                      [title]="!this.validateGeneralForm.get('BtQcLimit').value ? 'Value could not be converted' : ''" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8" nzNoColon>Low Azi/Inc QC:+/-
+                </nz-form-label>
+                <nz-form-control [nzSpan]="16" nzErrorTip="Please enter valid data">
+                  <nz-input-group nzAddOnAfter="°">
+                    <input nz-input formControlName="LowAzimuthQcLimit" type="number"
+                      [title]="!this.validateGeneralForm.get('LowAzimuthQcLimit').value ? 'Value could not be converted' : ''"
+                      (blur)="formatToDecimal('LowAzimuthQcLimit',2)"
+                      (input)="updatePreviousValueOnBlur('LowAzimuthQcLimit', $event)" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+
+          </div>
+
+          <div nz-row [nzGutter]="24">
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8" nzNoColon>Dip QC:+/-
+                </nz-form-label>
+                <nz-form-control [nzSpan]="16" nzErrorTip="Please enter valid data">
+                  <nz-input-group nzAddOnAfter="°">
+                    <input nz-input formControlName="DipQcLimit" type="number"
+                      [title]="!this.validateGeneralForm.get('DipQcLimit').value ? 'Value could not be converted' : ''"
+                      (blur)="formatToDecimal('DipQcLimit', 3)"
+                      (input)="updatePreviousValueOnBlur('DipQcLimit', $event)" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+
+            <div nz-col [nzSpan]="12">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="8" nzNoColon>High Azi/Inc QC:+/-
+                </nz-form-label>
+                <nz-form-control [nzSpan]="16" nzErrorTip="Please enter valid data">
+                  <nz-input-group nzAddOnAfter="°">
+                    <input nz-input formControlName="HighAzimuthQcLimit" type="number"
+                      [title]="!this.validateGeneralForm.get('HighAzimuthQcLimit').value ? 'Value could not be converted' : ''"
+                      (blur)="formatToDecimal('HighAzimuthQcLimit',2)"
+                      (input)="updatePreviousValueOnBlur('HighAzimuthQcLimit', $event)" />
+                  </nz-input-group>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </form>
+
+  </div>
+
+  <div *nzModalFooter>
+    <div class="query-insite"><button nz-button nzType="primary" (click)="isLocalServerConnected ? onQueryInsite() : $event.preventDefault()" [disabled]="!isLocalServerConnected">Query Insite</button></div>
+    <button nz-button nzType="primary" (click)="onAddWellhandleOk()" [disabled]="!(validateGeneralForm.get('Name')?.value || '').trim()">Ok</button>
+    <button nz-button nzType="default" (click)="onAddWellhandleCancel()">Cancel</button>
+  </div>
+</nz-modal>
+
+<!-- Home InSite Query Component with all modals -->
+<app-home-insite-query
+  [(browseDatabaseServerVisible)]="isBrowseDatabaseServerModalVisible"
+  [(queryInsiteVisible)]="isQueryInsiteModalVisible"
+  [(databaseCompareVisible)]="isDatabaseCompareModalVisible"
+  [currentWellFormData]="validateGeneralForm.getRawValue()"
+  [activeWellName]="_internalUserCommonService.selectedWellDataForInternalUser?.Name"
+  [isAddNewWellMode]="isAddWellModalVisible"
+  (queryInsiteOkClicked)="onQueryInsiteOkFromComponent($event)"
+  (databaseCompareApplyClicked)="onDatabaseCompareApplyFromComponent($event)"
+  (databaseCompareOkClicked)="onDatabaseCompareOkFromComponent($event)">
+</app-home-insite-query>
+
+<!-- Pending Implementation New Magnetic Model-->
+<nz-modal appDraggableModal nzClassName="magModels" nzMask="false" [(nzVisible)]="isMagneticModelModalVisible" nzTitle="Magnetic Models"
+  (nzOnCancel)="onMagneticModelhandleCancel()" nzClassName="grid-popup"  [nzMaskClosable]="false">
+  <div *nzModalContent>
+    <!-- <p>Delete Magnetic Model</p> -->
+    <div nz-row [nzGutter]="24">
+      <div nz-col [nzSpan]="24">
+        <!-- <nz-table #basicTable [nzData]="magneticModelInfo" nzShowPagination="false" [nzScroll]="{ y: '270px' }" nzSize="small" [nzBordered]="true"
+      nzTableLayout="fixed">
+      <thead>
+        <tr>
+          <th nzWidth="50px">Sl.No</th>
+
+         
+          <th nzShowSort nzWidth="100px">ID</th>
+          <th nzShowSort>Description</th>
+
+          
+      
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of magneticModelInfo; let i=index" (click)="selectMagneticModelRow(i)" [class.selected]="selectedMagneticModelRowIndex === i">
+          <td nzWidth="50px"  [title]="i+1">{{i+1}}</td>
+          <td  nzWidth="100px"  [title]="data.label" nzEllipsis>{{data.label}}</td>
+          <td [title]="data.value" nzEllipsis>{{data.value}}</td>
+         
+        </tr>
+      </tbody>
+    </nz-table> -->
+        <nz-table #basicTable [nzData]="_jsonService.magneticModelInfo" nzShowPagination="false"
+          [nzScroll]="{ y: '270px' }" nzSize="small" [nzBordered]="true" nzTableLayout="fixed">
+          <thead>
+            <tr>
+              <th nzWidth="50px">Sl.No</th>
+              <th nzShowSort nzWidth="100px" nzSortKey="label" (nzSortOrderChange)="sortData('Id', $event)">ID</th>
+              <th nzShowSort nzSortKey="value" (nzSortOrderChange)="sortData('value', $event)">Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let data of _jsonService.magneticModelInfo; let i=index" (click)="selectMagneticModelRow(i)"
+              [class.selected]="selectedMagneticModelRowIndex === i">
+              <td nzWidth="50px" [title]="i+1">{{i+1}}</td>
+              <td nzWidth="100px" [title]="data.Id" nzEllipsis>{{data.Id}}</td>
+              <td [title]="data.value" nzEllipsis>{{data.value}}</td>
+            </tr>
+          </tbody>
+        </nz-table>
+
+      </div>
+    </div>
+
+    <form nz-form [formGroup]="magneticModelForm">
+      <!-- <p>Add a new magnetic model from a folder on your computer or network</p> -->
+      <div class="magModelForm">
+        <div nz-row>
+          <div nz-col [nzSpan]="24">
+            <p> Add a new magnetic model from a folder on your computer or network</p>
+          </div>
+        </div>
+
+        <nz-form-item>
+          <nz-form-label [nzSm]="6" [nzXs]="24" nzRequired>Model Name</nz-form-label>
+          <nz-form-control [nzSm]="18" [nzXs]="24">
+            <div nz-row [nzGutter]="22">
+              <div nz-col [nzSpan]="17">
+                <input nz-input formControlName="MagneticModelName" />
+              </div>
+              <div nz-col [nzSpan]="5">
+                <div class="upload-btn-wrapper upload">
+                  <button nz-button nzType="primary">
+                    <input type="file" (mouseenter)="checkFileExist($event)" title='' accept=".dat"
+                      (change)="uploadMagneticModel($event);" (click)="reset($event)" /> Browse
+                  </button>
+                </div>
+              </div>
+            </div>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label [nzSm]="6" [nzXs]="24" nzRequired>Description</nz-form-label>
+          <nz-form-control nzErrorTip="Please Enter Valid Description" [nzSm]="18" [nzXs]="24">
+            <input nz-input formControlName="MagneticModelDescription" />
+          </nz-form-control>
+        </nz-form-item>
+        <!-- <div nz-row [nzGutter]="24">
+  <div nz-col [nzSpan]="20">
+    <nz-form-item>
+      <nz-form-label [nzSpan]="7">Model Name</nz-form-label>
+      <nz-form-control [nzSpan]="17">
+        <nz-input-group>
+          <input nz-input formControlName="MagneticModelName"/>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+  </div>
+
+  <div nz-col [nzSpan]="7">
+    <nz-form-item>
+      <nz-form-control [nzSpan]="20">
+        <div class="upload-btn-wrapper upload">
+          <button nz-button nzType="primary" class="upload-mag-btn">
+            <input type="file" (mouseenter)="checkFileExist($event)" accept=".dat,.DAT" (change)="uploadMagneticModel($event);"
+              (click)="reset($event)" /> Browse
+          </button>
+        </div>
+      </nz-form-control>
+    </nz-form-item>
+  </div>
+</div>
+  
+  
+<div nz-row [nzGutter]="24">
+    <div nz-col [nzSpan]="24">
+      <nz-form-item>
+        <nz-form-label [nzSpan]="6">Description</nz-form-label>
+        <nz-form-control [nzSpan]="18">
+          <nz-input-group>
+            <input nz-input formControlName="MagneticModelDescription" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+    </div>
+</div> -->
+      </div>
+    </form>
+  </div>
+
+  <!-- <div *nzModalFooter>
+<button nz-button nzType="default" (click)="onMagneticModelhandleOk()">Ok</button>
+<button nz-button nzType="default" (click)="onMagneticModelhandleCancel()">Cancel</button> 
+<button nz-button nzType="default" class="default">Apply</button>
+</div> -->
+  <div *nzModalFooter>
+    <button nz-button nzType="primary" (click)="onMagneticModelhandleOk()"
+      [disabled]="!magneticModelForm.valid">Ok</button>
+    <button nz-button nzType="default" (click)="onMagneticModelhandleCancel()">Cancel</button>
+    <button nz-button nzType="primary" (click)="onMagneticModelhandleApply()"
+      [disabled]="!magneticModelForm.valid">Apply</button>
+  </div>
+
+</nz-modal>
+<!-- Pending Implementation New Magnetic Model-->
+
+<!-- Pending Implementation Select Grid-->
+<nz-modal appDraggableModal [(nzVisible)]="isSelectGridModalVisible" nzTitle="Select Grid Coordinate System" nzMask="false"
+  (nzOnCancel)="onSelectGridhandleCancel()">
+  <div *nzModalContent>
+    <form nz-form [formGroup]="gridCoordSysForm">
+
+      <div class="grid-coordinate">
+        <nz-collapse>
+          <nz-collapse-panel nzHeader={{headerForGridSystem}} [nzActive]="true">
+            <nz-form-item>
+              <nz-form-label [nzSm]="10" [nzXs]="24" nzFor="Well">
+                <label for="well">Group/Region</label>
+              </nz-form-label>
+              <nz-form-control [nzSm]="14" [nzXs]="24">
+                <nz-select formControlName="coordSysGroupOrRegion" (ngModelChange)="onChangeGroupOrRegion($event)">
+                  <nz-option *ngFor="let item of gridCoordSysGroupOrRegionList" [nzValue]="item" [nzLabel]="item">
+                  </nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+            <nz-form-label [nzSm]="10" [nzXs]="24" nzFor="Well">
+              <label for="well">Central Meridian</label>
+            </nz-form-label>
+            <nz-form-control [nzSm]="14" [nzXs]="24">
+              <nz-input-group nzAddOnAfter="°" [class.cm-invalid-border]="isCentralMeridianInvalid">
+                <input nz-input nztype="primary" formControlName="coordSysCentralMeridian" [disabled]="!validateGeneralForm.valid"
+                  (input)="onChangeCentralMeridian()"
+                  nz-tooltip [nzTooltipTitle]="isCentralMeridianInvalid ? centralMeridianErrorMessage : ''"
+                  nzTooltipTrigger="hover" />
+              </nz-input-group>
+            </nz-form-control>
+            </nz-form-item>
+            
+            
+            <!--We need to add Lock icon here-->
+            <nz-form-item>
+              <nz-form-label [nzSm]="10" [nzXs]="24" nzFor="Well">
+                <label for="well">Hemisphere</label>
+              </nz-form-label>
+              <nz-form-control [nzSm]="14" [nzXs]="24">
+                <nz-select formControlName="coordSysHemisphere" (ngModelChange)="onChangeHemisphere()">
+                  <nz-option *ngFor="let item of gridCoordSysHemisphereList" [nzValue]="item" [nzLabel]="item">
+                  </nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+              <nz-form-label [nzSm]="10" [nzXs]="24" nzFor="Well">
+                <label for="well">{{labelLocation}}</label>
+              </nz-form-label>
+              <nz-form-control [nzSm]="14" [nzXs]="24">
+                <nz-select formControlName="coordSysCountry" (ngModelChange)="onChangeCountry($event)">
+                  <nz-option *ngFor="let item of coordSysLocationNameList" [nzValue]="item"
+                    [nzLabel]="item"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+              <nz-form-label [nzSm]="10" [nzXs]="24" nzFor="Well">
+                <label for="well">Zone</label>
+              </nz-form-label>
+              <nz-form-control [nzSm]="14" [nzXs]="24">
+                <nz-select formControlName="coordSysZone" (ngModelChange)="onChangeZone($event)">
+                  <nz-option *ngFor="let item of coordSysZoneList" [nzValue]="item" [nzLabel]="item"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+            <!--We need to end Lock icon here-->
+
+          </nz-collapse-panel>
+        </nz-collapse>
+      </div>
+
+      <div class="grid-details">
+        <nz-collapse>
+          <nz-collapse-panel nzHeader="Grid System Details">
+            <nz-form-item>
+              <nz-form-label [nzSm]="10" [nzXs]="24" nzFor="Well">
+                <label for="well">Description</label>
+              </nz-form-label>
+              <nz-form-control [nzSm]="14" [nzXs]="24">
+                <nz-input-group>
+                  <input nz-input formControlName="coordSysDescription" />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+              <nz-form-label [nzSm]="10" [nzXs]="24" nzFor="Well">
+                <label for="well">Source</label>
+              </nz-form-label>
+              <nz-form-control [nzSm]="14" [nzXs]="24">
+                <nz-input-group>
+                  <input nz-input formControlName="coordSysSource" />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+
+            <!--We need to add Lock icon here-->
+            <nz-form-item>
+              <nz-form-label [nzSm]="10" [nzXs]="24" nzFor="Well">
+                <label for="well">Projection</label>
+              </nz-form-label>
+              <nz-form-control [nzSm]="14" [nzXs]="24">
+                <nz-input-group>
+                  <input nz-input formControlName="coordSysProjection" />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+              <nz-form-label [nzSm]="10" [nzXs]="24" nzFor="Well">
+                <label for="well">Datum</label>
+              </nz-form-label>
+              <nz-form-control [nzSm]="14" [nzXs]="24">
+                <nz-input-group>
+                  <input nz-input formControlName="coordSysDatum" />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+              <nz-form-label [nzSm]="10" [nzXs]="24" nzFor="Well">
+                <label for="well">Ellipsoid</label>
+              </nz-form-label>
+              <nz-form-control [nzSm]="14" [nzXs]="24">
+                <nz-input-group>
+                  <input nz-input formControlName="coordSysEllipsoid" />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+            <!--We need to end Lock icon here-->
+
+            <nz-form-item>
+              <nz-form-label [nzSm]="10" [nzXs]="24" nzFor="Well">
+                <label for="well">Central Meridian</label>
+              </nz-form-label>
+              <nz-form-control [nzSm]="14" [nzXs]="24">
+                <nz-input-group nzAddOnAfter="°">
+                  <input nz-input formControlName="coordSysCentralMeridian2" />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+              <nz-form-label [nzSm]="10" [nzXs]="24" nzFor="Well">
+                <label for="well">False Easting</label>
+              </nz-form-label>
+              <nz-form-control [nzSm]="14" [nzXs]="24">
+                <nz-input-group [nzAddOnAfter]="getUnitLabel('coordSysFalseEasting')">
+                  <input nz-input formControlName="coordSysFalseEasting" type="number"
+                    (blur)="onUnitFieldBlur('coordSysFalseEasting')" />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+
+
+            <nz-form-item>
+              <nz-form-label [nzSm]="10" [nzXs]="24" nzFor="Well">
+                <label for="well">False Northing</label>
+              </nz-form-label>
+              <nz-form-control [nzSm]="14" [nzXs]="24">
+                <nz-input-group [nzAddOnAfter]="getUnitLabel('coordSysFalseNorthing')">
+                  <input nz-input formControlName="coordSysFalseNorthing" type="number"
+                    (blur)="onUnitFieldBlur('coordSysFalseNorthing')" />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+              <nz-form-label [nzSm]="10" [nzXs]="24" nzFor="Well">
+                <label for="well">Latitude Origin</label>
+              </nz-form-label>
+              <nz-form-control [nzSm]="14" [nzXs]="24">
+                <nz-input-group nzAddOnAfter="N/S">
+                  <input nz-input formControlName="coordSysLatitude" />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+              <nz-form-label [nzSm]="10" [nzXs]="24" nzFor="Well">
+                <label for="well">Longitude Origin</label>
+              </nz-form-label>
+              <nz-form-control [nzSm]="14" [nzXs]="24">
+                <nz-input-group nzAddOnAfter="E/W">
+                  <input nz-input formControlName="coordSysLongitude" />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+              <nz-form-label [nzSm]="10" [nzXs]="24" nzFor="Well">
+                <label for="well">Scale Reduction</label>
+              </nz-form-label>
+              <nz-form-control [nzSm]="14" [nzXs]="24">
+                <nz-input-group>
+                  <input nz-input formControlName="coordSysScaleReduction" />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+              <nz-form-label [nzSm]="10" [nzXs]="24" nzFor="Well">
+                <label for="well">Equatorial Radius</label>
+              </nz-form-label>
+              <nz-form-control [nzSm]="14" [nzXs]="24">
+                <nz-input-group [nzAddOnAfter]="getUnitLabel('coordSysEquatorialRadius')">
+                  <input nz-input formControlName="coordSysEquatorialRadius" type="number"
+                    (blur)="onUnitFieldBlur('coordSysEquatorialRadius')" />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+
+
+            <nz-form-item>
+              <nz-form-label [nzSm]="10" [nzXs]="24" nzFor="Well">
+                <label for="well">Polar Radius</label>
+              </nz-form-label>
+              <nz-form-control [nzSm]="14" [nzXs]="24">
+                <nz-input-group [nzAddOnAfter]="getUnitLabel('coordSysPolarRadius')">
+                  <input nz-input formControlName="coordSysPolarRadius" type="number"
+                    (blur)="onUnitFieldBlur('coordSysPolarRadius')" />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+              <nz-form-label [nzSm]="10" [nzXs]="24" nzFor="Well">
+                <label for="well">Inverse Flattening</label>
+              </nz-form-label>
+              <nz-form-control [nzSm]="14" [nzXs]="24">
+                <nz-input-group nzAddOnAfter="°">
+                  <input nz-input formControlName="coordSysInverse" />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+              <nz-form-label [nzSm]="10" [nzXs]="24" nzFor="Well">
+                <label for="well">Eccentricity Squared</label>
+              </nz-form-label>
+              <nz-form-control [nzSm]="14" [nzXs]="24">
+                <nz-input-group nzAddOnAfter="°">
+                  <input nz-input formControlName="coordSysEccentricity" />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+          </nz-collapse-panel>
+        </nz-collapse>
+      </div>
+    </form>
+  </div>
+
+
+  <div *nzModalFooter>
+    <button nz-button nzType="primary" (click)="onSelectGridhandleOk()" [disabled]="isCentralMeridianInvalid">Ok</button>
+    <button nz-button nzType="default" (click)="onSelectGridhandleCancel()">Cancel</button>
+  </div>
+</nz-modal>
+<!-- Pending Implementation Select Grid-->
+
+<!-- Transfer Modal For Available and Selected Columns -->
+<nz-modal appDraggableModal [(nzVisible)]="isonColumnOptionVissible" nzTitle="Column Options" nzMask="false"
+  (nzOnCancel)="onColumnOptionCancel()">
+  <div *nzModalContent class="transfer-check column-options-content">
+    <div class="transfer-wrapper">
+      <nz-transfer *ngIf="_jsonService.headersList?.length > 0" [nzDataSource]="_jsonService.headersList"
+        [nzTitles]="['Available', 'Selected']" [nzDisabled]="disabled" [nzShowSearch]="showSearch"
+        nzSearchPlaceholder="Search Here" [nzFilterOption]="filterOption" (nzChange)="change($event)"
+        class="transfer-check">
+      </nz-transfer>
+
+      <div class="transfer-ud-actions">
+        <button nz-button nzType="default" class="ud-btn" (click)="moveUp()" [disabled]="!exactlyOneSelectedRightItem" nz-tooltip nzTooltipTitle="Move Up">
+          U
+        </button>
+        <button nz-button nzType="default" class="ud-btn" (click)="moveDown()" [disabled]="!exactlyOneSelectedRightItem" nz-tooltip nzTooltipTitle="Move Down">
+          D
+        </button>
+      </div>
+    </div>
+
+    <div style="margin-top: 8px;">
+      <nz-switch [(ngModel)]="showSearch" nzCheckedChildren="Show Search" nzUnCheckedChildren="Show Search"></nz-switch>
+    </div>
+  </div>
+
+  <div *nzModalFooter>
+    <button nz-button nzType="default" class="default" (click)="defaultColumnOptions()" [disabled]="!isTransferListModified()" [class.disabled-red]="!isTransferListModified()">Default</button>
+    <button nz-button nzType="primary" (click)="onSubmitColumOptions()" [disabled]="!isTransferChanged">Ok</button>
+    <button nz-button nzType="default" (click)="onColumnOptionCancel()">Cancel</button>
+  </div>
+</nz-modal>
+
+
+<ul nz-menu *ngIf="showMenu && this.selectedWell.length == 1" [style.left.px]="menuPosition.x"
+  [style.top.px]="menuPosition.y" class="right-menu">
+  <li nz-menu-item (click)="onDoubleClick($event, selectedWell[0], 0);hideMenu()">Open Well</li>
+  <li nz-menu-item (click)="copyWell();hideMenu()">Copy Well</li>
+  <li nz-menu-item (click)="copySurveys(false);hideMenu()">Copy to Clipboard</li>
+  <li nz-menu-item
+    (click)="selectedWell[0]?.LockedBy?.toLowerCase() == _commonService.userInfo?.email?.toLowerCase() ? editWell() : $event.preventDefault();hideMenu()"
+    [nzDisabled]="selectedWell[0]?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()">Edit Well
+  </li>
+  <li nz-menu-item
+    (click)="selectedWell[0]?.LockedBy?.toLowerCase() == _commonService.userInfo?.email?.toLowerCase() ? deleteConfirmPopUp() : $event.preventDefault();hideMenu()"
+    [nzDisabled]="selectedWell[0]?.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()">Delete
+    Well</li>
+  <li nz-menu-item (click)="lockWell();hideMenu()">Lock Well</li>
+  <li nz-menu-item (click)="unlockWell();hideMenu()">Unlock Well</li>
+  <li nz-menu-item (click)="_internalUserCommonService.addWellToDashboard(selectedWell);hideMenu()">Add Well</li>
+  <li nz-menu-item (click)="hideMenu()">
+    <a [routerLink]="'/multi-well-ifr1'">Open Multi-Well IFR1 BackCalculator</a>
+  </li>
+  <li nz-menu-item (click)="archiveWells();hideMenu()">Archive Well(s)</li>
+  <!-- <li nz-menu-item (click)="unarchiveWells();hideMenu()">UnArchive Well(s)</li> -->
+  <li nz-menu-item (click)="downloadWell();hideMenu()">Download Well</li>
+</ul>
+
+
+<ul nz-menu *ngIf="showMenu && this.selectedWell.length > 1" [style.left.px]="menuPosition.x"
+  [style.top.px]="menuPosition.y" class="right-menu">
+  <li nz-menu-item (click)="openWells();hideMenu()">Open Well</li>
+  <li nz-menu-item (click)="copySurveys(false);hideMenu()">Copy to Clipboard</li>
+  <li nz-menu-item (click)="copySurveys(true);hideMenu()">Full Precision Copy</li>
+  <li nz-menu-item (click)="lockWell();hideMenu()">Lock Well</li>
+  <li nz-menu-item (click)="unlockWell();hideMenu()">Unlock Well</li>
+  <li nz-menu-item (click)="archiveWells();hideMenu()">Archive Well(s)</li>
+  <!-- <li nz-menu-item (click)="unarchiveWells();hideMenu()">UnArchive Well(s)</li> -->
+  <li nz-menu-item (click)="_internalUserCommonService.addWellToDashboard(selectedWell);hideMenu()">Add Well</li>
+</ul>
+
+<!-- PDF Help Viewer Component -->
+<app-pdf-help-viewer
+  [(visible)]="isHelpModalVisible"
+  [pdfUrl]="helpPdfUrl"
+  [pdfSection]="helpPdfSection"
+  [modalTitle]="'MaxSurvey Client User Guide'"
+  [modalWidth]="1200">
+</app-pdf-help-viewer>
+

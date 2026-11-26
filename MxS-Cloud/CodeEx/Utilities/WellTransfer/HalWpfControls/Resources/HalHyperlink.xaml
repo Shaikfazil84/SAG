@@ -1,0 +1,18 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:local="clr-namespace:Halliburton.Visualization">
+
+    <Style TargetType="{x:Type Hyperlink}" x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type local:HalWpfControls},ResourceId=HalHyperlinkStyle}">
+        <Setter Property="Foreground" Value="{DynamicResource HyperlinkForeground}" />
+        <Setter Property="TextBlock.TextDecorations" Value="Underline" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Foreground" Value="{DynamicResource HighlightBorderSkin}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="false">
+                <Setter Property="Foreground"  Value="Gray" />
+            </Trigger>
+        </Style.Triggers>       
+    </Style>
+
+</ResourceDictionary>

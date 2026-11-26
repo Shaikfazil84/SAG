@@ -1,0 +1,112 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:Halliburton.Visualization"
+    xmlns:WPFToolkit = "clr-namespace:Xceed.Wpf.Toolkit;assembly=WPFToolkit.Extended">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Shared.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style TargetType="{x:Type WPFToolkit:DecimalUpDown}"  x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type local:HalWpfControls},ResourceId=HalNumericUpDownStyle}">
+        <Setter Property="Background" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type local:HalWpfControls}, ResourceId=BackgroundSkin}}"/>
+        <Setter Property="BorderBrush" Value="Gray"/>
+        <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundOrBorderSkin}"/>
+        <Setter Property="KeyboardNavigation.TabNavigation" Value="None"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="HorizontalContentAlignment" Value="Right"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Padding" Value="1"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Height" Value="22"/>
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Control">
+                    <WPFToolkit:ButtonSpinner x:Name="Spinner" IsTabStop="False" Background="{TemplateBinding Background}" BorderThickness="1.5" BorderBrush="{DynamicResource BrushControlBorder}"
+                                         AllowSpin="{Binding AllowSpin, RelativeSource={RelativeSource TemplatedParent}}" ShowButtonSpinner="{Binding ShowButtonSpinner, RelativeSource={RelativeSource TemplatedParent}}">
+                        <WPFToolkit:WatermarkTextBox x:Name="TextBox" BorderThickness="0"
+                                                Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type local:HalWpfControls}, ResourceId=BackgroundSkin}}"
+                                                Foreground="{DynamicResource HeaderForegroundOrBorderSkin}" 
+                                                ContextMenu="{TemplateBinding ContextMenu}"
+                                                FontFamily="{TemplateBinding FontFamily}" 
+                                                FontSize="{TemplateBinding FontSize}" 
+                                                FontStretch="{TemplateBinding FontStretch}"
+                                                FontStyle="{TemplateBinding FontStyle}" 
+                                                FontWeight="{TemplateBinding FontWeight}" 
+                                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}"
+                                                MinWidth="20" AcceptsReturn="False"
+                                                Padding="0"
+                                                SelectAllOnGotFocus="{Binding SelectAllOnGotFocus, RelativeSource={RelativeSource TemplatedParent}}"
+                                                TextAlignment="{Binding TextAlignment, RelativeSource={RelativeSource TemplatedParent}}"
+                                                TextWrapping="NoWrap" 
+                                                TabIndex="{TemplateBinding TabIndex}"
+                                                Text="{Binding Text, RelativeSource={RelativeSource TemplatedParent}}"
+                                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                Watermark="{Binding Watermark, RelativeSource={RelativeSource TemplatedParent}}"
+                                                WatermarkTemplate="{Binding WatermarkTemplate, RelativeSource={RelativeSource TemplatedParent}}"/>
+                    </WPFToolkit:ButtonSpinner>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Panel.Background" Value="{DynamicResource  {ComponentResourceKey TypeInTargetAssembly={x:Type local:HalWpfControls}, ResourceId=TextBox_DisabledBackground}}"/>
+                            <Setter Property="Border.BorderBrush" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type local:HalWpfControls}, ResourceId=LightBackgroundSkin}}"/>
+                            <Setter Property="TextElement.Foreground" Value="{DynamicResource DisabledForegroundBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+    <Style TargetType="{x:Type WPFToolkit:IntegerUpDown}"  x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type local:HalWpfControls},ResourceId=HalIntegerUpDownStyle}">
+        <Setter Property="Background" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type local:HalWpfControls}, ResourceId=BackgroundSkin}}"/>
+        <Setter Property="BorderBrush" Value="Gray"/>
+        <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundOrBorderSkin}"/>
+        <Setter Property="KeyboardNavigation.TabNavigation" Value="None"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="HorizontalContentAlignment" Value="Right"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Padding" Value="1"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Height" Value="22"/>
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Control">
+                    <WPFToolkit:ButtonSpinner x:Name="Spinner" IsTabStop="False" Background="{TemplateBinding Background}" BorderThickness="1.5" BorderBrush="{DynamicResource BrushControlBorder}"
+                                         AllowSpin="{Binding AllowSpin, RelativeSource={RelativeSource TemplatedParent}}" ShowButtonSpinner="{Binding ShowButtonSpinner, RelativeSource={RelativeSource TemplatedParent}}">
+                        <WPFToolkit:WatermarkTextBox x:Name="TextBox" BorderThickness="0"
+                                                Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type local:HalWpfControls}, ResourceId=BackgroundSkin}}"
+                                                Foreground="{DynamicResource HeaderForegroundOrBorderSkin}" 
+                                                ContextMenu="{TemplateBinding ContextMenu}"
+                                                FontFamily="{TemplateBinding FontFamily}" 
+                                                FontSize="{TemplateBinding FontSize}" 
+                                                FontStretch="{TemplateBinding FontStretch}"
+                                                FontStyle="{TemplateBinding FontStyle}" 
+                                                FontWeight="{TemplateBinding FontWeight}" 
+                                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}"
+                                                MinWidth="20" AcceptsReturn="False"
+                                                Padding="0"
+                                                SelectAllOnGotFocus="{Binding SelectAllOnGotFocus, RelativeSource={RelativeSource TemplatedParent}}"
+                                                TextAlignment="{Binding TextAlignment, RelativeSource={RelativeSource TemplatedParent}}"
+                                                TextWrapping="NoWrap" 
+                                                TabIndex="{TemplateBinding TabIndex}"
+                                                Text="{Binding Text, RelativeSource={RelativeSource TemplatedParent}}"
+                                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                Watermark="{Binding Watermark, RelativeSource={RelativeSource TemplatedParent}}"
+                                                WatermarkTemplate="{Binding WatermarkTemplate, RelativeSource={RelativeSource TemplatedParent}}"/>
+                    </WPFToolkit:ButtonSpinner>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Panel.Background" Value="{DynamicResource  {ComponentResourceKey TypeInTargetAssembly={x:Type local:HalWpfControls}, ResourceId=TextBox_DisabledBackground}}"/>
+                            <Setter Property="Border.BorderBrush" Value="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type local:HalWpfControls}, ResourceId=LightBackgroundSkin}}"/>
+                            <Setter Property="TextElement.Foreground" Value="{DynamicResource DisabledForegroundBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

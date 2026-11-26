@@ -1,0 +1,700 @@
+<!-- Browse Database Server Modal (Reusable Component) -->
+<app-query-insite-config
+  [(visible)]="browseDatabaseServerVisible"
+  (okClicked)="onBrowseDatabaseServerOk($event)"
+  (cancelClicked)="onBrowseDatabaseServerCancel()"
+  (browseClicked)="onBrowse()"
+  (connectClicked)="onConnect($event)"
+  (logoutClicked)="onLogout()"
+  (aboutClicked)="onAbout()"
+  (helpClicked)="onHelp()">
+</app-query-insite-config>
+
+<!-- Query Insite Modal -->
+<nz-modal appDraggableModal [(nzVisible)]="queryInsiteVisible" nzTitle="Well Selection" nzClassName="query-insite-modal"
+  (nzOnCancel)="onQueryInsiteCancel()" nzWidth="500px" [nzMaskClosable]="false">
+  <div *nzModalContent>
+    <div nz-row [nzGutter]="16" style="margin-bottom: 16px;">
+      <div nz-col [nzSpan]="24">
+        <label style="display: block; margin-bottom: 8px;">InSite Server IP :</label>
+        <div style="display: flex; gap: 8px;">
+          <nz-select [(ngModel)]="queryInsiteServerIP" 
+                     (ngModelChange)="onServerIPChange($event)" 
+                     style="flex: 1;">
+            <nz-option *ngFor="let server of serverList" 
+                       [nzValue]="server.ipAddress" 
+                       [nzLabel]="server.ipAddress">
+            </nz-option>
+          </nz-select>
+          <button nz-button nzType="default" (click)="onBrowseServerIP()">Browse</button>
+        </div>
+      </div>
+    </div>
+
+    <div nz-row [nzGutter]="16">
+      <div nz-col [nzSpan]="24">
+        <label style="display: block; margin-bottom: 8px;">Well List :</label>
+        <nz-select 
+          [(ngModel)]="selectedQueryInsiteWell" 
+          nzShowSearch 
+          [nzPlaceHolder]="isLoadingWells ? 'Loading wells...' : 'Select a well'"
+          [nzLoading]="isLoadingWells"
+          style="width: 100%;"
+          [nzSize]="'large'">
+          <nz-option *ngFor="let well of queryInsiteWellList" 
+                     [nzValue]="well" 
+                     [nzLabel]="well">
+          </nz-option>
+        </nz-select>
+      </div>
+    </div>
+  </div>
+
+  <div *nzModalFooter>
+    <button nz-button nzType="primary" (click)="onQueryInsiteOk()" [disabled]="!selectedQueryInsiteWell">OK</button>
+    <button nz-button nzType="default" (click)="onQueryInsiteCancel()">Cancel</button>
+  </div>
+</nz-modal>
+
+<!-- Database Compare Modal -->
+<nz-modal appDraggableModal [(nzVisible)]="databaseCompareVisible" nzTitle="Database Compare" 
+  nzClassName="database-compare-modal" (nzOnCancel)="onDatabaseCompareCancel()" 
+  nzWidth="900px" [nzMaskClosable]="false">
+  <div *nzModalContent>
+    <div class="compare-description">
+      The data in the MaxSurvey database for < {{databaseCompareData.general.maxSurvey.wellName}} > does not match the data in the field database. Select the data that you would like to keep.
+    </div>
+
+    <!-- General Well Information Section -->
+    <div class="compare-section">
+      <nz-collapse [nzBordered]="false">
+        <nz-collapse-panel nzHeader="General Well Information" [nzActive]="true">
+          <table class="compare-table">
+        <tbody>
+          <tr>
+            <td style="width: 200px;">Label</td>
+            <td style="width: 280px;">
+              <div class="header-with-checkbox">
+               MaxSurvey Database
+                <input type="checkbox" 
+                  [checked]="isMaxSurveySelectAllActive('general')" 
+                  (change)="toggleSelectAll('general')" style="margin-left: 10px;" />
+                <span>Select all</span>
+              </div>
+            </td>
+            <td style="width: 280px;">
+              <div class="header-with-checkbox">
+               Field Database
+                <input type="checkbox" 
+                  [checked]="isFieldSelectAllActive('general')" 
+                  (change)="toggleFieldSelectAll('general')" style="margin-left: 10px;"/>
+                <span>Select all</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Well ID:</td>
+             <td>
+              <label class="radio-label">
+                <input type="radio" [checked]="isItemSelected('general.wellId')" 
+                  (change)="toggleCompareItem('general.wellId')" />
+                {{databaseCompareData.general.maxSurvey.wellId}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" [checked]="!isItemSelected('general.wellId')" 
+                  (change)="toggleCompareItem('general.wellId')" />
+                {{databaseCompareData.general.field.wellId}}
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>Well name:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" [checked]="isItemSelected('general.wellName')" 
+                  (change)="toggleCompareItem('general.wellName')" />
+                {{databaseCompareData.general.maxSurvey.wellName}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" [checked]="!isItemSelected('general.wellName')" 
+                  (change)="toggleCompareItem('general.wellName')" />
+                {{databaseCompareData.general.field.wellName}}
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>Well type:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="wellType" [checked]="isItemSelected('general.wellType')" 
+                  (change)="toggleCompareItem('general.wellType')" />
+                {{databaseCompareData.general.maxSurvey.wellType}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="wellType" [checked]="!isItemSelected('general.wellType')" 
+                  (change)="toggleCompareItem('general.wellType')" />
+                {{databaseCompareData.general.field.wellType}}
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>Region:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="region" [checked]="isItemSelected('general.region')" 
+                  (change)="toggleCompareItem('general.region')" />
+                {{databaseCompareData.general.maxSurvey.region}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="region" [checked]="!isItemSelected('general.region')" 
+                  (change)="toggleCompareItem('general.region')" />
+                {{databaseCompareData.general.field.region}}
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>Country:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="country" [checked]="isItemSelected('general.country')" 
+                  (change)="toggleCompareItem('general.country')" />
+                {{databaseCompareData.general.maxSurvey.country}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="country" [checked]="!isItemSelected('general.country')" 
+                  (change)="toggleCompareItem('general.country')" />
+                {{databaseCompareData.general.field.country}}
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>District:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="district" [checked]="isItemSelected('general.district')" 
+                  (change)="toggleCompareItem('general.district')" />
+                {{databaseCompareData.general.maxSurvey.district}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="district" [checked]="!isItemSelected('general.district')" 
+                  (change)="toggleCompareItem('general.district')" />
+                {{databaseCompareData.general.field.district}}
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>Customer:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="customer" [checked]="isItemSelected('general.customer')" 
+                  (change)="toggleCompareItem('general.customer')" />
+                {{databaseCompareData.general.maxSurvey.customer}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="customer" [checked]="!isItemSelected('general.customer')" 
+                  (change)="toggleCompareItem('general.customer')" />
+                {{databaseCompareData.general.field.customer}}
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>Directional company:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="directionalCompany" [checked]="isItemSelected('general.directionalCompany')" 
+                  (change)="toggleCompareItem('general.directionalCompany')" />
+                {{databaseCompareData.general.maxSurvey.directionalCompany}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="directionalCompany" [checked]="!isItemSelected('general.directionalCompany')" 
+                  (change)="toggleCompareItem('general.directionalCompany')" />
+                {{databaseCompareData.general.field.directionalCompany}}
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>Field:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="field" [checked]="isItemSelected('general.field')" 
+                  (change)="toggleCompareItem('general.field')" />
+                {{databaseCompareData.general.maxSurvey.field}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="field" [checked]="!isItemSelected('general.field')" 
+                  (change)="toggleCompareItem('general.field')" />
+                {{databaseCompareData.general.field.field}}
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>Rig:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="rig" [checked]="isItemSelected('general.rig')" 
+                  (change)="toggleCompareItem('general.rig')" />
+                {{databaseCompareData.general.maxSurvey.rig}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="rig" [checked]="!isItemSelected('general.rig')" 
+                  (change)="toggleCompareItem('general.rig')" />
+                {{databaseCompareData.general.field.rig}}
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>Job number:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="jobNumber" [checked]="isItemSelected('general.jobNumber')" 
+                  (change)="toggleCompareItem('general.jobNumber')" />
+                {{databaseCompareData.general.maxSurvey.jobNumber}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="jobNumber" [checked]="!isItemSelected('general.jobNumber')" 
+                  (change)="toggleCompareItem('general.jobNumber')" />
+                {{databaseCompareData.general.field.jobNumber}}
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>API number / UWI:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="apiNumber" [checked]="isItemSelected('general.apiNumber')" 
+                  (change)="toggleCompareItem('general.apiNumber')" />
+                {{databaseCompareData.general.maxSurvey.apiNumber}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="apiNumber" [checked]="!isItemSelected('general.apiNumber')" 
+                  (change)="toggleCompareItem('general.apiNumber')" />
+                {{databaseCompareData.general.field.apiNumber}}
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>Unit set:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="unitSet" [checked]="isItemSelected('general.unitSet')" 
+                  (change)="toggleCompareItem('general.unitSet')" />
+                {{databaseCompareData.general.maxSurvey.unitSet}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="unitSet" [checked]="!isItemSelected('general.unitSet')" 
+                  (change)="toggleCompareItem('general.unitSet')" />
+                {{databaseCompareData.general.field.unitSet}}
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>Time zone:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="timezone" [checked]="isItemSelected('general.timezone')" 
+                  (change)="toggleCompareItem('general.timezone')" />
+                {{databaseCompareData.general.maxSurvey.timezone}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="timezone" [checked]="!isItemSelected('general.timezone')" 
+                  (change)="toggleCompareItem('general.timezone')" />
+                {{databaseCompareData.general.field.timezone}}
+              </label>
+            </td>
+          </tr>
+            </tbody>
+          </table>
+        </nz-collapse-panel>
+      </nz-collapse>
+    </div>
+
+    <!-- Location Section -->
+    <div class="compare-section">
+      <nz-collapse [nzBordered]="false">
+        <nz-collapse-panel nzHeader="Location" [nzActive]="true">
+          <table class="compare-table">
+        <tbody>
+          <tr>
+            <td style="width: 200px;">Label</td>
+            <td style="width: 280px;">
+              <div class="header-with-checkbox">
+                <span>MaxSurvey Database</span>
+                <input type="checkbox" 
+                  [checked]="isMaxSurveySelectAllActive('location')" 
+                  (change)="toggleSelectAll('location')" style="margin-left: 10px;"/>
+                <span>Select all</span>
+              </div>
+            </td>
+            <td style="width: 280px;">
+              <div class="header-with-checkbox">
+                <span>Field Database</span>
+                <input type="checkbox" 
+                  [checked]="isFieldSelectAllActive('location')" 
+                  (change)="toggleFieldSelectAll('location')" style="margin-left: 10px;"/>
+                <span>Select all</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Elevation:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="elevation" [checked]="isItemSelected('location.elevation')" 
+                  (change)="toggleCompareItem('location.elevation')" />
+                {{databaseCompareData.location.maxSurvey.elevation}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="elevation" [checked]="!isItemSelected('location.elevation')" 
+                  (change)="toggleCompareItem('location.elevation')" />
+                {{databaseCompareData.location.field.elevation}}
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>Northings/Eastings:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="northingsEastings" [checked]="isItemSelected('location.northingsEastings')" 
+                  (change)="toggleCompareItem('location.northingsEastings')" />
+                {{databaseCompareData.location.maxSurvey.northingsEastings}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="northingsEastings" [checked]="!isItemSelected('location.northingsEastings')" 
+                  (change)="toggleCompareItem('location.northingsEastings')" />
+                {{databaseCompareData.location.field.northingsEastings}}
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>Longitude/Latitude:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="longitudeLatitude" [checked]="isItemSelected('location.longitudeLatitude')" 
+                  (change)="toggleCompareItem('location.longitudeLatitude')" />
+                {{databaseCompareData.location.maxSurvey.longitudeLatitude}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="longitudeLatitude" [checked]="!isItemSelected('location.longitudeLatitude')" 
+                  (change)="toggleCompareItem('location.longitudeLatitude')" />
+                {{databaseCompareData.location.field.longitudeLatitude}}
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>North reference:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="northReference" [checked]="isItemSelected('location.northReference')" 
+                  (change)="toggleCompareItem('location.northReference')" />
+                {{databaseCompareData.location.maxSurvey.northReference}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="northReference" [checked]="!isItemSelected('location.northReference')" 
+                  (change)="toggleCompareItem('location.northReference')" />
+                {{databaseCompareData.location.field.northReference}}
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>Grid system:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="gridSystem" [checked]="isItemSelected('location.gridSystem')" 
+                  (change)="toggleCompareItem('location.gridSystem')" />
+                {{databaseCompareData.location.maxSurvey.gridSystem}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="gridSystem" [checked]="!isItemSelected('location.gridSystem')" 
+                  (change)="toggleCompareItem('location.gridSystem')" />
+                {{databaseCompareData.location.field.gridSystem}}
+              </label>
+            </td>
+          </tr>
+            </tbody>
+          </table>
+        </nz-collapse-panel>
+      </nz-collapse>
+    </div>
+
+    <!-- Magnetic Reference Section -->
+    <div class="compare-section">
+      <nz-collapse [nzBordered]="false">
+        <nz-collapse-panel nzHeader="Magnetic Reference" [nzActive]="true">
+          <table class="compare-table">
+        <tbody>
+          <tr>
+            <td style="width: 200px;"></td>
+            <td style="width: 280px;"></td>
+            <td style="width: 280px;"></td>
+          </tr>
+          <tr>
+            <td>Magnetic model:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="magneticModel" [checked]="isItemSelected('magneticReference.magneticModel')" 
+                  (change)="toggleCompareItem('magneticReference.magneticModel')" />
+                {{databaseCompareData.magneticReference.maxSurvey.magneticModel}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="magneticModel" [checked]="!isItemSelected('magneticReference.magneticModel')" 
+                  (change)="toggleCompareItem('magneticReference.magneticModel')" />
+                {{databaseCompareData.magneticReference.field.magneticModel}}
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>Date of magnetic data:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="dateOfMagneticData" [checked]="isItemSelected('magneticReference.dateOfMagneticData')" 
+                  (change)="toggleCompareItem('magneticReference.dateOfMagneticData')" />
+                {{databaseCompareData.magneticReference.maxSurvey.dateOfMagneticData}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="dateOfMagneticData" [checked]="!isItemSelected('magneticReference.dateOfMagneticData')" 
+                  (change)="toggleCompareItem('magneticReference.dateOfMagneticData')" />
+                {{databaseCompareData.magneticReference.field.dateOfMagneticData}}
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>Magnetic field:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="magneticField" [checked]="isItemSelected('magneticReference.magneticField')" 
+                  (change)="toggleCompareItem('magneticReference.magneticField')" />
+                {{databaseCompareData.magneticReference.maxSurvey.magneticField}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="magneticField" [checked]="!isItemSelected('magneticReference.magneticField')" 
+                  (change)="toggleCompareItem('magneticReference.magneticField')" />
+                {{databaseCompareData.magneticReference.field.magneticField}}
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>Magnetic dip:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="magneticDip" [checked]="isItemSelected('magneticReference.magneticDip')" 
+                  (change)="toggleCompareItem('magneticReference.magneticDip')" />
+                {{databaseCompareData.magneticReference.maxSurvey.magneticDip}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="magneticDip" [checked]="!isItemSelected('magneticReference.magneticDip')" 
+                  (change)="toggleCompareItem('magneticReference.magneticDip')" />
+                {{databaseCompareData.magneticReference.field.magneticDip}}
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>Magnetic declination:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="magneticDeclination" [checked]="isItemSelected('magneticReference.magneticDeclination')" 
+                  (change)="toggleCompareItem('magneticReference.magneticDeclination')" />
+                {{databaseCompareData.magneticReference.maxSurvey.magneticDeclination}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="magneticDeclination" [checked]="!isItemSelected('magneticReference.magneticDeclination')" 
+                  (change)="toggleCompareItem('magneticReference.magneticDeclination')" />
+                {{databaseCompareData.magneticReference.field.magneticDeclination}}
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>Data source:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="dataSource" [checked]="isItemSelected('magneticReference.dataSource')" 
+                  (change)="toggleCompareItem('magneticReference.dataSource')" />
+                {{databaseCompareData.magneticReference.maxSurvey.dataSource}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="dataSource" [checked]="!isItemSelected('magneticReference.dataSource')" 
+                  (change)="toggleCompareItem('magneticReference.dataSource')" />
+                {{databaseCompareData.magneticReference.field.dataSource}}
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>Grid correction:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="gridCorrection" [checked]="isItemSelected('magneticReference.gridCorrection')" 
+                  (change)="toggleCompareItem('magneticReference.gridCorrection')" />
+                {{databaseCompareData.magneticReference.maxSurvey.gridCorrection}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="gridCorrection" [checked]="!isItemSelected('magneticReference.gridCorrection')" 
+                  (change)="toggleCompareItem('magneticReference.gridCorrection')" />
+                {{databaseCompareData.magneticReference.field.gridCorrection}}
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <td>Central meridian:</td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="centralMeridian" [checked]="isItemSelected('magneticReference.centralMeridian')" 
+                  (change)="toggleCompareItem('magneticReference.centralMeridian')" />
+                {{databaseCompareData.magneticReference.maxSurvey.centralMeridian}}
+              </label>
+            </td>
+            <td>
+              <label class="radio-label">
+                <input type="radio" name="centralMeridian" [checked]="!isItemSelected('magneticReference.centralMeridian')" 
+                  (change)="toggleCompareItem('magneticReference.centralMeridian')" />
+                {{databaseCompareData.magneticReference.field.centralMeridian}}
+              </label>
+            </td>
+          </tr>
+            </tbody>
+          </table>
+        </nz-collapse-panel>
+      </nz-collapse>
+    </div>
+  </div>
+
+  <div *nzModalFooter>
+    <button nz-button nzType="primary" (click)="onDatabaseCompareOk()">OK</button>
+    <button nz-button nzType="default" (click)="onDatabaseCompareCancel()">Cancel</button>
+    <button nz-button nzType="default" (click)="onDatabaseCompareApply()">Apply</button>
+  </div>
+</nz-modal>
+
+<!-- Logout Modal -->
+<nz-modal appDraggableModal [(nzVisible)]="isLogoutModalVisible" nzTitle="Logout"
+  nzClassName="logout-modal" (nzOnCancel)="onLogoutCancel()" nzWidth="400px"
+  [nzMaskClosable]="false" [nzFooter]="null">
+  <div *nzModalContent>
+    <div style="margin-bottom: 16px;">
+      <label style="display: block; margin-bottom: 8px;">Log out from Server:</label>
+      <nz-select [(ngModel)]="selectedLogoutServer" style="width: 100%;">
+        <nz-option *ngFor="let server of logoutServerList" [nzValue]="server" [nzLabel]="server"></nz-option>
+      </nz-select>
+    </div>
+
+    <div style="display: flex; gap: 8px; justify-content: flex-end;">
+      <button nz-button nzType="primary" (click)="onLogoutOk()">Logout</button>
+      <button nz-button nzType="default" (click)="onLogoutAll()">Logout All</button>
+      <button nz-button nzType="default" (click)="onLogoutCancel()">Cancel</button>
+      <button nz-button nzType="default" (click)="onLogoutHelp()">Help</button>
+    </div>
+  </div>
+</nz-modal>
+
+<!-- InSite Database Login Modal -->
+<nz-modal appDraggableModal [(nzVisible)]="insiteDatabaseLoginVisible" 
+          nzTitle="InSite Database Login" 
+          [nzFooter]="null"
+          [nzClosable]="true"
+          [nzMaskClosable]="false"
+          nzWidth="560px"
+          nzClassName="insite-login-modal"
+          (nzOnCancel)="onInsiteLoginCancel()">
+  <div *nzModalContent>
+    <div class="login-content">
+      <!-- Username Field -->
+      <div class="form-row">
+        <label class="form-label">User name:</label>
+        <input nz-input 
+               [(ngModel)]="insiteUsername" 
+               name="username"
+               class="form-input" />
+      </div>
+
+      <!-- Password Field -->
+      <div class="form-row">
+        <label class="form-label">Password:</label>
+        <input nz-input 
+               type="password" 
+               [(ngModel)]="insitePassword" 
+               name="password"
+               class="form-input" />
+      </div>
+
+      <!-- Button Row -->
+      <div class="button-row">
+        <button nz-button 
+                class="login-button" 
+                (click)="onInsiteLoginConnect()"
+                >
+          {{ isInsiteConnecting ? 'Connecting...' : 'Connect' }}
+        </button>
+        <button nz-button 
+                class="login-button" 
+                (click)="onInsiteLoginCancel()">
+          Cancel
+        </button>
+        <button nz-button 
+                class="login-button password-button" 
+                (click)="onInsiteLoginChangePassword()">
+          Change Password
+        </button>
+        <button nz-button 
+                class="login-button access-button" 
+                (click)="onInsiteLoginRequestAccess()">
+          Request Access
+        </button>
+        <button nz-button 
+                class="login-button" 
+                (click)="onInsiteLoginHelp()">
+          Help
+        </button>
+      </div>
+    </div>
+  </div>
+</nz-modal>

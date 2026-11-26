@@ -1,0 +1,147 @@
+trigger: none
+#  branches:
+#     include:
+#     - master 
+
+variables:
+  MxSSetupPath: $(Build.SourcesDirectory)\Aramco\Installer
+  mxs_agentex_setup: \\sds-storage\Teams\MxS-Cloud\MxSAgentSetup\$(Build.SourceBranchName)
+  major: 1
+  minor: 0
+  patch: 0
+name: $(major).$(minor).$(patch)$(Rev:.r)
+stages:
+- stage: build_backend
+  jobs:
+  - job: build_backend_job
+    pool:
+      name: 'VSC'
+      # vmImage: 'windows-latest'
+    steps:
+    - checkout: self
+    - task: NuGetToolInstaller@1
+      displayName: 'NuGet Install'
+      inputs:
+        versionSpec:
+    - task: NuGetCommand@2
+      displayName: 'NuGet Restore'
+      continueOnError: true
+      inputs:
+        command: 'restore'
+        restoreSolution: 'Aramco/Code/WitsmlTester/Sperry.Witsml.Tester.sln'
+        feedsToUse: 'select'
+    # - task: UseDotNet@2
+    #   displayName: 'sdk Install'
+    #   inputs:
+    #     packageType: 'sdk'
+    #     version: '4.7.x'
+    # - task: PowerShell@2
+    #   inputs:
+    #     targetType: 'inline'
+    #     script: |
+    #       $downloadFolder = "$env:USERPROFILE\Downloads"
+    #       $fileName = "NDP462-DevPack-KB3151934-ENU.exe"
+    #       $filePath = Join-Path -Path $downloadFolder -ChildPath $fileName
+    
+    #       # Download the installer
+    #       Write-Output "Downloading .NET Framework 4.6.2 Developer Pack..."
+    #       Invoke-WebRequest -Uri "https://dotnet.microsoft.com/en-us/download/dotnet-framework/thank-you/net462-developer-pack-offline-installer" -OutFile $filePath
+    
+    #       $command = "$filePath /quiet /norestart"
+    #       Write-Output "Installing .NET Framework 4.6.2 Developer Pack..."
+    #       Invoke-Expression $command
+    
+    #       Write-Output "Installation complete."
+    - task: Assembly-Info-NetFramework@3
+      inputs:
+        Path: '$(Build.SourcesDirectory)'
+        FileNames: |
+          **\AssemblyInfo.cs
+          **\AssemblyInfo.vb
+        InsertAttributes: false
+        FileEncoding: 'auto'
+        WriteBOM: false
+        VersionNumber: '$(Build.BuildNumber)'
+        FileVersionNumber: '$(Build.BuildNumber)'
+        LogLevel: 'verbose'
+        FailOnWarning: false
+        DisableTelemetry: false
+    - task: Assembly-Info-NetCore@2
+      inputs:
+        Path: '$(Build.SourcesDirectory)'
+        FileNames: 'Aramco/Code/WitsmlTester/Sperry.Witsml.Tester/Sperry.Witsml.Tester.csproj'
+        InsertAttributes: true
+        FileEncoding: 'auto'
+        WriteBOM: false
+        VersionNumber: '$(Build.BuildNumber)'
+        FileVersionNumber: '$(Build.BuildNumber)'
+        LogLevel: 'verbose'
+        FailOnWarning: false
+        DisableTelemetry: false
+    - task: MSBuild@1
+      displayName: 'Build WitsmlTester'
+      inputs:
+        solution: 'Aramco/Code/WitsmlTester/Sperry.Witsml.Tester.sln'
+        platform: 'any cpu'
+        configuration: 'release'
+        msbuildArguments: '/restore /property:langversion=latest'
+        clean: true
+        maximumCpuCount: true
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish WitsmlTester'
+      inputs:
+        PathtoPublish: '$(Build.SourcesDirectory)/Aramco/Code/WitsmlTester/Sperry.Witsml.Tester/bin/Release'
+        ArtifactName: 'WitsmlTester'
+        publishLocation: 'Container'
+
+- stage: build_installer
+  jobs:
+  - job: build_installer_job
+    pool:
+      name: 'VSC'
+    steps:
+    - checkout: self
+      clean: true
+    - task: DownloadPipelineArtifact@2
+      inputs:
+        buildType: 'current'
+        targetPath: '$(Build.ArtifactStagingDirectory)'
+    - task: CopyFiles@2
+      inputs:
+        SourceFolder: '$(Build.ArtifactStagingDirectory)'
+        Contents: '**'
+        TargetFolder: 'C:\Installer\Sperry.MxS.Witsml'
+        CleanTargetFolder: true
+    - task: PowerShell@2
+      displayName: 'Build MxS Installer'
+      inputs:
+        targetType: filePath
+        filePath: ./Aramco/Installer/BuildInstaller.ps1
+        failOnStderr: true
+        workingDirectory: '$(Build.SourcesDirectory)'
+    - task: CopyFiles@2
+      displayName: 'Copy Installer to ArtifactsStaging'
+      inputs:
+        SourceFolder: '$(MxSSetupPath)'
+        Contents: |
+          WitsmlTester_setup_*.exe
+        TargetFolder: '$(Build.ArtifactStagingDirectory)\.'
+        CleanTargetFolder: true
+        OverWrite: true
+    - task: PublishBuildArtifacts@1
+      enabled: true
+      inputs:
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+        ArtifactName: 'WitsmlTesterExSetup'
+        publishLocation: 'Container'
+    # - task: PublishBuildArtifacts@1
+    #   enabled: true
+    #   continueOnError: true
+    #   displayName: 'Publish Artifacts:$(Build.BuildNumber)'
+    #   inputs:
+    #     ArtifactName: 'Build_$(Build.BuildNumber)'
+    #     publishLocation: 'FilePath'
+    #     TargetPath: '$(mxs_agentex_setup)'
+    #     Parallel: true
+    #     ParallelCount: 8
+    #     FileCopyOptions: '/IS /IT'

@@ -1,0 +1,41 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36429.23
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sperry.MxS.QueryInsite.Server", "Sperry.MxS.QueryInsite.Server\Sperry.MxS.QueryInsite.Server.csproj", "{5CF3047D-3C3B-4D22-B80F-87D2B2167FA6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sperry.MxS.CoordSys.Common", "..\CoordSys\Sperry.MxS.CoordSys.Common\Sperry.MxS.CoordSys.Common.csproj", "{0D24E3D9-801C-4606-8FA1-695B7A683384}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5CF3047D-3C3B-4D22-B80F-87D2B2167FA6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5CF3047D-3C3B-4D22-B80F-87D2B2167FA6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5CF3047D-3C3B-4D22-B80F-87D2B2167FA6}.Debug|x86.ActiveCfg = Debug|x86
+		{5CF3047D-3C3B-4D22-B80F-87D2B2167FA6}.Debug|x86.Build.0 = Debug|x86
+		{5CF3047D-3C3B-4D22-B80F-87D2B2167FA6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5CF3047D-3C3B-4D22-B80F-87D2B2167FA6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5CF3047D-3C3B-4D22-B80F-87D2B2167FA6}.Release|x86.ActiveCfg = Release|x86
+		{5CF3047D-3C3B-4D22-B80F-87D2B2167FA6}.Release|x86.Build.0 = Release|x86
+		{0D24E3D9-801C-4606-8FA1-695B7A683384}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0D24E3D9-801C-4606-8FA1-695B7A683384}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0D24E3D9-801C-4606-8FA1-695B7A683384}.Debug|x86.ActiveCfg = Debug|x86
+		{0D24E3D9-801C-4606-8FA1-695B7A683384}.Debug|x86.Build.0 = Debug|x86
+		{0D24E3D9-801C-4606-8FA1-695B7A683384}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0D24E3D9-801C-4606-8FA1-695B7A683384}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0D24E3D9-801C-4606-8FA1-695B7A683384}.Release|x86.ActiveCfg = Release|x86
+		{0D24E3D9-801C-4606-8FA1-695B7A683384}.Release|x86.Build.0 = Release|x86
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3F776DCB-183C-43A4-8FAB-169F2523040D}
+	EndGlobalSection
+EndGlobal

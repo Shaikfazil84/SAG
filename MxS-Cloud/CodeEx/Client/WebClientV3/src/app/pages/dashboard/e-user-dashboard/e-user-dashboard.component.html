@@ -1,0 +1,173 @@
+<div class="dashboard-content" *ngIf="_externalUserCommonService.externalUserdashboardCardCount > 0">
+    <!-- External User Dashoboard -->
+    <div nz-row [nzGutter]="16" *ngIf="_externalUserCommonService.selectedExternalUserDashboardLayout == 'Dashboard'">
+        <ng-container *ngFor="let dashboardData of _externalUserCommonService.externalWellList; let i =index">
+            <div nz-col class="gutter-row dashboard-card" [nzXs]="12" [nzLg]="6" [nzMd]="6" [nzMd]="6" [nzXl]="6"
+                [nzXXl]="4" *ngIf="dashboardData.isAddToDashboardBtnDisable">
+                <div class="inner-box" [ngClass]="dashboardData.isSignalrDataUpdated ? 'green-bg' : ''">
+                    <nz-card [nzBordered]="false" [nzExtra]="extraTemplate">
+
+                        <div class="dashboard-values">
+                            <div class="values">
+                                <span class="label">Total Raw Surveys</span>
+                                <div class="heading">{{dashboardData.totalSurveys ? dashboardData.totalSurveys : 'NA'}}
+                                </div>
+                            </div>
+
+                            <div class="values">
+                                <span class="label">Total Corrected Surveys</span>
+                                <div class="heading">{{dashboardData.totalCorrectedSurveys ?
+                                    dashboardData.totalCorrectedSurveys : 'NA'}} </div>
+                            </div>
+
+                            <div class="values">
+                                <span class="label">Well Status</span>
+                                <div class="heading">{{dashboardData.Status ? dashboardData?.Status : 'NA' }}</div>
+                            </div>
+
+                            <div class="values">
+                                <span class="label">Since Last Corrected Survey</span>
+                                <div class="heading">{{ dashboardData.sinceLastSurvey != null ?
+                                    dashboardData.sinceLastSurvey + ' ' + 'days' : 'NA' }}</div>
+
+                            </div>
+
+                            <div class="values">
+                                <span class="label">Last Raw Survey Depth</span>
+                                <div class="heading">{{dashboardData.rawSurveyDepth ? dashboardData.rawSurveyDepth + ' '
+                                    + (dashboardData.depthUnit) : 'NA'}} </div>
+                            </div>
+
+                            <div class="values">
+                                <span class="label">Last Corrected Survey Depth</span>
+                                <div class="heading">{{dashboardData.depth ? dashboardData.depth + ' ' +
+                                    (dashboardData.depthUnit) : 'NA'}} </div>
+                            </div>
+
+                            <!-- <div class="values">
+                                <span class="label">New Surveys</span>
+                                <div class="heading">{{dashboardData.depth ? dashboardData.depth + ' ' + 'ft' : 'NA'}} </div>
+                            </div> -->
+
+                        </div>
+
+                        <!-- <div class="new-survey-available" *ngIf="_externalUserCommonService.isNewSurveyAvailable">
+                            <h3>New Survey Available</h3>
+                        </div> -->
+                    </nz-card>
+                </div>
+                <ng-template #extraTemplate>
+                    <div class="header">
+                        <!-- <span class="bubble-notification" *ngIf="dashboardData.totalSurveys" [title]="dashboardData.totalSurveys + ' Total Surveys'">
+                           {{dashboardData.totalSurveys}}
+                        </span> -->
+
+                        <div class="well-name">
+                            <h3>
+                                <a (click)="sidebarservice.openHandler(2, true); navigateToDetails(dashboardData)"
+                                    [title]="dashboardData.WellName">
+                                    {{dashboardData.WellName}}</a>
+                            </h3>
+                        </div>
+
+                        <div class="action-icon">
+                            <div>
+                                <a (click)="_externalUserCommonService.removeWellFromDashboard(dashboardData)"
+                                    title="Remove Well From Dashboard">
+                                    <span nz-icon nzType="close" nzTheme="outline"></span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </ng-template>
+            </div>
+        </ng-container>
+    </div>
+
+    <div class="row" *ngIf="_externalUserCommonService.selectedExternalUserDashboardLayout == 'Grid'">
+        <div class="content home3mwd">
+            <nz-table #basicTable [nzData]="['']" [nzFrontPagination]="false" [nzShowPagination]="false" nzSize="small"
+                [nzBordered]="true" nzTableLayout="fixed">
+                <thead>
+                    <tr>
+                        <th>Well Name</th>
+                        <th>Well Status</th>
+                        <th>Total Raw Surveys</th>
+                        <th>Total Corrected Surveys</th>
+                        <th>Since Last Corrected Survey</th>
+                        <th>Last Raw Survey Depth</th>
+                        <th>Last Corrected Survey Depth</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-container
+                        *ngFor="let dashboardData of _externalUserCommonService.externalWellList; let i = index">
+                        <tr *ngIf="dashboardData.isAddToDashboardBtnDisable">
+                            <td nzEllipsis><a
+                                    (click)="sidebarservice.openHandler(2, true); navigateToDetails(dashboardData)">
+                                    {{dashboardData.WellName}}</a>
+                            </td>
+                            <td nzEllipsis>{{dashboardData.Status}}</td>
+                            <td nzEllipsis>{{dashboardData.totalSurveys ? dashboardData.totalSurveys : 'NA'}}</td>
+                            <td nzEllipsis>{{dashboardData.totalCorrectedSurveys ? dashboardData.totalCorrectedSurveys :
+                                'NA'}}</td>
+                            <td nzEllipsis>{{dashboardData.sinceLastSurvey != null ? dashboardData.sinceLastSurvey + ' '
+                                + 'days' : 'NA'}}</td>
+                            <td nzEllipsis>{{dashboardData.rawSurveyDepth ? dashboardData.rawSurveyDepth + ' ' +
+                                (dashboardData.depthUnit) : 'NA'}}</td>
+                            <td nzEllipsis>{{dashboardData.depth ? dashboardData.depth + ' ' + (dashboardData.depthUnit)
+                                : 'NA'}}</td>
+                            <td>
+                                <a (click)="_externalUserCommonService.removeWellFromDashboard(dashboardData)"
+                                    title="Remove Well From Dashboard">
+                                    <span class="close_btn" nz-icon nzType="delete" nzTheme="outline"></span>
+                                </a>
+                            </td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </nz-table>
+        </div>
+    </div>
+</div>
+
+<div *ngIf="!(_externalUserCommonService.externalUserdashboardCardCount > 0)" class="no-data">
+    <h2>No data available. Please add well from 'Home' page</h2>
+</div>
+
+
+<nz-modal [(nzVisible)]="_externalUserCommonService.isUploadedModalDataVisible" nzWidth="1000px"
+    nzTitle="Corrected Surveys" (nzOnCancel)="_externalUserCommonService.uploadedModalDataCancel()"
+    (nzOnOk)="_externalUserCommonService.submitUploadedModalData(_externalUserCommonService.selectedWellDataForExternalUser.Id,_externalUserCommonService.uploadedResultData)"
+    nzClassName="uploaded-modal-data"  [nzMaskClosable]="false">
+    <ng-container *nzModalContent>
+        <div class="content">
+            <nz-table [nzData]="_externalUserCommonService.uploadedResultData.ImportGridData.Rows"
+                [nzFrontPagination]="false" nzShowPagination="false">
+                <thead>
+                    <tr>
+                        <th
+                            *ngFor="let uploadedResultDataHeading of _externalUserCommonService.uploadedResultData.ImportGridData?.Columns; let i=index">
+                            <label nz-checkbox *ngIf="i == 0"
+                                [(ngModel)]="_externalUserCommonService.selectedAllUploadedSurveys"
+                                (ngModelChange)="_externalUserCommonService.selectAllRows(_externalUserCommonService.uploadedResultData.ImportGridData?.Rows,_externalUserCommonService.selectedAllUploadedSurveys)"></label>
+                            {{i == 0? '' : uploadedResultDataHeading}}
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr
+                        *ngFor="let uploadedResultData of _externalUserCommonService.uploadedResultData.ImportGridData?.Rows; ">
+                        <td *ngFor="let data of uploadedResultData.Values; let i=index"
+                            [ngClass]="[(data.State== 3)? 'redbg' : (data.State== 2) ? 'yellowbg' : '' ]">
+                            <label nz-checkbox *ngIf="i == 0" [(ngModel)]="data.Value"
+                                (ngModelChange)="_externalUserCommonService.onChangeCheckuploadedSurveyEnableStatus()"></label>
+                            {{i == 0? '' : data.Value}}
+                        </td>
+                    </tr>
+                </tbody>
+            </nz-table>
+        </div>
+    </ng-container>
+</nz-modal>

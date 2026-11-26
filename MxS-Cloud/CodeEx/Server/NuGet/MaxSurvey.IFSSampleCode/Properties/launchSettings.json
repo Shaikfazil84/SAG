@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "MaxSurvey.IFSSampleCode": {
+      "commandName": "Project",
+      "commandLineArgs": "\"C:\\Temp\\DemoFile.xlsx\""
+    }
+  }
+}

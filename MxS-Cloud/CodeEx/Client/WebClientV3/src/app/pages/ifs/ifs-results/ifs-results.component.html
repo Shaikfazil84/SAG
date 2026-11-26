@@ -1,0 +1,605 @@
+<div class="ifs-results" *ngIf="response?.Results?.FinalSurvey; else noResults">
+  <div data-loader="ifsInputUpdate"></div>
+  <div data-loader="ifsExport"></div>
+  <div class="results-toolbar">
+    <div class="tab-switcher">
+      <button class="tab-button" [class.active]="activeTab === 'data'"  (click)="onTabChange('data')">Results</button>
+      <button class="tab-button" [class.active]="activeTab === 'inputs'" (click)="onTabChange('inputs')">Inputs</button>
+      <button class="tab-button" [class.active]="activeTab === 'filteredCi'" (click)="onTabChange('filteredCi')">Filtered CI</button>
+      <button class="tab-button" [class.active]="activeTab === 'calc'" (click)="onTabChange('calc')">Calc</button>
+      <button class="tab-button" [class.active]="activeTab === 'charts'" (click)="onTabChange('charts')">Charts</button>
+    </div>
+    <div class="col-toggles">
+      <!-- Run filter — same shape as Surveys / Originals tabs -->
+      <nz-form-label class="toolbar-label">Run :</nz-form-label>
+      <nz-select
+        [ngModel]="selectedRun"
+        (ngModelChange)="selectedRunChange.emit($event)"
+        [nzSize]="'small'"
+        class="run-options"
+        style="min-width: 120px;">
+        <nz-option *ngFor="let runItem of runOptions"
+                   [nzValue]="runItem.value"
+                   [nzLabel]="runItem.label">
+        </nz-option>
+      </nz-select>
+
+      <div class ="upload-btn-wrapper download"
+           nz-tooltip
+           [nzTooltipTitle]="processDisabled ? (inputsDisabled ? lockReason : processDisabledReason) : ''">
+        <button nz-button nzType="primary" nzSize="small"
+                [style.pointer-events]="processDisabled ? 'none' : 'auto'"
+                (click)="onProcess()"
+                [disabled]="processDisabled">
+           Process
+        </button>
+      </div>
+      <div class ="upload-btn-wrapper download"
+           nz-tooltip
+           [nzTooltipTitle]="exportDisabled ? 'No IFS inputs available for this run.' : ''">
+        <button nz-button nzType="primary" nzSize="small"
+                [style.pointer-events]="exportDisabled ? 'none' : 'auto'"
+                (click)="onExport()"
+                [disabled]="exportDisabled">
+           <span nz-icon nzType="download" nzTheme="outline"></span> Export
+        </button>
+      </div>
+      <div class ="upload-btn-wrapper download"
+           nz-tooltip
+           [nzTooltipTitle]="importDisabled ? (inputsDisabled ? lockReason : 'No runs are available for this well. Please add a run before importing surveys.') : ''">
+        <button nz-button nzType="primary" nzSize="small"
+                [style.pointer-events]="importDisabled ? 'none' : 'auto'"
+                (click)="onImport()"
+                [disabled]="importDisabled"
+                >
+           Import
+        </button>
+      </div>
+
+      <label nz-checkbox
+             [ngModel]="startDepthEnabled"
+             (ngModelChange)="toggleStartDepth()"
+             [nzDisabled]="inputsDisabled"
+             nz-tooltip
+             [nzTooltipTitle]="inputsDisabled ? lockReason : 'Hide rows above the configured Start Depth'">
+        Start Depth
+      </label>
+
+      <label *ngIf="_commonService.isInternalUser && response?.Configuration?.Id && inputsData.length"
+             nz-checkbox
+             nz-tooltip
+             [nzTooltipTitle]="approveDisabled ? 'Well must be locked by you to approve IFS results.' : 'Approve IFS results for external users'"
+             [nzDisabled]="approveDisabled"
+             [ngModel]="response?.Configuration?.IsApproved ?? false"
+             (ngModelChange)="onApprovalChange($event)"
+             class="ifs-approve-checkbox">
+        Approved
+      </label>
+      <span *ngIf="_commonService.isInternalUser && response?.Configuration?.IsStale && inputsData.length"
+            class="ifs-stale-badge"
+            nz-tooltip
+            [nzTooltipTitle]="'Static surveys changed after approval — results are stale. Re-approve to resume external sync.'">
+        <span nz-icon nzType="warning" nzTheme="fill"></span> Stale
+      </span>
+    </div>
+  </div>
+  <!-- Data Tab -->
+  <!-- Contextual empty state: shown when Results tab has 0 rows -->
+  <div class="results-no-data" *ngIf="activeTab === 'data' && finalSurveyData.length === 0">
+    <span nz-icon nzType="info-circle" nzTheme="outline" class="results-no-data__icon"></span>
+    <span class="results-no-data__text">{{ noResultsReason }}</span>
+  </div>
+
+  <div class="results-split" *ngIf="activeTab === 'data' && finalSurveyData.length > 0">
+    <div class="results-panel">
+      <nz-page-header [nzGhost]="false">
+        <nz-page-header-title>
+          Final Survey
+        </nz-page-header-title>
+        <nz-page-header-extra>
+          <span class="panel-count">{{ response.Results.FinalSurvey.length }} rows</span>
+        </nz-page-header-extra>
+      </nz-page-header>
+      <nz-table
+        #finalTable
+        [nzData]="finalSurveyData"
+        nzSize="small"
+        nzTableLayout="fixed"
+        [nzBordered]="true"
+        [nzShowPagination]="false"
+        [nzFrontPagination]="false"
+        [nzVirtualItemSize]="24"
+        [nzVirtualMinBufferPx]="400"
+        [nzVirtualMaxBufferPx]="800"
+        [nzVirtualForTrackBy]="trackByDepth"
+        [nzScroll]="{ x: finalSurveyScrollX, y: '500px' }">
+        <thead>
+          <tr>
+            <ng-container *ngFor="let header of visibleFinalSurveyHeaders; trackBy: trackByHeaderKey">
+              <th nz-resizable
+                  nzBounds="window"
+                  nzPreview
+                  [nzWidth]="header.width"
+                  [nzLeft]="header.key === 'slNo' ? true : false"
+                  nzEllipsis
+                  [nzShowSort]="header.isSortable"
+                  [nzSortOrder]="header.isSortable ? header.sortOrder : null"
+                  [nzSortDirections]="header.isSortable ? header.sortDirections : []"
+                  [nzSortFn]="header.isSortable ? true : null"
+                  (nzSortOrderChange)="onResultsSortChange($event, header, 'final')"
+                  (nzResizeEnd)="onResize($event, header)">
+                {{ header.name }}<span *ngIf="header.unitName"> ( {{ header._unitLabel }} )</span>
+                <nz-resize-handle nzDirection="right" (click)="$event.stopPropagation()" (mousedown)="$event.stopPropagation()">
+                  <div class="right-wrap">
+                    <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                  </div>
+                </nz-resize-handle>
+              </th>
+            </ng-container>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-template nz-virtual-scroll let-row let-i="index">
+            <tr class="data-row" [class.row-highlight]="hoveredDepth != null && hoveredDepth === row.Depth"
+                [class.row-selected]="selectedDepth === row.Depth && selectedTheme === _themeService.currentTheme"
+                (click)="onRowSelect(row)"
+                (mouseenter)="onRowHover(row)"
+                (mouseleave)="onRowLeave()">
+              <ng-container *ngFor="let header of visibleFinalSurveyHeaders; trackBy: trackByHeaderKey">
+                <td nzEllipsis
+                    [nzLeft]="header.key === 'slNo' ? true : false"
+                    [class.cell-null]="row._fmt?.[header.key] === '-'">
+                  <span *ngIf="header.key === 'slNo'">{{ i + 1 }}</span>
+                  <span *ngIf="header.key !== 'slNo'">{{ row._fmt?.[header.key] }}</span>
+                </td>
+              </ng-container>
+            </tr>
+          </ng-template>
+        </tbody>
+      </nz-table>
+    </div>
+
+    <div class="results-panel">
+      <nz-page-header [nzGhost]="false">
+        <nz-page-header-title>
+          MWD Reference
+        </nz-page-header-title>
+        <nz-page-header-extra>
+          <span class="panel-count">{{ response.Results.MwdSurvey.length }} rows</span>
+        </nz-page-header-extra>
+      </nz-page-header>
+      <nz-table
+        #mwdRefTable
+        [nzData]="mwdSurveyData"
+        nzSize="small"
+        nzTableLayout="fixed"
+        [nzBordered]="true"
+        [nzShowPagination]="false"
+        [nzFrontPagination]="false"
+        [nzVirtualItemSize]="24"
+        [nzVirtualMinBufferPx]="400"
+        [nzVirtualMaxBufferPx]="800"
+        [nzVirtualForTrackBy]="trackByDepth"
+        [nzScroll]="{ x: mwdSurveyScrollX, y: '500px' }">
+        <thead>
+          <tr>
+            <ng-container *ngFor="let header of visibleMwdSurveyHeaders; trackBy: trackByHeaderKey">
+              <th nz-resizable
+                  nzBounds="window"
+                  nzPreview
+                  [nzWidth]="header.width"
+                  [nzLeft]="header.key === 'slNo' ? true : false"
+                  nzEllipsis
+                  [nzShowSort]="header.isSortable"
+                  [nzSortOrder]="header.isSortable ? header.sortOrder : null"
+                  [nzSortDirections]="header.isSortable ? header.sortDirections : []"
+                  [nzSortFn]="header.isSortable ? true : null"
+                  (nzSortOrderChange)="onResultsSortChange($event, header, 'mwd')"
+                  (nzResizeEnd)="onResize($event, header)">
+                {{ header.name }}<span *ngIf="header.unitName"> ( {{ header._unitLabel }} )</span>
+                <nz-resize-handle nzDirection="right" (click)="$event.stopPropagation()" (mousedown)="$event.stopPropagation()">
+                  <div class="right-wrap">
+                    <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                  </div>
+                </nz-resize-handle>
+              </th>
+            </ng-container>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-template nz-virtual-scroll let-row let-i="index">
+            <tr class="data-row" [class.row-highlight]="hoveredDepth != null && hoveredDepth === row.Depth"
+                [class.row-selected]="selectedDepth === row.Depth && selectedTheme === _themeService.currentTheme"
+                (click)="onRowSelect(row)"
+                (mouseenter)="onRowHover(row)"
+                (mouseleave)="onRowLeave()">
+              <ng-container *ngFor="let header of visibleMwdSurveyHeaders; trackBy: trackByHeaderKey">
+                <td nzEllipsis
+                    [nzLeft]="header.key === 'slNo' ? true : false"
+                    [class.cell-null]="row._fmt?.[header.key] === '-'">
+                  <span *ngIf="header.key === 'slNo'">{{ i + 1 }}</span>
+                  <span *ngIf="header.key !== 'slNo'">{{ row._fmt?.[header.key] }}</span>
+                </td>
+              </ng-container>
+            </tr>
+          </ng-template>
+        </tbody>
+      </nz-table>
+    </div>
+  </div>
+
+  <!-- Charts Tab -->
+  <app-ifs-charts #ifsChartsRef *ngIf="activeTab === 'charts' || keepChartsMountedForCache"
+    [class.charts-cache-hidden]="activeTab !== 'charts'"
+    [response]="response" [selectedRun]="selectedRun"
+    [startDepthEnabled]="startDepthEnabled"
+    [(isDataGridVisible)]="chartsDataGridVisible"></app-ifs-charts>
+
+  <!-- Inputs Tab -->
+  <div class="inputs-panel" *ngIf="activeTab === 'inputs'">
+    <nz-page-header [nzGhost]="false">
+      <nz-page-header-title>
+        IFS Inputs
+      </nz-page-header-title>
+      <nz-page-header-extra>
+        <span class="panel-count">{{ response.Inputs?.length || 0 }} rows</span>
+      </nz-page-header-extra>
+    </nz-page-header>
+    <nz-table
+      #inputsTable
+      [nzData]="inputsData"
+      nzSize="small"
+      nzTableLayout="fixed"
+      [nzBordered]="true"
+      [nzShowPagination]="false"
+      [nzFrontPagination]="false"
+      [nzVirtualItemSize]="24"
+      [nzVirtualMinBufferPx]="400"
+      [nzVirtualMaxBufferPx]="800"
+      [nzVirtualForTrackBy]="trackByDepth"
+      [nzScroll]="{ x: inputsScrollX, y: '500px' }">
+      <thead>
+        <tr>
+          <ng-container *ngFor="let header of visibleInputsHeaders; trackBy: trackByHeaderKey">
+            <th nz-resizable
+                nzBounds="window"
+                nzPreview
+                [nzWidth]="header.width"
+                [nzLeft]="header.key === 'slNo' ? true : false"
+                nzEllipsis
+                [nzShowSort]="header.isSortable"
+                [nzSortOrder]="header.isSortable ? header.sortOrder : null"
+                [nzSortDirections]="header.isSortable ? header.sortDirections : []"
+                [nzSortFn]="header.isSortable ? true : null"
+                [style.cursor]="header.key === 'slNo' ? 'pointer' : null"
+                [title]="header.key === 'slNo' ? 'Select all rows' : null"
+                (click)="header.key === 'slNo' && toggleSelectAllInputRows()"
+                (nzSortOrderChange)="onInputsSortChange($event, header)"
+                (nzResizeEnd)="onResize($event, header)">
+              {{ header.name }}<span *ngIf="header.unitName"> ( {{ header._unitLabel }} )</span>
+              <nz-resize-handle nzDirection="right" (click)="$event.stopPropagation()" (mousedown)="$event.stopPropagation()">
+                <div class="right-wrap">
+                  <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                </div>
+              </nz-resize-handle>
+            </th>
+          </ng-container>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-template nz-virtual-scroll let-row let-i="index">
+          <tr class="data-row" [class.row-highlight]="hoveredDepth != null && hoveredDepth === row.Depth"
+              [class.row-selected]="selectedInputRows.has(row) && selectedTheme === _themeService.currentTheme"
+              (mousedown)="onInputMouseDown($event, row, i)"
+              (click)="onInputClick($event, row, i)"
+              (mouseenter)="onInputMouseEnterRow(row, i)"
+              (mouseleave)="onRowLeave()"
+              (contextmenu)="onInputsContextMenu($event, row)">
+            <ng-container *ngFor="let header of visibleInputsHeaders; trackBy: trackByHeaderKey">
+              <td *ngIf="header.key === 'Enabled'" nzEllipsis
+                  [title]="row.Enabled ? 'Enabled' : 'Disabled'">
+                <input type="checkbox"
+                       [(ngModel)]="row.Enabled"
+                       [disabled]="inputsDisabled"
+                       (ngModelChange)="onInputEnabledChange(row)">
+              </td>
+              <td *ngIf="header.key !== 'Enabled'"
+                  nzEllipsis
+                  [nzLeft]="header.key === 'slNo' ? true : false"
+                  [class.cell-null]="row._fmt?.[header.key] === '-'">
+                <span *ngIf="header.key === 'slNo'">{{ i + 1 }}</span>
+                <span *ngIf="header.key !== 'slNo'">{{ row._fmt?.[header.key] }}</span>
+              </td>
+            </ng-container>
+          </tr>
+        </ng-template>
+      </tbody>
+    </nz-table>
+
+    <!-- Inputs table context menu -->
+    <nz-dropdown-menu #inputsContextMenu="nzDropdownMenu">
+      <ul nz-menu>
+        <li nz-menu-item [nzDisabled]="inputsDisabled" (click)="deleteInputRow()">Delete</li>
+        <li nz-menu-item [nzDisabled]="inputsDisabled" (click)="enableSelectedInputRows()">Enable</li>
+        <li nz-menu-item [nzDisabled]="inputsDisabled" (click)="disableSelectedInputRows()">Disable</li>
+      </ul>
+    </nz-dropdown-menu>
+  </div>
+
+  <!-- Filtered CI Tab -->
+  <div class="inputs-panel" *ngIf="activeTab === 'filteredCi'">
+    <nz-page-header [nzGhost]="false">
+      <nz-page-header-title>
+        Filtered CI
+      </nz-page-header-title>
+      <nz-page-header-extra>
+        <span class="panel-count">{{ response.CalcOutput?.FilteredCi?.length || 0 }} rows</span>
+      </nz-page-header-extra>
+    </nz-page-header>
+    <nz-table
+      #filteredCiTable
+      [nzData]="filteredCiData"
+      nzSize="small"
+      nzTableLayout="fixed"
+      [nzBordered]="true"
+      [nzShowPagination]="false"
+      [nzFrontPagination]="false"
+      [nzVirtualItemSize]="24"
+      [nzVirtualMinBufferPx]="400"
+      [nzVirtualMaxBufferPx]="800"
+      [nzVirtualForTrackBy]="trackByDepth"
+      [nzScroll]="{ x: filteredCiScrollX, y: '500px' }">
+      <thead>
+        <tr>
+          <ng-container *ngFor="let header of visibleFilteredCiHeaders; trackBy: trackByHeaderKey">
+            <th nz-resizable
+                nzBounds="window"
+                nzPreview
+                [nzWidth]="header.width"
+                [nzLeft]="header.key === 'slNo' ? true : false"
+                nzEllipsis
+                [nzShowSort]="header.isSortable"
+                [nzSortOrder]="header.isSortable ? header.sortOrder : null"
+                [nzSortDirections]="header.isSortable ? header.sortDirections : []"
+                [nzSortFn]="header.isSortable ? true : null"
+                (nzSortOrderChange)="onFilteredCiSortChange($event, header)"
+                (nzResizeEnd)="onResize($event, header)">
+              {{ header.name }}<span *ngIf="header.unitName"> ( {{ header._unitLabel }} )</span>
+              <nz-resize-handle nzDirection="right" (click)="$event.stopPropagation()" (mousedown)="$event.stopPropagation()">
+                <div class="right-wrap">
+                  <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                </div>
+              </nz-resize-handle>
+            </th>
+          </ng-container>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-template nz-virtual-scroll let-row let-i="index">
+          <tr class="data-row" [class.row-highlight]="hoveredDepth != null && hoveredDepth === row.Depth"
+              [class.row-selected]="selectedDepth === row.Depth && selectedTheme === _themeService.currentTheme"
+              (click)="onRowSelect(row)"
+              (mouseenter)="onRowHover(row)"
+              (mouseleave)="onRowLeave()">
+            <ng-container *ngFor="let header of visibleFilteredCiHeaders; trackBy: trackByHeaderKey">
+              <td nzEllipsis
+                  [nzLeft]="header.key === 'slNo' ? true : false"
+                  [class.cell-null]="row._fmt?.[header.key] === '-'">
+                <span *ngIf="header.key === 'slNo'">{{ i + 1 }}</span>
+                <span *ngIf="header.key !== 'slNo'">{{ row._fmt?.[header.key] }}</span>
+              </td>
+            </ng-container>
+          </tr>
+        </ng-template>
+      </tbody>
+    </nz-table>
+  </div>
+
+  <!-- Calc Tab -->
+  <div class="calc-split" *ngIf="activeTab === 'calc'">
+    <!-- SmoothedCi Panel -->
+    <div class="calc-panel">
+      <nz-page-header [nzGhost]="false">
+        <nz-page-header-title>SmoothedCi</nz-page-header-title>
+        <nz-page-header-extra>
+          <span class="panel-count">{{ response.CalcOutput?.SmoothedCi?.length || 0 }} rows</span>
+        </nz-page-header-extra>
+      </nz-page-header>
+      <nz-table
+        #smoothedCiTable
+        [nzData]="smoothedCiData"
+        nzSize="small"
+        nzTableLayout="fixed"
+        [nzBordered]="true"
+        [nzShowPagination]="false"
+        [nzFrontPagination]="false"
+        [nzVirtualItemSize]="24"
+        [nzVirtualMinBufferPx]="400"
+        [nzVirtualMaxBufferPx]="800"
+        [nzVirtualForTrackBy]="trackByDepth"
+        [nzScroll]="{ x: smoothedCiScrollX, y: '500px' }">
+        <thead>
+          <tr>
+            <ng-container *ngFor="let header of visibleSmoothedCiHeaders; trackBy: trackByHeaderKey">
+              <th nz-resizable
+                  nzBounds="window"
+                  nzPreview
+                  [nzWidth]="header.width"
+                  [nzLeft]="header.key === 'slNo' ? true : false"
+                  nzEllipsis
+                  [nzShowSort]="header.isSortable"
+                  [nzSortOrder]="header.isSortable ? header.sortOrder : null"
+                  [nzSortDirections]="header.isSortable ? header.sortDirections : []"
+                  [nzSortFn]="header.isSortable ? true : null"
+                  (nzSortOrderChange)="onSmoothedCiSortChange($event, header)"
+                  (nzResizeEnd)="onResize($event, header)">
+                {{ header.name }}<span *ngIf="header.unitName"> ( {{ header._unitLabel }} )</span>
+                <nz-resize-handle nzDirection="right" (click)="$event.stopPropagation()" (mousedown)="$event.stopPropagation()">
+                  <div class="right-wrap">
+                    <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                  </div>
+                </nz-resize-handle>
+              </th>
+            </ng-container>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-template nz-virtual-scroll let-row let-i="index">
+            <tr class="data-row" [class.row-highlight]="calcHoveredIndex.smoothed === i"
+                [class.row-selected]="calcSelectedIndex.smoothed === i && selectedTheme === _themeService.currentTheme"
+                (click)="onCalcRowSelect('smoothed', i)"
+                (mouseenter)="onCalcRowHover('smoothed', i)"
+                (mouseleave)="onCalcRowLeave('smoothed')">
+              <ng-container *ngFor="let header of visibleSmoothedCiHeaders; trackBy: trackByHeaderKey">
+                <td nzEllipsis
+                    [nzLeft]="header.key === 'slNo' ? true : false"
+                    [class.cell-null]="row._fmt?.[header.key] === '-'">
+                  <span *ngIf="header.key === 'slNo'">{{ i + 1 }}</span>
+                  <span *ngIf="header.key !== 'slNo'">{{ row._fmt?.[header.key] }}</span>
+                </td>
+              </ng-container>
+            </tr>
+          </ng-template>
+        </tbody>
+      </nz-table>
+    </div>
+
+    <!-- InterpolatedMwd Panel -->
+    <div class="calc-panel">
+      <nz-page-header [nzGhost]="false">
+        <nz-page-header-title>InterpolatedMwd</nz-page-header-title>
+        <nz-page-header-extra>
+          <span class="panel-count">{{ response.CalcOutput?.InterpolatedMwd?.length || 0 }} rows</span>
+        </nz-page-header-extra>
+      </nz-page-header>
+      <nz-table
+        #interpolatedMwdTable
+        [nzData]="interpolatedMwdData"
+        nzSize="small"
+        nzTableLayout="fixed"
+        [nzBordered]="true"
+        [nzShowPagination]="false"
+        [nzFrontPagination]="false"
+        [nzVirtualItemSize]="24"
+        [nzVirtualMinBufferPx]="400"
+        [nzVirtualMaxBufferPx]="800"
+        [nzVirtualForTrackBy]="trackByDepth"
+        [nzScroll]="{ x: interpolatedMwdScrollX, y: '500px' }">
+        <thead>
+          <tr>
+            <ng-container *ngFor="let header of visibleInterpolatedMwdHeaders; trackBy: trackByHeaderKey">
+              <th nz-resizable
+                  nzBounds="window"
+                  nzPreview
+                  [nzWidth]="header.width"
+                  [nzLeft]="header.key === 'slNo' ? true : false"
+                  nzEllipsis
+                  [nzShowSort]="header.isSortable"
+                  [nzSortOrder]="header.isSortable ? header.sortOrder : null"
+                  [nzSortDirections]="header.isSortable ? header.sortDirections : []"
+                  [nzSortFn]="header.isSortable ? true : null"
+                  (nzSortOrderChange)="onInterpolatedMwdSortChange($event, header)"
+                  (nzResizeEnd)="onResize($event, header)">
+                {{ header.name }}<span *ngIf="header.unitName"> ( {{ header._unitLabel }} )</span>
+                <nz-resize-handle nzDirection="right" (click)="$event.stopPropagation()" (mousedown)="$event.stopPropagation()">
+                  <div class="right-wrap">
+                    <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                  </div>
+                </nz-resize-handle>
+              </th>
+            </ng-container>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-template nz-virtual-scroll let-row let-i="index">
+            <tr class="data-row" [class.row-highlight]="calcHoveredIndex.interpolated === i"
+                [class.row-selected]="calcSelectedIndex.interpolated === i && selectedTheme === _themeService.currentTheme"
+                (click)="onCalcRowSelect('interpolated', i)"
+                (mouseenter)="onCalcRowHover('interpolated', i)"
+                (mouseleave)="onCalcRowLeave('interpolated')">
+              <ng-container *ngFor="let header of visibleInterpolatedMwdHeaders; trackBy: trackByHeaderKey">
+                <td nzEllipsis
+                    [nzLeft]="header.key === 'slNo' ? true : false"
+                    [class.cell-null]="row._fmt?.[header.key] === '-'">
+                  <span *ngIf="header.key === 'slNo'">{{ i + 1 }}</span>
+                  <span *ngIf="header.key !== 'slNo'">{{ row._fmt?.[header.key] }}</span>
+                </td>
+              </ng-container>
+            </tr>
+          </ng-template>
+        </tbody>
+      </nz-table>
+    </div>
+
+    <!-- TiedInc Panel -->
+    <div class="calc-panel">
+      <nz-page-header [nzGhost]="false">
+        <nz-page-header-title>TiedInc</nz-page-header-title>
+        <nz-page-header-extra>
+          <span class="panel-count">{{ response.CalcOutput?.TiedInc?.length || 0 }} rows</span>
+        </nz-page-header-extra>
+      </nz-page-header>
+      <nz-table
+        #tiedIncTable
+        [nzData]="tiedIncData"
+        nzSize="small"
+        nzTableLayout="fixed"
+        [nzBordered]="true"
+        [nzShowPagination]="false"
+        [nzFrontPagination]="false"
+        [nzVirtualItemSize]="24"
+        [nzVirtualMinBufferPx]="400"
+        [nzVirtualMaxBufferPx]="800"
+        [nzVirtualForTrackBy]="trackByDepth"
+        [nzScroll]="{ x: tiedIncScrollX, y: '500px' }">
+        <thead>
+          <tr>
+            <ng-container *ngFor="let header of visibleTiedIncHeaders; trackBy: trackByHeaderKey">
+              <th nz-resizable
+                  nzBounds="window"
+                  nzPreview
+                  [nzWidth]="header.width"
+                  [nzLeft]="header.key === 'slNo' ? true : false"
+                  nzEllipsis
+                  [nzShowSort]="header.isSortable"
+                  [nzSortOrder]="header.isSortable ? header.sortOrder : null"
+                  [nzSortDirections]="header.isSortable ? header.sortDirections : []"
+                  [nzSortFn]="header.isSortable ? true : null"
+                  (nzSortOrderChange)="onTiedIncSortChange($event, header)"
+                  (nzResizeEnd)="onResize($event, header)">
+                {{ header.name }}<span *ngIf="header.unitName"> ( {{ header._unitLabel }} )</span>
+                <nz-resize-handle nzDirection="right" (click)="$event.stopPropagation()" (mousedown)="$event.stopPropagation()">
+                  <div class="right-wrap">
+                    <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                  </div>
+                </nz-resize-handle>
+              </th>
+            </ng-container>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-template nz-virtual-scroll let-row let-i="index">
+            <tr class="data-row" [class.row-highlight]="calcHoveredIndex.tied === i"
+                [class.row-selected]="calcSelectedIndex.tied === i && selectedTheme === _themeService.currentTheme"
+                (click)="onCalcRowSelect('tied', i)"
+                (mouseenter)="onCalcRowHover('tied', i)"
+                (mouseleave)="onCalcRowLeave('tied')">
+              <ng-container *ngFor="let header of visibleTiedIncHeaders; trackBy: trackByHeaderKey">
+                <td nzEllipsis
+                    [nzLeft]="header.key === 'slNo' ? true : false"
+                    [class.cell-null]="row._fmt?.[header.key] === '-'">
+                  <span *ngIf="header.key === 'slNo'">{{ i + 1 }}</span>
+                  <span *ngIf="header.key !== 'slNo'">{{ row._fmt?.[header.key] }}</span>
+                </td>
+              </ng-container>
+            </tr>
+          </ng-template>
+        </tbody>
+      </nz-table>
+    </div>
+  </div>
+</div>
+
+<ng-template #noResults>
+  <nz-empty nzNotFoundContent="No results available"></nz-empty>
+</ng-template>

@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mxs-prd-config
+data:
+  #AZURE_FUNCTIONS_ENVIRONMENT: Cloud
+  ASPNETCORE_ENVIRONMENT: Prod
+  FUNCTIONS_WORKER_RUNTIME: "dotnet-isolated"
+  AllowedHosts: "*"
+  ResStudioWebAppServer__ResStudioServerInfo__IsCloudDeployment: "true"
+  ResStudioWebAppServer__ResStudioServerInfo__NetworkInfo__Address: "http://webapp"
+  ResStudioWebAppServer__ResStudioServerInfo__NetworkInfo__Port: "80"
+  HubName: "Broadcast"
+  OKTA__TokenParameters__Scope: ""
+  OKTA__TokenParameters__GrantType: ""
+  OKTA__TokenParameters__ClientId: ""
+  OKTA__TokenParameters__ClientSecret: ""
+  OKTA__TokenParameters__TokenIssuer: ""
+  ClientCredential__Audience: ""
+  ClientCredential__Authority: ""
+  DeployementInfo__Environment: "Cloud"
+  DatabaseSQL__Name: "sds-mxs-prd-scus-sqldb"
+  DatabaseSQL__ConnectionString: "Server=tcp:sds-mxs-prd-scus-sql.database.windows.net,1433;Initial Catalog=sds-mxs-prd-scus-sqldb;User ID=mxsadmin@sds-mxs-prd-scus-sql;Password=OorVdF(OY=z7jbJj;Persist Security Info=False;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=300;"
+  Azure__SignalR__ConnectionString: "Endpoint=https://sds-mxs-prd-scus-sgnlr-signalr.service.signalr.net;AccessKey=kLOOrzUOsGxcA5JQf/2d29ys2TI9fq3uYFDPwkvqqsE=;Version=1.0;"
+  APPINSIGHTS_INSTRUMENTATIONKEY: "9dc0d350-0b67-4d5b-9a90-ba2faec83a8c"
+  ApplicationInsights__ConnectionString: "InstrumentationKey=9dc0d350-0b67-4d5b-9a90-ba2faec83a8c;IngestionEndpoint=https://southcentralus-0.in.applicationinsights.azure.com/;LiveEndpoint=https://southcentralus.livediagnostics.monitor.azure.com/"
+  ArchiveDBSettings__ConnectionString: "Server=tcp:sds-mxs-prd-scus-sql.database.windows.net,1433;Initial Catalog=sds-mxs-prd-scus-sqldb-archive;User ID=mxsadmin@sds-mxs-prd-scus-sql;Password=OorVdF(OY=z7jbJj;Persist Security Info=False;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=300;"

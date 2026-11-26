@@ -1,0 +1,123 @@
+[
+    {
+        "FriendlyName": "Sl No",
+        "Visible": true,
+        "Variable": "SerialNumber",
+        "UnitName": "",
+        "FormatType": null,
+        "IsFrozen": false,
+        "ColumnWidth": 60,
+        "columnKey": "SerialNumber"
+    },
+    {
+        "Order": 0,
+        "FriendlyName": "RuleName",
+        "Visible": true,
+        "Variable": "RuleName",
+        "UnitName": "",
+        "FormatType": null,
+        "IsFrozen": false,
+        "ColumnWidth": 150,
+        "columnKey": "RuleName"
+    },
+    {
+        "Order": 2,
+        "FriendlyName": "Rule Expression",
+        "Visible": true,
+        "Variable": "RuleExpression",
+        "UnitName": "",
+        "FormatType": null,
+        "IsFrozen": false,
+        "ColumnWidth": 150,
+        "columnKey": "RuleExpression"
+    },
+    {
+        "Order": 3,
+        "FriendlyName": "Evaluated Rule Expression",
+        "Visible": true,
+        "Variable": "EvaluatedRuleExpression",
+        "UnitName": "",
+        "FormatType": null,
+        "IsFrozen": false,
+        "ColumnWidth": 200,
+        "columnKey": "EvaluatedRuleExpression"
+    },
+    {
+        "Order": 4,
+        "FriendlyName": "Rule Unit",
+        "Visible": true,
+        "Variable": "Unit",
+        "UnitName": "",
+        "FormatType": null,
+        "IsFrozen": false,
+        "ColumnWidth": 100,
+        "columnKey": "Unit"
+    },
+    {
+        "Order": 5,
+        "FriendlyName": "Rule Result",
+        "Visible": true,
+        "Variable": "Result",
+        "UnitName": "",
+        "FormatType": null,
+        "IsFrozen": false,
+        "ColumnWidth": 150,
+        "columnKey": "Result",
+        "EnumName": "RuleResultEnum"
+    },
+    {
+        "Order": 6,
+        "FriendlyName": "Pre Condition Expression",
+        "Visible": true,
+        "Variable": "PreConditionExpression",
+        "UnitName": "",
+        "FormatType": null,
+        "IsFrozen": false,
+        "ColumnWidth": 180,
+        "columnKey": "PreConditionExpression"
+    },
+    {
+        "Order": 7,
+        "FriendlyName": "Evaluated PreCondition Expression",
+        "Visible": true,
+        "Variable": "EvaluatedPreConditionExpression",
+        "UnitName": "",
+        "FormatType": null,
+        "IsFrozen": false,
+        "ColumnWidth": 220,
+        "columnKey": "EvaluatedPreConditionExpression"
+    },
+    {
+        "Order": 8,
+        "FriendlyName": "PreCondition Unit",
+        "Visible": true,
+        "Variable": "PreConditionUnit",
+        "UnitName": "",
+        "FormatType": null,
+        "IsFrozen": false,
+        "ColumnWidth": 130,
+        "columnKey": "PreConditionUnit"
+    },
+    {
+        "Order": 9,
+        "FriendlyName": "PreCondition Result",
+        "Visible": true,
+        "Variable": "PreConditionResult",
+        "UnitName": "",
+        "FormatType": null,
+        "IsFrozen": false,
+        "ColumnWidth": 150,
+        "columnKey": "PreConditionResult"
+    },
+    {
+        "Order": 10,
+        "FriendlyName": "Message",
+        "Visible": true,
+        "Variable": "Message",
+        "UnitName": "",
+        "FormatType": null,
+        "IsFrozen": false,
+        "ColumnWidth": 700,
+        "columnKey": "Message"
+    }
+]

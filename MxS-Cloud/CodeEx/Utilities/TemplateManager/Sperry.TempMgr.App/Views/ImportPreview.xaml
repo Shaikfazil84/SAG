@@ -1,0 +1,76 @@
+﻿<UserControl x:Class="Sperry.TempMgr.App.Views.ImportPreview"
+             x:Name="ImportPreviewControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:behavior="clr-namespace:MaxSurvey.Client.Infrastructure.Behaviors;assembly=MaxSurvey.Client.Infrastructure"
+             xmlns:cgGrid="clr-namespace:Hal.Core.Presentation.Infrastructure.Grid;assembly=Hal.Core.Presentation.Infrastructure"
+             xmlns:tkControls="clr-namespace:Microsoft.Windows.Controls;assembly=WPFToolkit"
+             xmlns:tkPrim="clr-namespace:Microsoft.Windows.Controls.Primitives;assembly=WpfToolkit"
+             xmlns:CGcontrols="clr-namespace:Hal.Core.Presentation.Infrastructure.Controls;assembly=Hal.Core.Presentation.Infrastructure"
+             xmlns:dataEnum="clr-namespace:MaxSurvey.Client.Common.Enum;assembly=MaxSurvey.Client.Common"
+             xmlns:inf="clr-namespace:MaxSurvey.Client.Infrastructure;assembly=MaxSurvey.Client.Infrastructure"
+             xmlns:converter="clr-namespace:MaxSurvey.Client.Infrastructure.Converter;assembly=MaxSurvey.Client.Infrastructure"
+             mc:Ignorable="d"
+             d:DesignHeight="300" d:DesignWidth="300">
+    <UserControl.Resources>
+        <converter:DataRowViewConverter x:Key="RowViewConvereter" />
+        <converter:IsNullConverter x:Key="IsNullConverter" />
+        <converter:TemplateValidationResourceConverter x:Key="ValidationResourceConverter" />
+        <DataTemplate x:Key="CellValueTemplate">
+            <TextBlock x:Name="cellText"
+                       DataContext="{Binding RelativeSource={RelativeSource AncestorType={x:Type tkControls:DataGridCell}}, Converter={StaticResource RowViewConvereter}}"
+                       Text="{Binding Path=CellValue}" />
+            <DataTemplate.Triggers>
+                <DataTrigger
+                    Binding="{Binding DataContext.CellBackground, ElementName=cellText,Converter={StaticResource IsNullConverter}}"
+                    Value="True">
+                    <Setter Property="Foreground" TargetName="cellText"
+                            Value="{Binding DataContext.CellForeground,ElementName=cellText,Converter={StaticResource ValidationResourceConverter}}" />
+                    <Setter Property="ToolTip" TargetName="cellText"
+                            Value="{Binding DataContext.CellToolTip,ElementName=cellText}" />
+                    <Setter Property="Background" TargetName="cellText"
+                            Value="{Binding DataContext.CellBackground,ElementName=cellText,Converter={StaticResource ValidationResourceConverter}}" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+    </UserControl.Resources>
+    <Grid VirtualizingStackPanel.VirtualizationMode="Recycling">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="0">
+            <Label Content="Total Correction:" FontSize="12" FontWeight="Bold" Margin="1,4,4,4" />
+            <TextBox x:Name="totalcorrection" Margin="1" 
+                     Text="{Binding TotalCorrection, ElementName=ImportPreviewControl, Mode=TwoWay, UpdateSourceTrigger=LostFocus, TargetNullValue=''}" 
+                     Width="100" />
+            <Label Content="deg" FontSize="12" FontWeight="Bold" Margin="1" />
+        </StackPanel>
+        <cgGrid:HalWPFGrid x:Name="ExcelGrid" Margin="5,4,0,0" CanUserResizeRows="False" Grid.Row="1" Grid.Column="0"
+                           ItemsSource="{Binding Path=FormattedPreviewSurveyData, ElementName=ImportPreviewControl}"
+                           AutoGenerateColumns="True" CanUserReorderColumns="False"
+                           CanUserAddRows="False" IsReadOnly="True"
+                           AutoGeneratingColumn="ExcelGrid_AutoGeneratingColumn"  
+                           ContextMenu="{x:Null}"
+                           MaxWidth="2560"
+                           MaxHeight="1600"
+                           RowHeight="22"
+                           EnableColumnVirtualization="False"
+                           EnableRowVirtualization="True"
+                           ScrollViewer.CanContentScroll="True"
+                           VirtualizingStackPanel.IsVirtualizing="True"
+                           VirtualizingPanel.IsVirtualizingWhenGrouping="True"  
+                           ScrollViewer.ScrollChanged="ExcelGrid_OnScrollChanged"
+                           behavior:MultipleSelectionBehavior.SelectedItemsChangedHandler="{Binding Path=MultipleSelectionChangedCommand, ElementName=ImportPreviewControl}"
+                           SelectionMode="Extended" SelectionUnit="FullRow" Loaded="ExcelGrid_Loaded">
+            <cgGrid:HalWPFGrid.ColumnHeaderStyle>
+                <Style TargetType="{x:Type tkPrim:DataGridColumnHeader}"
+                       BasedOn="{StaticResource {x:Type tkPrim:DataGridColumnHeader}}">
+                    <Setter Property="Padding" Value="8,0" />
+                </Style>
+            </cgGrid:HalWPFGrid.ColumnHeaderStyle>
+        </cgGrid:HalWPFGrid>
+    </Grid>
+</UserControl>

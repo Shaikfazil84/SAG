@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: dataprovider
+  name: dataprovider
+spec:
+  internalTrafficPolicy: Cluster
+  ports:
+  - port: 80
+    protocol: TCP
+    targetPort: 52315
+  selector:
+    app: dataprovider
+  sessionAffinity: None
+  type: ClusterIP

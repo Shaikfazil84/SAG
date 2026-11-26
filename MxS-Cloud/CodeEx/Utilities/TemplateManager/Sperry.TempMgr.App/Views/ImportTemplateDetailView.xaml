@@ -1,0 +1,527 @@
+﻿<Window
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Name="ImportTemplateDetailsViewWindow"
+    xmlns:cgGrid="clr-namespace:Hal.Core.Presentation.Infrastructure.Grid;assembly=Hal.Core.Presentation.Infrastructure"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:controls="clr-namespace:MaxSurvey.Client.Infrastructure.Controls;assembly=MaxSurvey.Client.Infrastructure"
+    xmlns:CGcontrols="clr-namespace:Hal.Core.Presentation.Infrastructure.Controls;assembly=Hal.Core.Presentation.Infrastructure"
+    xmlns:tkControls="clr-namespace:Microsoft.Windows.Controls;assembly=WPFToolkit"
+    xmlns:local="clr-namespace:Sperry.TempMgr.App.Views"
+    x:Class="Sperry.TempMgr.App.Views.ImportTemplateDetailView"
+    xmlns:preview="clr-namespace:Sperry.TempMgr.App.Views"
+    xmlns:v="clr-namespace:MaxSurvey.Client.Infrastructure.CustomValidationRules;assembly=MaxSurvey.Client.Infrastructure"
+    xmlns:scroll="clr-namespace:MaxSurvey.Client.Infrastructure.Controls.ScrollSyncronizer;assembly=MaxSurvey.Client.Infrastructure"
+    xmlns:converter="clr-namespace:MaxSurvey.Client.Infrastructure.Converter;assembly=MaxSurvey.Client.Infrastructure"
+    xmlns:infBehaviour="clr-namespace:MaxSurvey.Client.Infrastructure.Behaviors;assembly=MaxSurvey.Client.Infrastructure"
+    xmlns:sharedDataEnum="clr-namespace:MaxSurvey.Core.Common.Enums;assembly=MaxSurvey.Core.Common"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    xmlns:autoCompleteTextBox="clr-namespace:MaxSurvey.Client.Infrastructure.Controls.AutoCompleteTextBox;assembly=MaxSurvey.Client.Infrastructure"
+    xmlns:iconButton="clr-namespace:MaxSurvey.Client.Infrastructure.Controls.IconButton;assembly=MaxSurvey.Client.Infrastructure"
+    Title="{Binding WindowTitle}"
+    Width="1100" MinWidth="650"
+    Height="750" MinHeight="350" Background="{DynamicResource BackgroundBrush}"
+    ShowInTaskbar="False" WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <converter:StartRowCellBackgroundColorConverter x:Key="StartRowCellBackroundColorConverter" />
+        <converter:IsNullConverter x:Key="IsNullConverter" />
+        <converter:FileExistsErrorConverter x:Key="FileExistsErrorConverter" />
+        <converter:EnumDescriptionConverter x:Key="EnumDescriptionConverter" />
+
+        <ObjectDataProvider MethodName="GetValues"
+                            ObjectType="{x:Type sys:Enum}"
+                            x:Key="azimuthType">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="sharedDataEnum:AzimuthTypeEnum" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider MethodName="GetValues"
+                            ObjectType="{x:Type sys:Enum}"
+                            x:Key="RocOptions">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="sharedDataEnum:ROCOptions" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider MethodName="GetValues"
+                            ObjectType="{x:Type sys:Enum}"
+                            x:Key="runOptions">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="sharedDataEnum:RunOption" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <Style x:Key="ConversionTextBlockStyle" TargetType="{x:Type Hyperlink}"
+               BasedOn="{StaticResource {x:Type Hyperlink}}">
+            <Setter Property="Foreground" Value="{DynamicResource ConversionLinkForeGroundColor}" />
+        </Style>
+        <Style TargetType="TextBox" x:Key="TextChangedCommandHandler" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="infBehaviour:CommandBehavior.Event" Value="LostFocus" />
+            <Setter Property="infBehaviour:CommandBehavior.Command" Value="{Binding RefreshViewCommand}" />
+        </Style>
+        <Style TargetType="ComboBox" x:Key="SelectionChangedCommandHandler"
+               BasedOn="{StaticResource {x:Type ComboBox}}">
+            <Setter Property="infBehaviour:CommandBehavior.Event" Value="SelectionChanged" />
+            <Setter Property="infBehaviour:CommandBehavior.Command" Value="{Binding RefreshViewCommand}" />
+        </Style>
+    </Window.Resources>
+    <Window.InputBindings>
+        <KeyBinding Command="{Binding OnlineHelpCommand}"
+                    CommandParameter="{Binding ElementName=ImportTemplateDetailsViewWindow}" Key="F1" />
+    </Window.InputBindings>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="0*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+            <RowDefinition Height="40" />
+        </Grid.RowDefinitions>
+        <DockPanel Background="SlateGray" >
+            <Grid >
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2.3*"></ColumnDefinition>
+                    <ColumnDefinition Width="1.5*"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Grid  Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,366,0" >
+                    <Grid.RowDefinitions>
+                        <RowDefinition />
+                        <RowDefinition />
+                        <RowDefinition />
+                        <RowDefinition />
+                        <RowDefinition />
+                        <RowDefinition />
+                        <RowDefinition />
+                        <RowDefinition />
+                        <RowDefinition />
+                        <RowDefinition />
+                        <RowDefinition />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition  />
+                        <ColumnDefinition  Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Label Content="Create/Edit Import Template" Grid.Column="0" FontSize="16" FontWeight="ExtraBold" Grid.Row="0" Margin="1,4,4,4" Foreground="White"/>
+                    <Label Content="Template name:" Grid.Column="0" Grid.Row="1" Margin="1" Foreground="White"/>
+                    <TextBox x:Name="Tname" Grid.Column="1" Grid.Row="1" Margin="1">
+                        <TextBox.Text>
+                            <Binding Path="Item.TemplateName" UpdateSourceTrigger="PropertyChanged">
+                                <Binding.ValidationRules>
+                                    <v:TextBoxEmptyValidationRule ValidatesOnTargetUpdated="True"
+                                                          Message="Template Name is missing." />
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                    </TextBox>
+                    <iconButton:IconButton VerticalAlignment="Top" Grid.Row="1"  Margin="5,0"  Grid.Column="3"
+                                 HorizontalAlignment="Left"
+                                 ImageSource="/MaxSurvey.Client.Infrastructure;component/Images/Help_Blue.png"
+                                 Width="28" Height="28" ImageHeight="24" ImageWidth="24"
+                                 Command="{Binding OnlineHelpCommand}"
+                                 CommandParameter="{Binding ElementName=ImportTemplateDetailsViewWindow}"
+                                 Visibility="Collapsed" />
+
+                    <Label Content="Template description:" Grid.Column="0" Grid.Row="2" Margin="1" Foreground="White"/>
+                    <TextBox Grid.Column="1" Grid.Row="2" Margin="1" Text="{Binding Item.Description}" />
+
+                    <Label Content="Changes made:" Grid.Column="0" Grid.Row="3" Margin="1" Foreground="White"/>
+                    <TextBox Grid.Column="1" Grid.Row="3" Margin="1"  Text="{Binding Path=Item.ChangesMade}" />
+
+
+                    <Label Content="Search parameters:" Grid.Column="0" Grid.Row="4" Margin="1,4,2,2" VerticalAlignment="Top" Foreground="White"/>
+                    <autoCompleteTextBox:AutoCompleteTextBox Name="RoutedEventHandler" Height="23" Grid.Column="1" Grid.Row="4" Margin="1"
+                                          TriggerPattern="[" DelayTime="100"
+                                          AutoCompletionList="{Binding SearchPatternRecommendations}"
+                                          AutoTextChanged="RoutedEventHandler_AutoTextChanged">
+                        <autoCompleteTextBox:AutoCompleteTextBox.Text>
+                            <Binding Path="Item.ExcelFileNameSearchPattern" Mode="TwoWay">
+                                <Binding.ValidationRules>
+                                    <v:TextBoxEmptyValidationRule ValidatesOnTargetUpdated="True"
+                                                          Message="Search parameters is missing." />
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </autoCompleteTextBox:AutoCompleteTextBox.Text>
+                    </autoCompleteTextBox:AutoCompleteTextBox>
+                    <Label Grid.Column="2" Grid.RowSpan="1"  Grid.Row="4" Margin="1">
+                        <TextBlock TextWrapping="Wrap" Text="Enter &quot;[&quot; to use parameters, &quot;*&quot; and &quot;?&quot; can be used as wildcards"
+                                VerticalAlignment="Center" Foreground="White"/>
+                    </Label>
+                    <Label Content="Excel file:" Grid.Column="0" Grid.Row="5" Margin="1" Foreground="White"/>
+                    <TextBox x:Name="Filename" Grid.Column="1" Grid.Row="5" Margin="1,0,1,2" IsEnabled="False">
+                        <TextBox.Text>
+                            <MultiBinding Converter="{StaticResource FileExistsErrorConverter}">
+                                <Binding Path="Item.ImportFileName" />
+                                <Binding Path="Item.InputFolder" />
+                            </MultiBinding>
+                        </TextBox.Text>
+                    </TextBox>
+
+                    <Label Content="ROC:" Grid.Column="0" Grid.Row="8" Margin="1" Foreground="White"/>
+                    <ComboBox Grid.Row="8" Grid.Column="1"  SelectedItem="{Binding Path=Item.ROC ,UpdateSourceTrigger=PropertyChanged}"
+                              ItemsSource="{Binding Source={StaticResource RocOptions}}" Text="{Binding Item.ROC}" >
+                    </ComboBox>
+                    <CheckBox Content="IFS Template" Grid.Row="8" Grid.Column="2" VerticalAlignment="Center" Margin="5,1" Foreground="White"
+                              IsChecked="{Binding Path=IsIfsTemplate,UpdateSourceTrigger=PropertyChanged,Mode=TwoWay}"
+                              Command="{Binding IfsTemplateToggleCommand}"
+                              ToolTip="IFS templates require only Depth and Inclination (Azimuth optional); G/B mapping is not required."/>
+                    <CheckBox Content="Allow Null" Grid.Row="9" Grid.Column="2" VerticalAlignment="Center" Margin="5,1" Foreground="White"
+                              IsChecked="{Binding Path=AllowNull,UpdateSourceTrigger=PropertyChanged,Mode=TwoWay}"
+                              Visibility="{Binding IsIfsTemplate, Converter={StaticResource BooleanToVisibilityConverter}}"
+                              ToolTip="Allows saving the IFS template even when the sample Depth/Inclination values are missing."/>
+
+                    <StackPanel Grid.Row="5" Grid.Column="2" Orientation="Horizontal" >
+                        <Button Content="Browse" Width="70" HorizontalAlignment="Left" Margin="5,1,1,1"
+                        Command="{Binding BrowseFileCommand}" />
+                        <CheckBox Content="Store file name in template" VerticalAlignment="Center" Margin="0,1,1,1"
+                          IsChecked="{Binding IsIncludeExcelFileName}" Foreground="White"/>
+                    </StackPanel>
+
+                    <Label Content="Excel worksheet:" Grid.Column="0" Grid.Row="6" Margin="1" Foreground="White"/>
+                    <ComboBox Grid.Column="1" Grid.Row="6" Margin="1" ItemsSource="{Binding Sheets}">
+                        <ComboBox.SelectedItem>
+                            <Binding Path="Item.SelectedSheet" UpdateSourceTrigger="PropertyChanged" Mode="TwoWay">
+                                <Binding.ValidationRules>
+                                    <v:ComboBoxEmptyValidation ValidatesOnTargetUpdated="True" />
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </ComboBox.SelectedItem>
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="SelectionChanged">
+                                <i:InvokeCommandAction Command="{Binding PopulateGrid}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </ComboBox>
+                    <Label Content="Import directory:" Grid.Column="0" Grid.Row="7" Margin="1" Foreground="White"/>
+                    <TextBox x:Name="ImpDir" Grid.Column="1" IsReadOnly="True" Grid.Row="7" Margin="1"
+                     Text="{Binding Item.InputFolder}" />
+                    <Button Grid.Row="7" Grid.Column="2" Content="Browse" Width="70" HorizontalAlignment="Left"
+                    Margin="5,1,1,1" Command="{Binding BrowseCommand}" />
+                    <Label Content="Start row data:" Grid.Column="0" Grid.Row="9" Margin="1" Foreground="White"/>
+                    <TextBox x:Name="StrRow" Grid.Column="1" Grid.Row="9" Margin="1" PreviewTextInput="StrRow_PreviewTextInput">
+                        <TextBox.Text>
+                            <Binding Path="Item.StartRow" StringFormat="0;;#" Mode="TwoWay"
+                             UpdateSourceTrigger="PropertyChanged">
+                                <Binding.ValidationRules>
+                                    <v:TextBoxEmptyValidationRule ValidatesOnTargetUpdated="True"
+                                                          Message="Start Row Data is missing." />
+                                </Binding.ValidationRules>
+                            </Binding>
+                        </TextBox.Text>
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="Loaded">
+                                <i:InvokeCommandAction Command="{Binding SetStartRowCommand}" />
+                            </i:EventTrigger>
+                            <i:EventTrigger EventName="TextChanged">
+                                <i:InvokeCommandAction Command="{Binding SetStartRowCommand}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </TextBox>
+
+                    <Label Content="Allowed Null Values:" Grid.Column="0" Grid.Row="10" Margin="1,1,1,4" Foreground="White"/>
+                    <TextBox Grid.Column="1" Grid.Row="10" Margin="1,1,1,4"  Text="{Binding Path=AllowedNullValues}" />
+                    <Label Grid.Column="2" Grid.RowSpan="1"  Grid.Row="10" Margin="1,1,1,4">
+                        <TextBlock TextWrapping="Wrap" Text="Use &quot;,&quot; to enter multiple values"
+                                VerticalAlignment="Center" Foreground="White"/>
+                    </Label>
+                </Grid>
+            </Grid>
+        </DockPanel>
+
+        <Expander Header="More Options"
+                  Foreground="White"
+                  IsExpanded="{Binding Path=MoreOptionExtendibility,UpdateSourceTrigger=PropertyChanged}"
+                  HorizontalAlignment="Stretch" Margin="0,0,0,0" Grid.Row="1" VerticalAlignment="Stretch" Background="SlateGray">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1" />
+                    <ColumnDefinition Width="544*"/>
+                    <ColumnDefinition Width="1" />
+                    <ColumnDefinition Width="545*" />
+                </Grid.ColumnDefinitions>
+                <GroupBox Header="Default Values" Width="Auto" Grid.Column="0" Grid.ColumnSpan="2" Foreground="White">
+                    <Grid Margin="2,5,2,2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <ComboBox Grid.Column="1" Grid.Row="0"  Margin="1"
+                                  ItemsSource="{Binding Source={StaticResource runOptions},UpdateSourceTrigger=PropertyChanged}"
+                                  SelectedValue="{Binding Item.RunOption, UpdateSourceTrigger=PropertyChanged}" 
+                                  IsEnabled="{Binding RunOptionVisibility}"
+                                  >
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Converter={StaticResource EnumDescriptionConverter}}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="SelectionChanged">
+                                    <i:InvokeCommandAction Command="{Binding DataContext.RunOptionSelected,RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type ComboBox}}}" CommandParameter="{Binding Path=SelectedValue,RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type ComboBox}}}"/>
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </ComboBox>
+                        <Label Content="Run Option:" Grid.Row="0" Foreground="White"/>
+                        <Label Content="Run:" Grid.Row="1" Foreground="White"/>
+                        <Label Content="Serial Number:" Grid.Row="2" Foreground="White"/>
+                        <Label Content="Azimuth Type:" Grid.Row="3" Foreground="White"/>
+                        <TextBox Grid.Column="1" Grid.Row="1" Margin="1"
+                                 Text="{Binding Item.RunNumber,UpdateSourceTrigger=PropertyChanged}"
+                                 IsEnabled="{Binding RunVisibility}" Style="{StaticResource TextChangedCommandHandler}" />
+                        <TextBox Grid.Column="1" Grid.Row="2" Margin="1"
+                                 Text="{Binding Item.SerialNumber,UpdateSourceTrigger=PropertyChanged}"
+                                 IsEnabled="{Binding SerialNumberVisibility}"
+                                 Style="{StaticResource TextChangedCommandHandler}" />
+                        <ComboBox Grid.Column="1" Grid.Row="3" Margin="1"
+                                  ItemsSource="{Binding Source={StaticResource azimuthType},UpdateSourceTrigger=PropertyChanged}"
+                                  SelectedValue="{Binding Item.AzimuthType, UpdateSourceTrigger=PropertyChanged}"
+                                  IsEnabled="{Binding AzimuthTypeVisibility}"
+                                  Style="{StaticResource SelectionChangedCommandHandler}" />
+                    </Grid>
+                </GroupBox>             
+            </Grid>
+        </Expander>
+
+         <TabControl Name="VariableMappingTabControl" Grid.Row="2" Margin="2" 
+                    Height="Auto" VerticalAlignment="Stretch"
+                    HorizontalAlignment="Stretch"
+                     Background="SlateGray"
+                     Foreground="White"
+                     SelectionChanged="VariableMappingTabControl_SelectionChanged">
+
+
+            <TabItem Header="Variable Mapping" Width="170" Height="30" FontWeight="Bold" Padding="10,5" Background="SlateGray">
+                <Grid Margin="0,2,0,0" VirtualizingStackPanel.VirtualizationMode="Recycling">
+                    <Grid.Resources>
+                        <Style TargetType="ScrollViewer">
+                            <Setter Property="scroll:ScrollSynchronizer.ScrollGroup" Value="Group1" />
+                        </Style>
+                        <ItemsPanelTemplate x:Key="WrapPanel">
+                            <DockPanel />
+                        </ItemsPanelTemplate>
+                    </Grid.Resources>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="100" />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <Grid Grid.Row="0" Grid.Column="0" Margin="0,0,0,4">
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <Label Grid.Row="0" Content="Map to variable" VerticalAlignment="Center" Margin="2,0,0,0" Foreground="White" />
+                        <Label Grid.Row="1" Content="Input unit" VerticalAlignment="Center" Margin="2,4,0,0" Foreground="White"/>
+                        <Label Grid.Row="2" Content="Scale and offset" VerticalAlignment="Center" Margin="2,4,0,0" />
+                        <Label Grid.Row="3" Content="Column name" VerticalAlignment="Center" Margin="2,2,0,0" Foreground="White"/>
+                        <Label Grid.Row="4" Content="Use column" VerticalAlignment="Center" Margin="2,2,0,0" Foreground="White"/>
+                    </Grid>
+                    <StackPanel HorizontalAlignment="Left" Margin="5,0,0,0" Grid.Column="1" Grid.Row="0"
+                                VerticalAlignment="Stretch">
+                        <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" Margin="0,0,19,0">
+                            <ItemsControl ItemsSource="{Binding Item.MappingConfigurations}"
+                                          ItemsPanel="{StaticResource WrapPanel}" Name="itemControl">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border
+                                            BorderBrush="{Binding DataContext.BrushColor, RelativeSource={RelativeSource AncestorType={x:Type Window}}}"
+                                            BorderThickness=".5"
+                                            Width="{Binding DataContext.ColumnWidthForTemplate, RelativeSource={RelativeSource AncestorType={x:Type Window}}}">
+                                            <Grid Grid.Row="0" Grid.Column="0">
+                                                <Grid.Resources>
+                                                    <Style TargetType="ScrollViewer">
+                                                        <Setter Property="scroll:ScrollSynchronizer.ScrollGroup"     Value="Group2" />
+                                                    </Style>
+                                                </Grid.Resources>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                </Grid.RowDefinitions>
+                                                <ComboBox x:Name="variableCombobx" Grid.Row="0" DisplayMemberPath="Key"
+                                                          ItemsSource="{Binding Path=DataContext.MappingVariables, RelativeSource={RelativeSource AncestorType={x:Type Window}}}"
+                                                          SelectedItem="{Binding Path=Variable,UpdateSourceTrigger=PropertyChanged}"
+                                                          Margin="1">
+                                                    <i:Interaction.Triggers>
+                                                        <i:EventTrigger EventName="SelectionChanged">
+                                                            <i:InvokeCommandAction
+                                                                Command="{Binding DataContext.DefaultVariablesVisibilityCommand,RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type Window}}}"
+                                                                CommandParameter="{Binding Path=SelectedValue,RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type ComboBox}}}" />
+                                                        </i:EventTrigger>
+                                                    </i:Interaction.Triggers>
+                                                </ComboBox>
+                                                <ComboBox x:Name="unitCombobx" Grid.Row="1" Margin="1"
+                                                          ItemsSource="{Binding AvaibleUnits}"
+                                                          SelectedItem="{Binding Unit, UpdateSourceTrigger=PropertyChanged}"
+                                                          Text="{Binding Unit}" />
+                                                <TextBlock Grid.Row="2" TextAlignment="Center" x:Name="hypertext"
+                                                           IsEnabled="{Binding Path=HyperLinkEnabled}"
+                                                           VerticalAlignment="Top" HorizontalAlignment="Center">
+                                                    <Hyperlink IsEnabled="{Binding Path=HyperLinkEnabled}"
+                                                               Style="{DynamicResource ConversionTextBlockStyle}">
+                                                        <TextBlock x:Name="hyperlink"
+                                                                   Text="{Binding Path=Conversion,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
+                                                                   IsEnabled="{Binding Path=HyperLinkEnabled}" />
+                                                        <i:Interaction.Triggers>
+                                                            <i:EventTrigger EventName="Click">
+                                                                <i:InvokeCommandAction
+                                                                    Command="{Binding DataContext.PopulateScaleOffsetDialog,RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type Window}}}"
+                                                                    CommandParameter="{Binding Path=Variable}" />
+                                                            </i:EventTrigger>
+                                                        </i:Interaction.Triggers>
+                                                    </Hyperlink>
+                                                </TextBlock>
+                                                <TextBox Grid.Row="3" Margin="2" x:Name="columnNameTextbox" IsEnabled="False" Text="{Binding ColumnName}" MaxLength="10" ></TextBox>
+                                                <CheckBox x:Name="columnSelecter" Grid.Row="4" Margin="1"
+                                                          HorizontalAlignment="Center"
+                                                          IsChecked="{Binding Path=IsUsableColumn}"
+                                                          VerticalAlignment="Center" IsEnabled="False">
+                                                    <i:Interaction.Triggers>
+                                                        <i:EventTrigger EventName="Unchecked">
+                                                            <i:InvokeCommandAction
+                                                                Command="{Binding DataContext.UsableColumnCommand,RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type Window}}}"
+                                                                CommandParameter="{Binding Variable}" />
+                                                        </i:EventTrigger>
+                                                        <i:EventTrigger EventName="Checked">
+                                                            <i:InvokeCommandAction
+                                                                Command="{Binding DataContext.UsableColumnCommand,RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type Window}}}"
+                                                                CommandParameter="{Binding Variable}" />
+                                                        </i:EventTrigger>
+                                                    </i:Interaction.Triggers>
+                                                </CheckBox>
+                                            </Grid>
+                                        </Border>
+                                        <DataTemplate.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition
+                                                        Binding="{Binding SelectedValue ,ElementName=variableCombobx,Converter={StaticResource IsNullConverter}}"
+                                                        Value="True" />
+                                                    <Condition
+                                                        Binding="{Binding Text,ElementName=unitCombobx,Converter={StaticResource IsNullConverter}}"
+                                                        Value="True" />
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter TargetName="columnSelecter" Property="IsEnabled" Value="True" />
+                                                <Setter TargetName="columnNameTextbox" Property="IsEnabled" Value="True"></Setter>
+                                            </MultiDataTrigger>
+                                            <DataTrigger
+                                                Binding="{Binding Path=SelectedValue.Key , ElementName=variableCombobx}"
+                                                Value="Time">
+                                                <Setter TargetName="unitCombobx" Property="IsEditable" Value="True" />
+                                                <Setter TargetName="unitCombobx" Property="IsTextSearchCaseSensitive"
+                                                        Value="True" />
+                                            </DataTrigger>
+                                            <DataTrigger
+                                                Binding="{Binding Path=SelectedValue.Key , ElementName=variableCombobx}"
+                                                Value="Date">
+                                                <Setter TargetName="unitCombobx" Property="IsEditable" Value="True" />
+                                                <Setter TargetName="unitCombobx" Property="IsTextSearchCaseSensitive"
+                                                        Value="True" />
+                                            </DataTrigger>
+                                            <DataTrigger
+                                                Binding="{Binding Path=SelectedValue.Key , ElementName=variableCombobx}"
+                                                Value="Date&amp;Time">
+                                                <Setter TargetName="unitCombobx" Property="IsEditable" Value="True" />
+                                                <Setter TargetName="unitCombobx" Property="IsTextSearchCaseSensitive"
+                                                        Value="True" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </StackPanel>
+
+                    <cgGrid:HalWPFGrid x:Name="ExcelGrid" Margin="5,4,0,0" ColumnHeaderHeight="28"
+                                       CanUserResizeColumns="False" CanUserReorderColumns="False" FrozenColumnCount="1"
+                                       Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="2"
+                                       ColumnWidth="{Binding ColumnWidthForTemplate}" ItemsSource="{Binding ExcelData}"
+                                       CanUserAddRows="False" IsReadOnly="True"
+                                       HeadersVisibility="Column" HorizontalScrollBarVisibility="Visible"
+                                       VerticalScrollBarVisibility="Visible"
+                                       AutoGeneratingColumn="HalWPFGrid_AutoGeneratingColumn"
+                                       MaxWidth="2560"
+                                       MaxHeight="1600"
+                                       RowHeight="22"
+                                       EnableColumnVirtualization="True"
+                                       EnableRowVirtualization="True"
+                                       ScrollViewer.CanContentScroll="True"
+                                       VirtualizingStackPanel.IsVirtualizing="true"
+                                       VirtualizingPanel.IsVirtualizingWhenGrouping="True"
+                                       SelectedItem="{Binding StartRowData, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
+                                       CanUserSortColumns="False">
+                        <cgGrid:HalWPFGrid.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="Start Row Data">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="Click">
+                                            <i:InvokeCommandAction Command="{Binding SetStartRowDataFromGridCommand}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </MenuItem>
+                            </ContextMenu>
+                        </cgGrid:HalWPFGrid.ContextMenu>
+                        <cgGrid:HalWPFGrid.Columns>
+                            <tkControls:DataGridTemplateColumn Width="100">
+                                <tkControls:DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <ContentControl HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                                            <TextBlock Width="100" TextAlignment="Center"
+                                                       Text="{Binding SerialNumberColumn, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}">
+                                                <TextBlock.Background>
+                                                    <MultiBinding
+                                                        Converter="{StaticResource StartRowCellBackroundColorConverter}">
+                                                        <Binding Path="SerialNumberColumn" />
+                                                        <!--//todo: from Lijun SerialNumberColumn&StrRow is a good name-->
+                                                        <Binding Path="Text" Source="{x:Reference StrRow}" />
+                                                    </MultiBinding>
+                                                </TextBlock.Background>
+                                            </TextBlock>
+                                        </ContentControl>
+                                    </DataTemplate>
+                                </tkControls:DataGridTemplateColumn.CellTemplate>
+                            </tkControls:DataGridTemplateColumn>
+                        </cgGrid:HalWPFGrid.Columns>
+                    </cgGrid:HalWPFGrid>
+                </Grid>
+            </TabItem>
+            
+             <TabItem Header="Quick Preview" IsSelected="{Binding IsPreviewSelected}">
+                <preview:ImportPreview PreviewSurveyData="{Binding PreviewData}" CurrentTemplate="{Binding Item}"
+                                           CurrentWell="{Binding CurrentWell}" 
+                                           TotalCorrection="{Binding TotalCorrection, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            </TabItem>
+        </TabControl>
+        <StackPanel Grid.Row="3" HorizontalAlignment="Left" Orientation="Horizontal">
+            <Button Content="Clear Mapping" Margin="6,0" Height="25" Width="100" IsEnabled="{Binding IsClearEnabled}"
+                    Command="{Binding ClearMappingCommand}" />
+        </StackPanel>
+        <StackPanel Grid.Row="3" HorizontalAlignment="Right" Orientation="Horizontal">
+            <Button Content="Save" Margin="5,0" Height="25" Width="80"
+                    Command="{Binding SaveTemplateConfigurationCommand}"
+                    CommandParameter="{Binding ElementName=ImportTemplateDetailsViewWindow}" />
+            <Button Content="Cancel" Margin="5,0" Height="25" Width="80" IsCancel="True" />
+        </StackPanel>
+    </Grid>
+
+</Window>

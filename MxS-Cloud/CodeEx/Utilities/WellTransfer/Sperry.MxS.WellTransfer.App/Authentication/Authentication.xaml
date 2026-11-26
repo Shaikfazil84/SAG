@@ -1,0 +1,19 @@
+﻿<Window x:Class="Sperry.MxS.WellTransfer.App.Authentication.Authentication"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Sperry.MxS.WellTransfer.App.Authentication"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        mc:Ignorable="d" Topmost="True"
+       Title="Authentication" Height="500" Width="800" WindowStartupLocation="CenterScreen" Loaded="Authentication_OnLoaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Authenticating User..." Grid.Row="0" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold" />
+        <!--<WebBrowser Name="Browser" Grid.Row="1" Navigated="Browser_OnNavigated" />-->
+        <wv2:WebView2 Name="Browser" Grid.Row="1" NavigationCompleted="Browser_OnNavigated" CoreWebView2InitializationCompleted="Browser_CoreWebView2InitializationCompleted"/>
+    </Grid>
+</Window>

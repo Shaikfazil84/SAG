@@ -1,0 +1,1031 @@
+trigger: none
+#  branches:
+#     include:
+#     - master 
+#     - Release/*
+
+# Shown as checkboxes in the Run pipeline dialog; an unchecked service is skipped in every stage.
+parameters:
+- name: deployWebapp
+  displayName: WebApp
+  type: boolean
+  default: true
+- name: deployProcessor
+  displayName: Processor
+  type: boolean
+  default: true
+- name: deployDataProvider
+  displayName: DataProvider
+  type: boolean
+  default: true
+- name: deployObservice
+  displayName: ObservatoryService
+  type: boolean
+  default: true
+- name: deployFrontend
+  displayName: Frontend (WebClient)
+  type: boolean
+  default: true
+- name: deployArchives
+  displayName: Archives
+  type: boolean
+  default: true
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  buildConfiguration: 'Release'
+  Major: 6
+  Minor: 2
+  Patch: 0
+  Version: 'version'
+  azureSubscriptionEndpointProd: D-AZ-SDS-SHR-PRD-01
+  azureResourceGroupProd: sds-k8s-prd02-scus-rg
+  kubernetesClusterProd: sds-k8s-prd02-scus-aks
+  useClusterAdmin: true
+  devAcrName: sdscmndevcr
+  devAcrLoginServer: sdscmndevcr.azurecr.io
+  prodAcrName: sdscmnprdcr
+  prodAcrLoginServer: sdscmnprdcr.azurecr.io
+
+name: $(Major).$(Minor).$(Patch)$(Rev:.r)
+stages:
+- stage: Build
+  displayName: Build image
+  jobs:  
+  - job: Build_frontend
+    condition: and(succeeded(), eq(${{ parameters.deployFrontend }}, true))
+    displayName: Docker build Frontend
+    steps:
+    - task: npmAuthenticate@0
+      inputs:
+        workingFile: 'CodeEx/Client/WebClientV3/.npmrc'
+        customEndpoint: 'MxS-Npm'
+    - task: Docker@2
+      displayName: 'Build frontend Docker image'
+      condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+      inputs:
+        containerRegistry: 'SDS-ACR-DEV-MxS-Cloud'
+        repository: 'maxsurvey/frontend'
+        command: 'build'
+        arguments: '--build-arg BUILDNUM=$(Build.BuildNumber)'
+        Dockerfile: 'CodeEx/Client/WebClientV3/Dockerfile'
+        buildContext: 'CodeEx/Client/WebClientV3'
+        tags: |
+          latest
+          $(Build.BuildNumber)
+    - task: Docker@2
+      displayName: 'Push frontend Docker image'
+      inputs:
+        containerRegistry: 'SDS-ACR-DEV-MxS-Cloud'
+        repository: 'maxsurvey/frontend'
+        tags: |
+          latest
+          $(Build.BuildNumber)
+        command: 'push'
+  - job: Build_webapp
+    condition: and(succeeded(), eq(${{ parameters.deployWebapp }}, true))
+    displayName: Docker Build Webapp
+    steps:
+    - task: Docker@2
+      displayName: 'Build webapp service Docker image'
+      condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+      inputs:
+        containerRegistry: 'SDS-ACR-DEV-MxS-Cloud'
+        repository: 'maxsurvey/webapp'
+        command: 'build'
+        arguments: '--build-arg BUILDNUM=$(Build.BuildNumber)'
+        Dockerfile: 'CodeEx/Server/WebApp/Sperry.MxS.WebApp.Server/Dockerfile'
+        buildContext: 'CodeEx'
+        tags: |
+          latest
+          $(Build.BuildNumber)
+    - task: Docker@2
+      inputs:
+        containerRegistry: 'SDS-ACR-DEV-MxS-Cloud'
+        repository: 'maxsurvey/webapp'
+        tags: |
+          latest
+          $(Build.BuildNumber)
+        command: 'push'
+  - job: Build_processor
+    condition: and(succeeded(), eq(${{ parameters.deployProcessor }}, true))
+    displayName: Docker Build Processor
+    steps:
+    - task: Docker@2
+      displayName: 'Build processor service Docker image'
+      condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+      inputs:
+        containerRegistry: 'SDS-ACR-DEV-MxS-Cloud'
+        repository: 'maxsurvey/processor'
+        command: 'build'
+        arguments: '--build-arg BUILDNUM=$(Build.BuildNumber)'
+        Dockerfile: 'CodeEx/Server/Processor/Sperry.MxS.Processor.Server/Dockerfile'
+        buildContext: 'CodeEx'
+        tags: |
+          latest
+          $(Build.BuildNumber)
+    - task: Docker@2
+      inputs:
+        containerRegistry: 'SDS-ACR-DEV-MxS-Cloud'
+        repository: 'maxsurvey/processor'
+        tags: |
+          latest
+          $(Build.BuildNumber)
+        command: 'push'
+  - job: Build_dataprovider
+    condition: and(succeeded(), eq(${{ parameters.deployDataProvider }}, true))
+    displayName: Docker Build DataProvider
+    steps:
+    - task: Docker@2
+      displayName: 'Build dataprovider service Docker image'
+      condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+      inputs:
+        containerRegistry: 'SDS-ACR-DEV-MxS-Cloud'
+        repository: 'maxsurvey/dataprovider'
+        command: 'build'
+        arguments: '--build-arg BUILDNUM=$(Build.BuildNumber)'
+        Dockerfile: 'CodeEx/Server/DataProvider/Sperry.MxS.DataProvider.Server/Dockerfile'
+        buildContext: 'CodeEx'
+        tags: |
+          latest
+          $(Build.BuildNumber)
+    - task: Docker@2
+      inputs:
+        containerRegistry: 'SDS-ACR-DEV-MxS-Cloud'
+        repository: 'maxsurvey/dataprovider'
+        tags: |
+          latest
+          $(Build.BuildNumber)
+        command: 'push'
+  - job: Build_observice
+    condition: and(succeeded(), eq(${{ parameters.deployObservice }}, true))
+    displayName: Docker Build OBS
+    steps:
+    - task: Docker@2
+      displayName: 'Build OBService Docker image'
+      condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+      inputs:
+        containerRegistry: 'SDS-ACR-DEV-MxS-Cloud'
+        repository: 'maxsurvey/observice'
+        command: 'build'
+        arguments: '--build-arg BUILDNUM=$(Build.BuildNumber)'
+        Dockerfile: 'CodeEx/Server/ObservatoryService/Sperry.MxS.ObservatoryService.Server/Dockerfile'
+        buildContext: 'CodeEx'
+        tags: |
+          latest
+          $(Build.BuildNumber)
+    - task: Docker@2
+      inputs:
+        containerRegistry: 'SDS-ACR-DEV-MxS-Cloud'
+        repository: 'maxsurvey/observice'
+        tags: |
+          latest
+          $(Build.BuildNumber)
+        command: 'push'
+  - job: Build_Archives
+    condition: and(succeeded(), eq(${{ parameters.deployArchives }}, true))
+    displayName: Docker build Archives
+    steps:
+    - task: Docker@2
+      displayName: 'Build archives Docker image'
+      condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+      inputs:
+        containerRegistry: 'SDS-ACR-DEV-MxS-Cloud'
+        repository: 'maxsurvey/archives'
+        command: 'build'
+        arguments: '--build-arg BUILDNUM=$(Build.BuildNumber) --build-arg env_name=cloud'
+        Dockerfile: 'CodeEx/Server/Archives/Sperry.MxS.Archive.Server/Dockerfile'
+        buildContext: 'CodeEx'
+        tags: |
+          latest
+          $(Build.BuildNumber)
+    - task: Docker@2
+      inputs:
+        containerRegistry: 'SDS-ACR-DEV-MxS-Cloud'
+        repository: 'maxsurvey/archives'
+        tags: |
+          latest
+          $(Build.BuildNumber)
+        command: 'push'
+- stage: Deploy_Stage
+  displayName: Deploy Stg
+  jobs:
+  - deployment: deploy_stg
+    displayName: Deploy to Stage
+    environment: app-stg
+  - job: deploy_webapp_stg
+    condition: and(succeeded(), eq(${{ parameters.deployWebapp }}, true))
+    displayName: Deploy Webapp Stg
+    pool:
+      name: sds-cmn-prd-scus-vmss-agentpool-linux
+    steps:
+    - script: |
+        YQ_VERSION="4.8.0"
+        if [[ $(which yq) && $(yq --version | head -n1 | cut -d" " -f3) == ${YQ_VERSION} ]]; then
+            echo "yq version check completed"
+          else
+            YQ_TARGET="https://github.com/mikefarah/yq/releases/download/v${YQ_VERSION}/yq_linux_amd64"
+            echo "Info: installing ${YQ_VERSION}, target: $YQ_TARGET"
+
+            wget $YQ_TARGET -q
+            mv yq_linux_amd64 yq
+            chmod a+x yq
+            sudo mv yq /usr/local/bin
+        fi
+        yq --version
+      displayName: "Install yq"
+    - script: |
+        yq -i e ".spec.template.metadata.annotations.ts=\"$(date +%s)\"" CodeEx/deploy/stage/WebApp/webapp-deployment.yaml
+      displayName: "Add timestamp annotation to deployment"
+    - task: Kubernetes@1
+      displayName: Deploy Stg Config
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-stg
+        command: apply
+        arguments: -f CodeEx/deploy/stage/config/
+    - task: Kubernetes@1
+      displayName: Deploy Webapp
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-stg
+        command: apply
+        arguments: -f CodeEx/deploy/stage/WebApp/
+    # kubectl apply returns as soon as the object is accepted, so without this the job
+    # reports success while the new pods may still be failing to start.
+    - task: Kubernetes@1
+      displayName: Verify Webapp rollout
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-stg
+        command: rollout
+        arguments: status statefulset/webapp --timeout=600s
+  - job: deploy_processor_stg
+    condition: and(succeeded(), eq(${{ parameters.deployProcessor }}, true))
+    displayName: Deploy Processor Stg
+    pool:
+      name: sds-cmn-prd-scus-vmss-agentpool-linux
+    steps:
+    - script: |
+        YQ_VERSION="4.8.0"
+        if [[ $(which yq) && $(yq --version | head -n1 | cut -d" " -f3) == ${YQ_VERSION} ]]; then
+            echo "yq version check completed"
+          else
+            YQ_TARGET="https://github.com/mikefarah/yq/releases/download/v${YQ_VERSION}/yq_linux_amd64"
+            echo "Info: installing ${YQ_VERSION}, target: $YQ_TARGET"
+
+            wget $YQ_TARGET -q
+            mv yq_linux_amd64 yq
+            chmod a+x yq
+            sudo mv yq /usr/local/bin
+        fi
+        yq --version
+      displayName: "Install yq"
+    - script: |
+        yq -i e ".spec.template.metadata.annotations.ts=\"$(date +%s)\"" CodeEx/deploy/stage/processor/processor-deployment.yaml
+      displayName: "Add timestamp annotation to deployment"
+    - task: Kubernetes@1
+      displayName: Deploy Stg Config
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-stg
+        command: apply
+        arguments: -f CodeEx/deploy/stage/config/
+    - task: Kubernetes@1
+      displayName: Deploy Processor
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-stg
+        command: apply
+        arguments: -f CodeEx/deploy/stage/processor/
+    # kubectl apply returns as soon as the object is accepted, so without this the job
+    # reports success while the new pods may still be failing to start.
+    - task: Kubernetes@1
+      displayName: Verify Processor rollout
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-stg
+        command: rollout
+        arguments: status deployment/processor --timeout=600s
+  - job: deploy_dataprovider_stg
+    condition: and(succeeded(), eq(${{ parameters.deployDataProvider }}, true))
+    displayName: Deploy Data Provider Stg
+    pool:
+      name: sds-cmn-prd-scus-vmss-agentpool-linux
+    steps:
+    - script: |
+        YQ_VERSION="4.8.0"
+        if [[ $(which yq) && $(yq --version | head -n1 | cut -d" " -f3) == ${YQ_VERSION} ]]; then
+            echo "yq version check completed"
+          else
+            YQ_TARGET="https://github.com/mikefarah/yq/releases/download/v${YQ_VERSION}/yq_linux_amd64"
+            echo "Info: installing ${YQ_VERSION}, target: $YQ_TARGET"
+
+            wget $YQ_TARGET -q
+            mv yq_linux_amd64 yq
+            chmod a+x yq
+            sudo mv yq /usr/local/bin
+        fi
+        yq --version
+      displayName: "Install yq"
+    - script: |
+        yq -i e ".spec.template.metadata.annotations.ts=\"$(date +%s)\"" CodeEx/deploy/stage/dataprovider/dataprovider-deployment.yaml
+      displayName: "Add timestamp annotation to deployment"
+    - task: Kubernetes@1
+      displayName: Deploy Stg Config
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-stg
+        command: apply
+        arguments: -f CodeEx/deploy/stage/config/
+    - task: Kubernetes@1
+      displayName: Deploy Data Provider
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-stg
+        command: apply
+        arguments: -f CodeEx/deploy/stage/dataprovider/
+    # kubectl apply returns as soon as the object is accepted, so without this the job
+    # reports success while the new pods may still be failing to start.
+    - task: Kubernetes@1
+      displayName: Verify Data Provider rollout
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-stg
+        command: rollout
+        arguments: status deployment/dataprovider --timeout=600s
+  - job: deploy_observice_stg
+    condition: and(succeeded(), eq(${{ parameters.deployObservice }}, true))
+    displayName: Deploy OBService Stg
+    pool:
+      name: sds-cmn-prd-scus-vmss-agentpool-linux
+    steps:
+    - script: |
+        YQ_VERSION="4.8.0"
+        if [[ $(which yq) && $(yq --version | head -n1 | cut -d" " -f3) == ${YQ_VERSION} ]]; then
+            echo "yq version check completed"
+          else
+            YQ_TARGET="https://github.com/mikefarah/yq/releases/download/v${YQ_VERSION}/yq_linux_amd64"
+            echo "Info: installing ${YQ_VERSION}, target: $YQ_TARGET"
+
+            wget $YQ_TARGET -q
+            mv yq_linux_amd64 yq
+            chmod a+x yq
+            sudo mv yq /usr/local/bin
+        fi
+        yq --version
+      displayName: "Install yq"
+    - script: |
+        yq -i e ".spec.template.metadata.annotations.ts=\"$(date +%s)\"" CodeEx/deploy/stage/observice/observice-deployment.yaml
+      displayName: "Add timestamp annotation to deployment"
+    - task: Kubernetes@1
+      displayName: Deploy Stg Config
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-stg
+        command: apply
+        arguments: -f CodeEx/deploy/stage/config/
+    - task: Kubernetes@1
+      displayName: Deploy Observice
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-stg
+        command: apply
+        arguments: -f CodeEx/deploy/stage/observice/
+
+    # kubectl apply returns as soon as the object is accepted, so without this the job
+    # reports success while the new pods may still be failing to start.
+    - task: Kubernetes@1
+      displayName: Verify Observice rollout
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-stg
+        command: rollout
+        arguments: status deployment/observice --timeout=600s
+  - job: deploy_frontend
+    condition: and(succeeded(), eq(${{ parameters.deployFrontend }}, true))
+    displayName: Deploy Frontend Stg
+    pool:
+      name: sds-cmn-prd-scus-vmss-agentpool-linux
+    steps:
+    - script: |
+        YQ_VERSION="4.8.0"
+        if [[ $(which yq) && $(yq --version | head -n1 | cut -d" " -f3) == ${YQ_VERSION} ]]; then
+            echo "yq version check completed"
+          else
+            YQ_TARGET="https://github.com/mikefarah/yq/releases/download/v${YQ_VERSION}/yq_linux_amd64"
+            echo "Info: installing ${YQ_VERSION}, target: $YQ_TARGET"
+
+            wget $YQ_TARGET -q
+            mv yq_linux_amd64 yq
+            chmod a+x yq
+            sudo mv yq /usr/local/bin
+        fi
+        yq --version
+      displayName: "Install yq"
+    - script: |
+        yq -i e ".spec.template.metadata.annotations.ts=\"$(date +%s)\"" CodeEx/deploy/stage/WebClient/frontend-deployment.yaml
+      displayName: "Add timestamp annotation to deployment"
+    - task: Kubernetes@1
+      displayName: Deploy Stg Config
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-stg
+        command: apply
+        arguments: -f CodeEx/deploy/stage/config/
+    - task: Kubernetes@1
+      displayName: Deploy Frontend
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-stg
+        command: apply
+        arguments: -f CodeEx/deploy/stage/WebClient/
+    # kubectl apply returns as soon as the object is accepted, so without this the job
+    # reports success while the new pods may still be failing to start.
+    - task: Kubernetes@1
+      displayName: Verify Frontend rollout
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-stg
+        command: rollout
+        arguments: status deployment/frontend --timeout=600s
+  - job: deploy_archives_stg
+    condition: and(succeeded(), eq(${{ parameters.deployArchives }}, true))
+    displayName: Deploy Archives Stg
+    pool:
+      name: sds-cmn-prd-scus-vmss-agentpool-linux
+    steps:
+    - script: |
+        YQ_VERSION="4.8.0"
+        if [[ $(which yq) && $(yq --version | head -n1 | cut -d" " -f3) == ${YQ_VERSION} ]]; then
+            echo "yq version check completed"
+          else
+            YQ_TARGET="https://github.com/mikefarah/yq/releases/download/v${YQ_VERSION}/yq_linux_amd64"
+            echo "Info: installing ${YQ_VERSION}, target: $YQ_TARGET"
+
+            wget $YQ_TARGET -q
+            mv yq_linux_amd64 yq
+            chmod a+x yq
+            sudo mv yq /usr/local/bin
+        fi
+        yq --version
+      displayName: "Install yq"
+    - script: |
+        yq -i e ".spec.template.metadata.annotations.ts=\"$(date +%s)\"" CodeEx/deploy/stage/Archives/archives-deployment.yaml
+      displayName: "Add timestamp annotation to deployment"
+    - task: Kubernetes@1
+      displayName: Deploy Stg Config
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-stg
+        command: apply
+        arguments: -f CodeEx/deploy/stage/config/
+    - task: Kubernetes@1
+      displayName: Deploy Archives
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-stg
+        command: apply
+        arguments: -f CodeEx/deploy/stage/Archives/
+    # kubectl apply returns as soon as the object is accepted, so without this the job
+    # reports success while the new pods may still be failing to start.
+    - task: Kubernetes@1
+      displayName: Verify Archives rollout
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-stg
+        command: rollout
+        arguments: status deployment/archives --timeout=600s
+
+- stage: Deploy_Prod
+  displayName: Deploy Prd
+  jobs:
+  - deployment: deploy_prd
+    displayName: Deploy to Prod
+    environment: app-prd
+  # Copies the exact images stage was verified on into the prod registry. Retagging does not
+  # rebuild, so the digest promoted here is identical to the one that ran in stage.
+  # Sits inside Deploy_Prod so the app-prd approval gates the registry push as well as the deploy.
+  - job: promote_images_prd
+    displayName: Promote images to prod ACR
+    pool:
+      vmImage: 'ubuntu-latest'
+    steps:
+    - task: Docker@2
+      displayName: 'Log in to dev ACR'
+      inputs:
+        containerRegistry: 'SDS-ACR-DEV-MxS-Cloud'
+        command: login
+    - task: AzureCLI@2
+      displayName: 'Log in to prod ACR'
+      inputs:
+        azureSubscription: $(azureSubscriptionEndpointProd)
+        scriptType: bash
+        scriptLocation: inlineScript
+        inlineScript: az acr login --name $(prodAcrName)
+    - script: |
+        set -euo pipefail
+        promote() {
+          src="${DEV_ACR}/$1:${BUILD_TAG}"
+          dst="${PRD_ACR}/$1:${BUILD_TAG}"
+          echo "--- promoting ${src} -> ${dst}"
+          docker pull "${src}"
+          docker tag "${src}" "${dst}"
+          docker push "${dst}"
+        }
+        if [ "${DEPLOY_WEBAPP}" = "True" ];       then promote maxsurvey/webapp;       fi
+        if [ "${DEPLOY_PROCESSOR}" = "True" ];    then promote maxsurvey/processor;    fi
+        if [ "${DEPLOY_DATAPROVIDER}" = "True" ]; then promote maxsurvey/dataprovider; fi
+        if [ "${DEPLOY_OBSERVICE}" = "True" ];    then promote maxsurvey/observice;    fi
+        if [ "${DEPLOY_ARCHIVES}" = "True" ];     then promote maxsurvey/archives;     fi
+        if [ "${DEPLOY_FRONTEND}" = "True" ];     then promote maxsurvey/frontend;     fi
+      displayName: 'Promote selected images'
+      env:
+        DEV_ACR: $(devAcrLoginServer)
+        PRD_ACR: $(prodAcrLoginServer)
+        BUILD_TAG: $(Build.BuildNumber)
+        DEPLOY_WEBAPP: ${{ parameters.deployWebapp }}
+        DEPLOY_PROCESSOR: ${{ parameters.deployProcessor }}
+        DEPLOY_DATAPROVIDER: ${{ parameters.deployDataProvider }}
+        DEPLOY_OBSERVICE: ${{ parameters.deployObservice }}
+        DEPLOY_ARCHIVES: ${{ parameters.deployArchives }}
+        DEPLOY_FRONTEND: ${{ parameters.deployFrontend }}
+  - job: deploy_webapp_prd
+    dependsOn: promote_images_prd
+    condition: and(succeeded(), eq(${{ parameters.deployWebapp }}, true))
+    displayName: Deploy Webapp Prd
+    pool:
+      name: sds-cmn-prd-scus-vmss-agentpool-linux
+    steps:
+    - script: |
+        YQ_VERSION="4.8.0"
+        if [[ $(which yq) && $(yq --version | head -n1 | cut -d" " -f3) == ${YQ_VERSION} ]]; then
+            echo "yq version check completed"
+          else
+            YQ_TARGET="https://github.com/mikefarah/yq/releases/download/v${YQ_VERSION}/yq_linux_amd64"
+            echo "Info: installing ${YQ_VERSION}, target: $YQ_TARGET"
+
+            wget $YQ_TARGET -q
+            mv yq_linux_amd64 yq
+            chmod a+x yq
+            sudo mv yq /usr/local/bin
+        fi
+        yq --version
+      displayName: "Install yq"
+    - script: |
+        yq -i e ".spec.template.metadata.annotations.ts=\"$(date +%s)\"" CodeEx/deploy/prod/WebApp/webapp-deployment.yaml
+        yq -i e ".spec.template.spec.containers[0].image=\"$(prodAcrLoginServer)/maxsurvey/webapp:$(Build.BuildNumber)\"" CodeEx/deploy/prod/WebApp/webapp-deployment.yaml
+      displayName: "Add timestamp annotation to deployment"
+    - task: Kubernetes@1
+      displayName: Deploy Prd Config
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-prd
+        command: apply
+        arguments: -f CodeEx/deploy/prod/config/
+    - task: Kubernetes@1
+      displayName: Deploy Webapp
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-prd
+        command: apply
+        arguments: -f CodeEx/deploy/prod/WebApp/
+    # kubectl apply returns as soon as the object is accepted, so without this the job
+    # reports success while the new pods may still be failing to start.
+    - task: Kubernetes@1
+      displayName: Verify Webapp rollout
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-prd
+        command: rollout
+        arguments: status statefulset/webapp --timeout=600s
+  - job: deploy_processor_prd
+    dependsOn: promote_images_prd
+    condition: and(succeeded(), eq(${{ parameters.deployProcessor }}, true))
+    displayName: Deploy Processor Prd
+    pool:
+      name: sds-cmn-prd-scus-vmss-agentpool-linux
+    steps:
+    - script: |
+        YQ_VERSION="4.8.0"
+        if [[ $(which yq) && $(yq --version | head -n1 | cut -d" " -f3) == ${YQ_VERSION} ]]; then
+            echo "yq version check completed"
+          else
+            YQ_TARGET="https://github.com/mikefarah/yq/releases/download/v${YQ_VERSION}/yq_linux_amd64"
+            echo "Info: installing ${YQ_VERSION}, target: $YQ_TARGET"
+
+            wget $YQ_TARGET -q
+            mv yq_linux_amd64 yq
+            chmod a+x yq
+            sudo mv yq /usr/local/bin
+        fi
+        yq --version
+      displayName: "Install yq"
+    - script: |
+        yq -i e ".spec.template.metadata.annotations.ts=\"$(date +%s)\"" CodeEx/deploy/prod/processor/processor-deployment.yaml
+        yq -i e ".spec.template.spec.containers[0].image=\"$(prodAcrLoginServer)/maxsurvey/processor:$(Build.BuildNumber)\"" CodeEx/deploy/prod/processor/processor-deployment.yaml
+      displayName: "Add timestamp annotation to deployment"
+    - task: Kubernetes@1
+      displayName: Deploy Prd Config
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-prd
+        command: apply
+        arguments: -f CodeEx/deploy/prod/config/
+    - task: Kubernetes@1
+      displayName: Deploy Data Provider
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-prd
+        command: apply
+        arguments: -f CodeEx/deploy/prod/processor/
+    # kubectl apply returns as soon as the object is accepted, so without this the job
+    # reports success while the new pods may still be failing to start.
+    - task: Kubernetes@1
+      displayName: Verify Processor rollout
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-prd
+        command: rollout
+        arguments: status deployment/processor --timeout=600s
+  - job: deploy_dataprovider_prd
+    dependsOn: promote_images_prd
+    condition: and(succeeded(), eq(${{ parameters.deployDataProvider }}, true))
+    displayName: Deploy Data Provider Prd
+    pool:
+      name: sds-cmn-prd-scus-vmss-agentpool-linux
+    steps:
+    - script: |
+        YQ_VERSION="4.8.0"
+        if [[ $(which yq) && $(yq --version | head -n1 | cut -d" " -f3) == ${YQ_VERSION} ]]; then
+            echo "yq version check completed"
+          else
+            YQ_TARGET="https://github.com/mikefarah/yq/releases/download/v${YQ_VERSION}/yq_linux_amd64"
+            echo "Info: installing ${YQ_VERSION}, target: $YQ_TARGET"
+
+            wget $YQ_TARGET -q
+            mv yq_linux_amd64 yq
+            chmod a+x yq
+            sudo mv yq /usr/local/bin
+        fi
+        yq --version
+      displayName: "Install yq"
+    - script: |
+        yq -i e ".spec.template.metadata.annotations.ts=\"$(date +%s)\"" CodeEx/deploy/prod/dataprovider/dataprovider-deployment.yaml
+        yq -i e ".spec.template.spec.containers[0].image=\"$(prodAcrLoginServer)/maxsurvey/dataprovider:$(Build.BuildNumber)\"" CodeEx/deploy/prod/dataprovider/dataprovider-deployment.yaml
+      displayName: "Add timestamp annotation to deployment"
+    - task: Kubernetes@1
+      displayName: Deploy Prd Config
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-prd
+        command: apply
+        arguments: -f CodeEx/deploy/prod/config/
+    - task: Kubernetes@1
+      displayName: Deploy Data Provider
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-prd
+        command: apply
+        arguments: -f CodeEx/deploy/prod/dataprovider/
+    # kubectl apply returns as soon as the object is accepted, so without this the job
+    # reports success while the new pods may still be failing to start.
+    - task: Kubernetes@1
+      displayName: Verify Data Provider rollout
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-prd
+        command: rollout
+        arguments: status deployment/dataprovider --timeout=600s
+  - job: deploy_observice_prd
+    dependsOn: promote_images_prd
+    condition: and(succeeded(), eq(${{ parameters.deployObservice }}, true))
+    displayName: Deploy OBService Prd
+    pool:
+      name: sds-cmn-prd-scus-vmss-agentpool-linux
+    steps:
+    - script: |
+        YQ_VERSION="4.8.0"
+        if [[ $(which yq) && $(yq --version | head -n1 | cut -d" " -f3) == ${YQ_VERSION} ]]; then
+            echo "yq version check completed"
+          else
+            YQ_TARGET="https://github.com/mikefarah/yq/releases/download/v${YQ_VERSION}/yq_linux_amd64"
+            echo "Info: installing ${YQ_VERSION}, target: $YQ_TARGET"
+
+            wget $YQ_TARGET -q
+            mv yq_linux_amd64 yq
+            chmod a+x yq
+            sudo mv yq /usr/local/bin
+        fi
+        yq --version
+      displayName: "Install yq"
+    - script: |
+        yq -i e ".spec.template.metadata.annotations.ts=\"$(date +%s)\"" CodeEx/deploy/prod/observice/observice-deployment.yaml
+        yq -i e ".spec.template.spec.containers[0].image=\"$(prodAcrLoginServer)/maxsurvey/observice:$(Build.BuildNumber)\"" CodeEx/deploy/prod/observice/observice-deployment.yaml
+      displayName: "Add timestamp annotation to deployment"
+    - task: Kubernetes@1
+      displayName: Deploy Prd Config
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-prd
+        command: apply
+        arguments: -f CodeEx/deploy/prod/config/
+    - task: Kubernetes@1
+      displayName: Deploy observice
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-prd
+        command: apply
+        arguments: -f CodeEx/deploy/prod/observice/
+
+    # kubectl apply returns as soon as the object is accepted, so without this the job
+    # reports success while the new pods may still be failing to start.
+    - task: Kubernetes@1
+      displayName: Verify Observice rollout
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-prd
+        command: rollout
+        arguments: status deployment/observice --timeout=600s
+  - job: deploy_frontend
+    dependsOn: promote_images_prd
+    condition: and(succeeded(), eq(${{ parameters.deployFrontend }}, true))
+    displayName: Deploy Frontend Prd
+    pool:
+      name: sds-cmn-prd-scus-vmss-agentpool-linux
+    steps:
+    - script: |
+        YQ_VERSION="4.8.0"
+        if [[ $(which yq) && $(yq --version | head -n1 | cut -d" " -f3) == ${YQ_VERSION} ]]; then
+            echo "yq version check completed"
+          else
+            YQ_TARGET="https://github.com/mikefarah/yq/releases/download/v${YQ_VERSION}/yq_linux_amd64"
+            echo "Info: installing ${YQ_VERSION}, target: $YQ_TARGET"
+
+            wget $YQ_TARGET -q
+            mv yq_linux_amd64 yq
+            chmod a+x yq
+            sudo mv yq /usr/local/bin
+        fi
+        yq --version
+      displayName: "Install yq"
+    - script: |
+        yq -i e ".spec.template.metadata.annotations.ts=\"$(date +%s)\"" CodeEx/deploy/prod/WebClient/frontend-deployment.yaml
+        yq -i e ".spec.template.spec.containers[0].image=\"$(prodAcrLoginServer)/maxsurvey/frontend:$(Build.BuildNumber)\"" CodeEx/deploy/prod/WebClient/frontend-deployment.yaml
+      displayName: "Add timestamp annotation to deployment"
+    - task: Kubernetes@1
+      displayName: Deploy Prd Config
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-prd
+        command: apply
+        arguments: -f CodeEx/deploy/prod/config/
+    - task: Kubernetes@1
+      displayName: Deploy Frontend
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-prd
+        command: apply
+        arguments: -f CodeEx/deploy/prod/WebClient/
+    # kubectl apply returns as soon as the object is accepted, so without this the job
+    # reports success while the new pods may still be failing to start.
+    - task: Kubernetes@1
+      displayName: Verify Frontend rollout
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-prd
+        command: rollout
+        arguments: status deployment/frontend --timeout=600s
+
+  - job: deploy_archives_prd
+    dependsOn: promote_images_prd
+    condition: and(succeeded(), eq(${{ parameters.deployArchives }}, true))
+    displayName: Deploy Archives Prd
+    pool:
+      name: sds-cmn-prd-scus-vmss-agentpool-linux
+    steps:
+    - script: |
+        YQ_VERSION="4.8.0"
+        if [[ $(which yq) && $(yq --version | head -n1 | cut -d" " -f3) == ${YQ_VERSION} ]]; then
+            echo "yq version check completed"
+          else
+            YQ_TARGET="https://github.com/mikefarah/yq/releases/download/v${YQ_VERSION}/yq_linux_amd64"
+            echo "Info: installing ${YQ_VERSION}, target: $YQ_TARGET"
+
+            wget $YQ_TARGET -q
+            mv yq_linux_amd64 yq
+            chmod a+x yq
+            sudo mv yq /usr/local/bin
+        fi
+        yq --version
+      displayName: "Install yq"
+    - script: |
+        yq -i e ".spec.template.metadata.annotations.ts=\"$(date +%s)\"" CodeEx/deploy/prod/Archives/archives-deployment.yaml
+        yq -i e ".spec.template.spec.containers[0].image=\"$(prodAcrLoginServer)/maxsurvey/archives:$(Build.BuildNumber)\"" CodeEx/deploy/prod/Archives/archives-deployment.yaml
+      displayName: "Add timestamp annotation to deployment"
+    - task: Kubernetes@1
+      displayName: Deploy Prd Config
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-prd
+        command: apply
+        arguments: -f CodeEx/deploy/prod/config/
+    - task: Kubernetes@1
+      displayName: Deploy Archives
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-prd
+        command: apply
+        arguments: -f CodeEx/deploy/prod/Archives/
+
+    # kubectl apply returns as soon as the object is accepted, so without this the job
+    # reports success while the new pods may still be failing to start.
+    - task: Kubernetes@1
+      displayName: Verify Archives rollout
+      inputs:
+        versionSpec: "1.31.14"
+        connectionType: Azure Resource Manager
+        azureSubscriptionEndpoint: $(azureSubscriptionEndpointProd)
+        azureResourceGroup: $(azureResourceGroupProd)
+        kubernetesCluster: $(kubernetesClusterProd)
+        useClusterAdmin: $(useClusterAdmin)
+        namespace: mxs-prd
+        command: rollout
+        arguments: status deployment/archives --timeout=600s

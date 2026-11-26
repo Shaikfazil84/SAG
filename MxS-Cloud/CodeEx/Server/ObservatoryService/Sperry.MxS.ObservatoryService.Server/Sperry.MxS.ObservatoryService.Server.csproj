@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net7.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.ApplicationInsights.AspNetCore" Version="2.21.0" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="6.2.3" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Processor\Sperry.MxS.Processor.Services\Sperry.MxS.Processor.Services.csproj" />
+		<ProjectReference Include="..\Sperry.MxS.ObservatoryService.Common\Sperry.MxS.ObservatoryService.Common.csproj" />
+		<ProjectReference Include="..\Sperry.MxS.ObservatoryService.Services\Sperry.MxS.ObservatoryService.Services.csproj" />
+	</ItemGroup>
+
+</Project>

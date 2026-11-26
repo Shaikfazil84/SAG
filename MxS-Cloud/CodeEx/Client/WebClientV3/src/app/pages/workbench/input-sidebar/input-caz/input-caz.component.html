@@ -1,0 +1,219 @@
+<form nz-form [formGroup]="cazForm" class="caz-form" (ngSubmit)="submitCazForm()">
+  <div class="first-section">
+    <nz-form-item>
+      <nz-form-label [nzSpan]="12">Icarus Solution </nz-form-label>
+      <nz-form-control [nzSpan]="12">
+        <nz-select formControlName="IcarusSolution" nzSize="small">
+          <nz-option *ngFor="let option of mxWorkBenchIcarusSol | enumKeyValueList" [nzValue]="option.index || 0"
+            [nzLabel]="'(' + (option.name || '') + ')'"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item class="consec-form-item">
+      <nz-form-label [nzSpan]="12" title="Minimum value :5">Consecutive Stations</nz-form-label>
+      <nz-form-control [nzSpan]="12" nzErrorTip="Minimum value is 5" [nzValidateStatus]="isInvalid('consecStations') ? 'error' : ''">
+        <input nz-input [ngClass]="isInvalid('consecStations') ? 'error-input': null" placeholder="0000" nzSize="small"
+          formControlName="consecStations" (blur)="onChangeProcessForm()"
+          (contextmenu)="onContextMenu($event, 'consecStations')"
+          (keydown)="onInputKeyDown($event, 'consecStations')" />
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-control class="inline-form-control">
+        <label class="checkbox-label" formControlName="ApplyBGMisalignment" (change)="onChangeProcessForm()"
+          (ngModelChange)="onApplyCheck($event, 'BGMisalignment')" nz-checkbox>Apply BG Misalignment:</label>
+        <input nz-input [ngClass]="isInvalid('BGMisalignment') ? 'error-input': null" nzSize="small"
+          formControlName="BGMisalignment" (blur)="formatInputValue($event, 3, 'BGMisalignment');onChangeProcessForm()"
+          (contextmenu)="onContextMenu($event, 'BGMisalignment')"
+          (keydown)="onInputKeyDown($event, 'BGMisalignment')" />nT
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-control class="inline-form-control">
+        <label class="checkbox-label" formControlName="ApplyBzOffset" (ngModelChange)="onApplyCheck($event, 'BzOffset')"
+          (change)="onChangeProcessForm()" nz-checkbox>
+          Apply Bz Offset:
+        </label>
+        <input nz-input [ngClass]="isInvalid('BzOffset') ? 'error-input' : null" nzSize="small"
+          formControlName="BzOffset" (blur)="convertToDecimal(); onChangeProcessForm()"
+          (contextmenu)="onContextMenu($event, 'BzOffset')"
+          (keydown)="onInputKeyDown($event, 'BzOffset')" />nT
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control [nzSpan]="12">
+        <label formControlName="UseIcarusGz" (change)="onChangeProcessForm()" nz-checkbox>
+          Use Icarus Gz
+        </label>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item class="inline-form-control">
+      <nz-form-control [nzSpan]="12">
+        <label formControlName="UseMFMAsIFR1" (change)="onChangeProcessForm()" nz-checkbox>
+          Use MFM as IFR1
+        </label>
+      </nz-form-control>
+    </nz-form-item>
+
+  </div>
+  <nz-collapse>
+    <nz-collapse-panel nzHeader="OSS Values" nzActive="true">
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">dBx</nz-form-label>
+        <nz-form-control [nzSpan]="12">
+          <nz-input-group nzSize="small" nzAddOnAfter="nT">
+            <input nz-input [ngClass]="isInvalid('dBx') ? 'error-input': null" nzSize="small" formControlName="dBx"
+              (blur)="convertToDecimal(undefined, 0, 'dBx'); onChangeProcessForm()"
+              (contextmenu)="onContextMenu($event, 'dBx')"
+              (keydown)="onInputKeyDown($event, 'dBx')" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">dBy</nz-form-label>
+        <nz-form-control [nzSpan]="12">
+          <nz-input-group nzSize="small" nzAddOnAfter="nT">
+            <input nz-input [ngClass]="isInvalid('dBy') ? 'error-input': null" nzSize="small" formControlName="dBy"
+              (blur)="convertToDecimal(undefined, 0, 'dBy'); onChangeProcessForm()"
+              (contextmenu)="onContextMenu($event, 'dBy')"
+              (keydown)="onInputKeyDown($event, 'dBy')" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">dBz</nz-form-label>
+        <nz-form-control [nzSpan]="12" class="inline-form-control">
+          <nz-input-group nzSize="small" nzAddOnAfter="nT">
+            <input nz-input [ngClass]="isInvalid('dBz') ? 'error-input': null" nzSize="small" formControlName="dBz"
+              (blur)="convertToDecimal(undefined, 0, 'dBz'); onChangeProcessForm()"
+              (contextmenu)="onContextMenu($event, 'dBz')"
+              (keydown)="onInputKeyDown($event, 'dBz')" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+      <!-- <nz-form-item>
+        <nz-form-label [nzSpan]="12">SF Bx</nz-form-label>
+        <nz-form-control [nzSpan]="12" class="inline-form-control">
+          <nz-input-group  nzSize="small" nzAddOnAfter="%">
+            <input nz-input placeholder="0.0000" [ngClass]="isInvalid('SFBx') ? 'error-input': null"  nzSize="small" formControlName="SFBx" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item> -->
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">SF Bx</nz-form-label>
+        <nz-form-control [nzSpan]="12" class="inline-form-control">
+          <nz-input-group nzSize="small" nzAddOnAfter="%">
+            <input nz-input [ngClass]="isInvalid('SFBx') ? 'error-input': null" nzSize="small" formControlName="SFBx"
+              (blur)="formatInputValue($event, 3, 'SFBx');onChangeProcessForm()"
+              (contextmenu)="onContextMenu($event, 'SFBx')"
+              (keydown)="onInputKeyDown($event, 'SFBx')" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">SF By</nz-form-label>
+        <nz-form-control [nzSpan]="12" class="inline-form-control">
+          <nz-input-group nzSize="small" nzAddOnAfter="%">
+            <input nz-input [ngClass]="isInvalid('SFBy') ? 'error-input': null" nzSize="small" formControlName="SFBy"
+              (blur)="formatInputValue($event, 3, 'SFBy');onChangeProcessForm()"
+              (contextmenu)="onContextMenu($event, 'SFBy')"
+              (keydown)="onInputKeyDown($event, 'SFBy')" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+
+    </nz-collapse-panel>
+  </nz-collapse>
+  <nz-collapse>
+    <nz-collapse-panel nzHeader="Quadrant for short collar correction" nzActive="true">
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">RawData </nz-form-label>
+        <nz-form-control [nzSpan]="12">
+          <nz-select formControlName="RawdataQuadrant" nzSize="small">
+            <nz-option *ngFor="let option of mxWorkBenchQuadrant | enumKeyValueList" [nzValue]="option.index || 0"
+              [nzLabel]="option.name || ''"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">TFC </nz-form-label>
+        <nz-form-control [nzSpan]="12">
+          <nz-select formControlName="TFCQuadrant" nzSize="small">
+            <nz-option *ngFor="let option of mxWorkBenchQuadrant | enumKeyValueList" [nzValue]="option.index || 0"
+              [nzLabel]="option.name || ''"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">Trans XY </nz-form-label>
+        <nz-form-control [nzSpan]="12">
+          <nz-select formControlName="TransXYQuadrant" nzSize="small">
+            <nz-option *ngFor="let option of mxWorkBenchQuadrant | enumKeyValueList" [nzValue]="option.index || 0"
+              [nzLabel]="option.name || ''"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">SFE </nz-form-label>
+        <nz-form-control [nzSpan]="12">
+          <nz-select formControlName="SFEQuadrant" nzSize="small">
+            <nz-option *ngFor="let option of mxWorkBenchQuadrant | enumKeyValueList" [nzValue]="option.index || 0"
+              [nzLabel]="option.name || ''"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">OSS </nz-form-label>
+        <nz-form-control [nzSpan]="12">
+          <nz-select formControlName="DIYQuadrant" nzSize="small">
+            <nz-option *ngFor="let option of mxWorkBenchQuadrant | enumKeyValueList" [nzValue]="option.index || 0"
+              [nzLabel]="option.name || ''"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+    </nz-collapse-panel>
+  </nz-collapse>
+  <nz-collapse>
+    <nz-collapse-panel nzHeader="Reference Offset Values" nzActive="true">
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">dBe</nz-form-label>
+        <nz-form-control [nzSpan]="12" class="inline-form-control">
+          <nz-input-group nzSize="small" nzAddOnAfter="nT">
+            <input nz-input [ngClass]="isInvalid('deltaBe') ? 'error-input': null" nzSize="small"
+              formControlName="deltaBe" (blur)="convertToDecimal(undefined, 0, 'deltaBe'); onChangeProcessForm()"
+              (contextmenu)="onContextMenu($event, 'deltaBe')"
+              (keydown)="onInputKeyDown($event, 'deltaBe')" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">dDip</nz-form-label>
+        <nz-form-control [nzSpan]="12" class="inline-form-control">
+          <nz-input-group nzSize="small" nzAddOnAfter="°">
+            <input nz-input [ngClass]="isInvalid('deltaDip') ? 'error-input': null" nzSize="small"
+              formControlName="deltaDip" (blur)="formatInputValue($event, 3, 'deltaDip');onChangeProcessForm()"
+              (contextmenu)="onContextMenu($event, 'deltaDip')"
+              (keydown)="onInputKeyDown($event, 'deltaDip')" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+    </nz-collapse-panel>
+  </nz-collapse>
+  <div class="process-btn">
+    <button [disabled]="!deferProcessing" nz-button nzType="primary" type="submit">Process</button>
+  </div>
+</form>
+
+<!-- Context Menu -->
+<ul nz-menu *ngIf="showContextMenu" 
+    [style.left.px]="contextMenuPosition.x" 
+    [style.top.px]="contextMenuPosition.y" 
+    style="position: fixed; z-index: 9999;" 
+    class="right-menu oss-context-menu">
+  <li nz-menu-item [nzDisabled]="!isCutCopyEnabled()" (click)="onContextMenuCut()">Cut <span style="float: right; margin-left: 20px; opacity: 0.6;">Ctrl+X</span></li>
+  <li nz-menu-item [nzDisabled]="!isCutCopyEnabled()" (click)="onContextMenuCopy()">Copy <span style="float: right; margin-left: 20px; opacity: 0.6;">Ctrl+C</span></li>
+  <li nz-menu-item [nzDisabled]="!hasClipboardData" (click)="onContextMenuPaste()">Paste <span style="float: right; margin-left: 20px; opacity: 0.6;">Ctrl+V</span></li>
+</ul>

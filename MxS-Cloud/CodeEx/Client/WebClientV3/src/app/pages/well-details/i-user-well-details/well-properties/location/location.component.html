@@ -1,0 +1,85 @@
+      <ul *ngIf="contextMenuVisible"  
+    class="custom-context-menu"
+    [ngStyle]="{ top: contextMenuPosition.y + 'px', left: contextMenuPosition.x + 'px' }">
+  <li (click)="cutText()">Cut <span>Ctrl+X</span></li>
+  <li (click)="copyText()">Copy <span>Ctrl+C</span></li>
+  <li (click)="pasteText()">Paste <span>Ctrl+V</span></li>
+</ul>
+<nz-form-item>
+    <nz-form-label [nzSpan]="8" nzLabelAlign="left"> Elevation </nz-form-label>
+    <nz-form-control [nzSpan]="12">
+       <nz-input-group [nzAddOnAfter]="unitLabel()">
+    <input [(ngModel)]="elevation"
+           (blur)="onElevationBlur()" nz-input
+           [disabled]="_internalUserCommonService.isWellPropertiesLocked()" (contextmenu)="onRightClick($event)"/>
+</nz-input-group>
+    </nz-form-control>
+</nz-form-item>
+
+<div class="heading"> Map coordinates </div>
+
+<nz-form-item>
+    <nz-form-label [nzSpan]="8" nzLabelAlign="left"> Northings/Y </nz-form-label>
+    <nz-form-control [nzSpan]="12">
+        <nz-input-group [nzAddOnAfter]="getAddonAfterValue()">
+    <input [(ngModel)]="northingDisplayValue"
+           (focusout)="focusFunctionForCartesian('Northing')" nz-input type="number"
+           [disabled]="_internalUserCommonService.isWellPropertiesLocked()" (contextmenu)="onRightClick($event)"/>
+</nz-input-group>
+    </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+    <nz-form-label [nzSpan]="8" nzLabelAlign="left"> Eastings/X </nz-form-label>
+    <nz-form-control [nzSpan]="12">
+        <nz-input-group [nzAddOnAfter]="getAddonAfterValue()">
+    <input [(ngModel)]="eastingDisplayValue"
+           (focusout)="focusFunctionForCartesian('Easting')" nz-input type="number"
+           [disabled]="_internalUserCommonService.isWellPropertiesLocked()" (contextmenu)="onRightClick($event)"/>
+</nz-input-group>
+    </nz-form-control>
+</nz-form-item>
+
+<div class="heading"> Geographic coordinates </div>
+
+<nz-form-item>
+    <nz-form-label [nzSpan]="8" nzLabelAlign="left"> Latitude </nz-form-label>
+    <nz-form-control [nzSpan]="12">
+        <div style="display: flex; justify-content:left; align-items: center;">
+            <input [(ngModel)]="latitude"
+       (focusout)="focusFunctionForLatitude(); updateLatitude(latitude); _internalUserCommonService.updateEditedWellStatus()" nz-input
+       [disabled]="_internalUserCommonService.isWellPropertiesLocked()" (contextmenu)="onRightClick($event)" />
+        </div>
+    </nz-form-control>
+    <button nz-button nzType="primary" (blur)="_internalUserCommonService.updateEditedWellStatus()"
+        (click)="convertStringToDouble()" class="coordinates-btns"
+        [disabled]="isGeoDecimal || _internalUserCommonService.isWellPropertiesLocked()">.00</button>
+</nz-form-item>
+
+<nz-form-item>
+    <nz-form-label [nzSpan]="8" nzLabelAlign="left"> Longitude </nz-form-label>
+    <nz-form-control [nzSpan]="12">
+        <div style="display: flex; justify-content:left; align-items: center;">
+            <input [(ngModel)]="longitude"
+       (focusout)="focusFunctionForLongitude(); updateLongitude(longitude); _internalUserCommonService.updateEditedWellStatus()" nz-input
+       [disabled]="_internalUserCommonService.isWellPropertiesLocked()" (contextmenu)="onRightClick($event)"/>
+        </div>
+    </nz-form-control>
+    <button nz-button nzType="primary" (blur)="_internalUserCommonService.updateEditedWellStatus()"
+        (click)="convertDoubleToString()" class="coordinates-btns"
+        [disabled]="!isGeoDecimal || _internalUserCommonService.isWellPropertiesLocked()">°</button>
+</nz-form-item>
+
+<nz-form-item>
+    <nz-form-label [nzSpan]="8" nzLabelAlign="left"> WGS Latitude </nz-form-label>
+    <nz-form-control [nzSpan]="12">
+        <input [(ngModel)]="wgslatitude" nz-input [disabled]="true" />
+    </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+    <nz-form-label [nzSpan]="8" nzLabelAlign="left"> WGS Longitude </nz-form-label>
+    <nz-form-control [nzSpan]="12">
+        <input [(ngModel)]="wgslongitude" nz-input [disabled]="true" />
+    </nz-form-control>
+</nz-form-item>

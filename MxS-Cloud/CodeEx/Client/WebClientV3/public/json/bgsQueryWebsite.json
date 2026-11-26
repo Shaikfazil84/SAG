@@ -1,0 +1,90 @@
+[  
+    {
+      "Order": 0,
+      "FriendlyName": "Name",
+      "Visible": true,
+      "Variable": "Name",
+      "UnitName": "",
+      "FormatType": null,
+      "IsFrozen": false,
+      "ColumnWidth": 120,
+      "ColumnKey": "Name"
+    },
+    {
+      "Order": 1,
+      "FriendlyName": "Depth",
+      "Visible": true,
+      "Variable": "MeasuredDepth",
+      "UnitName": "",
+      "FormatType": 2,
+      "IsFrozen": false,
+      "ColumnWidth": 120,
+      "ColumnKey":"MeasuredDepth"
+    },
+    {
+      "Order": 2,
+      "FriendlyName": "Field Strength",
+      "Visible": true,
+      "Variable": "IFRBTotal",
+      "UnitName": "",
+      "FormatType": 0,
+      "IsFrozen": false,
+      "ColumnWidth": 120,
+      "ColumnKey":"IFRBTotal"
+    },
+    {
+      "Order": 4,
+      "FriendlyName": "Dip",
+      "Visible": true,
+      "Variable": "IFRDip",
+      "UnitName": "",
+      "FormatType": 3,
+      "IsFrozen": false,
+      "ColumnWidth": 100,
+      "ColumnKey":"IFRDip"
+    },
+    {
+      "Order": 5,
+      "FriendlyName": "Declination",
+      "Visible": true,
+      "Variable": "IFRDeclination",
+      "UnitName": "",
+      "FormatType": 3,
+      "IsFrozen": false,
+      "ColumnWidth": 120,
+      "ColumnKey":"IFRDeclination"
+    },
+    {
+      "Order": 6,
+      "FriendlyName": "Field Strength",
+      "Visible": true,
+      "Variable": "IFRBTotal",
+      "UnitName": "",
+      "FormatType": 1,
+      "IsFrozen": false,
+      "ColumnWidth": 120,
+      "ColumnKey":"IFRBTotal"
+    },
+    {
+      "Order": 7,
+      "FriendlyName": "Dip",
+      "Visible": true,
+      "Variable": "IFRDip",
+      "UnitName": "",
+      "FormatType": 3,
+      "IsFrozen": false,
+      "ColumnWidth": 100,
+      "ColumnKey":"IFRDip"
+    },
+    {
+      "Order": 8,
+      "FriendlyName": "Declination",
+      "Visible": true,
+      "Variable": "IFRDeclination",
+      "UnitName": "",
+      "FormatType": 3,
+      "IsFrozen": false,
+      "ColumnWidth": 120,
+      "ColumnKey":"IFRDeclination"
+    }
+  ]

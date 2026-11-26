@@ -1,0 +1,27 @@
+{
+  "MxSLocal": {
+    "BaseUri": "http://localhost:52302/api/v3",
+    "SignalrUri": "http://localhost:52302",
+    "HubName": "ServerRealtimeService",
+    "TokenIssuer": "https://myappstest.halliburton.com/oauth2/default"
+  },
+  "AzureCloud": {
+    "BaseUri": "https://dev.maxsurvey-api.ienergy.halliburton.com/api/v3",
+    "SignalrUri": "https://dev.maxsurvey-api.ienergy.halliburton.com",
+    "HubName": "ServerRealtimeService",
+    "TokenIssuer": "https://myappstest.halliburton.com/oauth2/default"
+  },
+  "AzureStage": {
+    "BaseUri": "https://stg.maxsurvey-api.ienergy.halliburton.com/api/v3",
+    "SignalrUri": "https://stg.maxsurvey-api.ienergy.halliburton.com",
+    "HubName": "ServerRealtimeService",
+    "TokenIssuer": "https://myappstest.halliburton.com/oauth2/default"
+  },
+  "AzureProduction": {
+    "BaseUri": "https://maxsurvey-api.ienergy.halliburton.com/api/v3",
+    "SignalrUri": "https://maxsurvey-api.ienergy.halliburton.com",
+    "HubName": "ServerRealtimeService",
+    "TokenIssuer": "https://myapps.halliburton.com/oauth2/default"
+  }
+
+}

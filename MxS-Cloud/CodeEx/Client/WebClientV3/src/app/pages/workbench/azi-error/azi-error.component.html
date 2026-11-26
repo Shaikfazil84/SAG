@@ -1,0 +1,572 @@
+<div class="azi-error-container" [ngClass]="{'fullscreen': isFullscreen}">
+<nz-tabset class="tabset" [nzTabBarExtraContent]="extraTemplate" (nzSelectedIndexChange)="onTabChange($event)">
+  <nz-tab nzTitle="Input">
+    <div nz-resizable nzBounds="window" [nzMinHeight]="26" [nzMaxHeight]="maxTableHeight" [style.height.px]="tableHeight"
+      (nzResize)="onTableResize($event)" class="resizable-table-container">
+      <nz-resize-handle nzDirection="bottom">
+        <div class="table-resize-handle"></div>
+      </nz-resize-handle>
+    <nz-table #virtualTable nzSize="small" [nzBordered]="true" [nzVirtualItemSize]="24"
+      [nzVirtualMinBufferPx]="720" [nzVirtualMaxBufferPx]="1440"
+      [nzData]="this._workbenchService.aziErrorFilteredData?.InputSurveys" [nzFrontPagination]="false"
+      [nzShowPagination]="false" [nzScroll]="{ x: '100%', y: tableHeight + 'px' }" (nzQueryParams)="sortTableData($event)"
+      nzTableLayout="fixed"
+      (keydown)="onKeyDown($event)">
+      <thead>
+        <tr cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="dropInputColumn($event)">
+          <th nzLeft nzWidth="45px" nzEllipsis (click)="selectAllRows()" [style.cursor]="'pointer'">Sl No</th>
+          <ng-container *ngFor="let header of headers.get('input'); let i = index">
+            <th *ngIf="header.Visible && i === 0" [nzLeft]="getColumnLeftPosition('input', i)" [nzWidth]="header.ColumnWidth"
+              [nzSortFn]="true" nzColumnKey="{{header.Variable}}" nz-resizable nzBounds="window" nzPreview
+              [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+              (nzResizeEnd)="onColumnResize($event, header.FriendlyName, 'input')" nzEllipsis>
+              <div class="drag-header-content">
+                {{ getDynamicHeaderName(header) }}
+                <span *ngIf="getUnitLabel(header) !== ''">({{ getUnitLabel(header) }})</span>
+              </div>
+              <nz-resize-handle nzDirection="right">
+                <div class="resize-trigger"></div>
+              </nz-resize-handle>
+            </th>
+            <th *ngIf="header.Visible && i > 0" cdkDrag [nzLeft]="getColumnLeftPosition('input', i)" [nzWidth]="header.ColumnWidth"
+              [nzSortFn]="true" nzColumnKey="{{header.Variable}}" nz-resizable nzBounds="window" nzPreview
+              [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+              (nzResizeEnd)="onColumnResize($event, header.FriendlyName, 'input')" nzEllipsis [style.cursor]="'move'">
+              <div class="drag-header-content">
+                {{ getDynamicHeaderName(header) }}
+                <span *ngIf="getUnitLabel(header) !== ''">({{ getUnitLabel(header) }})</span>
+              </div>
+              <div class="drag-placeholder" *cdkDragPlaceholder></div>
+              <nz-resize-handle nzDirection="right">
+                <div class="resize-trigger"></div>
+              </nz-resize-handle>
+            </th>
+          </ng-container>
+          <th nzWidth="auto"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-template nz-virtual-scroll let-data let-index="index">
+          <tr [class.selected]="isSelected(data, 'input')"
+            (mousedown)="onRowMouseDown($event, data, index, 'input', _workbenchService.aziErrorFilteredData?.InputSurveys)"
+            (mouseenter)="onRowMouseEnter($event, data, index, 'input', _workbenchService.aziErrorFilteredData?.InputSurveys)"
+            (click)="onSelectRow($event, data, index, 'input', _workbenchService.aziErrorFilteredData?.InputSurveys)"
+            (contextmenu)="onRightClick($event)">
+            <td nzLeft class="center" nzEllipsis>
+              {{ index + 1 }}
+            </td>
+             <ng-container *ngFor="let header of headers.get('input'); let i = index">
+                <td *ngIf="header.Visible" [nzLeft]="getColumnLeftPosition('input', i)" [ngClass]="setColorCode(data, header)" nzEllipsis>
+                 <ng-container>
+                    <span *ngIf="!header.RequiresUnitConversion">
+                      {{ getVariableValue(data, header.Variable, header.DecPlaces)}}
+                    </span>
+                    <span *ngIf="header.RequiresUnitConversion">
+                      <span>
+                        {{ formatValueNoCommas(
+                        (getRawVariableValue(data, header.Variable)
+                        | unitFromat:header.Variable:
+                        ((_workbenchService.selectedWellData.UnitSystem === 1) ? 'Metric' : 'English')
+                        | async),
+                        header
+                        ) }}
+                      </span>
+                    </span>
+                  </ng-container>
+                </td>
+              </ng-container>
+          </tr>
+        </ng-template>
+      </tbody>
+    </nz-table>
+    </div>
+  </nz-tab>
+
+  <nz-tab nzTitle="POS">
+    <ng-template nz-tab>
+      <div nz-resizable nzBounds="window" [nzMinHeight]="26" [nzMaxHeight]="maxTableHeight" [style.height.px]="posTableHeight"
+        (nzResize)="onPosTableResize($event)" class="resizable-table-container">
+        <nz-resize-handle nzDirection="bottom">
+          <div class="table-resize-handle"></div>
+        </nz-resize-handle>
+      <nz-table #virtualTable nzSize="small" [nzBordered]="true" [nzVirtualItemSize]="24"
+        [nzVirtualMinBufferPx]="720" [nzVirtualMaxBufferPx]="1440"
+        [nzData]="this._workbenchService.aziErrorFilteredData?.PositionDatas" [nzFrontPagination]="false"
+        [nzShowPagination]="false" [nzScroll]="{ x: '100%', y: posTableHeight + 'px' }" nzTableLayout="fixed"
+        (keydown)="onKeyDown($event)">
+        <thead>
+          <tr cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="dropPosColumn($event)">
+            <th nzLeft nzWidth="45px" nzEllipsis (click)="selectAllRows()" [style.cursor]="'pointer'">Sl No</th>
+            <ng-container *ngFor="let header of this.headers.get('pos'); let i = index">
+              <th *ngIf="header.Visible && i === 0" [nzLeft]="getColumnLeftPosition('pos', i)" [nzWidth]="header.ColumnWidth"
+                nz-resizable nzBounds="window" nzPreview
+                [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                (nzResizeEnd)="onColumnResize($event, header.FriendlyName, 'pos')" nzEllipsis>
+                <div class="drag-header-content">
+                  {{ getDynamicHeaderName(header) }}
+                  <span *ngIf="getUnitLabel(header) !== ''">({{ getUnitLabel(header) }})</span>
+                </div>
+                <nz-resize-handle nzDirection="right">
+                  <div class="resize-trigger"></div>
+                </nz-resize-handle>
+              </th>
+              <th *ngIf="header.Visible && i > 0" cdkDrag [nzLeft]="getColumnLeftPosition('pos', i)" [nzWidth]="header.ColumnWidth"
+                nz-resizable nzBounds="window" nzPreview
+                [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                (nzResizeEnd)="onColumnResize($event, header.FriendlyName, 'pos')" nzEllipsis [style.cursor]="'move'">
+                <div class="drag-header-content">
+                  {{ getDynamicHeaderName(header) }}
+                  <span *ngIf="getUnitLabel(header) !== ''">({{ getUnitLabel(header) }})</span>
+                </div>
+                <div class="drag-placeholder" *cdkDragPlaceholder></div>
+                <nz-resize-handle nzDirection="right">
+                  <div class="resize-trigger"></div>
+                </nz-resize-handle>
+              </th>
+            </ng-container>
+            <th nzWidth="auto"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-template nz-virtual-scroll let-pos let-index="index">
+            <tr [class.selected]="isSelected(pos, 'pos')"
+              (mousedown)="onRowMouseDown($event, pos, index, 'pos', _workbenchService.aziErrorFilteredData?.PositionDatas)"
+              (mouseenter)="onRowMouseEnter($event, pos, index, 'pos', _workbenchService.aziErrorFilteredData?.PositionDatas)"
+              (click)="onSelectRow($event, pos, index, 'pos', _workbenchService.aziErrorFilteredData?.PositionDatas)"
+              (contextmenu)="onRightClick($event)">
+              <td nzLeft class="center" nzEllipsis>
+                {{ index + 1 }}
+              </td>
+               <ng-container *ngFor="let header of headers.get('pos'); let i = index">
+                <td *ngIf="header.Visible" [nzLeft]="getColumnLeftPosition('pos', i)" [ngClass]="setColorCode(pos, header)" nzEllipsis>
+                 <ng-container>
+                    <span *ngIf="!header.RequiresUnitConversion">
+                      {{ getVariableValue(pos, header.Variable, header.DecPlaces)}}
+                    </span>
+                    <span *ngIf="header.RequiresUnitConversion">
+                      <span>
+                        {{ formatValueNoCommas(
+                        (getRawVariableValue(pos, header.Variable)
+                        | unitFromat:header.Variable:
+                        ((_workbenchService.selectedWellData.UnitSystem === 1) ? 'Metric' : 'English')
+                        | async),
+                        header
+                        ) }}
+                      </span>
+                    </span>
+                  </ng-container>
+                </td>
+              </ng-container>
+            </tr>
+          </ng-template>
+        </tbody>
+      </nz-table>
+      </div>
+    </ng-template>
+  </nz-tab>
+
+  <nz-tab nzTitle="LC">
+    <ng-template nz-tab>
+      <div nz-resizable nzBounds="window" [nzMinHeight]="26" [nzMaxHeight]="maxTableHeight" [style.height.px]="lcTableHeight"
+        (nzResize)="onLcTableResize($event)" class="resizable-table-container">
+        <nz-resize-handle nzDirection="bottom">
+          <div class="table-resize-handle"></div>
+        </nz-resize-handle>
+      <nz-table #virtualTable nzSize="small" [nzBordered]="true" [nzVirtualItemSize]="24"
+        [nzVirtualMinBufferPx]="720" [nzVirtualMaxBufferPx]="1440"
+        [nzData]="this._workbenchService.aziErrorFilteredData?.LCDatas" [nzFrontPagination]="false"
+        [nzShowPagination]="false" [nzScroll]="{ x: '100%', y: lcTableHeight + 'px' }" nzTableLayout="fixed"
+        (keydown)="onKeyDown($event)">
+        <thead>
+          <tr cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="dropLcColumn($event)">
+            <th nzLeft nzWidth="45px" nzEllipsis (click)="selectAllRows()" [style.cursor]="'pointer'">Sl No</th>
+            <ng-container *ngFor="let header of this.headers.get('lc'); let i = index">
+              <th *ngIf="header.Visible && i === 0" [nzLeft]="getColumnLeftPosition('lc', i)" [nzWidth]="header.ColumnWidth"
+                nz-resizable nzBounds="window" nzPreview
+                [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                (nzResizeEnd)="onColumnResize($event, header.FriendlyName, 'lc')" nzEllipsis>
+                <div class="drag-header-content">
+                  {{ getDynamicHeaderName(header) }}
+                  <span *ngIf="getUnitLabel(header) !== ''">({{ getUnitLabel(header) }})</span>
+                </div>
+                <nz-resize-handle nzDirection="right">
+                  <div class="resize-trigger"></div>
+                </nz-resize-handle>
+              </th>
+              <th *ngIf="header.Visible && i > 0" cdkDrag [nzLeft]="getColumnLeftPosition('lc', i)" [nzWidth]="header.ColumnWidth"
+                nz-resizable nzBounds="window" nzPreview
+                [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                (nzResizeEnd)="onColumnResize($event, header.FriendlyName, 'lc')" nzEllipsis [style.cursor]="'move'">
+                <div class="drag-header-content">
+                  {{ getDynamicHeaderName(header) }}
+                  <span *ngIf="getUnitLabel(header) !== ''">({{ getUnitLabel(header) }})</span>
+                </div>
+                <div class="drag-placeholder" *cdkDragPlaceholder></div>
+                <nz-resize-handle nzDirection="right">
+                  <div class="resize-trigger"></div>
+                </nz-resize-handle>
+              </th>
+            </ng-container>
+            <th nzWidth="auto"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-template nz-virtual-scroll let-lc let-index="index">
+            <tr [class.selected]="isSelected(lc, 'lc')"
+              (mousedown)="onRowMouseDown($event, lc, index, 'lc', _workbenchService.aziErrorFilteredData?.LCDatas)"
+              (mouseenter)="onRowMouseEnter($event, lc, index, 'lc', _workbenchService.aziErrorFilteredData?.LCDatas)"
+              (click)="onSelectRow($event, lc, index, 'lc', _workbenchService.aziErrorFilteredData?.LCDatas)"
+              (contextmenu)="onRightClick($event)">
+              <td nzLeft class="center" nzEllipsis>
+                {{ index + 1 }}
+              </td>
+              
+              <ng-container *ngFor="let header of headers.get('lc'); let i = index">
+                <td *ngIf="header.Visible" [nzLeft]="getColumnLeftPosition('lc', i)" [ngClass]="setColorCode(lc, header)" nzEllipsis>
+                 <ng-container>
+                    <span *ngIf="!header.RequiresUnitConversion">
+                      {{ getVariableValue(lc, header.Variable, header.DecPlaces)}}
+                    </span>
+                    <span *ngIf="header.RequiresUnitConversion">
+                      <span>
+                        {{ formatValueNoCommas(
+                        (getRawVariableValue(lc, header.Variable)
+                        | unitFromat:header.Variable:
+                        ((_workbenchService.selectedWellData.UnitSystem === 1) ? 'Metric' : 'English')
+                        | async),
+                        header
+                        ) }}
+                      </span>
+                    </span>
+                  </ng-container>
+                </td>
+              </ng-container>
+            </tr>
+          </ng-template>
+        </tbody>
+      </nz-table>
+      </div>
+    </ng-template>
+  </nz-tab>
+
+  <nz-tab nzTitle="SC">
+    <ng-template nz-tab>
+      <div nz-resizable nzBounds="window" [nzMinHeight]="26" [nzMaxHeight]="maxTableHeight" [style.height.px]="scTableHeight"
+        (nzResize)="onScTableResize($event)" class="resizable-table-container">
+        <nz-resize-handle nzDirection="bottom">
+          <div class="table-resize-handle"></div>
+        </nz-resize-handle>
+      <nz-table #virtualTable nzSize="small" [nzBordered]="true" [nzVirtualItemSize]="24"
+        [nzVirtualMinBufferPx]="720" [nzVirtualMaxBufferPx]="1440"
+        [nzData]="this._workbenchService.aziErrorFilteredData?.SCDatas" [nzFrontPagination]="false"
+        [nzShowPagination]="false" [nzScroll]="{ x: '100%', y: scTableHeight + 'px' }" nzTableLayout="fixed"
+        (keydown)="onKeyDown($event)">
+        <thead>
+          <tr cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="dropScColumn($event)">
+            <th nzLeft nzWidth="45px" nzEllipsis (click)="selectAllRows()" [style.cursor]="'pointer'">Sl No</th>
+            <ng-container *ngFor="let header of this.headers.get('sc'); let i = index">
+              <th *ngIf="header.Visible && i === 0" [nzLeft]="getColumnLeftPosition('sc', i)" [nzWidth]="header.ColumnWidth"
+                nz-resizable nzBounds="window" nzPreview
+                [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                (nzResizeEnd)="onColumnResize($event, header.FriendlyName, 'sc')" nzEllipsis>
+                <div class="drag-header-content">
+                  {{ getDynamicHeaderName(header) }}
+                  <span *ngIf="getUnitLabel(header) !== ''">({{ getUnitLabel(header) }})</span>
+                </div>
+                <nz-resize-handle nzDirection="right">
+                  <div class="resize-trigger"></div>
+                </nz-resize-handle>
+              </th>
+              <th *ngIf="header.Visible && i > 0" cdkDrag [nzLeft]="getColumnLeftPosition('sc', i)" [nzWidth]="header.ColumnWidth"
+                nz-resizable nzBounds="window" nzPreview
+                [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                (nzResizeEnd)="onColumnResize($event, header.FriendlyName, 'sc')" nzEllipsis [style.cursor]="'move'">
+                <div class="drag-header-content">
+                  {{ getDynamicHeaderName(header) }}
+                  <span *ngIf="getUnitLabel(header) !== ''">({{ getUnitLabel(header) }})</span>
+                </div>
+                <div class="drag-placeholder" *cdkDragPlaceholder></div>
+                <nz-resize-handle nzDirection="right">
+                  <div class="resize-trigger"></div>
+                </nz-resize-handle>
+              </th>
+            </ng-container>
+            <th nzWidth="auto"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-template nz-virtual-scroll let-sc let-index="index">
+            <tr [class.selected]="isSelected(sc, 'sc')"
+              (mousedown)="onRowMouseDown($event, sc, index, 'sc', _workbenchService.aziErrorFilteredData?.SCDatas)"
+              (mouseenter)="onRowMouseEnter($event, sc, index, 'sc', _workbenchService.aziErrorFilteredData?.SCDatas)"
+              (click)="onSelectRow($event, sc, index, 'sc', _workbenchService.aziErrorFilteredData?.SCDatas)"
+              (contextmenu)="onRightClick($event)">
+              <td nzLeft class="center" nzEllipsis>
+                {{ index + 1 }}
+              </td>
+                <ng-container *ngFor="let header of headers.get('sc'); let i = index">
+                <td *ngIf="header.Visible" [nzLeft]="getColumnLeftPosition('sc', i)" [ngClass]="setColorCode(sc, header)" nzEllipsis>
+                 <ng-container>
+                    <span *ngIf="!header.RequiresUnitConversion">
+                      {{ getVariableValue(sc, header.Variable, header.DecPlaces)}}
+                    </span>
+                    <span *ngIf="header.RequiresUnitConversion">
+                      <span>
+                        {{ formatValueNoCommas(
+                        (getRawVariableValue(sc, header.Variable)
+                        | unitFromat:header.Variable:
+                        ((_workbenchService.selectedWellData.UnitSystem === 1) ? 'Metric' : 'English')
+                        | async),
+                        header
+                        ) }}
+                      </span>
+                    </span>
+                  </ng-container>
+                </td>
+              </ng-container>
+            </tr>
+          </ng-template>
+        </tbody>
+      </nz-table>
+      </div>
+    </ng-template>
+  </nz-tab>
+
+  <nz-tab nzTitle="LCPE">
+    <ng-template nz-tab>
+      <div nz-resizable nzBounds="window" [nzMinHeight]="26" [nzMaxHeight]="maxTableHeight" [style.height.px]="lcpeTableHeight"
+        (nzResize)="onLcpeTableResize($event)" class="resizable-table-container">
+        <nz-resize-handle nzDirection="bottom">
+          <div class="table-resize-handle"></div>
+        </nz-resize-handle>
+      <nz-table #virtualTable nzSize="small" [nzBordered]="true" [nzVirtualItemSize]="24"
+        [nzVirtualMinBufferPx]="720" [nzVirtualMaxBufferPx]="1440"
+        [nzData]="this._workbenchService.aziErrorFilteredData?.LCPositionDatas" [nzFrontPagination]="false"
+        [nzShowPagination]="false" [nzScroll]="{ x: '100%', y: lcpeTableHeight + 'px' }" nzTableLayout="fixed"
+        (keydown)="onKeyDown($event)">
+        <thead>
+          <tr cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="dropLcpeColumn($event)">
+            <th nzLeft nzWidth="45px" nzEllipsis (click)="selectAllRows()" [style.cursor]="'pointer'">Sl No</th>
+            <ng-container *ngFor="let header of this.headers.get('lcpe'); let i = index">
+              <th *ngIf="header.Visible && i === 0" [nzLeft]="getColumnLeftPosition('lcpe', i)" [nzWidth]="header.ColumnWidth"
+                nz-resizable nzBounds="window" nzPreview
+                [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                (nzResizeEnd)="onColumnResize($event, header.FriendlyName, 'lcpe')" nzEllipsis>
+                <div class="drag-header-content">
+                  {{ getDynamicHeaderName(header) }}
+                  <span *ngIf="getUnitLabel(header) !== ''">({{ getUnitLabel(header) }})</span>
+                </div>
+                <nz-resize-handle nzDirection="right">
+                  <div class="resize-trigger"></div>
+                </nz-resize-handle>
+              </th>
+              <th *ngIf="header.Visible && i > 0" cdkDrag [nzLeft]="getColumnLeftPosition('lcpe', i)" [nzWidth]="header.ColumnWidth"
+                nz-resizable nzBounds="window" nzPreview
+                [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                (nzResizeEnd)="onColumnResize($event, header.FriendlyName, 'lcpe')" nzEllipsis [style.cursor]="'move'">
+                <div class="drag-header-content">
+                  {{ getDynamicHeaderName(header) }}
+                  <span *ngIf="getUnitLabel(header) !== ''">({{ getUnitLabel(header) }})</span>
+                </div>
+                <div class="drag-placeholder" *cdkDragPlaceholder></div>
+                <nz-resize-handle nzDirection="right">
+                  <div class="resize-trigger"></div>
+                </nz-resize-handle>
+              </th>
+            </ng-container>
+            <th nzWidth="auto"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-template nz-virtual-scroll let-lcpe let-index="index">
+            <tr [class.selected]="isSelected(lcpe, 'lcpe')"
+              (mousedown)="onRowMouseDown($event, lcpe, index, 'lcpe', _workbenchService.aziErrorFilteredData?.LCPositionDatas)"
+              (mouseenter)="onRowMouseEnter($event, lcpe, index, 'lcpe', _workbenchService.aziErrorFilteredData?.LCPositionDatas)"
+              (click)="onSelectRow($event, lcpe, index, 'lcpe', _workbenchService.aziErrorFilteredData?.LCPositionDatas)"
+              (contextmenu)="onRightClick($event)">
+              <td nzLeft class="center" nzEllipsis>
+                {{ index + 1 }}
+              </td>
+                <ng-container *ngFor="let header of headers.get('lcpe'); let i = index">
+                <td *ngIf="header.Visible" [nzLeft]="getColumnLeftPosition('lcpe', i)" [ngClass]="setColorCode(lcpe, header)" nzEllipsis>
+                 <ng-container>
+                    <span *ngIf="!header.RequiresUnitConversion">
+                      {{ getVariableValue(lcpe, header.Variable, header.DecPlaces)}}
+                    </span>
+                    <span *ngIf="header.RequiresUnitConversion">
+                      <span>
+                        {{ formatValueNoCommas(
+                        (getRawVariableValue(lcpe, header.Variable)
+                        | unitFromat:header.Variable:
+                        ((_workbenchService.selectedWellData.UnitSystem === 1) ? 'Metric' : 'English')
+                        | async),
+                        header
+                        ) }}
+                      </span>
+                    </span>
+                  </ng-container>
+                </td>
+              </ng-container>
+            </tr>
+          </ng-template>
+        </tbody>
+      </nz-table>
+      </div>
+    </ng-template>
+  </nz-tab>
+
+  <nz-tab nzTitle="SCPE">
+    <ng-template nz-tab>
+      <div nz-resizable nzBounds="window" [nzMinHeight]="26" [nzMaxHeight]="maxTableHeight" [style.height.px]="scpeTableHeight"
+        (nzResize)="onScpeTableResize($event)" class="resizable-table-container">
+        <nz-resize-handle nzDirection="bottom">
+          <div class="table-resize-handle"></div>
+        </nz-resize-handle>
+      <nz-table #virtualTable nzSize="small" [nzBordered]="true" [nzVirtualItemSize]="24"
+        [nzVirtualMinBufferPx]="720" [nzVirtualMaxBufferPx]="1440"
+        [nzData]="this._workbenchService.aziErrorFilteredData?.SCPositionDatas" [nzFrontPagination]="false"
+        [nzShowPagination]="false" [nzScroll]="{ x: '100%', y: scpeTableHeight + 'px' }" nzTableLayout="fixed"
+        (keydown)="onKeyDown($event)">
+        <thead>
+          <tr cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="dropScpeColumn($event)">
+            <th nzLeft nzWidth="45px" nzEllipsis (click)="selectAllRows()" [style.cursor]="'pointer'">Sl No</th>
+            <ng-container *ngFor="let header of this.headers.get('scpe'); let i = index">
+              <th *ngIf="header.Visible && i === 0" [nzLeft]="getColumnLeftPosition('scpe', i)" [nzWidth]="header.ColumnWidth"
+                nz-resizable nzBounds="window" nzPreview
+                [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                (nzResizeEnd)="onColumnResize($event, header.FriendlyName, 'scpe')" nzEllipsis>
+                <div class="drag-header-content">
+                  {{ getDynamicHeaderName(header) }}
+                  <span *ngIf="getUnitLabel(header) !== ''">({{ getUnitLabel(header) }})</span>
+                </div>
+                <nz-resize-handle nzDirection="right">
+                  <div class="resize-trigger"></div>
+                </nz-resize-handle>
+              </th>
+              <th *ngIf="header.Visible && i > 0" cdkDrag [nzLeft]="getColumnLeftPosition('scpe', i)" [nzWidth]="header.ColumnWidth"
+                nz-resizable nzBounds="window" nzPreview
+                [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                (nzResizeEnd)="onColumnResize($event, header.FriendlyName, 'scpe')" nzEllipsis [style.cursor]="'move'">
+                <div class="drag-header-content">
+                  {{ getDynamicHeaderName(header) }}
+                  <span *ngIf="getUnitLabel(header) !== ''">({{ getUnitLabel(header) }})</span>
+                </div>
+                <div class="drag-placeholder" *cdkDragPlaceholder></div>
+                <nz-resize-handle nzDirection="right">
+                  <div class="resize-trigger"></div>
+                </nz-resize-handle>
+              </th>
+            </ng-container>
+            <th nzWidth="auto"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-template nz-virtual-scroll let-scpe let-index="index">
+            <tr [class.selected]="isSelected(scpe, 'scpe')"
+              (mousedown)="onRowMouseDown($event, scpe, index, 'scpe', _workbenchService.aziErrorFilteredData?.SCPositionDatas)"
+              (mouseenter)="onRowMouseEnter($event, scpe, index, 'scpe', _workbenchService.aziErrorFilteredData?.SCPositionDatas)"
+              (click)="onSelectRow($event, scpe, index, 'scpe', _workbenchService.aziErrorFilteredData?.SCPositionDatas)"
+              (contextmenu)="onRightClick($event)">
+              <td nzLeft class="center" nzEllipsis>
+                {{ index + 1 }}
+              </td>
+                <ng-container *ngFor="let header of headers.get('scpe'); let i = index">
+                <td *ngIf="header.Visible" [nzLeft]="getColumnLeftPosition('scpe', i)" [ngClass]="setColorCode(scpe, header)" nzEllipsis>
+                 <ng-container>
+                    <span *ngIf="!header.RequiresUnitConversion">
+                      {{ getVariableValue(scpe, header.Variable, header.DecPlaces)}}
+                    </span>
+                    <span *ngIf="header.RequiresUnitConversion">
+                      <span>
+                        {{ formatValueNoCommas(
+                        (getRawVariableValue(scpe, header.Variable)
+                        | unitFromat:header.Variable:
+                        ((_workbenchService.selectedWellData.UnitSystem === 1) ? 'Metric' : 'English')
+                        | async),
+                        header
+                        ) }}
+                      </span>
+                    </span>
+                  </ng-container>
+                </td>
+              </ng-container>
+            </tr>
+          </ng-template>
+        </tbody>
+      </nz-table>
+    </div>
+    </ng-template>
+  </nz-tab>
+
+</nz-tabset>
+</div>
+
+<ng-template #extraTemplate>
+  <div style="margin-right: 15px; display: flex; gap: 8px;">
+    <button nz-button nzType="primary" [nzSize]="'small'" (click)="toggleFullscreen()" [title]="isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'">
+      <span nz-icon [nzType]="isFullscreen ? 'compress' : 'expand'" nzTheme="outline"></span>
+    </button>
+    <button nz-button nzType="primary" [nzSize]="'small'" title="Column Options"
+      (click)="onSettingsColumns()"><span nz-icon nzType="setting" nzTheme="outline"></span></button>
+  </div>
+</ng-template>
+
+
+<!-- Menus -->
+<ul nz-menu *ngIf="showMenu && selectedData['input'].length > 0" [style.left.px]="menuPosition.x"
+  [style.top.px]="menuPosition.y" style="position: absolute;" class="right-menu">
+  <li nz-menu-item (click)="onCopy(selectedData['input'])">Copy</li>
+  <li nz-menu-item (click)="onCopyPrecision(selectedData['input'])">Full Precision Copy</li>
+</ul>
+
+<ul nz-menu *ngIf="showMenu && selectedData['pos'].length > 0" [style.left.px]="menuPosition.x"
+  [style.top.px]="menuPosition.y" style="position: absolute;" class="right-menu">
+  <li nz-menu-item (click)="onCopy(selectedData['pos'])">Copy</li>
+  <li nz-menu-item (click)="onCopyPrecision(selectedData['pos'])">Full Precision Copy</li>
+</ul>
+
+<ul nz-menu *ngIf="showMenu && selectedData['lc'].length > 0" [style.left.px]="menuPosition.x"
+  [style.top.px]="menuPosition.y" style="position: absolute;" class="right-menu">
+  <li nz-menu-item (click)="onCopy(selectedData['lc'])">Copy</li>
+  <li nz-menu-item (click)="onCopyPrecision(selectedData['lc'])">Full Precision Copy</li>
+</ul>
+
+<ul nz-menu *ngIf="showMenu && selectedData['sc'].length > 0" [style.left.px]="menuPosition.x"
+  [style.top.px]="menuPosition.y" style="position: absolute;" class="right-menu">
+  <li nz-menu-item (click)="onCopy(selectedData['sc'])">Copy</li>
+  <li nz-menu-item (click)="onCopyPrecision(selectedData['sc'])">Full Precision Copy</li>
+</ul>
+<ul nz-menu *ngIf="showMenu && selectedData['scpe'].length > 0" [style.left.px]="menuPosition.x"
+  [style.top.px]="menuPosition.y" style="position: absolute;" class="right-menu">
+  <li nz-menu-item (click)="onCopy(selectedData['scpe'])">Copy</li>
+  <li nz-menu-item (click)="onCopyPrecision(selectedData['scpe'])">Full Precision Copy</li>
+</ul>
+
+<ul nz-menu *ngIf="showMenu && selectedData['lcpe'].length > 0" [style.left.px]="menuPosition.x"
+  [style.top.px]="menuPosition.y" style="position: absolute;" class="right-menu">
+  <li nz-menu-item (click)="onCopy(selectedData['lcpe'])">Copy</li>
+  <li nz-menu-item (click)="onCopyPrecision(selectedData['lcpe'])">Full Precision Copy</li>
+</ul>
+
+<!-- Column Options Modal -->
+<nz-modal appDraggableModal [(nzVisible)]="isColumnOptionsModalVisible" nzTitle="Column Options" nzMask="false"
+  (nzOnCancel)="onCancelColumnOptions()">
+  <div *nzModalContent class="transfer-check">
+    <nz-transfer *ngIf="usersList?.length > 0" [nzDataSource]="usersList" [nzTitles]="['Available', 'Selected']"
+      [nzDisabled]="disabled" [nzShowSearch]="showSearch" (nzChange)="change($event)" class="transfer-check"
+      nzSearchPlaceholder="Search Here" [nzFilterOption]="filterOption">
+    </nz-transfer>
+
+    <div style="margin-top: 8px;">
+      <nz-switch [(ngModel)]="showSearch" (ngModelChange)="onSearchToggleChange($event)" nzCheckedChildren="Show Search"
+        nzUnCheckedChildren="Show Search"></nz-switch>
+    </div>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="default" class="default" [disabled]="!isMainTransferListModified()"
+      [class.disabled-red]="!isMainTransferListModified()"
+      (click)="isMainTransferListModified() && defaultColumnOptions()">Default</button>
+    <button nz-button nzType="primary" (click)="onSubmitColumOptions()">Ok</button>
+    <button nz-button nzType="default" (click)="onCancelColumnOptions()">Cancel</button>
+  </div>
+</nz-modal>

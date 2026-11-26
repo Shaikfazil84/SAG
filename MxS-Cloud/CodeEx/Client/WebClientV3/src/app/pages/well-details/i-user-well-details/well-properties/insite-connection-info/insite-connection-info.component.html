@@ -1,0 +1,17 @@
+<nz-form-item>
+  <nz-form-label [nzSpan]="12" nzLabelAlign="left">Field ADI Server</nz-form-label>
+  <nz-form-control [nzSpan]="12">
+    <input nz-input [(ngModel)]="this._internalUserCommonService.selectedWellDataForInternalUser.FieldName"
+      nzSize="small" disabled="true" />
+  </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+  <nz-form-label [nzSpan]="12" nzLabelAlign="left">Import ADI Server</nz-form-label>
+  <nz-form-control [nzSpan]="12">
+    <input nz-input nzSize="small"
+      (focusout)="onFocusImportADIServer(_internalUserCommonService.selectedWellDataForInternalUser.Id)"
+      [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.ImportADIServer"
+      [disabled]="_internalUserCommonService.isWellPropertiesLocked()" />
+  </nz-form-control>
+</nz-form-item>

@@ -1,0 +1,247 @@
+<div>
+    <form nz-form [formGroup]="runPropertiesForm" >
+        <ul *ngIf="contextMenuVisible"  
+    class="custom-context-menu"
+    [ngStyle]="{ top: contextMenuPosition.y + 'px', left: contextMenuPosition.x + 'px' }">
+  <li (click)="cutText()">Cut <span>Ctrl+X</span></li>
+  <li (click)="copyText()">Copy <span>Ctrl+C</span></li>
+  <li (click)="pasteText()">Paste <span>Ctrl+V</span></li>
+</ul>
+
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">End Of Data</nz-form-label>
+            <nz-form-control [nzSpan]="14" [ngClass]="{'checkbox-dirty': isFieldDirty('ShowEnd')}">
+                <label nz-checkbox formControlName="ShowEnd"></label>
+              
+            </nz-form-control>
+        </nz-form-item>
+    
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Run Number</nz-form-label>
+            <nz-form-control [nzSpan]="14" [nzErrorTip]="runNumbErrorTpl" [ngClass]="{'field-dirty': isFieldDirty('RunNumber')}">
+                <input nz-input formControlName="RunNumber" (contextmenu)="onRightClick($event)" type="number" (input)="updateFormValue('RunNumber')" (change)="runPropertiesForm.get('RunNumber')?.valid && _internalUserCommonService.updateEditedWellStatus()"/>
+                <ng-template #runNumbErrorTpl let-control>
+                    <ng-container *ngIf="control.hasError('required')">Run number is required</ng-container>
+                    <ng-container *ngIf="control.hasError('min')">Run number must be positive</ng-container>
+                    <ng-container *ngIf="control.hasError('duplicated')">Only one primary and one secondary per run is allowed</ng-container>
+                </ng-template>
+            </nz-form-control>
+        </nz-form-item>
+    
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Serial Number</nz-form-label>
+            <nz-form-control [nzSpan]="14" [nzErrorTip]="serialNumbErrorTpl" [ngClass]="{'field-dirty': isFieldDirty('SerialNumber')}">
+                <input nz-input formControlName="SerialNumber" (contextmenu)="onRightClick($event)" (input)="updateFormValue('SerialNumber')" (change)= "_internalUserCommonService.updateEditedWellStatus()" />
+                <ng-template #serialNumbErrorTpl let-control>
+                    <ng-container *ngIf="control.hasError('required')">Serial number is required</ng-container>
+                    <ng-container *ngIf="control.hasError('duplicated')">Serial number already exits</ng-container>
+                </ng-template>
+            </nz-form-control>
+        </nz-form-item>
+    
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Tool Type</nz-form-label>
+            <nz-form-control [nzSpan]="14" [ngClass]="{'field-dirty': isFieldDirty('ToolType')}">
+                <nz-select formControlName="ToolType"  (ngModelChange)="updateFormValueAndMarkEdited('ToolType')">
+                    <nz-option *ngFor="let item of toolTypeOptions | enumKeyValueList" [nzValue]="item.index"
+                        [nzLabel]="item.name">
+                    </nz-option>
+                </nz-select>
+            </nz-form-control>
+        </nz-form-item>
+    
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">P or S</nz-form-label>
+            <nz-form-control [nzSpan]="14" [nzErrorTip]="pOrsErrorTpl" [ngClass]="{'field-dirty': isFieldDirty('PrimaryOrSecondary')}">
+                <nz-select formControlName="PrimaryOrSecondary"  (ngModelChange)="updateFormValueAndMarkEdited('PrimaryOrSecondary')">
+                    <nz-option *ngFor="let item of primaryOrSecondaryOptions | enumKeyValueList | alphabeticalSort:'name'" [nzValue]="item.index"
+                        [nzLabel]="item.name">
+                    </nz-option>
+                </nz-select>
+                <ng-template #pOrsErrorTpl let-control>
+                    <ng-container *ngIf="control.hasError('duplicated')">P or S</ng-container>
+                </ng-template>
+            </nz-form-control>
+        </nz-form-item>
+    
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Sag Correction Level</nz-form-label>
+            <nz-form-control [nzSpan]="14" [ngClass]="{'field-dirty': isFieldDirty('SagCorrectionLevel')}">
+                <nz-select formControlName="SagCorrectionLevel"  (ngModelChange)="updateFormValueAndMarkEdited('SagCorrectionLevel')">
+                    <nz-option *ngFor="let item of sagCorrectionLevelOptions | enumKeyValueList | alphabeticalSort:'name'" [nzValue]="item.index"
+                        [nzLabel]="item.name">
+                    </nz-option>
+                </nz-select>
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Start Time</nz-form-label>
+            <nz-form-control [nzSpan]="14" >
+                <nz-date-picker formControlName="StartTime"  (ngModelChange)="updateFormValueAndMarkEdited('StartTime')" nzShowTime nzFormat="dd-MMM-yy HH:mm:ss"></nz-date-picker>
+            </nz-form-control>
+        </nz-form-item>
+    
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">End Time</nz-form-label>
+            <nz-form-control [nzSpan]="14" >
+                <nz-date-picker formControlName="EndTime"  (ngModelChange)="updateFormValueAndMarkEdited('EndTime')" nzShowTime nzFormat="dd-MMM-yy HH:mm:ss"></nz-date-picker>
+            </nz-form-control>
+        </nz-form-item>
+    
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Start Depth</nz-form-label>
+            <nz-form-control [nzSpan]="14" nzErrorTip="Input value required" [ngClass]="{'field-dirty': isFieldDirty('StartDepth')}">
+                <nz-input-group nzAddOnAfter="{{_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 0 ? 'ft' : 'm'}}">
+                    <input nz-input formControlName="StartDepth"  (contextmenu)="onRightClick($event)" (change)= "_internalUserCommonService.updateEditedWellStatus()" type="number" (blur)="setpreviousValueEmpty('StartDepth');formatToDecimal('StartDepth');" 
+                     (input)="updateFormValue('StartDepth')"/>
+
+                </nz-input-group>
+            </nz-form-control>
+        </nz-form-item>
+    
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">End Depth</nz-form-label>
+            <nz-form-control [nzSpan]="14" [nzErrorTip]="endDepthErrorTpl" [ngClass]="{'field-dirty': isFieldDirty('EndDepth')}">
+                <nz-input-group nzAddOnAfter="{{_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 0 ? 'ft' : 'm'}}">                 
+                    <input nz-input formControlName="EndDepth" (contextmenu)="onRightClick($event)" (change)= "_internalUserCommonService.updateEditedWellStatus()" 
+                    (input)="updateFormValue('EndDepth')" (blur)="setpreviousValueEmpty('EndDepth');formatToDecimal('EndDepth');" />
+                </nz-input-group>
+                <ng-template #endDepthErrorTpl let-control>
+                    <ng-container *ngIf="control.hasError('required')">Input value required</ng-container>
+                </ng-template>
+            </nz-form-control>
+            </nz-form-item>
+    
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Non Mag Above</nz-form-label>
+            <nz-form-control [nzSpan]="14" nzErrorTip="Input value required" [ngClass]="{'field-dirty': isFieldDirty('NonMagAboveSensor')}">
+                <nz-input-group nzAddOnAfter="{{_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 0 ? 'ft' : 'm'}}">
+                    <input nz-input formControlName="NonMagAboveSensor" (contextmenu)="onRightClick($event)" (change)= "_internalUserCommonService.updateEditedWellStatus()" type="number" (blur)="setpreviousValueEmpty('NonMagAboveSensor');formatToDecimal('NonMagAboveSensor')" 
+                    (input)="updateFormValue('NonMagAboveSensor')"/>
+                </nz-input-group>
+            </nz-form-control>
+        </nz-form-item>
+    
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Non Mag Below</nz-form-label>
+            <nz-form-control [nzSpan]="14" nzErrorTip="Input value required" [ngClass]="{'field-dirty': isFieldDirty('NonMagBelowSensor')}">
+                <nz-input-group nzAddOnAfter="{{_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 0 ? 'ft' : 'm'}}">
+                    <input nz-input formControlName="NonMagBelowSensor" (contextmenu)="onRightClick($event)" (change)= "_internalUserCommonService.updateEditedWellStatus()" type="number" (blur)="setpreviousValueEmpty('NonMagBelowSensor');formatToDecimal('NonMagBelowSensor')" 
+                    (input)="updateFormValue('NonMagBelowSensor')"/>
+                </nz-input-group>
+            </nz-form-control>
+        </nz-form-item>
+    
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Distance To Bit</nz-form-label>
+            <nz-form-control [nzSpan]="14" nzErrorTip="Input value required" [ngClass]="{'field-dirty': isFieldDirty('DistanceToBit')}">
+                <nz-input-group nzAddOnAfter="{{_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 0 ? 'ft' : 'm'}}">
+                    <input nz-input formControlName="DistanceToBit" (contextmenu)="onRightClick($event)"  (change)= "_internalUserCommonService.updateEditedWellStatus()" type="number" (blur)="setpreviousValueEmpty('DistanceToBit');formatToDecimal('DistanceToBit')" 
+                    (input)="updateFormValue('DistanceToBit')"/>
+                </nz-input-group>
+            </nz-form-control>
+        </nz-form-item>
+    
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Toolface Offset</nz-form-label>
+            <nz-form-control [nzSpan]="14" nzErrorTip="Input value required" [ngClass]="{'field-dirty': isFieldDirty('ToolfaceOffset')}">
+                <nz-input-group nzAddOnAfter="°">
+                    <input nz-input formControlName="ToolfaceOffset" (contextmenu)="onRightClick($event)" (change)= "_internalUserCommonService.updateEditedWellStatus()" type="number" (blur)="setpreviousValueEmpty('ToolfaceOffset');formatToDecimal('ToolfaceOffset',2)" 
+                    (input)="updateFormValue('ToolfaceOffset')"/>
+                </nz-input-group>
+            </nz-form-control>
+        </nz-form-item>
+    
+        <div class="heading"> Import Delta Limits </div>
+    
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Inclination: +/-</nz-form-label>
+            <nz-form-control [nzSpan]="14" [ngClass]="{'field-dirty': isFieldDirty('InclinationTolerance')}">
+                <nz-input-group nzAddOnAfter="°">
+                    <input nz-input formControlName="InclinationTolerance" (contextmenu)="onRightClick($event)"  (change)= "_internalUserCommonService.updateEditedWellStatus()" type="number" (blur)="setpreviousValueEmpty('InclinationTolerance');formatToDecimal('InclinationTolerance',2)" 
+                    (input)="updateFormValue('InclinationTolerance')"/>
+                </nz-input-group>
+            </nz-form-control>
+        </nz-form-item>
+    
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Azimuth(Long Collar): +/-</nz-form-label>
+            <nz-form-control [nzSpan]="14" [ngClass]="{'field-dirty': isFieldDirty('AzimuthLongCollarTolerance')}">
+                <nz-input-group nzAddOnAfter="°">
+                    <input nz-input formControlName="AzimuthLongCollarTolerance" (contextmenu)="onRightClick($event)" (change)= "_internalUserCommonService.updateEditedWellStatus()" type="number" (blur)="setpreviousValueEmpty('AzimuthLongCollarTolerance');formatToDecimal('AzimuthLongCollarTolerance',2)" 
+                    (input)="updateFormValue('AzimuthLongCollarTolerance')"/>
+                </nz-input-group>
+            </nz-form-control>
+        </nz-form-item>
+    
+        <div class="heading"> Comments </div>
+    
+        <nz-form-item>
+            <nz-form-control [nzSpan]="24" [ngClass]="{'field-dirty': isFieldDirty('Comments')}">
+                <textarea rows="5" nz-input formControlName="Comments"  (change)= "_internalUserCommonService.updateEditedWellStatus()" (change)="updateFormValue('Comments')"></textarea>
+            </nz-form-control>
+        </nz-form-item>
+        
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Pending Review</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+                <label nz-checkbox formControlName="IsPending" (contextmenu)="onRightClick($event)" (change)= "_internalUserCommonService.updateEditedWellStatus()" (change)="updateFormValue('IsPending')"></label>
+            </nz-form-control>
+        </nz-form-item>
+    </form>
+
+    <!-- IFS Config Section -->
+    <div class="ifs-config-wrap">
+      <div class="ifs-config-header">IFS Config</div>
+      <ng-container *ngIf="!isLoadingIfsConfig">
+        <ng-container *ngIf="ifsSessionConfig; else noIfsConfig">
+          <form nz-form [formGroup]="ifsConfigForm">
+            <nz-form-item>
+              <nz-form-label [nzSpan]="10" nzLabelAlign="left">Inc Diff Limit</nz-form-label>
+              <nz-form-control [nzSpan]="14" [nzValidateStatus]="ifsConfigForm.get('IncDiffLimit')" nzErrorTip="Must be > 0">
+                <input nz-input formControlName="IncDiffLimit" type="number" (input)="onIfsConfigChange()" />
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+              <nz-form-label [nzSpan]="10" nzLabelAlign="left">Depth Increment</nz-form-label>
+              <nz-form-control [nzSpan]="14" [nzValidateStatus]="ifsConfigForm.get('DepthIncrement')" nzErrorTip="Must be between 0 and {{ maxDepthLimit }}">
+                <nz-input-group nzAddOnAfter="{{_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 0 ? 'ft' : 'm'}}">
+                <input nz-input formControlName="DepthIncrement" type="number" min="0" [attr.max]="maxDepthLimit" (input)="onIfsConfigChange()" />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+              <nz-form-label [nzSpan]="10" nzLabelAlign="left">Min N Meas</nz-form-label>
+              <nz-form-control [nzSpan]="14" [nzValidateStatus]="ifsConfigForm.get('MinNMeas')" nzErrorTip="Must be ≥ 1">
+                <input nz-input formControlName="MinNMeas" type="number" (input)="onIfsConfigChange()" />
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+              <nz-form-label [nzSpan]="10" nzLabelAlign="left">Start Depth</nz-form-label>
+              <nz-form-control [nzSpan]="14" [nzValidateStatus]="ifsConfigForm.get('StartDepth')" nzErrorTip="Must be between 0 and {{ maxDepthLimit }}">
+                <nz-input-group nzAddOnAfter="{{_internalUserCommonService.selectedWellDataForInternalUser.UnitSystem === 0 ? 'ft' : 'm'}}">
+                    <input nz-input formControlName="StartDepth" type="number" min="0" [attr.max]="maxDepthLimit" (input)="onIfsConfigChange()" />
+                </nz-input-group>
+              </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+              <nz-form-label [nzSpan]="10" nzLabelAlign="left">Tie MWD</nz-form-label>
+              <nz-form-control [nzSpan]="14">
+                <span nz-tooltip [nzTooltipTitle]="ifsSessionConfig?.HasDefinitive === false ? 'No Definitive surveys exist in this run' : ''">
+                  <label nz-checkbox formControlName="TieMWD" (ngModelChange)="onTieMwdChange()"></label>
+                </span>
+              </nz-form-control>
+            </nz-form-item>
+          </form>
+        </ng-container>
+        <ng-template #noIfsConfig>
+          <div class="ifs-no-data">No IFS session found for this run</div>
+        </ng-template>
+      </ng-container>
+    </div>
+</div>

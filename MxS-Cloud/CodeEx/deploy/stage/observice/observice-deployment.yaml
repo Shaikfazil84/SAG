@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: observice
+  labels:
+    app: observice
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: observice
+  template:
+    metadata:
+      labels:
+        app: observice
+    spec:
+      containers:
+      - image: sdscmndevcr.azurecr.io/maxsurvey/observice:latest
+        imagePullPolicy: Always
+        name: observice
+        resources: 
+          limits:
+            cpu: 2
+            memory: 4Gi
+          requests:
+            cpu: 1
+            memory: 2Gi
+        envFrom:
+        - configMapRef:
+            name: mxs-stg-config
+      nodeSelector:
+          kubernetes.azure.com/agentpool: system
+      restartPolicy: Always
+      imagePullSecrets:
+      - name: ips

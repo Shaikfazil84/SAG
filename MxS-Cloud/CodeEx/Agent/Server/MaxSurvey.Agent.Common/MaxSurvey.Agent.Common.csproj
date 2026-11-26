@@ -1,0 +1,540 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{5FAA8D73-0F56-4F33-87EF-9872121B7F04}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MaxSurvey.Agent.Common</RootNamespace>
+    <AssemblyName>MaxSurvey.Agent.Common</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ClassAdi.Net, Version=5000.9.7.1016, Culture=neutral, PublicKeyToken=b3c5b4a7e0c84c2b, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>3rdParty\ClassAdi.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Authentication.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Authentication.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Authentication.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Authorization, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Authorization.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Authorization.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Authorization.Policy, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Authorization.Policy.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Authorization.Policy.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Connections.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Connections.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Connections.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Hosting.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Hosting.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Hosting.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Hosting.Server.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Hosting.Server.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Hosting.Server.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Connections, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.Connections.1.1.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.Connections.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Connections.Common, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.Connections.Common.1.1.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.Connections.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Extensions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.Extensions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Features, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.Features.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.Features.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Routing, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Routing.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Routing.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Routing.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Routing.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.Routing.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.SignalR, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.SignalR.1.1.0\lib\netstandard2.0\Microsoft.AspNetCore.SignalR.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.SignalR.Common, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.SignalR.Common.1.1.0\lib\netstandard2.0\Microsoft.AspNetCore.SignalR.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.SignalR.Core, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.SignalR.Core.1.1.0\lib\netstandard2.0\Microsoft.AspNetCore.SignalR.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.SignalR.Protocols.Json, Version=1.1.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.SignalR.Protocols.Json.1.1.0\lib\netstandard2.0\Microsoft.AspNetCore.SignalR.Protocols.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.WebSockets, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.WebSockets.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.WebSockets.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.WebUtilities, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.WebUtilities.2.2.0\lib\netstandard2.0\Microsoft.AspNetCore.WebUtilities.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Configuration.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Configuration.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.FileProviders.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.FileProviders.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.Extensions.FileProviders.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Hosting.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Hosting.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Hosting.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Logging.Abstractions.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.ObjectPool, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.ObjectPool.2.2.0\lib\netstandard2.0\Microsoft.Extensions.ObjectPool.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Options, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Options.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Options.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Primitives, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Primitives.2.2.0\lib\netstandard2.0\Microsoft.Extensions.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Net.Http.Headers, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Net.Http.Headers.2.2.0\lib\netstandard2.0\Microsoft.Net.Http.Headers.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Prism, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>3rdParty\Microsoft.Practices.Prism.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL" />
+    <Reference Include="RestSharp, Version=106.6.9.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
+      <HintPath>..\packages\RestSharp.106.6.9\lib\net452\RestSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Serilog, Version=2.0.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
+      <HintPath>..\packages\Serilog.3.0.1\lib\net471\Serilog.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Annotations, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ComponentModel.Annotations.4.5.0\lib\net461\System.ComponentModel.Annotations.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.IO.Pipelines, Version=4.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Pipelines.4.5.2\lib\netstandard2.0\System.IO.Pipelines.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.WebSockets.WebSocketProtocol, Version=4.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Net.WebSockets.WebSocketProtocol.4.5.1\lib\netstandard2.0\System.Net.WebSockets.WebSocketProtocol.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security.Principal.Windows, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Principal.Windows.4.5.0\lib\net461\System.Security.Principal.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encodings.Web, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.4.5.0\lib\netstandard2.0\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Channels, Version=4.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Channels.4.5.0\lib\netstandard2.0\System.Threading.Channels.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.1\lib\netstandard2.0\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BroadcastHub\RealtimeServiceHub.cs" />
+    <Compile Include="BroadcastHub\ServerRealtimeService.cs" />
+    <Compile Include="Configuration\ApiConfigSettings.cs" />
+    <Compile Include="Configuration\ApiServerSettings.cs" />
+    <Compile Include="Configuration\ConfigurationProvider.cs" />
+    <Compile Include="Configuration\EmailSettings.cs" />
+    <Compile Include="Constants\IfsConstants.cs" />
+    <Compile Include="Constants\MaxSurveyApiEndPointConstants.cs" />
+    <Compile Include="Constants\MaxSurveyConstants.cs" />
+    <Compile Include="Constants\MxSASAConstants.cs" />
+    <Compile Include="Constants\MxSASAParameterCostants.cs" />
+    <Compile Include="Constants\MxSCommonCalculationConstant.cs" />
+    <Compile Include="Constants\MxSConstant.cs" />
+    <Compile Include="Constants\MxSConstants.cs" />
+    <Compile Include="Constants\MxSDoubleExtensionsConstants.cs" />
+    <Compile Include="Constants\MxSDynamicQCParameterHelperConstants.cs" />
+    <Compile Include="Constants\MxSObservatoryConstant.cs" />
+    <Compile Include="Constants\MxSSurveyVariableConstant.cs" />
+    <Compile Include="Constants\ObservatoryConstant.cs" />
+    <Compile Include="Constants\OdisseusToolCodeConstants.cs" />
+    <Compile Include="Constants\Routes\HealthRouteConstants.cs" />
+    <Compile Include="Constants\Routes\MxSWebAppEndPointConstants.cs" />
+    <Compile Include="Constants\Routes\RouteMapConstants.cs" />
+    <Compile Include="Constants\Routes\VersionRouteConstants.cs" />
+    <Compile Include="Constants\TimeConstants.cs" />
+    <Compile Include="Enums\DataChangeEnum.cs" />
+    <Compile Include="Enums\MxS3MWDActionType.cs" />
+    <Compile Include="Enums\MxSApiMode.cs" />
+    <Compile Include="Enums\MxSASAModeEnum.cs" />
+    <Compile Include="Enums\MxSASAStatusEnum.cs" />
+    <Compile Include="Enums\MxSAziErrorCazandraSolution.cs" />
+    <Compile Include="Enums\MxSAziErrorSurveySource.cs" />
+    <Compile Include="Enums\MxSAzimuthTypeEnum.cs" />
+    <Compile Include="Enums\MxSBiasSymmetric.cs" />
+    <Compile Include="Enums\MxSCalculationType.cs" />
+    <Compile Include="Enums\MxSCartesianCordsUnitOptions.cs" />
+    <Compile Include="Enums\MxSCazandraMagneticValsType.cs" />
+    <Compile Include="Enums\MxSCazandraSolution.cs" />
+    <Compile Include="Enums\MxSDepthStation.cs" />
+    <Compile Include="Enums\MxSDynamicQCModes.cs" />
+    <Compile Include="Enums\MxSErrorModel.cs" />
+    <Compile Include="Enums\MxSFormatType.cs" />
+    <Compile Include="Enums\MxSGeodeticScaleFactorEnum.cs" />
+    <Compile Include="Enums\MxSHealthStatusEnum.cs" />
+    <Compile Include="Enums\MxSIcarusSolution.cs" />
+    <Compile Include="Enums\MxSIFR1WaypointMode.cs" />
+    <Compile Include="Enums\MxSIfsInputMode.cs" />
+    <Compile Include="Enums\MxSImportFileType.cs" />
+    <Compile Include="Enums\MxSInclinationSolutionType.cs" />
+    <Compile Include="Enums\MxSLatitudeType.cs" />
+    <Compile Include="Enums\MxSLogicalConditionEnum.cs" />
+    <Compile Include="Enums\MxSLogLevel.cs" />
+    <Compile Include="Enums\MxSLongScc.cs" />
+    <Compile Include="Enums\MxSMagneticModelType.cs" />
+    <Compile Include="Enums\MxSModelType.cs" />
+    <Compile Include="Enums\MxSMSA.cs" />
+    <Compile Include="Enums\MxSMsaState.cs" />
+    <Compile Include="Enums\MxSNorthReference.cs" />
+    <Compile Include="Enums\MxSObservatoryDataSource.cs" />
+    <Compile Include="Enums\MxSObservatoryDataType.cs" />
+    <Compile Include="Enums\MxSObservatoryType.cs" />
+    <Compile Include="Enums\MxSOperatorsEnum.cs" />
+    <Compile Include="Enums\MxSPrimaryOrSecondary.cs" />
+    <Compile Include="Enums\MxSPumpStatusFilter.cs" />
+    <Compile Include="Enums\MxSQCLevel.cs" />
+    <Compile Include="Enums\MxSQCType.cs" />
+    <Compile Include="Enums\MxSQuadrant.cs" />
+    <Compile Include="Enums\MxSResourceStatus.cs" />
+    <Compile Include="Enums\MxSRigMagValueType.cs" />
+    <Compile Include="Enums\MxSRigType.cs" />
+    <Compile Include="Enums\MxSROCOptions.cs" />
+    <Compile Include="Enums\MxSRuleResultEnum.cs" />
+    <Compile Include="Enums\MxSSagCorrectionLevel.cs" />
+    <Compile Include="Enums\MxSSaveCallerEnum.cs" />
+    <Compile Include="Enums\MxSShortCollarCorrectionQuadrant.cs" />
+    <Compile Include="Enums\MxSSolutionService.cs" />
+    <Compile Include="Enums\MxSSolutionType.cs" />
+    <Compile Include="Enums\MxSState.cs" />
+    <Compile Include="Enums\MxSSurveyProcessCaller.cs" />
+    <Compile Include="Enums\MxSSurveyPumpStatus.cs" />
+    <Compile Include="Enums\MxSSurveyStatus.cs" />
+    <Compile Include="Enums\MxSSurveySubmissionErrorCodes.cs" />
+    <Compile Include="Enums\MxSSurveyType.cs" />
+    <Compile Include="Enums\MxSToolface.cs" />
+    <Compile Include="Enums\MxSToolType.cs" />
+    <Compile Include="Enums\MxSToolTypeOptions.cs" />
+    <Compile Include="Enums\MxSTriacSelectionMode.cs" />
+    <Compile Include="Enums\MxSUnitSystemEnum.cs" />
+    <Compile Include="Enums\MxSUpdateActionType.cs" />
+    <Compile Include="Enums\MxSUpdateType.cs" />
+    <Compile Include="Enums\MxSUserType.cs" />
+    <Compile Include="Enums\MxSWaypointMode.cs" />
+    <Compile Include="Enums\MxSWaypointType.cs" />
+    <Compile Include="Enums\MxSWellStatus.cs" />
+    <Compile Include="Enums\MxSWellType.cs" />
+    <Compile Include="Enums\NotificationOption.cs" />
+    <Compile Include="Enums\SurveyDataType.cs" />
+    <Compile Include="Enums\WriteOptionEnum.cs" />
+    <Compile Include="Extensions\DoubleExtensions.cs" />
+    <Compile Include="Extensions\EnumExtensions.cs" />
+    <Compile Include="Extensions\ListExtension.cs" />
+    <Compile Include="Extensions\PumpStatusFilterExtensions.cs" />
+    <Compile Include="Extensions\TimeZoneInfoExtension.cs" />
+    <Compile Include="Extensions\TypeExtensions.cs" />
+    <Compile Include="Helpers\AppTrackerConfiguration.cs" />
+    <Compile Include="Helpers\AppTrackerOktaConfiguration.cs" />
+    <Compile Include="Helpers\BinarySerializationHelper.cs" />
+    <Compile Include="Helpers\DynamicQCParameterHelper.cs" />
+    <Compile Include="Helpers\EmbeddedResourceHelper.cs" />
+    <Compile Include="Helpers\FileHelper.cs" />
+    <Compile Include="Helpers\FormatHelper.cs" />
+    <Compile Include="Helpers\GZipCompression.cs" />
+    <Compile Include="Helpers\IfsRowIdentity.cs" />
+    <Compile Include="Helpers\IgnoreChangeAttribute.cs" />
+    <Compile Include="Helpers\IgnoreImportPropertyAttribute.cs" />
+    <Compile Include="Helpers\JSonFileHelper.cs" />
+    <Compile Include="Helpers\MemoryCleanerHelper.cs" />
+    <Compile Include="Helpers\PropertyNameHelper.cs" />
+    <Compile Include="Helpers\RequestInfoHelper.cs" />
+    <Compile Include="Helpers\SaveWellHelper.cs" />
+    <Compile Include="Helpers\SurveyProcessingEssentials.cs" />
+    <Compile Include="Helpers\TimeHelper.cs" />
+    <Compile Include="Helpers\WellPropertyFinder.cs" />
+    <Compile Include="Interfaces\IApiSettingsService.cs" />
+    <Compile Include="Interfaces\IAudioPlayer.cs" />
+    <Compile Include="Interfaces\IConfigurationProvider.cs" />
+    <Compile Include="Interfaces\IConnectionStatusService.cs" />
+    <Compile Include="Interfaces\IDatabaseServerMonitor.cs" />
+    <Compile Include="Interfaces\IEventChangehandlers.cs" />
+    <Compile Include="Interfaces\IIfsService.cs" />
+    <Compile Include="Interfaces\ISagInputService.cs" />
+    <Compile Include="Interfaces\IIfsReceiveService.cs" />
+    <Compile Include="Interfaces\ILogService.cs" />
+    <Compile Include="Interfaces\IMemoryCleanerHelper.cs" />
+    <Compile Include="Interfaces\IMxSBgsHyperCubeService.cs" />
+    <Compile Include="Interfaces\IMxSClientRealtimeservice.cs" />
+    <Compile Include="Interfaces\IMxSConnectionUtility.cs" />
+    <Compile Include="Interfaces\IMxSDataAvailable.cs" />
+    <Compile Include="Interfaces\IMxSDateTime.cs" />
+    <Compile Include="Interfaces\IMxSDateTimeDepth.cs" />
+    <Compile Include="Interfaces\IMxSDepth.cs" />
+    <Compile Include="Interfaces\IMxSEngineAction.cs" />
+    <Compile Include="Interfaces\IMxSHealthService.cs" />
+    <Compile Include="Interfaces\IMxSInsiteSurvey.cs" />
+    <Compile Include="Interfaces\IMxSLogMessage.cs" />
+    <Compile Include="Interfaces\IMxSProcessingOptions.cs" />
+    <Compile Include="Interfaces\IMxSServerInfo.cs" />
+    <Compile Include="Interfaces\IMxSSurveyRow.cs" />
+    <Compile Include="Interfaces\IMxSSurveyValue.cs" />
+    <Compile Include="Interfaces\IMxSTimeOffSet .cs" />
+    <Compile Include="Interfaces\INotifyService.cs" />
+    <Compile Include="Interfaces\IPersistent.cs" />
+    <Compile Include="Interfaces\IReceiveService.cs" />
+    <Compile Include="Interfaces\IRigTimeProvider.cs" />
+    <Compile Include="Interfaces\ISendService.cs" />
+    <Compile Include="Interfaces\IServerRealtimeService.cs" />
+    <Compile Include="Interfaces\IServiceManager\IMxSCommunicatorBase.cs" />
+    <Compile Include="Interfaces\IServiceManager\IMxSDataProviderCommunicator.cs" />
+    <Compile Include="Interfaces\IServiceManager\IMxSProcessorCommunicator.cs" />
+    <Compile Include="Interfaces\IServiceManager\IMxSWebAppCommunicator.cs" />
+    <Compile Include="Interfaces\ISurveyDataSchemaProvider.cs" />
+    <Compile Include="Interfaces\ISurveyProcessorService.cs" />
+    <Compile Include="Interfaces\ITemplatePreviewVerification.cs" />
+    <Compile Include="Interfaces\IUserSettings.cs" />
+    <Compile Include="Interfaces\IWellMonitor.cs" />
+    <Compile Include="MathematicalFunctions\CommonCalculation.cs" />
+    <Compile Include="MathematicalFunctions\PositionValues.cs" />
+    <Compile Include="ModelsExtensions\ASAExtensions\MaxSurveyPreConditionRuleExtension.cs" />
+    <Compile Include="ModelsExtensions\BGSDataPointExtension.cs" />
+    <Compile Include="ModelsExtensions\DynamicQCInputParameters.cs" />
+    <Compile Include="ModelsExtensions\OdisseusExtensions\OdisseusToolCodeSectionExtension.cs" />
+    <Compile Include="ModelsExtensions\RulesEngineExtensions\ActionResultExtension.cs" />
+    <Compile Include="ModelsExtensions\RulesEngineExtensions\MaxSurveyPreconditionRuleExtension.cs" />
+    <Compile Include="ModelsExtensions\RulesEngineExtensions\MaxSurveyRuleExtension.cs" />
+    <Compile Include="ModelsExtensions\RulesEngineExtensions\RuleResponseExtension.cs" />
+    <Compile Include="ModelsExtensions\RulesEngineExtensions\RuleSetResponseExtension.cs" />
+    <Compile Include="ModelsExtensions\SurveysExtensions\CorrectedSurveyExtensions.cs" />
+    <Compile Include="ModelsExtensions\SurveysExtensions\CorrectedSurveyValuesExtension.cs" />
+    <Compile Include="ModelsExtensions\SurveysExtensions\DerivedSurveyValuesExtensions.cs" />
+    <Compile Include="ModelsExtensions\SurveysExtensions\PlanSurveyExtensions.cs" />
+    <Compile Include="ModelsExtensions\SurveysExtensions\RawSurveyExtensions.cs" />
+    <Compile Include="ModelsExtensions\SurveysExtensions\ShortSurveyExtension.cs" />
+    <Compile Include="ModelsExtensions\SurveysExtensions\UncertainitiesExtension.cs" />
+    <Compile Include="ModelsExtensions\WellExtensions\RunExtensions.cs" />
+    <Compile Include="ModelsExtensions\WellExtensions\SolutionExtensions.cs" />
+    <Compile Include="ModelsExtensions\WellExtensions\WayPointExtensions.cs" />
+    <Compile Include="ModelsExtensions\WellExtensions\WellExtensions.cs" />
+    <Compile Include="Models\ActiveWellRun.cs" />
+    <Compile Include="Models\AppUser.cs" />
+    <Compile Include="Models\ASA\ASAGlobalPreConditionRule.cs" />
+    <Compile Include="Models\ASA\ASAGlobalRule.cs" />
+    <Compile Include="Models\ASA\ASAGlobalRuleBase.cs" />
+    <Compile Include="Models\ASA\ASAReset.cs" />
+    <Compile Include="Models\ASA\MaxSurveyActionResult.cs" />
+    <Compile Include="Models\ASA\MaxSurveyPreConditionRule.cs" />
+    <Compile Include="Models\ASA\MaxSurveyRule.cs" />
+    <Compile Include="Models\ASA\MaxSurveyRuleResponse.cs" />
+    <Compile Include="Models\ASA\MaxSurveyRuleSetResponse.cs" />
+    <Compile Include="Models\ASA\RuleBase.cs" />
+    <Compile Include="Models\AudioWellPayload.cs" />
+    <Compile Include="Models\AutoCompleteEntry.cs" />
+    <Compile Include="Models\BGSDataPoint.cs" />
+    <Compile Include="Models\BgsHyperCubeRequestHeader.cs" />
+    <Compile Include="Models\BGSWaypoint.cs" />
+    <Compile Include="Models\BGSWaypointsSummary.cs" />
+    <Compile Include="Models\BgsWebsiteInfo.cs" />
+    <Compile Include="Models\ColumnItem.cs" />
+    <Compile Include="Models\ColumnOptions.cs" />
+    <Compile Include="Models\Comms\MxSDataProviderCommunicationInfo.cs" />
+    <Compile Include="Models\Comms\MxSProcessorCommunicationInfo.cs" />
+    <Compile Include="Models\Comms\MxSServiceCommunicationInfoBase.cs" />
+    <Compile Include="Models\Comms\MxSWebAppCommunicationInfo.cs" />
+    <Compile Include="Models\Complex.cs" />
+    <Compile Include="Models\CorrectedSurveyRequest.cs" />
+    <Compile Include="Models\DatabaseServerInfo.cs" />
+    <Compile Include="Models\DataModelBase.cs" />
+    <Compile Include="Models\DataPacket.cs" />
+    <Compile Include="Models\Fieldpoint.cs" />
+    <Compile Include="Models\GetDefaultServerSettings.cs" />
+    <Compile Include="Models\HealthState.cs" />
+    <Compile Include="Models\HypercubeWebsiteInfo.cs" />
+    <Compile Include="Models\Ifs\IfsPayload.cs" />
+    <Compile Include="Models\Sag\SagInputPayload.cs" />
+    <Compile Include="Models\InsiteRunSet.cs" />
+    <Compile Include="Models\InsiteSurveySet.cs" />
+    <Compile Include="Models\InsiteWellSet.cs" />
+    <Compile Include="Models\JsonDiff\ChangeInfo.cs" />
+    <Compile Include="Models\LinkInsiteWellRequest.cs" />
+    <Compile Include="Models\LinkInsiteWellResponse.cs" />
+    <Compile Include="Models\LogMessage.cs" />
+    <Compile Include="Models\MaxSurveySetting.cs" />
+    <Compile Include="Models\MxSServerDeatils.cs" />
+    <Compile Include="Models\MxSServerInfo.cs" />
+    <Compile Include="Models\MxSUser.cs" />
+    <Compile Include="Models\NetworkInfo.cs" />
+    <Compile Include="Models\ObservatoryUpdateInformation.cs" />
+    <Compile Include="Models\Observatory\ObservatoryReading.cs" />
+    <Compile Include="Models\Observatory\ObservatoryStation.cs" />
+    <Compile Include="Models\ObsoleteResponses\CorrectedSurveyResponse.cs" />
+    <Compile Include="Models\ObsoleteResponses\RunResponse.cs" />
+    <Compile Include="Models\ObsoleteResponses\SubmitSurveyResult.cs" />
+    <Compile Include="Models\ObsoleteResponses\SubmitSurveysResponse.cs" />
+    <Compile Include="Models\ObsoleteResponses\SubmittedRun.cs" />
+    <Compile Include="Models\ObsoleteResponses\SubmittedSurvey.cs" />
+    <Compile Include="Models\ObsoleteResponses\SurveysSubmission.cs" />
+    <Compile Include="Models\Odisseus\OdisseusToolCode.cs" />
+    <Compile Include="Models\Odisseus\OdisseusToolCodeData.cs" />
+    <Compile Include="Models\Odisseus\OdisseusToolCodeParams.cs" />
+    <Compile Include="Models\Odisseus\OdisseusToolCodes.cs" />
+    <Compile Include="Models\Odisseus\OdisseusToolCodeSection.cs" />
+    <Compile Include="Models\Odisseus\OdisseusToolCodesToolCode.cs" />
+    <Compile Include="Models\Odisseus\OdisseusToolCodesToolCodeTerm.cs" />
+    <Compile Include="Models\Odisseus\Uncert.cs" />
+    <Compile Include="Models\Odisseus\UncertCalc.cs" />
+    <Compile Include="Models\Odisseus\UncertProcessor.cs" />
+    <Compile Include="Models\PMRInput.cs" />
+    <Compile Include="Models\ProcessingOptions.cs" />
+    <Compile Include="Models\QueryRigTimeInformation.cs" />
+    <Compile Include="Models\SaveWellPayload.cs" />
+    <Compile Include="Models\ServerDetails.cs" />
+    <Compile Include="Models\SignalRConnectionInfo.cs" />
+    <Compile Include="Models\Survey.cs" />
+    <Compile Include="Models\UserSettings.cs" />
+    <Compile Include="Models\RulesEngine\ActionResult.cs" />
+    <Compile Include="Models\RulesEngine\Rule.cs" />
+    <Compile Include="Models\RulesEngine\RuleResponse.cs" />
+    <Compile Include="Models\RulesEngine\RuleSet.cs" />
+    <Compile Include="Models\RulesEngine\RuleSetResponse.cs" />
+    <Compile Include="Models\SendData.cs" />
+    <Compile Include="Models\SurveyDataSchema.cs" />
+    <Compile Include="Models\SurveyInfo.cs" />
+    <Compile Include="Models\Surveys\CorrectedInsiteSurvey.cs" />
+    <Compile Include="Models\Surveys\CorrectedSurvey.cs" />
+    <Compile Include="Models\Surveys\CorrectedSurveyValues.cs" />
+    <Compile Include="Models\Surveys\DerivedSurveyValues.cs" />
+    <Compile Include="Models\Surveys\PlanSurvey.cs" />
+    <Compile Include="Models\Surveys\RawSurvey.cs" />
+    <Compile Include="Models\Surveys\ShortSurvey.cs" />
+    <Compile Include="Models\Surveys\Survey.cs" />
+    <Compile Include="Models\Surveys\SurveyQCLimits.cs" />
+    <Compile Include="Models\Surveys\WaitObservatoryCorrectedSurvey.cs" />
+    <Compile Include="Models\UpdatePayload.cs" />
+    <Compile Include="Models\WellConnectionInfo.cs" />
+    <Compile Include="Models\WellInfo.cs" />
+    <Compile Include="Models\Well\BroadcastWellPayload.cs" />
+    <Compile Include="Models\Well\Run.cs" />
+    <Compile Include="Models\Well\Solution.cs" />
+    <Compile Include="Models\Well\SolutionRawsurveyManager.cs" />
+    <Compile Include="Models\Well\Uncertainty.cs" />
+    <Compile Include="Models\Well\UpdateWellPayload.cs" />
+    <Compile Include="Models\Well\Waypoint.cs" />
+    <Compile Include="Models\Well\Well.cs" />
+    <Compile Include="Models\Well\WellHeaders.cs" />
+    <Compile Include="Models\Well\WellResponse.cs" />
+    <Compile Include="Models\Well\WellUpdatePayload1.cs" />
+    <Compile Include="Models\Well\WellUpdates.cs" />
+    <Compile Include="Models\WriteDataPacket.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Results\ResultObject.cs" />
+    <Compile Include="Services\CommunicatorServiceBase.cs" />
+    <Compile Include="Services\MxSWebAppCommunicatorService.cs" />
+    <Compile Include="Utilities\Format.cs" />
+    <Compile Include="Utilities\FormatTypeProperties.cs" />
+    <Compile Include="Utilities\UnitConverter.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="3rdParty\ClassAdi.Net.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="3rdParty\Microsoft.Practices.Prism.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="3rdParty\Newtonsoft.Json.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="OtherFilesToInstall\AudioFiles\MaxineNew.wav" />
+    <Content Include="OtherFilesToInstall\AudioFiles\NotifyAgentUser.wav" />
+    <EmbeddedResource Include="Resources\DynamicQCParameters.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+    <EmbeddedResource Include="Resources\Records.Json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\QueryRigTimeInformation.dat">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <None Include="Resources\AppTrackerConfig.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

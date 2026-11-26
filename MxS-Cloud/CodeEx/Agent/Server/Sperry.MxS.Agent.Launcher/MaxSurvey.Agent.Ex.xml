@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<InsiteStudioConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Version>1.0</Version>
+  <Tasks>
+    <ClassicTask>
+      <TaskID>Monitor_ID</TaskID>
+      <Applications>
+        <TaskApplication>
+          <TaskApplicationID>MaxSurvey_Agent_ID_Ex</TaskApplicationID>
+          <DisplayName>MaxSurvey Agent_Ex</DisplayName>
+          <MultiInstance>false</MultiInstance>
+          <ImageName/>
+          <ApplicationName>Sperry.MxS.Agent.Launcher.exe</ApplicationName>
+          <Arguments/>
+          <ApplicationType>Application</ApplicationType>
+          <BackgroundDependenices>
+            <VisiblityState>Collapsed</VisiblityState>
+            <IsEnabled>false</IsEnabled>
+            <Dependencies>0</Dependencies>
+            <DependentTools/>
+          </BackgroundDependenices>
+          <IsUserAddition>false</IsUserAddition>
+          <EnableAddToToolbar>true</EnableAddToToolbar>
+          <Roles>
+            <string>ADT</string>
+            <string>DD</string>
+            <string>MLWD</string>
+            <string>ROC</string>
+            <string>SDL</string>
+            <string>Svy Mgmt</string>
+            <string>Other</string>
+          </Roles>
+          <ApplicationPath>%INSITE_ROOT%\Bin\Sperry.MxS.Agent\Sperry.MxS.Agent.Launcher.exe</ApplicationPath>
+          <VisibleInBasicInstallation>false</VisibleInBasicInstallation>
+          <SupportedUnderBasicUser>false</SupportedUnderBasicUser>
+        </TaskApplication>
+      </Applications>
+    </ClassicTask>
+  </Tasks>
+</InsiteStudioConfiguration>

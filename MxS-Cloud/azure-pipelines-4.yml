@@ -1,0 +1,114 @@
+trigger: none
+# - master
+
+variables:
+  MxSSetupPath: $(Build.SourcesDirectory)\Installer\TemplateManager
+  # mxs_agentex_setup: \\sds-storage\Teams\MxS-Cloud\AgentExSetup\$(Build.SourceBranchName)
+  major: 1
+  minor: 0
+  patch: 0
+name: $(major).$(minor).$(patch)$(Rev:.r)
+stages:
+- stage: build_backend
+  jobs:
+  - job: build_backend_job
+    pool:
+      #name: 'VSC'
+      vmImage: 'windows-latest'
+    steps:
+    - checkout: self
+    - task: NuGetToolInstaller@1
+      displayName: 'NuGet Install'
+      inputs:
+        versionSpec:
+    - task: NuGetCommand@2
+      displayName: Nuget Restore
+      inputs:
+        command: 'restore'
+        restoreSolution: 'CodeEx/Utilities/TemplateManager/TempManagerSol.sln'
+        feedsToUse: 'select'
+    - task: Assembly-Info-NetFramework@3
+      inputs:
+        Path: '$(Build.SourcesDirectory)'
+        FileNames: |
+          **\AssemblyInfo.cs
+          **\AssemblyInfo.vb
+        InsertAttributes: false
+        FileEncoding: 'auto'
+        WriteBOM: false
+        VersionNumber: '$(Build.BuildNumber)'
+        FileVersionNumber: '$(Build.BuildNumber)'
+        LogLevel: 'verbose'
+        FailOnWarning: false
+        DisableTelemetry: false
+    - task: Assembly-Info-NetCore@2
+      inputs:
+        Path: '$(Build.SourcesDirectory)'
+        FileNames: 'CodeEx/Utilities/TemplateManager/Sperry.TempMgr.App/Sperry.TempMgr.App.csproj'
+        InsertAttributes: true
+        FileEncoding: 'auto'
+        WriteBOM: false
+        VersionNumber: '$(Build.BuildNumber)'
+        FileVersionNumber: '$(Build.BuildNumber)'
+        LogLevel: 'verbose'
+        FailOnWarning: false
+        DisableTelemetry: false
+    - task: MSBuild@1
+      displayName: 'Build TemplateManager'
+      inputs:
+        solution: 'CodeEx/Utilities/TemplateManager/TempManagerSol.sln'
+        platform: 'any cpu'
+        configuration: 'release'
+        clean: true
+        maximumCpuCount: true
+        msbuildArguments: /restore /property:langversion=latest
+
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish TemplateManager'
+      inputs:
+        PathtoPublish: '$(Build.SourcesDirectory)/CodeEx/Utilities/TemplateManager/Sperry.TempMgr.App/bin/Release'
+        ArtifactName: 'TemplateManager'
+        publishLocation: 'Container'
+
+- stage: build_installer
+  jobs:
+  - job: build_installer_job
+    pool:
+      name: 'VSC'
+      demands:
+        - Agent.Name -equals Az1VSCBuild03
+    steps:
+    - checkout: self
+      clean: true
+    - task: DownloadPipelineArtifact@2
+      inputs:
+        buildType: 'current'
+        targetPath: '$(Build.ArtifactStagingDirectory)'
+    - task: CopyFiles@2
+      inputs:
+        SourceFolder: '$(Build.ArtifactStagingDirectory)'
+        Contents: '**'
+        TargetFolder: 'C:\Installer\TemplateManager'
+        CleanTargetFolder: true
+    - task: PowerShell@2
+      displayName: 'Build MxSTemplateManager Installer'
+      inputs:
+        targetType: filePath
+        filePath: ./Installer/TemplateManager/BuildInstaller.ps1
+        failOnStderr: true
+        workingDirectory: '$(Build.SourcesDirectory)'
+    - task: CopyFiles@2
+      displayName: 'Copy Installer to ArtifactsStaging'
+      inputs:
+        SourceFolder: '$(MxSSetupPath)'
+        Contents: |
+          MxSTemplateManager_setup*.exe
+        TargetFolder: '$(Build.ArtifactStagingDirectory)\.'
+        CleanTargetFolder: true
+        OverWrite: true
+    - task: PublishBuildArtifacts@1
+      enabled: true
+      inputs:
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+        ArtifactName: 'MxSTemplateManagerSetUp'
+        publishLocation: 'Container'

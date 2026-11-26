@@ -1,0 +1,1646 @@
+@base-color: #f5f5f5; // Light grey background (not pure white)
+@darker-shade-1: #e8e8e8; // Light grey for headers
+@darker-shade-2: #f5f5f5; // Very light grey
+@lighter-shade-1: #d9d9d9; // Medium grey borders
+@lighter-shade-2: #fafafa; // Almost white
+@accent-color-1: #0066CC; // Accent blue
+@accent-color-2: #00CC66; // Accent green
+@sidebar-color: #E5E1DA; // Light sidebar color
+@primary-text-color: #000000; // Dark text on light background
+@primary-color: #1890ff; // Bright blue primary color
+@error-color: #ff0000; // Error color
+@darker-text: darken(@primary-text-color, 10%); // Darker text for contrast
+@lighter-text: lighten(@primary-text-color, 10%); // Lighter text for contrast
+@disabled-color: #d9d9d9; // Grey for disabled elements
+@mask-bg: rgba(0, 0, 0, 0.45); // Semi-transparent dark background
+@height-base: 24px; // Base height for elements
+@height-lg: 40px; // Larger height for certain elements
+@height-sm: 24px; // Smaller height for certain elements
+@input-bg-lighter: #ffffff; // White for input background
+@input-border-lighter: #d9d9d9; // Grey border for input
+@background-color-light: #fafafa; // Very light grey background
+@dashboard-label-color:rgb(95, 94, 94);
+
+
+
+// Scroll Bar Colors - match theme
+@scroll-bar-bg: #f0f0f0; // Light grey
+@scroll-bar-thumb-bg: #bfbfbf; // Medium grey thumb
+@scroll-bar-thumb-hover-bg: #999999; // Darker grey on hover
+@scroll-bar-thumb-active-bg: #808080; // Dark grey on active
+@scroll-bar-track-bg: #1e1e1e; // Track color
+@font-size-base: 13px; // Match blue theme for consistent form layout
+
+
+@popover-customize-border-color: @background-color-light;
+@body-background: @lighter-shade-2;
+@component-background: @lighter-shade-2;
+@text-color: fade(@primary-text-color, 85%);
+@text-color-secondary: fade(@primary-text-color, 45%);
+@text-color-inverse: @primary-text-color;
+@icon-color: inherit;
+@icon-color-hover: fade(@primary-text-color, 75%);
+@heading-color: fade(@primary-text-color, 85%);
+@text-color-dark: fade(@primary-text-color, 85%);
+@text-color-secondary-dark: fade(@primary-text-color, 65%);
+@text-selection-bg: @primary-text-color;
+@btn-primary-bg: @primary-color;
+@padding-xss: 10px; // more small
+
+
+// Layout 
+@layout-body-background: @lighter-shade-2;
+@layout-header-background: @darker-shade-1;
+@layout-footer-background: @lighter-shade-2;
+@layout-sider-background: @darker-shade-1;
+@layout-trigger-background: @darker-shade-2;
+@layout-footer-padding: 5px 10px;
+@layout-footer-background: @darker-shade-1;
+@layout-header-padding: 5px 10px;
+@layout-header-height: 55px;
+
+
+// Link 
+
+// LINK
+@link-color: @primary-text-color;
+@link-hover-color: @primary-color;
+@link-active-color: @lighter-shade-1;
+@link-decoration: none;
+@link-hover-decoration: none;
+@link-focus-decoration: none;
+@link-focus-outline: 0;
+
+// Menu theme
+@menu-dark-color: @lighter-text;
+@menu-dark-danger-color: @error-color;
+@menu-dark-bg: @layout-header-background;
+@menu-dark-arrow-color: @primary-text-color;
+@menu-dark-inline-submenu-bg: @darker-shade-2;
+@menu-dark-highlight-color: @primary-color;
+@menu-dark-item-active-bg: @primary-color;
+@menu-dark-item-active-danger-bg: @error-color;
+@menu-dark-selected-item-icon-color: #ffffff;
+@menu-dark-selected-item-text-color: #ffffff;
+@menu-dark-item-hover-bg: @darker-shade-2;
+@menu-highlight-color: @primary-text-color;
+@dropdown-menu-hover-bg: darken(@lighter-shade-1, 5%);
+@dropdown-menu-hover-color: @lighter-shade-1;
+
+
+// Table // 
+@table-padding-vertical: 8px;
+@table-padding-horizontal: 5px;
+@table-bg: #ffffff; // White table background
+@table-header-bg: #fafafa; // Very light grey header
+@table-header-color: @primary-text-color;
+@table-header-sort-bg: @lighter-shade-1;
+@table-body-sort-bg: @lighter-shade-2;
+@table-selected-row-hover-bg: #bae7ff; // Light blue hover
+@table-filter-dropdown-bg: @lighter-shade-1;
+@table-selected-row-color: @primary-text-color;
+@table-selected-row-bg: #e6f7ff; // Light blue selection
+@table-body-selected-sort-bg: #d9f0ff; // Very light blue
+@table-row-hover-bg: #fafafa; // Light grey hover
+@table-padding-horizontal-sm: 2px;
+@table-padding-vertical-sm: 1px;
+
+
+// Select // ---
+@select-border-color: @lighter-shade-1;
+@select-item-selected-color: @primary-text-color;
+@select-dropdown-bg: @lighter-shade-1;
+@select-item-selected-bg: @darker-shade-1;
+@select-item-active-bg: @darker-shade-1;
+
+// Input // ---
+@input-placeholder-color: hsv(0, 0, 75%);
+@input-color: @text-color;
+@input-icon-color: @primary-text-color;
+@input-border-color: @input-border-lighter ;
+@input-bg: @input-bg-lighter ;
+@input-disabled-bg: @disabled-color;
+@input-disabled-color: @disabled-color;
+@control-padding-horizontal: 5px;
+@select-dropdown-height: 20px;
+@form-item-margin-bottom: 5px; // Match blue theme
+@form-item-trailing-colon: false;
+@checkbox-color: @darker-shade-2;
+@radio-solid-checked-color: @lighter-shade-2;
+
+// Dashboard card
+@card-head-color: @primary-text-color;
+@card-head-background: @darker-shade-2;
+@card-head-padding: 15px;
+@card-head-height: 35px;
+@card-padding-base: 10px;
+@card-background: @darker-shade-1;
+@card-shadow: 0 1px 2px -2px rgba(73, 73, 73, 0.16), 0 3px 6px rgba(58, 58, 58, 0.12),
+  0 5px 12px 4px rgba(44, 43, 43, 0.09);
+@card-radius: 6px;
+
+// Border color
+@border-color-base: hsv(0, 0, 85%); // base border outline a componen
+@border-color-split: @lighter-shade-1; // split border inside a component
+@border-color-inverse: @lighter-shade-1;
+@border-width-base: 1px; // width of the border for a component
+@border-style-base: solid; // style of a components border
+
+// Tabs 
+@tabs-card-head-background: @lighter-shade-2;
+@tabs-card-tab-active-border-top: 2px solid transparent;
+
+// Modal
+@modal-header-padding-horizontal: 10px;
+@modal-header-padding-vertical : 5px;
+@modal-body-padding: 5px 10px;
+@modal-header-bg: @darker-shade-1;
+@modal-header-padding: @modal-header-padding-vertical @modal-header-padding-horizontal;
+@modal-header-border-width: @border-width-base;
+@modal-header-border-style: @border-style-base;
+@modal-header-title-line-height: 22px;
+@modal-header-border-color-split: @border-color-split;
+@modal-header-close-size: 30px;
+@modal-content-bg: @component-background;
+@modal-heading-color: @primary-text-color;
+@modal-close-color: @input-border-lighter;
+@modal-footer-bg: @darker-shade-1;
+@modal-mask-bg: @darker-shade-2;
+
+
+
+@table-sticky-scroll-bar-bg: @scroll-bar-bg;
+@table-sticky-scroll-bar-radius: 4px;
+@dropdown-menu-scrollbar-bg: @scroll-bar-bg;
+@dropdown-menu-scrollbar-thumb-bg: @scroll-bar-thumb-bg;
+@modal-scrollbar-bg: @scroll-bar-bg;
+@modal-scrollbar-thumb-bg: @scroll-bar-thumb-bg;
+@transfer-scrollbar-bg: @scroll-bar-bg;
+@transfer-scrollbar-thumb-bg: @scroll-bar-thumb-bg;
+@scroll-bar-width: 6px; 
+@scroll-bar-height: 6px;
+@table-sticky-scroll-bar-width: @scroll-bar-width;
+@table-sticky-scroll-bar-height: @scroll-bar-height;
+@dropdown-menu-scrollbar-width: @scroll-bar-width;
+@dropdown-menu-scrollbar-height: @scroll-bar-height;
+@modal-scrollbar-width: @scroll-bar-width;
+@modal-scrollbar-height: @scroll-bar-height;
+@transfer-scrollbar-width: @scroll-bar-width;
+@transfer-scrollbar-height: @scroll-bar-height;
+@menu-item-vertical-margin: 0px;
+@menu-item-padding-horizontal: 10px;
+@menu-inline-toplevel-item-height: 45px;
+@avatar-bg: @lighter-shade-1;
+@layout-trigger-height: 32px;
+@input-addon-bg: @darker-shade-2;
+
+// Collapse //
+@collapse-header-padding: 5px;
+@collapse-header-padding-extra: 40px;
+@collapse-header-bg: @darker-shade-2;
+@collapse-content-padding: 10px;
+@collapse-content-bg: @lighter-shade-1;
+@collapse-header-arrow-left: 16px;
+
+// Transfer // 
+@transfer-item-padding-vertical: 2px;
+@transfer-header-height: 30px;
+@transfer-list-search-icon-top: 6px;
+@transfer-item-hover-bg: @lighter-shade-2;
+@checkbox-check-bg: @lighter-shade-1;
+@btn-group-border: @input-border-color;
+
+html.default {
+  .ant-tabs {
+    border: 1px solid @input-border-lighter !important;
+  }
+
+  .ant-tabs-nav {
+    background-color: @darker-shade-1;
+  }
+
+  .ant-tabs-nav-wrap,
+  .ant-tabs-tabpane {
+    padding: 0px 10px;
+  }
+
+  .cdk-global-overlay-wrapper {
+    background-color: @mask-bg !important;
+  }
+
+  .ant-transfer-list-body-search-wrapper {
+    .ant-input-prefix {
+      padding-left: 4px;
+    }
+  }
+
+  .ant-radio-inner {
+    background-color: @input-bg-lighter;
+    border-color: @input-border-color;
+  }
+
+  .ant-transfer-list-header {
+    background-color: @darker-shade-1;
+  }
+
+  .ant-transfer-list-body-search-wrapper {
+    padding: 5px 6px;
+  }
+
+  .ant-transfer-list {
+    width: 50%;
+  }
+
+  .ant-radio-input:focus+.ant-radio-inner {
+    box-shadow: none;
+  }
+
+  ::-webkit-scrollbar {
+    width: @scroll-bar-width;
+    height: @scroll-bar-height;
+  }
+
+  /* Track */
+  ::-webkit-scrollbar-track {
+    background-color: @scroll-bar-track-bg;
+  }
+
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background-color: @scroll-bar-thumb-bg;
+  }
+
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: @scroll-bar-thumb-hover-bg;
+  }
+
+  /* Handle on active */
+  ::-webkit-scrollbar-thumb:active {
+    background-color: @scroll-bar-thumb-active-bg;
+  }
+
+  /* Adjusted Table Scroll Bar Styles */
+  .ant-table-sticky .ant-table-scroll .ant-table-body::-webkit-scrollbar {
+    width: @table-sticky-scroll-bar-width;
+    height: @table-sticky-scroll-bar-height;
+  }
+
+  /* Adjusted Dropdown Scroll Bar Styles */
+  .ant-dropdown-menu::-webkit-scrollbar {
+    width: @dropdown-menu-scrollbar-width;
+    height: @dropdown-menu-scrollbar-height;
+  }
+
+  /* Adjusted Modal Scroll Bar Styles */
+  .ant-modal-content::-webkit-scrollbar {
+    width: @modal-scrollbar-width;
+    height: @modal-scrollbar-height;
+  }
+
+  /* Adjusted Transfer Scroll Bar Styles */
+  .ant-transfer-list-content::-webkit-scrollbar {
+    width: @transfer-scrollbar-width;
+    height: @transfer-scrollbar-height;
+  }
+
+  .ant-menu-inline.ant-menu-root .ant-menu-item,
+  .ant-menu-inline.ant-menu-root .ant-menu-submenu-title {
+    border-top: 1px solid @input-border-color;
+  }
+
+  .ant-menu-dark.ant-menu-inline .ant-menu-item {
+    margin-bottom: 0px;
+  }
+
+  .ant-menu-dark.ant-menu-inline .ant-menu-item-selected {
+    background-color: @primary-color !important;
+    color: #ffffff !important;
+  }
+
+  .ant-menu-dark.ant-menu-inline .ant-menu-item-selected a {
+    color: #ffffff !important;
+  }
+
+  .ant-menu-dark.ant-menu-submenu-popup .ant-menu-item-selected {
+    background-color: @primary-color !important;
+    color: #ffffff !important;
+  }
+
+  .ant-menu-dark.ant-menu-submenu-popup .ant-menu-item-selected a {
+    color: #ffffff !important;
+  }
+
+  .ant-menu-dark.ant-menu-vertical .ant-menu-item-selected {
+    background-color: @primary-color !important;
+    color: #ffffff !important;
+  }
+
+  .ant-menu-dark.ant-menu-horizontal>.ant-menu-item:hover {
+    color: @primary-text-color;
+    background-color: @lighter-shade-2;
+  }
+
+  .ant-dropdown-menu-item:hover {
+    background-color: @darker-shade-2;
+    color: @primary-text-color;
+  }
+
+  .ant-dropdown-menu-item-selected,
+  .ant-dropdown-menu-submenu-title-selected {
+    background-color: @darker-shade-1;
+  }
+
+  .ant-select:not(.ant-select-customize-input) .ant-select-selector {
+    background-color: @darker-shade-2;
+  }
+
+
+  .ant-btn {
+    border-color: @input-border-lighter
+  }
+
+  .ant-btn-primary[disabled],
+  .ant-btn-primary[disabled]:hover,
+  .ant-btn-primary[disabled]:focus,
+  .ant-btn-primary[disabled]:active {
+    background-color: @disabled-color;
+    border-color: @input-border-lighter;
+    color: darken(@primary-text-color, 60%);
+  }
+
+  .ant-collapse,
+  .ant-collapse-content,
+  .ant-collapse>.ant-collapse-item,
+  .ant-transfer-list,
+  .ant-transfer-list-content,
+  .ant-checkbox-inner {
+    border-color: @input-border-lighter !important;
+  }
+
+  .ant-input,
+  .ant-select-single:not(.ant-select-customize-input) .ant-select-selector {
+    padding: 0px 8px;
+  }
+
+  .ant-card-head-wrapper{
+    height:@card-head-height !important;
+  }
+
+  .label{
+    color: @dashboard-label-color;
+  }
+
+  .ant-empty-description {
+    color: @primary-text-color;
+  }
+
+  .tab-heading {
+    background: @darker-shade-1;
+  }
+
+  .cdk-global-overlay-wrapper {
+    background-color: none !important;
+  }
+
+  .ant-page-header {
+    background-color: @darker-shade-1 !important;
+  }
+
+  .ant-picker {
+    background-color: @input-bg !important;
+  }
+
+  .ant-checkbox-wrapper.ant-checkbox-wrapper-in-form-item input[type=checkbox] {
+    background-color: @input-bg !important;
+  }
+
+  .ant-collapse, .ant-collapse-content, .ant-collapse > .ant-collapse-item, 
+  .ant-transfer-list, .ant-transfer-list-content, .ant-checkbox-inner {
+    background-color: @input-bg !important;
+  }
+
+  .ant-select-disabled.ant-select:not(.ant-select-customize-input) .ant-select-selector {
+    color: rgb(155, 153, 153) !important;
+    background-color: @disabled-color !important;
+    border-color: fade(@input-border-lighter, 40%) !important;
+    cursor: not-allowed !important;
+  }
+
+  // Disabled checkbox styling
+  .ant-checkbox-disabled .ant-checkbox-inner {
+    background-color: @disabled-color !important;
+    border-color: fade(@input-border-lighter, 40%) !important;
+  }
+
+  // Disabled date picker styling
+  .ant-picker-disabled {
+    background-color: @disabled-color !important;
+    border-color: fade(@input-border-lighter, 40%) !important;
+    cursor: not-allowed !important;
+    
+    .ant-picker-input > input {
+      color: rgb(155, 153, 153) !important;
+    }
+  }
+
+  .solution-properties {
+    .ant-collapse, .ant-collapse-content, .ant-collapse > .ant-collapse-item, 
+    .ant-transfer-list, .ant-transfer-list-content, .ant-checkbox-inner {
+      background-color: transparent !important;
+    }
+
+    .ant-collapse-header {
+      background-color: @input-bg !important;
+    }
+  }
+
+  .ant-picker, select {
+    background-color: @input-bg !important;
+  }
+
+  .save-btn {
+    button {
+      background-color: #52c41a; // Green save button
+      border: 1px solid #52c41a;
+      margin-right: 8px;
+      color: #ffffff !important; // White text
+    }
+
+    button:hover:not([disabled]) {
+      background-color: #73d13d; // Lighter green on hover
+      border: 1px solid #73d13d;
+      margin-right: 8px;
+      color: #ffffff !important;
+    }
+
+    button[disabled] {
+      background-color: #b7b7b7 !important;
+      border: 1px solid #a0a0a0 !important;
+      opacity: 0.7 !important;
+      cursor: not-allowed !important;
+      color: rgba(255, 255, 255, 0.7) !important;
+    }
+  }
+
+  // Override disabled styling specifically for save button
+  .save-btn button[disabled].ant-btn-primary {
+    background-color: #b7b7b7 !important;
+    border-color: #a0a0a0 !important;
+    color: rgba(255, 255, 255, 0.7) !important;
+  }
+
+  // Custom tabs styling
+  .tab-button {
+    background: @darker-shade-1;
+    color: @primary-text-color;
+    box-shadow: inset 0 0 0 0 rgba(0, 0, 0, 0);
+    border: 1px solid @lighter-shade-1;
+  }
+
+  .tab-button.active {
+    background: @accent-color-1;
+    border: 1px solid @accent-color-2;
+    color: @primary-text-color;
+    box-shadow: 0 4px 8px rgba(128, 126, 126, 0.4), inset 0 5px 5px rgba(255, 255, 255, 0.2);
+  }
+
+  // Well details header - override dark fallback background
+  .welldetails-header {
+    background-color: @darker-shade-1 !important;
+  }
+
+  .tab-content {
+    border-left: 1px solid @lighter-shade-1;
+    background: transparent;
+  }
+
+  .selected-heading {
+    border-bottom: 1px solid @lighter-shade-1;
+    background: @darker-shade-2;
+  }
+
+  .heading {
+    background-color: @lighter-shade-1;
+  }
+
+  select {
+    border: 1px solid @input-border-color;
+    background-color: @input-bg-lighter;
+    outline: 0px;
+    color: @primary-text-color;
+  }
+
+  select:hover, select:focus, select:active {
+    outline: 0px;
+  }
+
+  .sub-heading {
+    background: @base-color;
+  }
+
+  .siderbar-header, .chart .header {
+    background: @darker-shade-2;
+  }
+
+  .ngx-chart-container, .chart .nav {
+    background: @base-color;
+  }
+
+  // ==========================================
+  // Normal (non-fullscreen) chart styling
+  // White background with black axis text for default theme
+  // ==========================================
+  .chart-container-wrapper {
+    background-color: @input-bg-lighter !important;
+
+    nz-page-header {
+      background-color: @darker-shade-1 !important;
+      color: @primary-text-color !important;
+
+      .ant-page-header-heading-title,
+      .ant-page-header-heading-extra {
+        color: @primary-text-color !important;
+      }
+
+      span[nz-icon] {
+        color: @primary-text-color !important;
+      }
+
+      label {
+        color: @primary-text-color !important;
+      }
+
+      nz-select {
+        color: @primary-text-color !important;
+      }
+    }
+
+    .chart-wrapper {
+      background-color: @input-bg-lighter !important;
+    }
+
+    .chart-container {
+      background-color: @input-bg-lighter !important;
+    }
+
+    .with-legends {
+      background-color: @input-bg-lighter !important;
+    }
+
+    canvas {
+      background-color: @input-bg-lighter !important;
+    }
+
+    // Chart axis and labels - black text on white background
+    text {
+      fill: @primary-text-color !important;
+    }
+
+    .legends {
+      background-color: @lighter-shade-2 !important;
+      color: @primary-text-color !important;
+      border-left: 1px solid @lighter-shade-1;
+    }
+
+    .legend-header {
+      color: @primary-text-color !important;
+    }
+
+    .legend {
+      color: @primary-text-color !important;
+    }
+
+    .inline-data-grid {
+      background-color: @lighter-shade-2 !important;
+      color: @primary-text-color !important;
+
+      h4, span {
+        color: @primary-text-color !important;
+      }
+    }
+
+    .splitter {
+      background-color: @darker-shade-1 !important;
+    }
+  }
+
+  // Workbench chart normal mode - white background with black text
+  .chart {
+    background-color: @input-bg-lighter !important;
+
+    .ngxChartWrapper {
+      background-color: @input-bg-lighter !important;
+      border-radius: 6px;
+    }
+
+    .demo-chart {
+      background-color: @input-bg-lighter !important;
+    }
+
+    canvas {
+      background-color: @input-bg-lighter !important;
+    }
+
+    // Chart axis and labels - black text on white background
+    text {
+      fill: @primary-text-color !important;
+    }
+
+    .chart-subtitle {
+      color: @primary-text-color !important;
+    }
+  }
+
+  // Horizontal menu (navbar) styling for light theme
+  .horizontal-menu {
+    background-color: @darker-shade-1 !important;
+    color: @primary-text-color !important;
+  }
+
+  .horizontal-menu .ant-menu-item {
+    color: @primary-text-color !important;
+  }
+
+  .horizontal-menu .ant-menu-item-selected {
+    background-color: @primary-color !important;
+    color: #ffffff !important;
+  }
+
+  // Header component styling for proper visibility
+  .header {
+    color: @primary-text-color !important;
+
+    span, div, a {
+      color: @primary-text-color !important;
+    }
+
+    .ant-select-selector {
+      color: @primary-text-color !important;
+    }
+  }
+
+  .menu-container {
+    border-color: @input-border-color !important;
+    color: @primary-text-color !important;
+  }
+
+  .well-tools {
+    h4 {
+      background-color: @darker-shade-1 !important;
+      color: @primary-text-color !important;
+    }
+
+    > div {
+      border-color: @input-border-color !important;
+    }
+  }
+
+  // Ensure all inputs have consistent styling with proper contrast
+  .ant-input,
+  .ant-input-number,
+  .ant-input-affix-wrapper,
+  textarea.ant-input {
+    background-color: @input-bg-lighter !important;
+    color: @primary-text-color !important;
+    border-color: @input-border-color !important;
+  }
+
+  .ant-input-number-input {
+    background-color: transparent !important;
+    color: @primary-text-color !important;
+  }
+
+  .ant-input-affix-wrapper > input.ant-input {
+    background-color: transparent !important;
+    color: @primary-text-color !important;
+  }
+
+  // Ensure select dropdowns have good contrast
+  .ant-select:not(.ant-select-customize-input) .ant-select-selector {
+    background-color: @input-bg-lighter !important;
+    color: @primary-text-color !important;
+    border-color: @input-border-color !important;
+  }
+
+  .ant-select-selection-item,
+  .ant-select-selection-placeholder {
+    color: @primary-text-color !important;
+  }
+
+  .ant-select-arrow,
+  .ant-select-clear {
+    color: @primary-text-color !important;
+  }
+
+  // Date picker styling
+  .ant-picker {
+    background-color: @input-bg-lighter !important;
+    border-color: @input-border-color !important;
+  }
+
+  .ant-picker-input > input {
+    color: @primary-text-color !important;
+    background-color: transparent !important;
+  }
+
+  .ant-picker-input > input:focus,
+  .ant-picker-input > input:active,
+  .ant-picker-input > input-focused {
+    background-color: transparent !important;
+    color: @primary-text-color !important;
+  }
+
+  .ant-picker-suffix,
+  .ant-picker-clear,
+  .ant-picker-separator {
+    color: @primary-text-color !important;
+  }
+
+  // Date picker focused state - prevent black background
+  .ant-picker-focused {
+    background-color: @input-bg-lighter !important;
+    border-color: @primary-color !important;
+    box-shadow: 0 0 0 2px fade(@primary-color, 20%) !important;
+
+    .ant-picker-input > input {
+      background-color: transparent !important;
+      color: @primary-text-color !important;
+    }
+  }
+
+  // Date picker dropdown panel (calendar popup)
+  .ant-picker-panel-container {
+    background-color: #ffffff !important;
+  }
+
+  .ant-picker-panel {
+    background-color: #ffffff !important;
+    border-color: @input-border-color !important;
+  }
+
+  .ant-picker-header {
+    color: @primary-text-color !important;
+    border-bottom: 1px solid @input-border-color !important;
+
+    button {
+      color: @primary-text-color !important;
+
+      &:hover {
+        color: @primary-color !important;
+      }
+    }
+  }
+
+  .ant-picker-content th {
+    color: @primary-text-color !important;
+  }
+
+  .ant-picker-cell {
+    color: fade(@primary-text-color, 40%) !important;
+    background-color: transparent !important;
+
+    &.ant-picker-cell-in-view {
+      color: @primary-text-color !important;
+    }
+  }
+
+  .ant-picker-cell:hover {
+    background-color: transparent !important;
+  }
+
+  .ant-picker-cell .ant-picker-cell-inner:hover,
+  .ant-picker-cell .ant-picker-cell-inner:focus,
+  .ant-picker-cell .ant-picker-cell-inner:active {
+    background-color: #e6f7ff !important;
+  }
+
+  .ant-picker-cell:hover:not(.ant-picker-cell-in-view) .ant-picker-cell-inner,
+  .ant-picker-cell:hover:not(.ant-picker-cell-selected):not(.ant-picker-cell-range-start):not(.ant-picker-cell-range-end):not(.ant-picker-cell-range-hover-start):not(.ant-picker-cell-range-hover-end) .ant-picker-cell-inner {
+    background: #e6f7ff !important;
+  }
+
+  .ant-picker-cell-in-view.ant-picker-cell-selected .ant-picker-cell-inner,
+  .ant-picker-cell-in-view.ant-picker-cell-range-start .ant-picker-cell-inner,
+  .ant-picker-cell-in-view.ant-picker-cell-range-end .ant-picker-cell-inner {
+    background: @primary-color !important;
+    color: #ffffff !important;
+  }
+
+  .ant-picker-cell-in-view.ant-picker-cell-today .ant-picker-cell-inner::before {
+    border-color: @primary-color !important;
+  }
+
+  .ant-picker-footer {
+    background-color: #ffffff !important;
+    border-top: 1px solid @input-border-color !important;
+  }
+
+  .ant-picker-today-btn {
+    color: @primary-color !important;
+  }
+
+  // Time picker panel in date picker
+  .ant-picker-time-panel-column > li.ant-picker-time-panel-cell .ant-picker-time-panel-cell-inner {
+    color: @primary-text-color !important;
+    
+    &:hover {
+      background: #e6f7ff !important;
+    }
+  }
+
+  .ant-picker-time-panel-column > li.ant-picker-time-panel-cell-selected .ant-picker-time-panel-cell-inner {
+    background: #e6f7ff !important;
+    color: @primary-text-color !important;
+  }
+
+  .ant-picker-time-panel-column {
+    &::-webkit-scrollbar-track {
+      background-color: #ffffff !important;
+    }
+  }
+
+  // Labels with good contrast
+  label,
+  .ant-form-item-label > label {
+    color: @primary-text-color !important;
+  }
+
+  // Fix label display in modal forms
+  .ant-modal .ant-row.ant-form-item {
+    margin-bottom: 5px !important;
+  }
+
+  .ant-modal .ant-form-item-label {
+    padding: 0 4px 0 0 !important;
+    text-align: right !important;
+    
+    > label {
+      white-space: nowrap;
+      font-size: 12px;
+    }
+  }
+
+  .ant-modal .ant-form-item-control {
+    padding: 0 !important;
+  }
+
+  // Radio and checkbox text
+  .ant-radio-wrapper,
+  .ant-checkbox-wrapper {
+    color: @primary-text-color !important;
+  }
+
+  // Tabs styling - use blue
+  .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+    color: @primary-color !important; // Blue active tab
+  }
+
+  .ant-tabs-tab:hover {
+    color: #40a9ff !important; // Lighter blue on hover
+  }
+
+  .ant-tabs-ink-bar {
+    background: @primary-color !important; // Blue indicator
+  }
+
+  .ant-tabs-tab-active {
+    border-color: @primary-color !important;
+  }
+
+  // Navigation buttons - use blue
+  button.ant-btn-primary,
+  .ant-btn-primary {
+    background-color: @primary-color !important;
+    border-color: @primary-color !important;
+    color: #ffffff !important; // White text on blue button
+    
+    &:hover:not([disabled]), &:focus:not([disabled]) {
+      background-color: #40a9ff !important; // Lighter blue on hover
+      border-color: #40a9ff !important;
+      color: #ffffff !important;
+    }
+  }
+
+  // Selected/Active states
+  .ant-menu-item-selected,
+  .ant-menu-item-active {
+    background-color: @primary-color !important;
+    color: #ffffff !important;
+  }
+
+  .ant-menu-horizontal > .ant-menu-item-selected,
+  .ant-menu-horizontal > .ant-menu-item-active {
+    border-bottom-color: @primary-color !important;
+    color: #ffffff !important;
+  }
+
+  // Table selected row - ABSOLUTE BLUE PRIORITY - OVERRIDE EVERYTHING
+  .ant-table-tbody > tr.ant-table-row-selected > td {
+    background-color: #e6f7ff !important; // Light blue
+    color: @primary-text-color !important;
+    border-color: #91d5ff !important; // Blue border
+  }
+
+  .ant-table-tbody > tr.ant-table-row-selected:hover > td {
+    background-color: #bae7ff !important; // Brighter blue on hover
+    color: @primary-text-color !important;
+    border-color: #69c0ff !important;
+  }
+
+  // Override any conflicting table selection styles - MAXIMUM PRIORITY
+  .ant-table-tbody > tr.ant-table-row-selected {
+    background-color: #e6f7ff !important; // Light blue
+  }
+
+  .ant-table-tbody > tr.ant-table-row-selected:hover {
+    background-color: #bae7ff !important; // Brighter blue on hover
+  }
+
+  // Additional specificity for table row selection
+  table.ant-table-content > .ant-table-tbody > tr.ant-table-row-selected,
+  .ant-table-wrapper .ant-table-tbody > tr.ant-table-row-selected {
+    background-color: #e6f7ff !important;
+  }
+
+  table.ant-table-content > .ant-table-tbody > tr.ant-table-row-selected > td,
+  .ant-table-wrapper .ant-table-tbody > tr.ant-table-row-selected > td {
+    background-color: #e6f7ff !important;
+  }
+
+  // Override green theme table selection
+  .ant-table-tbody > tr.ant-table-row-selected[class],
+  .ant-table-tbody > tr[class].ant-table-row-selected {
+    background-color: #e6f7ff !important;
+    
+    > td {
+      background-color: #e6f7ff !important;
+      border-color: #91d5ff !important;
+    }
+    
+    &:hover > td {
+      background-color: #bae7ff !important;
+      border-color: #69c0ff !important;
+    }
+  }
+
+  // Table #borders with better visibility
+  .ant-table-thead > tr > th {
+    border-bottom: 1px solid #f0f0f0 !important;
+  }
+
+  .ant-table-tbody > tr > td {
+    border-bottom: 1px solid #f0f0f0 !important;
+  }
+
+  // Checkbox checked state
+  .ant-checkbox-checked .ant-checkbox-inner {
+    background-color: @primary-color !important;
+    border-color: @primary-color !important;
+  }
+
+  // Radio checked state
+  .ant-radio-checked .ant-radio-inner {
+    border-color: @primary-color !important;
+    
+    &::after {
+      background-color: @primary-color !important;
+    }
+  }
+
+  // Switch checked state
+  .ant-switch-checked {
+    background-color: @primary-color !important;
+  }
+
+  // Improve dropdown visibility
+  .ant-select-dropdown {
+    background-color: @component-background !important;
+  }
+
+  .ant-select-item {
+    color: @primary-text-color !important;
+  }
+
+  .ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+    background-color: @darker-shade-2 !important;
+    color: @primary-text-color !important;
+  }
+
+  .ant-select-item-option-active:not(.ant-select-item-option-disabled) {
+    background-color: @lighter-shade-1 !important;
+  }
+
+  // Modal backdrop
+  .ant-modal-mask {
+    background-color: @mask-bg !important;
+  }
+
+  // Disabled input styling
+  .ant-input-disabled,
+  .ant-input[disabled] {
+    background-color: @disabled-color !important;
+    color: darken(@primary-text-color, 30%) !important;
+    cursor: not-allowed !important;
+  }
+
+  // Placeholder text
+  .ant-input::placeholder,
+  .ant-select-selection-placeholder {
+    color: fade(@primary-text-color, 45%) !important;
+  }
+
+  // Text selection - use blue
+  ::selection {
+    background-color: #bae7ff !important; // Light blue
+    color: @primary-text-color !important;
+  }
+
+  ::-moz-selection {
+    background-color: #bae7ff !important; // Light blue
+    color: @primary-text-color !important;
+  }
+
+  // Native HTML checkboxes - use theme primary color
+  input[type="checkbox"] {
+    accent-color: @primary-color;
+  }
+
+  // Checkbox hover border
+  .ant-checkbox-wrapper:hover .ant-checkbox-inner,
+  .ant-checkbox:hover .ant-checkbox-inner,
+  .ant-checkbox-input:focus + .ant-checkbox-inner {
+    border-color: @primary-color !important;
+  }
+
+  // Indeterminate checkbox
+  .ant-checkbox-indeterminate .ant-checkbox-inner::after {
+    background-color: @primary-color !important;
+  }
+
+  // Tree checkbox styling
+  .ant-tree-checkbox-checked .ant-tree-checkbox-inner {
+    background-color: @primary-color !important;
+    border-color: @primary-color !important;
+  }
+
+  .ant-tree-checkbox-indeterminate .ant-tree-checkbox-inner::after {
+    background-color: @primary-color !important;
+  }
+
+  // ==========================================
+  // InSite Query / Import popups - default theme
+  // ==========================================
+
+  // Well list items in Import surveys from InSite modal
+  .well-list-item {
+    background-color: #dce6ed !important; // Blue-tinted light grey - contrasts with modal body (#fafafa)
+    color: @primary-text-color !important;
+    border-bottom: 1px solid @lighter-shade-1 !important; // Subtle separator line
+    
+    &.selected-well {
+      background-color: @primary-color !important;
+      color: #fff !important;
+      border-bottom-color: darken(@primary-color, 10%) !important;
+    }
+
+    &:hover:not(.selected-well) {
+      background-color: darken(#dce6ed, 5%) !important;
+    }
+  }
+
+  // Table row selection in InSite modals (run list, values grid)
+  .run-list-container,
+  .values-section {
+    nz-table {
+      tbody tr {
+        &.selected {
+          background-color: @primary-color !important;
+          color: #fff;
+          
+          td {
+            color: #fff !important;
+          }
+        }
+        
+        &:hover:not(.selected) {
+          background-color: fade(@primary-color, 10%);
+        }
+      }
+    }
+  }
+
+  // Originals table - selected row override for default theme
+  .selected td,
+  .selected td.ant-table-cell-row-hover,
+  .ant-table .ant-table-tbody > tr.selected > td,
+  .ant-table.ant-table-small .ant-table-tbody > tr.selected > td {
+    background-color: @primary-color !important;
+    color: #fff !important;
+  }
+
+  // Database compare modal collapse header
+  .database-compare-modal {
+    .ant-collapse {
+      .ant-collapse-item {
+        .ant-collapse-header {
+          background-color: @darker-shade-1 !important;
+        }
+      }
+    }
+  }
+
+  // Fullscreen chart styling for default (light) theme
+  // White chart areas with black axis text
+  .fullscreen {
+    background-color: @lighter-shade-2 !important;
+    
+    .chart {
+      background-color: @lighter-shade-2 !important;
+    }
+    
+    .header, .nav {
+      background-color: @darker-shade-1 !important;
+      color: @primary-text-color !important;
+    }
+    
+    .ngx-chart-container,
+    .ngxChartWrapper {
+      background-color: @input-bg-lighter !important;
+    }
+    
+    .demo-chart {
+      background-color: @input-bg-lighter !important;
+    }
+
+    canvas {
+      background-color: @input-bg-lighter !important;
+    }
+
+    text {
+      fill: @primary-text-color !important;
+    }
+    
+    .chart-subtitle {
+      color: @primary-text-color !important;
+    }
+  }
+
+  // i-user well-details charts fullscreen (chart-container-wrapper)
+  .chart-container-wrapper.fullscreen {
+    background-color: @lighter-shade-2 !important;
+
+    nz-page-header {
+      background-color: @darker-shade-1 !important;
+      color: @primary-text-color !important;
+    }
+
+    .chart-wrapper {
+      background-color: @input-bg-lighter !important;
+    }
+
+    .chart-container {
+      background-color: @input-bg-lighter !important;
+    }
+
+    canvas {
+      background-color: @input-bg-lighter !important;
+    }
+
+    text {
+      fill: @primary-text-color !important;
+    }
+
+    .legends {
+      background-color: @lighter-shade-2 !important;
+      color: @primary-text-color !important;
+    }
+
+    .legend-header {
+      color: @primary-text-color !important;
+    }
+
+    .legend {
+      color: @primary-text-color !important;
+    }
+  }
+
+  // Surveys table: dark-background cells need white text in default (light) theme
+  .editable-text {
+    color: #ffffff !important;
+
+    &.disabled {
+      color: #9b9999 !important;
+    }
+  }
+
+  .custom-select {
+    color: #ffffff !important;
+    background-color: #0a1820 !important;
+
+    option {
+      color: #ffffff !important;
+      background-color: #1a2830 !important;
+    }
+  }
+
+  .error {
+    color: #ffffff !important;
+  }
+
+  .warning {
+    color: #ffffff !important;
+  }
+
+  // Well list table - selected row styling (high specificity to beat NG-ZORRO)
+  tr.selected td,
+  tr.table-row.selected td,
+  .ant-table .ant-table-tbody > tr.selected > td,
+  .ant-table .ant-table-tbody > tr.table-row.selected > td,
+  .ant-table.ant-table-small .ant-table-tbody > tr.selected > td,
+  .ant-table.ant-table-small .ant-table-tbody > tr.table-row.selected > td,
+  .ant-table-tbody > tr.selected > td.ant-table-cell-row-hover,
+  .ant-table-tbody > tr.table-row.selected > td.ant-table-cell-row-hover {
+    background-color: #0066CC !important;
+    color: #ffffff !important;
+  }
+
+  // Well list table - pinned wells (yellowbg = open in dashboard)
+  .yellowbg td,
+  .ant-table .ant-table-tbody > tr.yellowbg > td,
+  .ant-table.ant-table-small .ant-table-tbody > tr.yellowbg > td,
+  .ant-table-tbody > tr.yellowbg > td.ant-table-cell-row-hover {
+    background-color: #fff3cd !important;
+    color: #000000 !important;
+  }
+
+  .blue-text td,
+  .ant-table .ant-table-tbody > tr.blue-text > td,
+  .ant-table.ant-table-small .ant-table-tbody > tr.blue-text > td,
+  .ant-table-tbody > tr.blue-text > td.ant-table-cell-row-hover {
+    color: #2585bc !important;
+  }
+
+  .blue-text.yellowbg td,
+  .ant-table .ant-table-tbody > tr.blue-text.yellowbg > td,
+  .ant-table.ant-table-small .ant-table-tbody > tr.blue-text.yellowbg > td {
+    color: #2585bc !important;
+  }
+
+  .greenbg td,
+  .ant-table .ant-table-tbody > tr.greenbg > td,
+  .ant-table.ant-table-small .ant-table-tbody > tr.greenbg > td,
+  .ant-table-tbody > tr.greenbg > td.ant-table-cell-row-hover {
+    background-color: #d4f5d4 !important;
+    color: #000000 !important;
+  }
+
+  .greenbg.yellowbg td,
+  .ant-table .ant-table-tbody > tr.greenbg.yellowbg > td,
+  .ant-table.ant-table-small .ant-table-tbody > tr.greenbg.yellowbg > td,
+  .ant-table-tbody > tr.greenbg.yellowbg > td.ant-table-cell-row-hover {
+    background-color: #fff3cd !important;
+    color: #000000 !important;
+  }
+
+  // ==========================================
+  // Well Details pages - override dark-themed component styles
+  // ==========================================
+
+  // Mag Settings / Waypoints table - black font for data visibility
+  .mag_settings,
+  .original-table {
+    .ant-table {
+      color: @primary-text-color !important;
+      background-color: @input-bg-lighter !important;
+    }
+
+    .ant-table-thead > tr > th {
+      color: @primary-text-color !important;
+      background-color: @darker-shade-1 !important;
+      border-color: @lighter-shade-1 !important;
+    }
+
+    .ant-table-tbody > tr > td {
+      color: @primary-text-color !important;
+      background-color: @input-bg-lighter !important;
+      border-color: @lighter-shade-1 !important;
+    }
+
+    .ant-table-tbody > tr:hover > td {
+      background-color: #f0f0f0 !important;
+      color: @primary-text-color !important;
+    }
+  }
+
+  // Selected row in waypoints / runs / solutions tables
+  .yellowbg td {
+    background-color: #fff3cd !important;
+    color: #000000 !important;
+  }
+
+  // Disabled button styling (runs, solutions, waypoints)
+  .disabled-red {
+    background-color: #f5f5f5 !important;
+    border-color: #d9d9d9 !important;
+    color: rgba(0, 0, 0, 0.25) !important;
+    opacity: 0.7;
+
+    &:hover,
+    &:focus,
+    &:active {
+      background-color: #f5f5f5 !important;
+      border-color: #d9d9d9 !important;
+      color: rgba(0, 0, 0, 0.25) !important;
+    }
+  }
+
+  // Section headings (run-properties, cazandra, ASA)
+  .heading {
+    background-color: @darker-shade-1 !important;
+    color: @primary-text-color !important;
+  }
+
+  // Context menu (magnetic-reference, waypoints, run-properties, solution-properties)
+  .custom-context-menu {
+    background-color: #ffffff !important;
+    color: @primary-text-color !important;
+    border: 1px solid @input-border-lighter !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+
+    li {
+      color: @primary-text-color !important;
+
+      &:hover {
+        background-color: #f0f0f0 !important;
+      }
+
+      span {
+        color: rgba(0, 0, 0, 0.45) !important;
+      }
+    }
+  }
+
+  // IFR list panel (waypoints import)
+  .ifr-list {
+    background: #f5f5f5 !important;
+    border: 1px solid @input-border-lighter;
+
+    ul li {
+      color: @primary-text-color !important;
+
+      &:hover {
+        background-color: #e6f7ff !important;
+      }
+    }
+  }
+
+  // Editable text in ASA tables
+  .editable-text {
+    background-color: @input-bg-lighter !important;
+    color: @primary-text-color !important;
+
+    &.disabled {
+      background: @disabled-color !important;
+      color: rgba(0, 0, 0, 0.25) !important;
+    }
+  }
+
+  // ASA disabled inputs/selects/buttons
+  .disabledcolor .ant-btn[disabled] {
+    border-color: @disabled-color !important;
+    background: @disabled-color !important;
+    color: rgba(0, 0, 0, 0.25) !important;
+  }
+
+  .content nz-table input[disabled],
+  .content nz-table .ant-input[disabled],
+  .content nz-table .ant-select-disabled .ant-select-selector {
+    background: @disabled-color !important;
+    color: rgba(0, 0, 0, 0.25) !important;
+  }
+
+  // Selected row in insite query (run-insite-query)
+  .selected-row {
+    background-color: #e6f7ff !important;
+    color: @primary-text-color !important;
+
+    &:hover {
+      background-color: #bae7ff !important;
+    }
+
+    td {
+      color: @primary-text-color !important;
+    }
+  }
+
+  // Selected BGS row (waypoints)
+  .selectedBgs {
+    background-color: #e6f7ff !important;
+    color: @primary-text-color !important;
+  }
+
+  // Pre-formatted text (waypoints BGS)
+  pre {
+    color: @primary-text-color !important;
+  }
+
+  // ==========================================
+  // Global .selected td override (styles.less has dark green #3a5132)
+  // ==========================================
+  .selected td,
+  .selected td.ant-table-cell-row-hover,
+  .ant-table .ant-table-tbody > tr.selected > td,
+  .ant-table.ant-table-small .ant-table-tbody > tr.selected > td {
+    background-color: #0066CC !important;
+    color: #ffffff !important;
+  }
+
+  .selected .ant-table-cell-fix-left {
+    background-color: #0066CC !important;
+    color: #ffffff !important;
+  }
+
+  // ==========================================
+  // Charts - context menus and fullscreen overrides
+  // ==========================================
+  .context-menu {
+    background-color: #ffffff !important;
+    color: @primary-text-color !important;
+    border: 1px solid @input-border-lighter !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+
+    li, div {
+      color: @primary-text-color !important;
+
+      &:hover {
+        background-color: #f0f0f0 !important;
+      }
+    }
+  }
+
+  .chart-context-menu {
+    background-color: #ffffff !important;
+    color: @primary-text-color !important;
+    border: 1px solid @input-border-lighter !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+
+    li, div {
+      color: @primary-text-color !important;
+
+      &:hover {
+        background-color: #f0f0f0 !important;
+      }
+    }
+  }
+
+  .azimuth-options {
+    background-color: #ffffff !important;
+    color: @primary-text-color !important;
+    border: 1px solid @input-border-lighter !important;
+  }
+
+  .azimuth-option {
+    color: @primary-text-color !important;
+
+    &.selected {
+      background-color: @primary-color !important;
+      color: #ffffff !important;
+    }
+
+    &:hover {
+      background-color: #f0f0f0 !important;
+    }
+  }
+
+  // Charts fullscreen mode
+  .chart-container-wrapper.fullscreen {
+    background-color: @lighter-shade-2 !important;
+
+    nz-page-header {
+      background-color: @darker-shade-1 !important;
+      color: @primary-text-color !important;
+    }
+  }
+
+  // ==========================================
+  // Surveys - yellowbg override
+  // ==========================================
+  .yellowbg,
+  .yellowbg:hover {
+    color: @primary-text-color !important;
+  }
+
+  // ==========================================
+  // Original InSite query - well list and selected rows
+  // ==========================================
+
+  // Fieldset divider lines - white in dark theme, override to visible grey for light theme
+  .insite-server-section,
+  .section-wrapper,
+  .values-wrapper,
+  .logs-wrapper {
+    border-top-color: @input-border-color !important;
+  }
+
+  .well-list-item {
+    background-color: @input-bg-lighter !important;
+    color: @primary-text-color !important;
+    border-bottom: 1px solid @input-border-lighter !important;
+
+    &:hover {
+      background-color: #f0f0f0 !important;
+    }
+  }
+
+  .run-list-container .selected td,
+  .values-section nz-table tbody tr.selected td {
+    color: @primary-text-color !important;
+  }
+
+  // ==========================================
+  // Runs - selected row, warning, resize handles
+  // ==========================================
+
+  // Run InSite query selected row
+  .run-insite-query-modal .selected-row td {
+    background-color: #e6f7ff !important;
+    color: @primary-text-color !important;
+  }
+
+  // Warning message (IFR2)
+  .warning-message {
+    color: #faad14 !important;
+  }
+
+  // Resize handle icons (show-runs, show-solutions)
+  .nz-resizable-handle span[nz-icon],
+  span[nz-icon].resize-handle {
+    color: @primary-text-color !important;
+  }
+
+  // ==========================================
+  // Multi-well IFR1 overrides
+  // ==========================================
+  .row-red {
+    color: #ff4d4f !important;
+  }
+
+  nz-divider::after,
+  nz-divider::before {
+    border-color: @input-border-lighter !important;
+  }
+
+  // ==========================================
+  // Scrollbar overrides for default theme
+  // ==========================================
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+
+    &:hover {
+      background: #a8a8a8;
+    }
+  }
+
+  // ==========================================
+  // User State Management page - default (light) theme
+  // ==========================================
+  .user-state-management-container {
+    --usm-text: rgba(0, 0, 0, 0.85);
+    --usm-text-secondary: rgba(0, 0, 0, 0.65);
+    --usm-text-muted: rgba(0, 0, 0, 0.55);
+    --usm-text-hint: rgba(0, 0, 0, 0.45);
+    --usm-text-label: rgba(0, 0, 0, 0.75);
+    --usm-text-placeholder: rgba(0, 0, 0, 0.35);
+    --usm-accent: #1890ff;
+    --usm-accent-icon: #1890ff;
+    --usm-accent-05: rgba(24, 144, 255, 0.06);
+    --usm-accent-10: rgba(24, 144, 255, 0.1);
+    --usm-accent-20: rgba(24, 144, 255, 0.2);
+    --usm-accent-50: rgba(24, 144, 255, 0.5);
+    --usm-surface-1: rgba(0, 0, 0, 0.02);
+    --usm-surface-2: rgba(0, 0, 0, 0.02);
+    --usm-surface-3: rgba(0, 0, 0, 0.03);
+    --usm-surface-hover: rgba(0, 0, 0, 0.04);
+    --usm-surface-focus: rgba(0, 0, 0, 0.06);
+    --usm-border-1: rgba(0, 0, 0, 0.06);
+    --usm-border-2: rgba(0, 0, 0, 0.08);
+    --usm-border-3: rgba(0, 0, 0, 0.12);
+    --usm-border-4: rgba(0, 0, 0, 0.15);
+    --usm-shadow: rgba(0, 0, 0, 0.06);
+    --usm-shadow-hover: rgba(0, 0, 0, 0.12);
+    --usm-warning-bg: rgba(250, 173, 20, 0.08);
+    --usm-warning-border: rgba(250, 173, 20, 0.3);
+    --usm-info-purple-bg: rgba(114, 46, 209, 0.08);
+  }
+}

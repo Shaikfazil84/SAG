@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dataprovider
+  labels:
+    app: dataprovider
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: dataprovider
+  template:
+    metadata:
+      labels:
+        app: dataprovider
+    spec:
+      containers:
+      - image: sdscmndevcr.azurecr.io/maxsurvey/dataprovider:latest
+        imagePullPolicy: Always
+        name: dataprovider
+        resources: 
+          limits:
+            cpu: 2
+            memory: 4Gi
+          requests:
+            cpu: 200m
+            memory: 500Mi
+        envFrom:
+        - configMapRef:
+            name: mxs-stg-config
+      nodeSelector:
+          kubernetes.azure.com/agentpool: system
+      restartPolicy: Always
+      imagePullSecrets:
+      - name: ips
+#---
+#
+# apiVersion: apps/v1
+# kind: StatefulSet
+# metadata:
+#   name: dataprovider
+#   labels:
+#     app: dataprovider
+# spec:
+#   replicas: 1
+#   selector:
+#     matchLabels:
+#       app: dataprovider
+#   serviceName: dataprovider
+#   template:
+#     metadata:
+#       labels:
+#         app: dataprovider
+#     spec:
+#       containers:
+#       - image: sdscmndevcr.azurecr.io/maxsurvey/dataprovider:latest
+#         imagePullPolicy: Always
+#         name: dataprovider
+#         resources: 
+#           limits:
+#             cpu: 500m
+#             memory: 2000Mi
+#           requests:
+#             cpu: 500m
+#             memory: 2000Mi
+#         envFrom:
+#         - configMapRef:
+#             name: mxs-config
+#       nodeSelector:
+#           kubernetes.azure.com/agentpool: mxslinstg
+#       restartPolicy: Always
+#       imagePullSecrets:
+#       - name: ips

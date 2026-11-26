@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>9b829559-c7b0-4dcf-8918-8228829b6a97</UserSecretsId>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+	<EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.ApplicationInsights.AspNetCore" Version="2.21.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="7.0.4" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="7.0.3" />
+    <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.17.2" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\Sperry.MxS.Core.Infrastructure\Sperry.MxS.Core.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Core\Sperry.MxS.Core.Repository\Sperry.MxS.Core.Repository.csproj" />
+    <ProjectReference Include="..\..\Deprecated\MaxSurvey.Core.Common\MaxSurvey.Core.Common.csproj" />
+    <ProjectReference Include="..\..\Deprecated\MaxSurvey.Core.Infrastructure\MaxSurvey.Core.Infrastructure.csproj" />
+    <ProjectReference Include="..\Sperry.MxS.Processor.ASA\Sperry.MxS.Processor.ASA.csproj" />
+    <ProjectReference Include="..\Sperry.MxS.Processor.Common\Sperry.MxS.Processor.Common.csproj" />
+    <ProjectReference Include="..\Sperry.MxS.Processor.Odisseus\Sperry.MxS.Processor.Odisseus.csproj" />
+    <ProjectReference Include="..\Sperry.MxS.Processor.RulesEngine.SessionManager\Sperry.MxS.Processor.RulesEngine.SessionManager.csproj" />
+    <ProjectReference Include="..\Sperry.MxS.Processor.RulesEngine\Sperry.MxS.Processor.RulesEngine.csproj" />
+    <ProjectReference Include="..\Sperry.MxS.Processor.Services\Sperry.MxS.Processor.Services.csproj" />
+    <ProjectReference Include="..\Sperry.MxS.Processor.WorkBench\Sperry.MxS.Processor.WorkBench.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="appsettings.Stage.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

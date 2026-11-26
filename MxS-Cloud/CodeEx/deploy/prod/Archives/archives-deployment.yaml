@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: archives
+  labels:
+    app: archives
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: archives
+  template:
+    metadata:
+      labels:
+        app: archives
+    spec:
+      containers:
+      # Registry and tag are overwritten by the pipeline at deploy time.
+      # Promoted from the dev registry only after the prod approval.
+      - image: sdscmnprdcr.azurecr.io/maxsurvey/archives:IMAGE_TAG_SET_BY_PIPELINE
+        imagePullPolicy: Always
+        name: archives
+        resources: 
+          limits:
+            cpu: 8
+            memory: 16Gi
+          requests:
+            cpu: 2
+            memory: 4Gi
+        envFrom:
+        - configMapRef:
+            name: mxs-prd-config
+      nodeSelector:
+          kubernetes.azure.com/agentpool: mxsd8lin
+      restartPolicy: Always
+      imagePullSecrets:
+      - name: ips

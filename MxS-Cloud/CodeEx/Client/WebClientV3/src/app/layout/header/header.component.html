@@ -1,0 +1,179 @@
+<div class="header" *ngIf="isAuthorized$ | async">
+    <div class="left-header">
+      <div class="collapse-icon logo">
+        <span class="header-trigger" (click)="updateSidebar()">
+          <i class="trigger" nz-icon [nzType]="_commonService.isSidebarCollapsed ? 'menu-unfold' : 'menu-fold'"
+            [title]="_commonService.isSidebarCollapsed ? 'Expand' : 'Collapse'"></i>
+        </span>
+        
+        <img src="halliburton-logo.png" />
+      </div>
+    </div>
+   
+    <div class="right-header">
+
+      <div style="display: flex; gap: 5px; align-items: center;">
+        <div class="email">
+          <span nz-icon nzType="phone" nzTheme="outline"></span> +1 (281) 871-4020
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 5px; align-items: center;">
+        <div class="phone">
+          <span nz-icon nzType="mail" nzTheme="outline"></span> <a href="mailto:sperrysurveysolutions@halliburton.com">SperrySurveySolutions&#64;Halliburton.com</a>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 5px; align-items: center;">
+        <button nz-button nzType="primary" [nzSize]="'small'" title="Dashboard Setting" (click)="showDashboardSettingModal()"> 
+          <span nz-icon nzType="setting" nzTheme="outline"></span>
+         </button>
+
+         <button nz-button *ngIf="this._commonService.isInternalUser && _commonService.userInfo !== null" nzType="primary" [nzSize]="'small'" [title]="_internalUserCommonService.isHorizontalMenuVisible ? 'Hide Menu' : 'Show Menu'" (click)="showHideHorizontalMenu()"> 
+          <span nz-icon [nzType]="_internalUserCommonService.isHorizontalMenuVisible ? 'eye-invisible' : 'eye'" nzTheme="outline"></span>
+         </button>
+
+      </div>
+
+
+      <div style="display: flex; gap: 5px; align-items: center;">
+        <div class="help_icon" *ngIf="this._commonService.isExternalUser && _commonService.userInfo !== null && !isFullscreen">
+          <a href="../3mwdhelp/index.htm" target="_blank"><span nz-icon nzType="question-circle" nzTheme="outline"></span> Help</a>
+        </div>
+        <button *ngIf="this._commonService.isInternalUser && _commonService.userInfo !== null && !isFullscreen" 
+                nz-button 
+                nzType="primary" 
+                [nzSize]="'small'" 
+                title="Help" 
+                (click)="openUserGuide()"
+                style="z-index: 1000;">
+          <span nz-icon nzType="question-circle" nzTheme="outline"></span>
+        </button>
+      </div>
+
+      <div class="server-selection" *ngIf="this._commonService.isInternalUser && _commonService.userInfo !== null">
+        <button nz-button nzType="primary" (click)="showServerSettingModal()">
+          <span nz-icon title="Server Settings" nzType="global" nzTheme="outline"></span>
+        </button>
+        <div class="warning" *ngIf="!isLocalServerConnected">
+          <span nz-icon nzType="warning" nzTheme="fill" title="Local server is not connected. Processing may take more time"></span>
+        </div>
+        <div class="status" *ngIf="isLocalServerConnected">
+          <div  class="server-status green"></div>
+        </div>
+      </div>
+
+        <div class="user-info" *ngIf="environment.userauthentication && _authService.userInfo">
+            <a nz-dropdown nzTrigger="click" [nzDropdownMenu]="userInfoMenu" class="user-info">
+            <span>{{_authService.userInfo?.name}}</span>
+            <nz-avatar title="Profile" nzIcon="user"></nz-avatar>
+            <i nz-icon nzType="caret-down" nzTheme="outline"></i> 
+          </a>
+        </div>
+
+          
+
+      
+    </div>
+</div>
+
+
+<nz-modal appDraggableModal [(nzVisible)]="isServerSettingModalVisible" nzTitle="Server Settings" (nzOnCancel)="closeServerSettingModal()" nzMask="false">
+  <div *nzModalContent>
+    <form nz-form>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="5">Server URL</nz-form-label>
+        <nz-form-control nzHasFeedback [nzSpan]="12" nzErrorTip="Input is required">
+          <input nz-input [(ngModel)]="environment.localServer" name="required" required />
+        </nz-form-control>
+      </nz-form-item>
+    </form>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="default" (click)="closeServerSettingModal()">Cancel</button>
+    <button nz-button nzType="primary" (click)="submitServerSettings()">Submit</button>
+  </div>
+</nz-modal>
+
+
+<nz-dropdown-menu #userInfoMenu="nzDropdownMenu">
+    <ul nz-menu *ngIf="_authService.userInfo?.name !== undefined">
+      <li nz-menu-item>
+        {{_authService.userInfo?.name}}
+      </li>
+      <li nz-menu-item (click)="_authService.logout()">
+        Logout
+      </li>
+    </ul>
+  </nz-dropdown-menu>
+
+<!-- PDF Help Viewer Component -->
+<app-pdf-help-viewer
+  [(visible)]="isHelpModalVisible"
+  [pdfUrl]="helpPdfUrl"
+  [modalTitle]="'MaxSurvey Client User Guide'"
+  [modalWidth]="1200">
+</app-pdf-help-viewer>
+
+
+
+
+  <nz-modal appDraggableModal [(nzVisible)]="isDashboardSettingModalVisible" nzTitle="Dashboard Settings" (nzOnCancel)="closeDashboardSettingModal()"  [nzMaskClosable]="false">
+    <ng-container *nzModalContent>
+        <div *ngIf="this._commonService.isInternalUser">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="6">Dashboard Layout</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+              <nz-select [(ngModel)]="selectedDashboardLayout">
+                <nz-option *ngFor="let layout of _internalUserCommonService.dashboardLayoutArr" [nzLabel]="layout.label" [nzValue]="layout.value"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+        
+        <div *ngIf="this._commonService.isExternalUser && isSelectedDashboardPage">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="6">Dashboard Layout</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+              <nz-select [(ngModel)]="_externalUserCommonService.selectedExternalUserDashboardLayout">
+                <nz-option *ngFor="let layout of externalUserDashboardLayoutArr" [nzLabel]="layout.label" [nzValue]="layout.value"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+  
+        <div *ngIf="this._commonService.isInternalUser" >
+          <nz-form-item>
+            <nz-form-label [nzSpan]="6">Dashboard Position</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+              <nz-select [(ngModel)]="selectedDashboardView">
+                <nz-option *ngFor="let dashboardView of _internalUserCommonService.dashboardViewArr" [nzLabel]="dashboardView.label" [nzValue]="dashboardView.value"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+<!--   
+        <nz-form-item>
+          <nz-form-label [nzSpan]="6">Font Size</nz-form-label>
+          <nz-form-control [nzSpan]="14">
+            <nz-select [(ngModel)]="selectedFontSize">
+              <nz-option *ngFor="let font of fontArr" [nzLabel]="font.label" [nzValue]="font.value"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item> -->
+  
+        <nz-form-item>
+          <nz-form-label [nzSpan]="6">Theme</nz-form-label>
+          <nz-form-control [nzSpan]="14">
+            <nz-select [(ngModel)]="selectedTheme">
+              <nz-option *ngFor="let theme of themeOptions" [nzLabel]="theme.label" [nzValue]="theme.value"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+    </ng-container>
+    <div *nzModalFooter>
+      <button nz-button nzType="default" (click)="closeDashboardSettingModal()">Cancel</button>
+      <button nz-button nzType="primary" (click)="submitDashboardSettings()">Submit</button>
+    </div>
+  </nz-modal>
+  

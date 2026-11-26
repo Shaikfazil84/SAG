@@ -1,0 +1,582 @@
+<ul *ngIf="contextMenuVisible" class="custom-context-menu"
+    [ngStyle]="{ top: contextMenuPosition.y + 'px', left: contextMenuPosition.x + 'px' }">
+    <li (click)="cutText()">Cut <span>Ctrl+X</span></li>
+    <li (click)="copyText()">Copy <span>Ctrl+C</span></li>
+    <li (click)="pasteText()">Paste <span>Ctrl+V</span></li>
+</ul>
+<form nz-form [formGroup]="waypointPropertiesForm">
+    <nz-space [nzSize]="'middle'">
+        <div class="headers">
+
+            <button nz-button nzType="primary" *ngIf="
+        (selectedWaypoint?.Type === waypointType.MFM && selectedWaypoint?.WaypointMode === mfmWaypointMode.DownwardContinuation) ||
+        (selectedWaypoint?.Type === waypointType.IFR1 && selectedWaypoint?.IFR1WaypointMode === ifr1WaypointMode.DownwardContinuation)
+      " (click)="calculateGridConvergence()">
+                Calculate Grid Conv
+            </button>
+
+            <button nz-button nzType="primary" *ngIf="
+        (selectedWaypoint?.Type === waypointType.MFM && selectedWaypoint?.WaypointMode !== mfmWaypointMode.DownwardContinuation) ||
+        (selectedWaypoint?.Type === waypointType.IFR1 && selectedWaypoint?.IFR1WaypointMode !== ifr1WaypointMode.DownwardContinuation)
+      " (click)="calculateMFMValues()"
+                [disabled]="!hasValidWaypoint() || _internalUserCommonService.isWellPropertiesLocked()">
+                Calculate MFM Values
+            </button>
+
+            <button nz-button nzType="primary"
+                *ngIf="selectedWaypoint?.Type === waypointType.MFM || selectedWaypoint?.Type === waypointType.IFR1"
+                (click)="pullfromWellInfo()" [disabled]="
+        (selectedWaypoint?.Type !== waypointType.MFM && selectedWaypoint?.Type !== waypointType.IFR1) ||
+        _internalUserCommonService.isWellPropertiesLocked()">
+                Pull from Well Info
+            </button>
+        </div>
+    </nz-space>
+    <nz-form-item>
+        <nz-form-label [nzSpan]="24">
+            <label nz-checkbox formControlName="ShowEnd"
+                [nzDisabled]="_internalUserCommonService.isWellPropertiesLocked()" [ngClass]="{'checkbox-dirty': isFieldDirty('waypoint', 'ShowEnd')}">End of data</label>
+        </nz-form-label>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label [nzSpan]="10" nzLabelAlign="left">Name</nz-form-label>
+        <nz-form-control [nzSpan]="14" [nzValidateStatus]="waypointPropertiesForm.controls['Name']"
+            [nzErrorTip]="waypointPropertiesForm.controls['Name'].hasError('required') ? '' : null" [ngClass]="{'field-dirty': isFieldDirty('waypoint', 'Name')}">
+            <nz-input-group>
+                <input nz-input formControlName="Name" (input)="updateWaypointGeneralFormValue('Name')"
+                    (blur)="waypointPropertiesForm.controls['Name'].markAsTouched()"
+                    [disabled]="checkLockStatusAndUpdateForm()"(contextmenu)="onRightClick($event)" />
+            </nz-input-group>
+        </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+        <nz-form-label [nzSpan]="10" nzLabelAlign="left">WP Type</nz-form-label>
+        <nz-form-control [nzSpan]="14" [ngClass]="{'field-dirty': isFieldDirty('waypoint', 'Type')}">
+            <nz-select formControlName="Type" [nzDisabled]="_internalUserCommonService.isWellPropertiesLocked()"
+                [ngClass]="{'yellow-border': this._internalUserCommonService.selectedWellDataForInternalUser.Waypoints?.length === 0 }">
+                <nz-option *ngFor="let item of waypointType | enumKeyValueList" [nzValue]="item.index"
+                    [nzLabel]="item.name"></nz-option>
+            </nz-select>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label [nzSpan]="10" nzLabelAlign="left">WP Mode</nz-form-label>
+        <nz-form-control [nzSpan]="14" [ngClass]="{'field-dirty': isFieldDirty('waypoint', 'WaypointMode')}">
+            <nz-select formControlName="WaypointMode"
+                [nzDisabled]="_internalUserCommonService.isWellPropertiesLocked()">
+                <nz-option *ngFor="let item of wayPointMode" [nzValue]="item.value" [nzLabel]="item.name"></nz-option>
+            </nz-select>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label [nzSpan]="10" nzLabelAlign="left">Start Depth</nz-form-label>
+        <nz-form-control [nzSpan]="14">
+            <nz-input-group [nzAddOnAfter]="unitLabel()">
+                <input nz-input formControlName="StartDepth" (input)="onStartDepthInput($event)"
+                    (blur)="onStartDepthBlur($event)" (contextmenu)="onRightClick($event)"/>
+            </nz-input-group>
+        </nz-form-control>
+    </nz-form-item>
+
+
+    <nz-form-item>
+        <nz-form-label [nzSpan]="10" nzLabelAlign="left">End Depth</nz-form-label>
+        <nz-form-control [nzSpan]="14">
+            <nz-input-group [nzAddOnAfter]="unitLabel()">
+                <input nz-input formControlName="EndDepth" (input)="onEndDepthInput($event)"
+                    (blur)="onEndDepthBlur($event)"(contextmenu)="onRightClick($event)" />
+            </nz-input-group>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item
+        *ngIf="selectedWaypoint.Type == waypointType.MFM && selectedWaypoint.WaypointMode == mfmWaypointMode.Waypoint || selectedWaypoint.Type == waypointType.IFR1 && selectedWaypoint.IFR1WaypointMode == ifr1WaypointMode.WayPoint">
+        <nz-form-label [nzSpan]="10" nzLabelAlign="left">Vertical Depth TVDss</nz-form-label>
+        <nz-form-control [nzSpan]="14">
+            <nz-input-group [nzAddOnAfter]="unitLabel()">
+                <input nz-input formControlName="VerticalDepth"
+                    [ngClass]="{ 'yellow-border': this._internalUserCommonService.selectedWellDataForInternalUser.Waypoints?.length === 0 }"
+                    (input)="onVerticalDepthBlur()"
+                    (blur)="onVerticalDepthBlurs()" />
+            </nz-input-group>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label [nzSpan]="10" nzLabelAlign="left">Latitude</nz-form-label>
+        <nz-form-control [nzSpan]="14" [ngClass]="{'field-dirty': isFieldDirty('waypoint', 'Latitude')}">
+            <div style="display: flex; justify-content:left; align-items: center;">
+                <input nz-input formControlName="Latitude" (focusout)="focusFunctionForLatitude()" (contextmenu)="onRightClick($event)" (change)="_internalUserCommonService.updateEditedWellStatus()" />
+                <button nz-button nzType="primary" [disabled]="_internalUserCommonService.isGeoDecimal"
+                    (click)="convertStringToDouble(); _internalUserCommonService.updateEditedWellStatus()"
+                    [disabled]="isGeoDecimal || _internalUserCommonService.isWellPropertiesLocked()">.00</button>
+            </div>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label [nzSpan]="10" nzLabelAlign="left">Longitude</nz-form-label>
+        <nz-form-control [nzSpan]="14" [ngClass]="{'field-dirty': isFieldDirty('waypoint', 'Longitude')}">
+            <div style="display: flex; justify-content:left; align-items: center;">
+                <input nz-input formControlName="Longitude" (focusout)="focusFunctionForLongitude()" (contextmenu)="onRightClick($event)" (change)="_internalUserCommonService.updateEditedWellStatus()"/>
+                <button nz-button nzType="primary" [disabled]="!_internalUserCommonService.isGeoDecimal"
+                    (click)="convertDoubleToString(); _internalUserCommonService.updateEditedWellStatus()"
+                    [disabled]="!isGeoDecimal || _internalUserCommonService.isWellPropertiesLocked()">°</button>
+            </div>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item
+        *ngIf="(this._internalUserCommonService.selectedWellDataForInternalUser.Waypoints?.length === 0) || (selectedWaypoint.Type == waypointType.MFM && selectedWaypoint.WaypointMode == mfmWaypointMode.Waypoint) || (selectedWaypoint.Type == waypointType.MFM && selectedWaypoint.WaypointMode == mfmWaypointMode.DownwardContinuation) || (selectedWaypoint.Type == waypointType.IFR1 && selectedWaypoint.IFR1WaypointMode == ifr1WaypointMode.WayPoint)">
+        <nz-form-label [nzSpan]="10" nzLabelAlign="left">Magnetic Model</nz-form-label>
+        <nz-form-control [nzSpan]="14" [ngClass]="{'field-dirty': isFieldDirty('waypoint', 'MagneticModel')}">
+            <nz-select formControlName="MagneticModel"
+                [nzDisabled]="_internalUserCommonService.isWellPropertiesLocked()">
+                <nz-option *ngFor="let data of _jsonService.magneticModelInfo | alphabeticalSort:'Id'"
+                    [nzLabel]="data.Id" [nzValue]="data.Id"></nz-option>
+            </nz-select>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+        <nz-form-label [nzSpan]="10" nzLabelAlign="left">Date of magnetic data</nz-form-label>
+        <nz-form-control [nzSpan]="14" [ngClass]="{'field-dirty': isFieldDirty('waypoint', 'CalculatedDate')}">
+            <nz-date-picker formControlName="CalculatedDate" [nzAllowClear]="false"
+                (input)="updateWaypointGeneralFormValue('CalculatedDate')"
+                [nzDisabled]="_internalUserCommonService.isWellPropertiesLocked()"
+                nzFormat="dd-MMM-yy" (contextmenu)="onRightClick($event)"></nz-date-picker>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item
+        *ngIf="selectedWaypoint.Type == waypointType.MFM && selectedWaypoint.WaypointMode == mfmWaypointMode.DownwardContinuation || selectedWaypoint.Type == waypointType.IFR1 && selectedWaypoint.IFR1WaypointMode == ifr1WaypointMode.DownwardContinuation">
+        <nz-form-label [nzSpan]="10" nzLabelAlign="left"></nz-form-label>
+        <nz-form-control [nzSpan]="14" [ngClass]="{'checkbox-dirty': isFieldDirty('waypoint', 'IsForceMagDate')}">
+            <label nz-checkbox formControlName="IsForceMagDate"
+                (ngModelChange)="_internalUserCommonService.wellModifiedStatus(_internalUserCommonService.selectedWellDataForInternalUser.Id, true)">
+                Force Mag Date
+            </label>
+        </nz-form-control>
+    </nz-form-item>
+</form>
+
+<nz-collapse
+    *ngIf="(selectedWaypoint?.Type == waypointType.MFM && selectedWaypoint?.WaypointMode == mfmWaypointMode.Waypoint) || this._internalUserCommonService.selectedWellDataForInternalUser.Waypoints?.length === 0 ">
+    <nz-collapse-panel nzHeader="MFM Values" nzActive="true">
+        <form [formGroup]="mfmPropertiesForm">
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">Magnetic Field Strength</nz-form-label>
+                <nz-form-control [nzSpan]="14" [ngClass]="{'field-dirty': isFieldDirty('mfm', 'BGGMBTotal')}">
+                    <nz-input-group nzAddOnAfter="nT">
+                        <input nz-input formControlName="BGGMBTotal"
+                            [ngClass]="{ 'yellow-border': this._internalUserCommonService.selectedWellDataForInternalUser.Waypoints?.length === 0  }"
+                            (input)="updateMFMFormValue('BGGMBTotal')"
+                            (blur)="formatToDecimal('mfmPropertiesForm', 'BGGMBTotal', 0)"
+                            [disabled]="checkLockStatusAndUpdateMFMForm()"(contextmenu)="onRightClick($event)" (change)= "_internalUserCommonService.updateEditedWellStatus()" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">Magnetic Dip Angle</nz-form-label>
+                <nz-form-control [nzSpan]="14" [ngClass]="{'field-dirty': isFieldDirty('mfm', 'BGGMDip')}">
+                    <nz-input-group nzAddOnAfter="°">
+                        <input nz-input formControlName="BGGMDip"
+                            [ngClass]="{ 'yellow-border': this._internalUserCommonService.selectedWellDataForInternalUser.Waypoints?.length === 0  }"
+                            (input)="updateMFMFormValue('BGGMDip')"
+                            (blur)="formatToDecimal('mfmPropertiesForm', 'BGGMDip', 3)"(contextmenu)="onRightClick($event)" (change)= "_internalUserCommonService.updateEditedWellStatus()" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item [ngClass]="{'dis-yellow-background': declHighlight, 'normal-background': !declHighlight}">
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left" *ngIf="declToolTip && declToolTip.trim() !==''"
+                    [title]="declToolTip"                     >
+                    Magnetic Declination</nz-form-label>
+             
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left" *ngIf="!declToolTip || declToolTip.trim() === ''">
+                    Magnetic Declination</nz-form-label>
+                <nz-form-control [nzSpan]="14" [ngClass]="{'field-dirty': isFieldDirty('mfm', 'BGGMDeclination')}">
+                    <nz-input-group nzAddOnAfter="°">
+                        <input nz-input formControlName="BGGMDeclination"
+                            (ngModelChange)="updateMFMFormValue('BGGMDeclination')"
+                            (blur)="formatToDecimal('mfmPropertiesForm', 'BGGMDeclination', 3)"  (contextmenu)="onRightClick($event)" (change)= "_internalUserCommonService.updateEditedWellStatus()" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item [ngClass]="{'dis-yellow-background': gridHighlight, 'normal-background': !gridHighlight}">
+               
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left" *ngIf="gridToolTip && gridToolTip.trim() !== ''"
+                    [title]="gridToolTip">Grid Convergence</nz-form-label>
+               
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left" *ngIf="!gridToolTip || gridToolTip.trim() === ''">
+                    Grid Convergence
+                </nz-form-label>
+                <nz-form-control [nzSpan]="14" [ngClass]="{'field-dirty': isFieldDirty('mfm', 'GridConvergence')}">
+                    <nz-input-group nzAddOnAfter="°">
+                        <input nz-input formControlName="GridConvergence"
+                            (ngModelChange)="updateMFMFormValue('GridConvergence')"
+                            (blur)="formatToDecimal('mfmPropertiesForm', 'GridConvergence', 3)" (contextmenu)="onRightClick($event)" (change)= "_internalUserCommonService.updateEditedWellStatus()" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">Total correction</nz-form-label>
+                <nz-form-control [nzSpan]="14">
+                    <nz-input-group nzAddOnAfter="°">
+                        <input nz-input formControlName="BGGMTotalCorrection"
+                            (blur)="formatToDecimal('mfmPropertiesForm', 'BGGMTotalCorrection', 3)" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">North reference</nz-form-label>
+                <nz-form-control [nzSpan]="14">
+                    <nz-input-group>
+                        <input nz-input formControlName="NorthReference" (change)= "_internalUserCommonService.updateEditedWellStatus()" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">Source</nz-form-label>
+                <nz-form-control [nzSpan]="14">
+                    <nz-input-group>
+                        <input nz-input formControlName="Source" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+        </form>
+    </nz-collapse-panel>
+</nz-collapse>
+
+<nz-collapse
+    *ngIf="(selectedWaypoint?.Type == waypointType.IFR1 && selectedWaypoint?.IFR1WaypointMode == ifr1WaypointMode.WayPoint) && this._internalUserCommonService.selectedWellDataForInternalUser.Waypoints?.length > 0">
+    <nz-collapse-panel nzHeader="Calculate IFR1 Values" nzActive="true">
+        <form [formGroup]="ifr1PropertiesForm">
+            <div class="heading"> Magnetic field strength </div>
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">MFM</nz-form-label>
+                <nz-form-control [nzSpan]="14" [ngClass]="{'field-dirty': isFieldDirty('ifr1', 'BGGMBTotal')}">
+                    <nz-input-group nzAddOnAfter="nT">
+                        <input nz-input formControlName="BGGMBTotal" (ngModelChange)="updateIFR1FormValue('BGGMBTotal')"
+                            (blur)="formatToDecimal('ifr1PropertiesForm', 'BGGMBTotal', 0)"
+                            (change)= "_internalUserCommonService.updateEditedWellStatus()"
+                            [disabled]="checkLockStatusAndUpdateIFR1Form()" (contextmenu)="onRightClick($event)" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">Crustal offset:+</nz-form-label>
+                <nz-form-control [nzSpan]="14" [ngClass]="{'field-dirty': isFieldDirty('ifr1', 'CABtOffset')}">
+                    <nz-input-group nzAddOnAfter="nT">
+                        <input nz-input formControlName="CABtOffset" (ngModelChange)="updateIFR1FormValue('CABtOffset')"
+                            (blur)="formatToDecimal('ifr1PropertiesForm', 'CABtOffset', 0)"
+                            (change)= "_internalUserCommonService.updateEditedWellStatus()"
+                            [disabled]="checkLockStatusAndUpdateIFR1Form()" (contextmenu)="onRightClick($event)" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">IFR1: =</nz-form-label>
+                <nz-form-control [nzSpan]="14">
+                    <nz-input-group nzAddOnAfter="nT">
+                        <input nz-input formControlName="IFRBTotal"
+                            (blur)="formatToDecimal('ifr1PropertiesForm', 'IFRBTotal', 0)"   [disabled]="true" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">Reference</nz-form-label>
+                <nz-form-control [nzSpan]="14" [ngClass]="{'field-dirty': isFieldDirty('ifr1', 'RefBTotal')}">
+                    <nz-input-group nzAddOnAfter="nT">
+                        <input nz-input formControlName="RefBTotal" (ngModelChange)="updateIFR1FormValue('RefBTotal')"
+                            (blur)="formatToDecimal('ifr1PropertiesForm', 'RefBTotal', 0)"
+                            (change)= "_internalUserCommonService.updateEditedWellStatus()"
+                            [disabled]="checkLockStatusAndUpdateIFR1Form()" (contextmenu)="onRightClick($event)" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+            <div class="heading"> Magnetic dip angle </div>
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">MFM</nz-form-label>
+                <nz-form-control [nzSpan]="14" [ngClass]="{'field-dirty': isFieldDirty('ifr1', 'BGGMDip')}">
+                    <nz-input-group nzAddOnAfter="°">
+                        <input nz-input formControlName="BGGMDip"
+                            (blur)="formatToDecimal('ifr1PropertiesForm', 'BGGMDip', 3)"
+                            (ngModelChange)="updateIFR1FormValue('BGGMDip')"
+                            (change)= "_internalUserCommonService.updateEditedWellStatus()"
+                            [disabled]="checkLockStatusAndUpdateIFR1Form()" (contextmenu)="onRightClick($event)" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">Crustal offset: +</nz-form-label>
+                <nz-form-control [nzSpan]="14" [ngClass]="{'field-dirty': isFieldDirty('ifr1', 'CADipOffset')}">
+                    <nz-input-group nzAddOnAfter="°">
+                        <input nz-input formControlName="CADipOffset"
+                            (ngModelChange)="updateIFR1FormValue('CADipOffset')"
+                            (blur)="formatToDecimal('ifr1PropertiesForm', 'CADipOffset', 3)"
+                            (change)= "_internalUserCommonService.updateEditedWellStatus()"
+                            [disabled]="checkLockStatusAndUpdateIFR1Form()" (contextmenu)="onRightClick($event)" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">IFR1: =</nz-form-label>
+                <nz-form-control [nzSpan]="14">
+                    <nz-input-group nzAddOnAfter="°">
+                        <input nz-input 
+                            [value]="(ifr1PropertiesForm.get('IFRDip')?.value | number:'1.3-3') || ''" [disabled]="true" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">Reference</nz-form-label>
+                <nz-form-control [nzSpan]="14" [ngClass]="{'field-dirty': isFieldDirty('ifr1', 'RefDip')}">
+                    <nz-input-group nzAddOnAfter="°">
+                        <input nz-input formControlName="RefDip" (ngModelChange)="updateIFR1FormValue('RefDip')"
+                            (blur)="formatToDecimal('ifr1PropertiesForm', 'RefDip', 3)"
+                            (change)= "_internalUserCommonService.updateEditedWellStatus()"
+                            [disabled]="checkLockStatusAndUpdateIFR1Form()" (contextmenu)="onRightClick($event)" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+            <div class="heading"> Declination </div>
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">MFM</nz-form-label>
+                <nz-form-control [nzSpan]="14" [ngClass]="{'field-dirty': isFieldDirty('ifr1', 'BGGMDeclination')}">
+                    <nz-input-group nzAddOnAfter="°">
+                        <input nz-input formControlName="BGGMDeclination"
+                            (ngModelChange)="updateIFR1FormValue('BGGMDeclination')"
+                            (blur)="formatToDecimal('ifr1PropertiesForm', 'BGGMDeclination', 3)" (change)= "_internalUserCommonService.updateEditedWellStatus()" 
+                            [disabled]="checkLockStatusAndUpdateIFR1Form()" (contextmenu)="onRightClick($event)" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">Crustal offset: +</nz-form-label>
+                <nz-form-control [nzSpan]="14" [ngClass]="{'field-dirty': isFieldDirty('ifr1', 'CADecOffset')}">
+                    <nz-input-group nzAddOnAfter="°">
+                        <input nz-input formControlName="CADecOffset"
+                            (ngModelChange)="updateIFR1FormValue('CADecOffset')"
+                            (blur)="formatToDecimal('ifr1PropertiesForm', 'CADecOffset', 3)" (change)= "_internalUserCommonService.updateEditedWellStatus()"
+                            [disabled]="checkLockStatusAndUpdateIFR1Form()" (contextmenu)="onRightClick($event)" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+            <!--<nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">IFR1: =</nz-form-label>
+                <nz-form-control [nzSpan]="14">
+                    <nz-input-group nzAddOnAfter="°">
+                        <input nz-input formControlName="IFRDeclination"
+                            (blur)="formatToDecimal('ifr1PropertiesForm', 'IFRDeclination', 3)" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>-->
+
+            <nz-form-item [ngClass]="{'dis-yellow-background': declHighlight, 'normal-background': !declHighlight}">
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left" *ngIf="declToolTip && declToolTip.trim() !==''"
+                    [title]="declToolTip">IFR1: =</nz-form-label>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left" *ngIf="!declToolTip || declToolTip.trim() === ''">
+                    IFR1: =</nz-form-label>
+                <nz-form-control [nzSpan]="14">
+                    <nz-input-group nzAddOnAfter="°">
+                        <input nz-input
+                            [value]="(ifr1PropertiesForm.get('IFRDeclination')?.value | number:'1.3-3') || ''" (change)= "_internalUserCommonService.updateEditedWellStatus()"
+                            [disabled]="true" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">Reference</nz-form-label>
+                <nz-form-control [nzSpan]="14" [ngClass]="{'field-dirty': isFieldDirty('ifr1', 'RefDeclination')}">
+                    <nz-input-group nzAddOnAfter="°">
+                        <input nz-input formControlName="RefDeclination"
+                            (ngModelChange)="updateIFR1FormValue('RefDeclination')"
+                            (blur)="formatToDecimal('ifr1PropertiesForm', 'RefDeclination', 3)" (change)= "_internalUserCommonService.updateEditedWellStatus()"
+                            [disabled]="checkLockStatusAndUpdateIFR1Form()" (contextmenu)="onRightClick($event)" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+            <div class="heading"> Total Correction </div>
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">IFR1 Declination</nz-form-label>
+                <nz-form-control [nzSpan]="14">
+                    <nz-input-group nzAddOnAfter="°">
+                        <input nz-input
+                            [value]="(ifr1PropertiesForm.get('IFRDeclination')?.value | number:'1.3-3') || ''" (change)= "_internalUserCommonService.updateEditedWellStatus()"
+                            [disabled]="true" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+            <!--<nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">Grid Converegence</nz-form-label>
+                <nz-form-control [nzSpan]="14">
+                    <nz-input-group nzAddOnAfter="°">
+                        <input nz-input formControlName="GridConvergence"
+                            (ngModelChange)="updateIFR1FormValue('GridConvergence')"
+                            (blur)="formatToDecimal('ifr1PropertiesForm', 'GridConvergence', 3)" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>-->
+
+            <nz-form-item [ngClass]="{'dis-yellow-background': gridHighlight, 'normal-background': !gridHighlight}">
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left" *ngIf="gridToolTip && gridToolTip.trim() !== ''"
+                    [title]="gridToolTip">Grid Converegence</nz-form-label>
+                <!-- Fallback label when no tooltip -->
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left" *ngIf="!gridToolTip || gridToolTip.trim() === ''">
+                    Grid Converegence
+                </nz-form-label>
+                <nz-form-control [nzSpan]="14" [ngClass]="{'field-dirty': isFieldDirty('ifr1', 'GridConvergence')}">
+                    <nz-input-group nzAddOnAfter="°">
+                        <input nz-input formControlName="GridConvergence"
+                            (ngModelChange)="updateIFR1FormValue('GridConvergence')"
+                            (blur)="formatToDecimal('ifr1PropertiesForm', 'GridConvergence', 3)" (change)= "_internalUserCommonService.updateEditedWellStatus()"
+                            [disabled]="checkLockStatusAndUpdateIFR1Form()" (contextmenu)="onRightClick($event)" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">Total correction</nz-form-label>
+                <nz-form-control [nzSpan]="14">
+                    <nz-input-group nzAddOnAfter="°">
+                        <input nz-input
+                            [value]="(ifr1PropertiesForm.get('IFRTotalCorrection')?.value | number:'1.3-3') || ''" (change)= "_internalUserCommonService.updateEditedWellStatus()"
+                            [disabled]="true" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+            <div class="heading"> </div>
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">North Reference</nz-form-label>
+                <nz-form-control [nzSpan]="14">
+                    <nz-input-group>
+                        <input nz-input formControlName="NorthReference" (change)= "_internalUserCommonService.updateEditedWellStatus()" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">Source</nz-form-label>
+                <nz-form-control [nzSpan]="14">
+                    <nz-input-group>
+                        <input nz-input formControlName="Source" (change)= "_internalUserCommonService.updateEditedWellStatus()" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+        </form>
+    </nz-collapse-panel>
+</nz-collapse>
+
+<nz-collapse
+    *ngIf="selectedWaypoint?.Type == waypointType.MFM && selectedWaypoint?.WaypointMode == mfmWaypointMode.DownwardContinuation">
+    <nz-collapse-panel nzHeader="Downward Continuation" nzActive="true">
+        <form [formGroup]="mfmDownwardContinuation">
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">Grid Convergence</nz-form-label>
+                <nz-form-control [nzSpan]="14" [nzValidateStatus]="mfmDownwardContinuation.controls['GridConvergence']">
+                    <nz-input-group>
+                        <input nz-input formControlName="GridConvergence"
+                            (ngModelChange)="updateMFMDownwardFormValue('GridConvergence')" 
+                            (blur)="onGridConvergenceBlur('mfmDownwardContinuation')"
+                            (change)= "_internalUserCommonService.updateEditedWellStatus()" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">North reference</nz-form-label>
+                <nz-form-control [nzSpan]="14">
+                    <nz-input-group>
+                        <input nz-input formControlName="NorthReference" (change)= "_internalUserCommonService.updateEditedWellStatus()" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">Source</nz-form-label>
+                <nz-form-control [nzSpan]="14">
+                    <nz-input-group>
+                        <input nz-input formControlName="Source" (change)= "_internalUserCommonService.updateEditedWellStatus()" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+        </form>
+    </nz-collapse-panel>
+</nz-collapse>
+
+<nz-collapse
+    *ngIf="selectedWaypoint?.Type == waypointType.IFR1 && selectedWaypoint?.IFR1WaypointMode == ifr1WaypointMode.DownwardContinuation">
+    <nz-collapse-panel nzHeader="Downward Continuation" nzActive="true">
+        <form [formGroup]="ifr1DownwardContinuation">
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left"> Hyper Cube</nz-form-label>
+                <nz-form-control [nzSpan]="14">
+                    <nz-select formControlName="HyperCube" (ngModelChange)="updateIFR1Downward('HyperCube')" (change)= "_internalUserCommonService.updateEditedWellStatus()">
+                        <nz-option *ngFor="let item of hypercubeWebSites" [nzValue]="item" [nzLabel]="item">
+                        </nz-option>
+                    </nz-select>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">Grid Convergence</nz-form-label>
+                <nz-form-control [nzSpan]="14" [nzValidateStatus]="ifr1DownwardContinuation.controls['GridConvergence']">
+                    <nz-input-group>
+                        <input nz-input formControlName="GridConvergence"
+                            (ngModelChange)="updateIFR1Downward('GridConvergence')" 
+                            (blur)="onGridConvergenceBlur('ifr1DownwardContinuation')"
+                            (change)= "_internalUserCommonService.updateEditedWellStatus()" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">North reference</nz-form-label>
+                <nz-form-control [nzSpan]="14">
+                    <nz-input-group>
+                        <input nz-input formControlName="NorthReference" (change)= "_internalUserCommonService.updateEditedWellStatus()" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="10" nzLabelAlign="left">Source</nz-form-label>
+                <nz-form-control [nzSpan]="14">
+                    <nz-input-group>
+                        <input nz-input formControlName="Source" (change)= "_internalUserCommonService.updateEditedWellStatus()" />
+                    </nz-input-group>
+                </nz-form-control>
+            </nz-form-item>
+
+        </form>
+    </nz-collapse-panel>
+</nz-collapse>

@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "MaxSurvey.3MWDSampleCode": {
+      "commandName": "Project",
+      "commandLineArgs": "\"C:\\Temp\\DemoFile.xlsx\""
+    }
+  }
+}

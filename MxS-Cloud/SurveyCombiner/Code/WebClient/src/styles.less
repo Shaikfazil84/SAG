@@ -1,0 +1,310 @@
+
+// Custom Theming for NG-ZORRO
+// For more information: https://ng.ant.design/docs/customize-theme/en
+@import "../node_modules/ng-zorro-antd/ng-zorro-antd.less";
+// @import "../node_modules/ng-zorro-antd/ng-zorro-antd.dark.less";
+
+// Override less variables to here
+// View all variables: https://github.com/NG-ZORRO/ng-zorro-antd/blob/master/components/style/themes/default.less
+
+// @primary-color: #1890ff;
+/* You can add global styles to this file, and also import other style files */
+
+::selection {
+  background-color: #584102af !important;
+  color: #fff !important;
+}
+
+.ant-layout {
+    height: 100%;
+  }
+  
+  .ant-layout-header{
+    padding: 5px 10px;
+  }
+  
+  ::ng-deep .cdk-drag-preview {
+    display: table;
+  }
+  
+  ::ng-deep .cdk-drag-placeholder {
+    opacity: 0;
+  }
+  
+  h1, h2, h3, h4, h5, h6{
+    margin: 0px !important;
+  }
+
+
+  .ant-drawer-close{
+    color: #fff !important;
+  }
+  
+  .ant-drawer-body{
+    padding: 0px !important;
+  }
+  
+  
+  .ant-drawer-header{
+    padding: 5px 3px !important;
+  }
+  
+  .ant-form-item{
+    padding: 0px !important;
+    margin: 0px !important;
+  }
+  
+
+
+
+  .ant-select-disabled.ant-select:not(.ant-select-customize-input) .ant-select-selector{
+    color: #b1b2b2 !important;
+    background: #212a2f !important;
+  }
+  
+  
+.message{
+  color: rgba(2, 255, 12, 0.6) !important;
+}
+
+.message{
+  color: rgb(177, 206, 14) !important;
+  margin-left: 8px;
+}
+
+.error{
+  color: red !important;
+}
+
+.chart-drawer{
+  .ant-drawer-header{
+    position: absolute;
+    z-index: 99;
+    right: 0px;
+    top: 5px;
+    border: 0px;
+    outline: 0px;
+  }
+
+  .chart-title{
+    display: flex;
+    gap: 10px;
+    padding: 5px 20px;
+    align-items: center;
+    background-color: #011b29;
+  }
+}
+
+
+.selected-row {
+  background-color:  #04426baf !important;
+}
+
+.selected-row:hover, .selected-row td:hover, .selected-row td:active, .selected-row:active{
+  background-color:  #04426baf !important;
+}
+
+  
+.selected-row td{
+  background-color: #04426baf !important;
+}
+
+.ant-layout-content{
+  overflow: auto;
+}
+
+.ant-btn[disabled], .ant-btn[disabled]:hover, .ant-btn[disabled]:focus, .ant-btn[disabled]:active {
+  color: #cbd1d594 !important;
+  border-color: #354c5a !important;
+  background: #354c5a !important;
+  text-shadow: none;
+  box-shadow: none;
+}
+
+.leaflet-popup-content{
+  width: 720px !important;
+}
+
+.dashboard{
+  cdk-virtual-scroll-viewport {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .virtual-scroll .cdk-virtual-scroll-content-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 10px;
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+
+.ant-page-header{
+  padding: 0px 5px !important;
+}
+
+.ant-page-header-back-button{
+  color: #fff !important;
+}
+
+.report-container .ant-page-header{
+  position: sticky;
+  top: 0px;
+  z-index: 99;
+}
+
+.survey-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  display: block;
+}
+.ant-input-group-addon{
+  width: 50px;
+}
+
+.section-form .ant-form-item{
+  margin-bottom: 5px !important;
+}
+
+
+.map-view{
+  width: 100%; border-collapse: collapse; margin-top: 5px;border:1px solid #eee;
+
+th,td{
+   border: 1px solid #eee;
+   padding: 2px;
+  }
+  span{
+    margin-right: 5px;
+    width: 10px;
+    height: 10px;
+    float: left;
+    text-align: center;
+  }
+  .auto-approved-bar{
+    background: rgba(2, 255, 12, 0.6);
+    border-radius: 50%;
+    padding: 5px;
+    font-size: 18px;
+  }
+  
+  .user-approved-bar{
+    background: rgba(3, 170, 255, 0.6);
+    border-radius: 50%;
+    padding: 5px;
+      font-size: 18px;
+  }
+  
+  .total-user-rejected-surveys-bar {
+    background: rgba(140, 4, 4, 0.8);
+    border-radius: 50%;
+    padding: 5px;
+      font-size: 18px;
+  }
+  
+  .auto-reject-bar {
+    background: rgba(247, 39, 39, 0.644);
+    border-radius: 50%;
+    padding: 5px;
+      font-size: 18px;
+  }
+  
+  .unknown-surveys-bar {
+    background: rgba(68, 65, 65, 0.904);
+    border-radius: 50%;
+    padding: 5px;
+      font-size: 18px;
+  }
+
+}
+
+
+.map-label{
+  display: block;
+    width: 120px;
+    float: left;
+}
+
+
+
+
+// .ant-table table{
+//   // th,td{min-width: 140px !important; width: 140px !important;}
+//   // table-layout: auto !important;
+// }
+
+// .table-settings{
+//   padding: 5px 10px !important;
+// }
+// .table-settings .ant-table-wrapper{
+//   th,td{
+//     width: 150px !important;
+//   }
+//   width: 100%;
+//   display: grid;
+//   position: relative;
+//   margin: 0px !important;
+//   overflow: auto;
+// }
+
+// nz-table th, nz-table td {
+//   box-sizing: border-box;
+//   margin: 0;
+//   border: none;
+// }
+
+// nz-table {
+//   border-collapse: collapse !important;
+//   width: 100%;
+// }
+
+
+
+// .ant-table.ant-table-small .nz-table-hide-scrollbar{
+//   overflow: hidden !important;
+// }
+
+// nz-table th, nz-table td {
+//   min-width: 140px;
+// }
+
+
+
+.table-settings th, .table-settings td{
+  width: 150px !important;
+}
+
+.table-settings th:nth-child(15), .table-settings td:nth-child(15),
+.table-settings th:nth-child(16), .table-settings td:nth-child(16) {
+  width: 190px !important;
+}
+
+
+.table-settings{
+  width: 100%;
+  display: grid;
+  overflow: auto;
+  table{
+        table-layout: auto !important;
+        display: grid;
+      }
+
+
+}
+.table-row {
+  display: flex;
+  }
+  
+  .table-column {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    width: 160px;
+    display: list-item;
+    min-width: 160px;
+    text-overflow: ellipsis;
+  }

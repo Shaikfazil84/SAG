@@ -1,0 +1,59 @@
+﻿<Window x:Class="Halliburton.Visualization.HalUIContainer"
+         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"  
+        xmlns:local="clr-namespace:Halliburton.Visualization"
+        Width="Auto" Height="Auto" Background="{x:Null}" AllowsTransparency="True"
+        Loaded="Window_Loaded" PreviewKeyDown="Window_PreviewKeyDown"
+        ResizeMode="CanResizeWithGrip" SnapsToDevicePixels="True"  
+        WindowStyle="None" SizeToContent="WidthAndHeight"  	WindowStartupLocation="CenterScreen"
+ >
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/MaxSurvey.Agent.HalWpfControls;component/Resources/Shared.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="TabListStyle">
+                <Setter Property="Control.FontSize" Value="13"/>
+                <Setter Property="StackPanel.Margin" Value="5,5,5,5"/>
+            </Style>
+            <Style TargetType="{x:Type TabItem}" BasedOn="{StaticResource TabListStyle}">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate>
+                            <StackPanel Orientation="Vertical"/>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Visibility" Value="Visible"/>
+            </Style>
+        </ResourceDictionary>
+        </Window.Resources>
+    <Border x:Name="LayoutRoot" CornerRadius="10" BorderThickness="1" BorderBrush="Black" 
+               Background="{DynamicResource {ComponentResourceKey TypeInTargetAssembly={x:Type local:HalWpfControls}, ResourceId=BackgroundSkin}}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" x:Name="_headerGrid" VerticalAlignment="Top" Height="32" HorizontalAlignment="Stretch" MouseLeftButtonDown="Header_MouseLeftButtonDown" Background="Transparent">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto" MinWidth="48" />
+                </Grid.ColumnDefinitions>
+                <Label Grid.Column="0" x:Name="_header" Content="Untitled" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Height="27" FontSize="13" Margin="51,0,0,0"
+					 MouseDoubleClick="Label_MouseDoubleClick" Background="{x:Null}">
+                </Label>
+                <StackPanel Grid.Column="1" VerticalAlignment="Top"  HorizontalAlignment="Right" Orientation="Horizontal" Margin="0,4,5,0">
+                    <ToggleButton x:Name="_btMin" Style="{StaticResource MinimizeButtonStyle}" Width="30" Height="22"  Click="Button_MinClick">
+                        <Line Stroke="White" StrokeThickness="2"  X1="0" X2="10" Y1="10" Y2="10"/>
+                    </ToggleButton>
+                    <ToggleButton x:Name="_btMax" Style="{StaticResource MaximizeButtonStyle}" Width="30" Height="22" Click="Button_MaxClick">
+                        <Rectangle Stroke="White" StrokeThickness="2" Width="10" Height="8" Margin="10,5,9,5"/>
+                    </ToggleButton>
+                    <ToggleButton x:Name="_btClose" Style="{StaticResource CloseButtonStyle}" Width="30" Height="22" Click="Button_CloseClick"/>
+                </StackPanel>
+            </Grid>
+            <ContentControl Width="Auto" Height="Auto" Grid.Row="1" x:Name="_container" Margin="5,0,5,5"/>
+        </Grid>
+    </Border>
+</Window>

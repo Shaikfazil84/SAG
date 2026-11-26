@@ -1,0 +1,70 @@
+<div class="site-page-header-ghost-wrapper">
+  <nz-page-header [nzGhost]="false">
+    <nz-page-header-title>{{_internalUserCommonService.selectedWellDataForInternalUser.Name}}</nz-page-header-title>
+  </nz-page-header>
+</div>
+
+<!--Runs Tab -->
+
+<nz-collapse>
+  <nz-collapse-panel [nzHeader]="_internalUserCommonService.getRunCollapsePanelHeader()" nzActive="true"  [nzExtra]="extraTpl">
+    <app-show-runs></app-show-runs>
+  </nz-collapse-panel>
+  <ng-template #extraTpl >
+    <button  nz-button nzType="primary" (click)="$event.stopPropagation();_runService.showAddOrEditRunModal(false)" [nzSize]="'small'"
+    [disabled]="_internalUserCommonService.selectedWellDataForInternalUser.LockedBy?.toLowerCase() !== _commonService.userInfo?.email?.toLowerCase()">Add
+    Run</button>
+    <button class = "button" nz-button nzType="primary" [nzSize]="'small'" title="Column Options" (click)="$event.stopPropagation();onSettingsColumns()"><span nz-icon
+      nzType="setting" nzTheme="outline"></span></button>
+  </ng-template>
+
+  <nz-collapse-panel [nzHeader]="_internalUserCommonService.getSolutionCollapsePanelHeader()" nzActive="true" [nzExtra]="extraTpl1">
+    <app-show-solutions></app-show-solutions>
+  </nz-collapse-panel>
+
+  <ng-template #extraTpl1 >
+    <button class = "button" nz-button nzType="primary" [nzSize]="'small'" title="Column Options" (click)="$event.stopPropagation();onSubmitSolutionColumOptions()"><span nz-icon
+      nzType="setting" nzTheme="outline"></span></button>
+  </ng-template>
+
+  <nz-collapse-panel nzHeader="Solutions Properties" nzActive="true"   >
+
+    <div>
+      <div class="tabs">
+        <button class="tab-button"  [class.active]="selectedRunTabIndex === i" *ngFor="let tab of runTabs; let i = index" 
+                (click)="selectedRunTab(i)">
+          {{ tab.title }}
+        </button>
+      </div>
+
+      
+      <div class="tab-content" >
+        <div appDynamicTabs [tabs]="runTabs" [selectedTabIndex]="selectedRunTabIndex"></div>
+      </div>
+    </div>
+
+  </nz-collapse-panel>
+</nz-collapse>
+
+
+<nz-modal appDraggableModal [(nzVisible)]="_runService.isAddOrEditRunVisible" [nzTitle]="_runService.runActionHeader + ' Directional Run'"
+  (nzOnCancel)="_runService.closeAddOrEditRunModal()" [nzMaskClosable]="false">
+  <div *nzModalContent>
+    <app-add-run> </app-add-run>
+  </div>
+  <div *nzModalFooter>
+        <div class="query-insite"><button nz-button nzType="primary" (click)="isLocalServerConnected ? onQueryInsite() : $event.preventDefault()" [disabled]="!isLocalServerConnected">Query Insite</button></div>
+
+    <button nz-button nzType="primary"
+      (click)="_runService.runActionHeader == 'Add' ? _runService.addOrEditRun(false) : _runService.addOrEditRun(true)">Ok</button>
+    <button nz-button nzType="default" (click)="_runService.closeAddOrEditRunModal()">Close</button>
+  </div>
+</nz-modal>
+
+<!-- Select INSITE Directional Run Modal -->
+<app-run-insite-query
+  [(visible)]="isSelectInsiteDirectionalRunVisible"
+  (okClicked)="onQueryInsiteOk($event)"
+  (cancelClicked)="onQueryInsiteCancel()"
+  (browseClicked)="onQueryInsiteBrowse()">
+</app-run-insite-query>

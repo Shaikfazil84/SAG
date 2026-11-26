@@ -1,0 +1,51 @@
+<nz-form-item>
+    <nz-form-label [nzSpan]="12" nzLabelAlign="left">ASA Mode</nz-form-label>
+    <nz-form-control [nzSpan]="12">
+        <nz-select [(ngModel)]="selectedASAMode" nzSize="small" 
+                   [disabled]="_internalUserCommonService.isWellPropertiesLocked()">
+            <nz-option *ngFor="let item of asaModeEnum | enumKeyValueList" [nzValue]="item.index" [nzLabel]="item.name">
+            </nz-option>
+        </nz-select>
+    </nz-form-control>
+</nz-form-item>
+      <ul *ngIf="contextMenuVisible"  
+    class="custom-context-menu"
+    [ngStyle]="{ top: contextMenuPosition.y + 'px', left: contextMenuPosition.x + 'px' }">
+  <li (click)="cutText()">Cut <span>Ctrl+X</span></li>
+  <li (click)="copyText()">Copy <span>Ctrl+C</span></li>
+  <li (click)="pasteText()">Paste <span>Ctrl+V</span></li>
+</ul>
+<nz-form-item>
+    <!-- <nz-form-label [nzSpan]="12" nzLabelAlign="left">ASA Max Session Count</nz-form-label>
+    <nz-form-control [nzSpan]="12">
+        <input nz-input [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.ASASessionCount" (blur)= "_internalUserCommonService.updateEditedWellStatus()"
+            nzSize="small" placeholder="ASA Max Session Count" />
+    </nz-form-control> -->
+    <nz-form-label [nzSpan]="12" nzLabelAlign="left">ASA Max Session Count</nz-form-label>
+    <nz-form-control [nzSpan]="12">
+      <input  nz-input [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.ASASessionCount"
+              [min]="1" [max]="10" nzSize="small" type="number" placeholder="Enter a value between 1 and 10" #asaInput="ngModel" required 
+              (input)="onInputChange($event)" (contextmenu)="onRightClick($event)"
+              [disabled]="_internalUserCommonService.isWellPropertiesLocked()" />
+    </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+    <nz-form-label [nzSpan]="12" nzLabelAlign="left">ASA Left</nz-form-label>
+    <nz-form-control [nzSpan]="12">
+        <input nz-input [ngModel]="asaLeftDisplayValue"
+            nzSize="small" (blur)= "_internalUserCommonService.updateEditedWellStatus()" [disabled]="true" placeholder="ASA Left" />
+    </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+    <nz-form-label [nzSpan]="12" nzLabelAlign="left">ASA Status</nz-form-label>
+    <nz-form-control [nzSpan]="12">
+        <input nz-input [ngModel]="ASAStatus[_internalUserCommonService.selectedWellDataForInternalUser.ASAStatusEnum]"
+            nzSize="small" (blur)= "_internalUserCommonService.updateEditedWellStatus()" [disabled]="true" placeholder="ASA Status" />
+    </nz-form-control>
+</nz-form-item>
+
+<div class="reset-btn">
+    <button nz-button nzType="primary" (click)="applyAndReset()" [disabled]="_internalUserCommonService.isWellPropertiesLocked()"> Apply & Reset </button>
+</div>

@@ -1,0 +1,286 @@
+// Borders/surfaces are theme-neutral rgba, and secondary text dims the inherited colour with
+// opacity rather than hardcoding grey, so the page reads correctly on the dark and light shells.
+@wh-border: rgba(128, 128, 128, 0.28);
+@wh-surface: rgba(128, 128, 128, 0.08);
+
+.muted() {
+  opacity: 0.7;
+}
+
+.webhook-admin-container {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 16px;
+
+  .spacer {
+    margin-left: auto;
+  }
+
+  .sidebar {
+    border: 1px solid @wh-border;
+    border-radius: 6px;
+    overflow: hidden;
+
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-bottom: 1px solid @wh-border;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      .muted();
+    }
+
+    .provider-item {
+      padding: 9px 12px;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+
+      &:hover {
+        background: @wh-surface;
+      }
+
+      &.active {
+        background: @wh-surface;
+        border-left-color: #1890ff;
+      }
+
+      .provider-name {
+        font-weight: 500;
+      }
+
+      .provider-sub {
+        font-size: 11px;
+        .muted();
+      }
+    }
+
+    .sidebar-empty {
+      padding: 16px 12px;
+      text-align: center;
+      font-size: 12px;
+      .muted();
+    }
+  }
+
+  .content {
+    border: 1px solid @wh-border;
+    border-radius: 6px;
+    min-width: 0;
+  }
+
+  .provider-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    border-bottom: 1px solid @wh-border;
+
+    h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      .muted();
+    }
+
+    .url-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 8px;
+      border: 1px solid @wh-border;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      opacity: 0.85;
+
+      a {
+        cursor: pointer;
+        opacity: 1;
+      }
+    }
+
+    .header-actions {
+      margin-left: auto;
+      display: flex;
+      gap: 8px;
+    }
+  }
+
+  .tab-count {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 0 7px;
+    border-radius: 9px;
+    background: @wh-surface;
+    font-size: 11px;
+  }
+
+  .tab-body {
+    padding: 16px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+    max-width: 1100px;
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+
+      &.full {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        font-size: 12px;
+        opacity: 0.85;
+
+        .req {
+          color: #ff4d4f;
+        }
+      }
+
+      .hint {
+        font-size: 11px;
+        .muted();
+      }
+
+      .secret-state {
+        margin-left: 6px;
+        padding: 0 7px;
+        border: 1px solid currentColor;
+        border-radius: 9px;
+        font-size: 10px;
+        color: #faad14;
+
+        &.set {
+          color: #52c41a;
+        }
+      }
+    }
+  }
+
+  .secret-toggle {
+    cursor: pointer;
+    opacity: 0.6;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+    max-width: 1100px;
+
+    .stat {
+      padding: 12px 14px;
+      border: 1px solid @wh-border;
+      border-radius: 6px;
+
+      .n {
+        font-size: 20px;
+        font-weight: 600;
+
+        &.red { color: #ff4d4f; }
+        &.yellow { color: #faad14; }
+      }
+
+      .l {
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        .muted();
+      }
+    }
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+
+    nz-select {
+      min-width: 220px;
+    }
+  }
+
+  .health-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    border: 1px solid @wh-border;
+    border-radius: 4px;
+    margin-bottom: 12px;
+
+    .health-text {
+      font-weight: 600;
+    }
+
+    .health-sep {
+      opacity: 0.35;
+    }
+  }
+
+  .health-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(128, 128, 128, 0.7);
+    flex: none;
+
+    &.green { background: #52c41a; }
+    &.yellow { background: #faad14; }
+    &.red { background: #ff4d4f; }
+  }
+
+  // ng-zorro tags render a near-white fill that disappears on the dark shell, so the status
+  // pill is styled locally as an outline instead.
+  .status-tag {
+    display: inline-block;
+    padding: 1px 9px;
+    border-radius: 10px;
+    border: 1px solid currentColor;
+    background: transparent;
+    font-size: 11px;
+    line-height: 18px;
+
+    &.processed { color: #52c41a; }
+    &.correctionpushed { color: #1890ff; }
+    &.failed { color: #ff4d4f; }
+    &.skipped { color: #faad14; }
+    &.received { opacity: 0.8; }
+  }
+
+  .error-cell {
+    max-width: 420px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,314 @@
+<form nz-form [formGroup]="aziErrorInputForm" class="azi-error-form" (ngSubmit)="SubmitAziErrorForm()">
+
+  <nz-collapse>
+    <nz-collapse-panel nzHeader="Survey Input Source" nzActive="true">
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">Survey Source </nz-form-label>
+        <nz-form-control [nzSpan]="12">
+          <nz-select formControlName="aziErrorSurveySource" nzSize="small"
+            [nzDisabled]="isSurveySourceDisabled()"
+            (ngModelChange)="onSurveysChange($event);onChangeProcessForm()">
+            <nz-option *ngFor=" let option of sidebarData?.['surveys']" [nzValue]="option.id || 0"
+              [nzLabel]="option.name || ''"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">Cazandra Solution </nz-form-label>
+        <nz-form-control [nzSpan]="12">
+          <nz-select formControlName="AziErrorCazandraSolution" nzSize="small" (ngModelChange)="onChangeProcessForm()">
+            <nz-option *ngFor="let option of MxCazandraSol | enumKeyValueList" [nzValue]="option.index || 0"
+              [nzLabel]="option.name || ''"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-control>
+          <label nz-checkbox formControlName="UseMovingAverageForAziError" change="onChangeProcessForm()">Use moving
+            average azimuth</label>
+        </nz-form-control>
+      </nz-form-item>
+    </nz-collapse-panel>
+  </nz-collapse>
+  <nz-collapse>
+    <nz-collapse-panel nzHeader="IPM Settings" nzActive="true">
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">Modes</nz-form-label>
+        <nz-form-control [nzSpan]="12">
+          <nz-select formControlName="Mode" nzSize="small"
+            (ngModelChange)="onModesChange($event);onChangeProcessForm()">
+            <nz-option *ngFor=" let option of sidebarData?.['Mode']" [nzValue]="option.id || 0"
+              [nzLabel]="option.name || ''"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">Magnetic Reference </nz-form-label>
+        <nz-form-control [nzSpan]="12">
+          <nz-select formControlName="MagneticReference" nzSize="small"
+            (ngModelChange)="onMagRefChange();onChangeProcessForm()">
+            <nz-option *ngFor="let option of mxMageneticReference | enumKeyValueList" [nzValue]="option.index || 0"
+              [nzLabel]="option.name || ''"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">Azimuth Type</nz-form-label>
+        <nz-form-control [nzSpan]="12">
+          <nz-select formControlName="AziErrorSelectedAziType" nzSize="small"
+            (ngModelChange)="onAzimuthChange($event);onChangeProcessForm()">
+            <nz-option *ngFor=" let option of sidebarData?.['azimuthType']" [nzValue]="option.id || 0"
+              [nzLabel]="option.name || ''"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">Multi Station Analysis
+        </nz-form-label>
+        <nz-form-control [nzSpan]="12">
+          <nz-select formControlName="MSA" nzSize="small" (ngModelChange)="onMSAChange();onChangeProcessForm()">
+            <nz-option *ngFor="let option of mxMultiStation | enumKeyValueList" [nzValue]="option.index || 0"
+              [nzLabel]="option.name || ''"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">IPM Tool Code</nz-form-label>
+        <nz-form-control [nzSpan]="12">
+          <input nz-input nzSize="small" formControlName="IPMToolCode" (blur)="onChangeProcessForm()"
+            (contextmenu)="onContextMenu($event, 'IPMToolCode')"
+            (keydown)="onInputKeyDown($event, 'IPMToolCode')" />
+        </nz-form-control>
+      </nz-form-item>
+      <div class="reset-btn-container" (click)="resetBtnClick()">
+        <button [disabled]="this.aziErrorInputForm.get('Mode').value !== 1" nz-button type="button"
+          (click)="resetBtnClick()" nzSize="small" nzType="primary">Reset</button>
+      </div>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">Output Sigma</nz-form-label>
+        <nz-form-control [nzSpan]="12">
+          <nz-select formControlName="AziErrorSigma" nzSize="small"
+            (ngModelChange)="onSigmaChange($event);onChangeProcessForm()">
+            <nz-option *ngFor="let option of sidebarData?.['outputSigma']" [nzValue]="option.name || ''"
+              [nzLabel]="formatSigma(option.name)"></nz-option>
+          </nz-select>
+          <span>{{ certaintyText }}</span>
+        </nz-form-control>
+      </nz-form-item>
+
+
+    </nz-collapse-panel>
+  </nz-collapse>
+  <nz-collapse>
+    <nz-collapse-panel nzHeader="Sensor Errors" nzActive="true">
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">Mag. biaz Bz [dBz]</nz-form-label>
+        <nz-form-control [nzSpan]="12">
+          <nz-input-group nzSize="small" nzAddOnAfter="nT">
+            <input nz-input [ngClass]="isInvalid('AziErrordBz') ? 'error-input': null" nzSize="small"
+              formControlName="AziErrordBz" (blur)="formatToInteger('AziErrordBz')"
+              (contextmenu)="onContextMenu($event, 'AziErrordBz')"
+              (keydown)="onInputKeyDown($event, 'AziErrordBz')" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">BG Misalignment</nz-form-label>
+        <nz-form-control [nzSpan]="12">
+          <nz-input-group nzSize="small" nzAddOnAfter="°">
+            <input nz-input [ngClass]="isInvalid('AziErrorBGm') ? 'error-input': null" nzSize="small"
+              formControlName="AziErrorBGm" (blur)="formatToThreeDecimals('AziErrorBGm')"
+              (contextmenu)="onContextMenu($event, 'AziErrorBGm')"
+              (keydown)="onInputKeyDown($event, 'AziErrorBGm')" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+
+    </nz-collapse-panel>
+  </nz-collapse>
+  <nz-collapse>
+    <nz-collapse-panel nzHeader="Magnetic Errors" nzActive="true">
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">Magnetic dip[MDI]</nz-form-label>
+        <nz-form-control [nzSpan]="12">
+          <nz-input-group nzSize="small" nzAddOnAfter="°">
+            <input nz-input nzSize="small" [ngClass]="isInvalid('AziErrordDipe') ? 'error-input': null"
+              formControlName="AziErrordDipe" (blur)="formatToThreeDecimals('AziErrordDipe')"
+              (contextmenu)="onContextMenu($event, 'AziErrordDipe')"
+              (keydown)="onInputKeyDown($event, 'AziErrordDipe')" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="12">Total magnetic field [MFI]</nz-form-label>
+        <nz-form-control [nzSpan]="12">
+          <nz-input-group nzSize="small" nzAddOnAfter="nT">
+            <input nz-input nzSize="small" [ngClass]="isInvalid('AziErrordBe') ? 'error-input': null"
+              formControlName="AziErrordBe" (blur)="formatToInteger('AziErrordBe')"
+              (contextmenu)="onContextMenu($event, 'AziErrordBe')"
+              (keydown)="onInputKeyDown($event, 'AziErrordBe')" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+
+    </nz-collapse-panel>
+  </nz-collapse>
+  <nz-collapse>
+    <nz-collapse-panel nzHeader="Declination Errors" nzActive="true">
+      <nz-radio-group formControlName="declErrorRadioBtn" (ngModelChange)="onDeclRadioChange($event);onChangeProcessForm()">
+        <nz-form-item>
+          <nz-form-control class="inline-form-control">
+            <label nzValue="A" nz-radio>Use DEC and DBH errors</label>
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-label [nzSpan]="12">Declination [DEC]</nz-form-label>
+          <nz-form-control [nzSpan]="12" class="inline-form-control">
+            <nz-input-group nzSize="small" nzAddOnAfter="°">
+              <input nz-input nzSize="small" [ngClass]="isInvalid('AziErrorDEC') ? 'error-input': null"
+                formControlName="AziErrorDEC" (blur)="formatToThreeDecimals('AziErrorDEC')"
+                (contextmenu)="onContextMenu($event, 'AziErrorDEC')"
+                (keydown)="onInputKeyDown($event, 'AziErrorDEC')" />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-label [nzSpan]="12">BH-Dep. decl. [DBH]</nz-form-label>
+          <nz-form-control [nzSpan]="12" class="inline-form-control">
+            <nz-input-group nzSize="small" nzAddOnAfter="°/nT">
+              <input nz-input nzSize="small" [ngClass]="isInvalid('AziErrorDBH') ? 'error-input': null"
+                formControlName="AziErrorDBH" (blur)="formatToThreeDecimals('AziErrorDBH')"
+                (contextmenu)="onContextMenu($event, 'AziErrorDBH')"
+                (keydown)="onInputKeyDown($event, 'AziErrorDBH')" />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-control class="inline-form-control">
+            <label nz-radio nzValue="B">Use total declination errors</label>
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-label [nzSpan]="12">Total. decl.error [dDecle]</nz-form-label>
+          <nz-form-control [nzSpan]="12" class="inline-form-control">
+            <nz-input-group nzAddOnAfter="°">
+              <input nz-input nzSize="small"
+                [ngClass]="isInvalid('AziErrordDecle') ? 'error-input': null" formControlName="AziErrordDecle"
+                change="onChangeProcessForm()"
+                (contextmenu)="onContextMenu($event, 'AziErrordDecle')"
+                (keydown)="onInputKeyDown($event, 'AziErrordDecle')" />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+      </nz-radio-group>
+
+
+    </nz-collapse-panel>
+    <nz-collapse>
+      <nz-collapse-panel nzHeader="Magnetic Mud" nzActive="false">
+        <nz-form-item>
+          <nz-form-label [nzSpan]="4">Sxy</nz-form-label>
+          <nz-form-control [nzSpan]="18" class="inline-form-control">
+            <nz-input-group nzSize="small" nzAddOnAfter="%">
+              <input nz-input nzSize="small" [ngClass]="isInvalid('AziErrorSxy') ? 'error-input': null"
+                formControlName="AziErrorSxy" (blur)="onChangeProcessForm()"
+                (contextmenu)="onContextMenu($event, 'AziErrorSxy')"
+                (keydown)="onInputKeyDown($event, 'AziErrorSxy')" />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+        <div class="allErrors">
+                           <p>All errors at 1 sigma value</p>
+          <button nz-button nzSize="small" nzType="primary" [disabled]="!areButtonsEnabled" (click)="saveAziErrorParameters()">Save</button>
+          <div class="upload-btn-wrapper upload" style="display: inline-block;">
+            <button nz-button nzSize="small" nzType="primary" [disabled]="!areButtonsEnabled">
+              <input type="file" #fileInput accept=".xml" (change)="loadAziErrorParameters($event)" 
+                (click)="resetFileInput($event)" style="position: absolute; left: 0; top: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer;" /> Load
+            </button>
+          </div>
+        </div>
+      </nz-collapse-panel>
+    </nz-collapse>
+
+    <nz-collapse>
+      <nz-collapse-panel nzHeader="Magnetic Reference Settings" nzActive="false">
+
+        <nz-form-item>
+          <nz-form-control class="inline-form-control">
+            <label nz-checkbox formControlName="UseNominalValuesForAziError"
+              (ngModelChange)="onUseNominalChange($event);onChangeProcessForm()">Use nominal values (from MFM, IFR1 or
+              IFR2) </label>
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-label [nzSpan]="12">Magnetic Field [Be]</nz-form-label>
+          <nz-form-control [nzSpan]="12" class="inline-form-control">
+            <nz-input-group nzAddOnAfter="nT">
+              <input nz-input placeholder="0.0000" [ngClass]="isInvalid('AziErrorBe') ? 'error-input': null"
+                nzSize="small" formControlName="AziErrorBe" (blur)="onChangeProcessForm()"
+                (contextmenu)="onContextMenu($event, 'AziErrorBe')"
+                (keydown)="onInputKeyDown($event, 'AziErrorBe')" />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-label [nzSpan]="12">Dip [Dipe]</nz-form-label>
+          <nz-form-control [nzSpan]="12" class="inline-form-control">
+            <nz-input-group nzAddOnAfter="°">
+              <input nz-input placeholder="0.0000" nzSize="small"
+                [ngClass]="isInvalid('AziErrorDipe') ? 'error-input': null" formControlName="AziErrorDipe"
+                (blur)="onChangeProcessForm()"
+                (contextmenu)="onContextMenu($event, 'AziErrorDipe')"
+                (keydown)="onInputKeyDown($event, 'AziErrorDipe')" />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-label [nzSpan]="12">Declination [Decle]</nz-form-label>
+          <nz-form-control [nzSpan]="12" class="inline-form-control">
+            <nz-input-group nzAddOnAfter="°">
+              <input nz-input placeholder="0.0000" nzSize="small"
+                [ngClass]="isInvalid('AziErrorDecle') ? 'error-input': null" formControlName="AziErrorDecle"
+                (blur)="onChangeProcessForm()"
+                (contextmenu)="onContextMenu($event, 'AziErrorDecle')"
+                (keydown)="onInputKeyDown($event, 'AziErrorDecle')" />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-label [nzSpan]="12">Grid convergence</nz-form-label>
+          <nz-form-control [nzSpan]="12" class="inline-form-control">
+            <nz-input-group nzAddOnAfter="°">
+              <input nz-input placeholder="0.0000" nzSize="small"
+                [ngClass]="isInvalid('AziErrorGridConvergence') ? 'error-input': null"
+                formControlName="AziErrorGridConvergence" (blur)="onChangeProcessForm()"
+                (contextmenu)="onContextMenu($event, 'AziErrorGridConvergence')"
+                (keydown)="onInputKeyDown($event, 'AziErrorGridConvergence')" />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+        <div class="reset-btn-container">
+          <button nz-button type="button" [disabled]="this.aziErrorInputForm.get('UseNominalValuesForAziError').value"
+            nzSize="small" nzType="primary" (click)="onPullMagClick()" [disabled]="true">Pull Magnetic Settings</button>
+        </div>
+      </nz-collapse-panel>
+    </nz-collapse>
+  </nz-collapse>
+  <div class="process-btn">
+    <button [disabled]="!deferProcessing" nz-button nzType="primary" type="submit">Process</button>
+  </div>
+</form>
+
+<!-- Context Menu -->
+<ul nz-menu *ngIf="showContextMenu" 
+    [style.left.px]="contextMenuPosition.x" 
+    [style.top.px]="contextMenuPosition.y" 
+    style="position: fixed; z-index: 9999;" 
+    class="right-menu oss-context-menu">
+  <li nz-menu-item [nzDisabled]="!isCutCopyEnabled()" (click)="onContextMenuCut()">Cut <span style="float: right; margin-left: 20px; opacity: 0.6;">Ctrl+X</span></li>
+  <li nz-menu-item [nzDisabled]="!isCutCopyEnabled()" (click)="onContextMenuCopy()">Copy <span style="float: right; margin-left: 20px; opacity: 0.6;">Ctrl+C</span></li>
+  <li nz-menu-item [nzDisabled]="!hasClipboardData" (click)="onContextMenuPaste()">Paste <span style="float: right; margin-left: 20px; opacity: 0.6;">Ctrl+V</span></li>
+</ul>

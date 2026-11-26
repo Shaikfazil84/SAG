@@ -1,0 +1,19 @@
+{
+  "Sigma": 2.0,
+  "AziType": 0,
+  "MSA": 1,
+  "DBxyz": 70.0,
+  "DGxyz": 0.0005,
+  "DBzMod": 220.0,
+  "DDipe": 0.2,
+  "DBe": 130.0,
+  "DEC": 0.36,
+  "DBH": 5000.0,
+  "DBNoise": 50.0,
+  "DDipNoise": 0.05,
+  "Sxy": 0.0,
+  "BGm": null,
+  "MagneticReference": 0,
+  "IPMToolCode": "MWD+SC+BGGM",
+  "NorthReference": 0
+}

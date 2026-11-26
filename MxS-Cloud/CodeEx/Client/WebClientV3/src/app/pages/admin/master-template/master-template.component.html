@@ -1,0 +1,152 @@
+<div class="site-page-header-ghost-wrapper">
+    <nz-page-header [nzGhost]="false">
+        <nz-page-header-title>
+            <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                <input nz-input type="text" [(ngModel)]="searchText" placeholder="Search Master Template"
+                    (input)="search($event,'TemplateName','masterTemplateRawData','masterTemplateData' )" />
+            </nz-input-group>
+            <ng-template #suffixIconButton>
+                <button nz-button nzType="primary" nzSearch><span nz-icon nzType="search"></span></button>
+            </ng-template>
+        </nz-page-header-title>
+
+        <nz-page-header-extra>
+            <div class="flex left-header">
+                <nz-select [(ngModel)]="selectedWell" style="min-width: 110px;" nzPlaceHolder="Select Well">
+                    <nz-option *ngFor="let well of pinnedWellListArr" [nzValue]="well.wellId"
+                        [nzLabel]="well.label"></nz-option>
+                </nz-select>
+
+                <div class="upload-btn-wrapper settings">
+                    <button nz-button nzType="primary" [disabled]="pinnedWellListArr.length === 0"
+                        (click)="onDownloadBtn()" nz-button>Download Metadata
+                    </button>
+                </div>
+
+                <div class="upload-btn-wrapper settings">
+                    <button (click)="onAddBtn()" nz-button nzType="primary">Add Master Template</button>
+                </div>
+            </div>
+        </nz-page-header-extra>
+    </nz-page-header>
+</div>
+
+<div class="original-table">
+    <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="26" [nzVirtualMinBufferPx]="1512"
+        [nzVirtualMaxBufferPx]="3024" [nzData]="_adminJsonService.masterTemplateData"
+        (nzQueryParams)="sortTableData($event, 'masterTemplateData')" [nzVirtualForTrackBy]="trackByIndex"
+        [nzFrontPagination]="false" [nzShowPagination]="false" [nzScroll]="tableScroll" nzSize="small"
+        nzTableLayout="fixed">
+        <thead>
+            <tr class="table-row">
+                <th [style.width.px]="50" [style.min-width.px]="50">Sl.No</th>
+
+                <ng-container *ngFor="let header of _adminJsonService.masterHeaders; let i = index;">
+                    <th *ngIf="header.Visible" class="table-column" nz-resizable nzBounds="window" nzPreview
+                        [nzWidth]="header.ColumnWidth" (nzResizeEnd)="onResizetemplate($event, header.FriendlyName)"
+                        [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                        nzColumnKey="{{header.columnKey}}" [nzSortFn]="header.Variable === 'Action' ? undefined: true"
+                        nzEllipsis>
+                        {{header.FriendlyName}}
+                        <span *ngIf="header.UnitName !== ''">( {{header.UnitName}} )</span>
+                        <nz-resize-handle nzDirection="right">
+                            <div class="resize-trigger"></div>
+                        </nz-resize-handle>
+                    </th>
+                </ng-container>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-template nz-virtual-scroll let-tableData let-index="index">
+                <tr [class.selected]="isSelected(tableData)" (click)="onSelectRow($event, tableData, index)"
+                    class="table-row">
+                    <td nzEllipsis [style.width.px]="50" [style.min-width.px]="50" [title]="index + 1">
+                        {{ index + 1 }}
+                    </td>
+
+                    <ng-container *ngFor="let header of _adminJsonService.masterHeaders; let i = index">
+                        <td *ngIf="header.Visible && header.FriendlyName == 'Action'" nzEllipsis
+                            [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                            [title]="tableData[header.Variable] ? tableData[header.Variable] : '' " class="action-btns table-column">
+                            <button nz-button nzType="primary" nzSize="small" (click)="onDownloadTemplate(tableData)"
+                                nz-tooltip nzTooltipTitle="Download Master Template">
+                                <span nz-icon nzType="download" nzTheme="outline"></span>
+                            </button>
+
+                            <button nz-popconfirm
+                                nzPopconfirmTitle="Are you sure you want to delete the Master Template '{{tableData.TemplateName}}' ?"
+                                nzPopconfirmPlacement="bottom"
+                                (nzOnConfirm)="onDeleteTemplate(tableData.Id,tableData.TemplateName)" nz-button
+                                nzType="primary" nzDanger nzSize="small" nz-tooltip
+                                nzTooltipTitle="Delete Master Template">
+                                <span nz-icon nzType="delete" nzTheme="outline"></span>
+                            </button>
+                        </td>
+
+                        <td *ngIf="header.Visible && header.FriendlyName !== 'Action'" nzEllipsis class="table-column" 
+                            [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                           [title]="header.Variable === 'SerialNumber' ? index + 1 : getVariableValue(tableData, header.Variable, header.EnumName, header.SubName, header.DecimalFormat)">
+                            <ng-container>
+                                {{ getVariableValue(tableData, header.Variable, header.EnumName, header.IsDateFormat,
+                                header.FormatType) }}
+                            </ng-container>
+                        </td>
+                    </ng-container>
+                </tr>
+            </ng-template>
+        </tbody>
+    </nz-table>
+</div>
+
+<nz-modal appDraggableModal nzWidth="500px" [(nzVisible)]="showAddTemplate" nzTitle="Add Master Template"
+    (nzOnCancel)="handleModalCancel()" [nzMaskClosable]="false">
+    <ng-container *nzModalContent>
+        <div class="mt-1 model-body">
+            <form nz-form [formGroup]="templateForm">
+                <nz-form-item>
+                    <nz-form-label [nzSm]="8" [nzXs]="24" nzRequired>Template</nz-form-label>
+                    <nz-form-control [nzSm]="16" [nzXs]="24">
+                        <div nz-row [nzGutter]="20">
+                            <div nz-col [nzSpan]="15">
+                                <input formControlName="Path" nz-input readonly />
+                            </div>
+                            <div nz-col [nzSpan]="5">
+                                <div class="upload-btn-wrapper upload">
+                                    <button nz-button nzType="primary">
+                                        <input type="file" (mouseenter)="checkFileExist($event)"
+                                            accept="application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                                            (change)="uploadTemplate($event);" (click)="reset($event)" />Upload File
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </nz-form-control>
+                </nz-form-item>
+                <nz-form-item>
+                    <nz-form-label [nzSm]="8" [nzXs]="24" nzRequired>Template Name</nz-form-label>
+                    <nz-form-control nzErrorTip="Please Enter Valid Template Name" nzHasFeedback [nzSm]="16"
+                        [nzXs]="24">
+                        <nz-input-group [nzSuffix]="inputClearTpl">
+                            <input #templateNameInput formControlName="TemplateName" nz-input pattern="^\s*\S.*$" />
+                        </nz-input-group>
+                        <ng-template #inputClearTpl>
+                            <span nz-icon class="ant-input-clear-icon" nzTheme="fill" nzType="close-circle"
+                                *ngIf="templateNameInput.value"
+                                (click)="templateNameInput.value = ''; templateForm.get('TemplateName').setValue('')"></span>
+                        </ng-template>
+                    </nz-form-control>
+                </nz-form-item>
+                <nz-form-item>
+                    <nz-form-label [nzSm]="8" [nzXs]="24" nzRequired>Description</nz-form-label>
+                    <nz-form-control nzErrorTip="Please Enter Valid Description" nzHasFeedback [nzSm]="16" [nzXs]="24">
+                        <input formControlName="Description" nz-input pattern="^\s*\S.*$" />
+                    </nz-form-control>
+                </nz-form-item>
+            </form>
+        </div>
+    </ng-container>
+    <div *nzModalFooter>
+        <button (click)="onSaveTemplate()"  [disabled]="!templateForm.valid || !templateForm.get('Path')?.value" nz-button nzType="primary">Save</button>
+        <button nz-button nzType="default" (click)="handleModalCancel()">Cancel</button>
+    </div>
+</nz-modal>

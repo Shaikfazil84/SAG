@@ -1,0 +1,298 @@
+<app-e-user-ifs *ngIf="_commonService.isExternalUser"></app-e-user-ifs>
+
+<div class="ifs-page" *ngIf="!_commonService.isExternalUser">
+  <div data-loader="ifsProcessing"></div>
+  <div data-loader="ifsLoadSession"></div>
+
+  <!-- Well Bar -->
+  <div class="well-bar">
+    <div class="well-meta">
+      <div class="well-meta-item">
+        <span class="meta-label">Well Name</span>
+        <span class="meta-value">{{ _internalUserCommonService.selectedWellDataForInternalUser?.Name || '—' }}</span>
+      </div>
+      <div class="well-meta-item">
+        <span class="meta-label">Company</span>
+        <span class="meta-value" [class.meta-empty]="!_internalUserCommonService.selectedWellDataForInternalUser?.Company">{{ _internalUserCommonService.selectedWellDataForInternalUser?.Company || '—' }}</span>
+      </div>
+      <!-- <div class="well-meta-item">
+        <span class="meta-label">Status</span>
+        <span class="meta-value" [class.meta-empty]="!_internalUserCommonService.selectedWellDataForInternalUser?.Status">{{ _internalUserCommonService.selectedWellDataForInternalUser?.Status || '—' }}</span>
+      </div> -->
+      <div class="well-meta-item">
+        <span class="meta-label">Run</span>
+        <span class="meta-value" [class.meta-empty]="effectiveRunNumber === '—'">
+          {{ effectiveRunNumber }}
+        </span>
+      </div>
+    </div>
+
+    <!-- IFS Config quick-view — only shown when results are loaded for a selected well -->
+    <div class="ifs-config-bar" *ngIf="calculationResponse?.Configuration && _internalUserCommonService.selectedWellDataForInternalUser?.Id">
+      <span class="ifs-config-bar__label">IFS Config</span>
+      <div class="ifs-config-chips">
+
+        <div class="ifs-chip">
+          <span class="ifs-chip__key">Inc Diff Limit</span>
+          <span class="ifs-chip__val">{{ calculationResponse.Configuration.IncDiffLimit }}°</span>
+        </div>
+
+        <div class="ifs-chip">
+          <span class="ifs-chip__key">Depth Increment</span>
+          <span class="ifs-chip__val">{{ formatConfigBarValue(configBarDepthIncrement) }} {{ unitSystem === 'Metric' ? 'm' : 'ft' }}</span>
+        </div>
+
+        <div class="ifs-chip">
+          <span class="ifs-chip__key">Min N Meas</span>
+          <span class="ifs-chip__val">{{ calculationResponse.Configuration.MinNMeas }}</span>
+        </div>
+
+        <div class="ifs-chip">
+          <span class="ifs-chip__key">Start Depth</span>
+          <span class="ifs-chip__val">{{ formatConfigBarValue(configBarStartDepth) }} {{ unitSystem === 'Metric' ? 'm' : 'ft' }}</span>
+        </div>
+
+        <div class="ifs-chip" [class.ifs-chip--active]="calculationResponse.Configuration.TieMWD && hasDefinitiveSurveys">
+          <span class="ifs-chip__key">Tie MWD</span>
+          <span class="ifs-chip__val">{{ (calculationResponse.Configuration.TieMWD && hasDefinitiveSurveys) ? 'Yes' : 'No' }}</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="ifs-content">
+
+    <!-- Fallback toolbar shown when ifs-results is not rendered (empty/no-data state).         -->
+    <!-- Lets the user switch runs even when the currently-filtered run has no IFS data,        -->
+    <!-- so they can return to a run that does have data without leaving the IFS tab.           -->
+    <div class="results-toolbar fallback-toolbar"
+         *ngIf="!!_internalUserCommonService.selectedWellDataForInternalUser?.Id
+                && (currentStep !== 2 || isProcessing)">
+      <div class="tab-switcher"></div>
+      <div class="col-toggles">
+        <nz-form-label class="toolbar-label">Run :</nz-form-label>
+        <nz-select
+          [(ngModel)]="selectedRunNumber"
+          (ngModelChange)="filterByRun()"
+          [nzSize]="'small'"
+          class="run-options"
+          style="min-width: 120px;">
+          <nz-option *ngFor="let runItem of filteredRunsWithDisplay"
+                     [nzValue]="runItem.value"
+                     [nzLabel]="runItem.label">
+          </nz-option>
+        </nz-select>
+
+        <div class="upload-btn-wrapper download"
+             nz-tooltip
+             [nzTooltipTitle]="(!activeSessionId || isProcessing || isIfsWellLocked || !hasInputs) ? (isIfsWellLocked ? wellLockReason : (!hasInputs ? 'No input data available. Import CI readings before processing.' : 'No active IFS data available.')) : ''">
+          <button nz-button nzType="primary" nzSize="small"
+                  [style.pointer-events]="(!activeSessionId || isProcessing || isIfsWellLocked || !hasInputs) ? 'none' : 'auto'"
+                  (click)="onReprocess()"
+                  [disabled]="!activeSessionId || isProcessing || isIfsWellLocked || !hasInputs">
+            Process
+          </button>
+        </div>
+        <div class="upload-btn-wrapper download"
+             *ngIf="!!_internalUserCommonService.selectedWellDataForInternalUser?.Id"
+             nz-tooltip
+             [nzTooltipTitle]="(!hasRuns || isIfsWellLocked) ? (isIfsWellLocked ? wellLockReason : 'No runs are available for this well. Please add a run before importing surveys.') : ''">
+          <button nz-button nzType="primary" nzSize="small"
+                  [style.pointer-events]="(!hasRuns || isIfsWellLocked) ? 'none' : 'auto'"
+                  (click)="onImport()"
+                  [disabled]="!hasRuns || isIfsWellLocked">
+            Import
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <nz-empty nzNotFoundImage="simple" class = 'ifs-empty-state' *ngIf="(currentStep === 0 && !isLoading) || !this._internalUserCommonService.selectedWellDataForInternalUser?.Id"></nz-empty>
+    
+    <!-- Results -->
+    <app-ifs-results
+      *ngIf="currentStep === 2 && !isProcessing && !!this._internalUserCommonService.selectedWellDataForInternalUser?.Id"
+      [response]="calculationResponse"
+      [runOptions]="filteredRunsWithDisplay"
+      [selectedRun]="selectedRunNumber"
+      (selectedRunChange)="selectedRunNumber = $event; filterByRun()"
+      [processDisabled]="!activeSessionId || isProcessing || isIfsWellLocked || !hasDefinitiveSurveys || !hasInputs"
+      [processDisabledReason]="!hasInputs ? 'No input data available. Import CI readings before processing.' : (!hasDefinitiveSurveys ? 'No Definitive surveys available for IFS processing.' : 'No active IFS data available.')"
+      [importDisabled]="!hasRuns || isIfsWellLocked"
+      [inputsDisabled]="isIfsWellLocked"
+      [lockReason]="wellLockReason"
+      [activeTab]="activeIfsTab"
+      (activeTabChange)="activeIfsTab = $event; saveIfsState()"
+      (reset)="onReset()"
+      (process)="onReprocess()"
+      (import)="onImport()">
+    </app-ifs-results>
+  </div>
+
+  <!-- Import Modal -->
+  <div data-loader="ifsImportUpload"></div>
+  <nz-modal appDraggableModal [(nzVisible)]="isImportModalVisible" nzTitle="Import IFS Surveys" nzWidth="60%"
+    (nzOnCancel)="onImportCancel()" (nzAfterClose)="onImportAfterClose()" [nzMask]="false">
+    <div *nzModalContent class="transfer-check">
+      <div class="template-header">
+        <div class="template-data">
+          <span>Import File : </span>
+          <div class="upload-btn-wrapper upload">
+            <button nz-button nzType="primary" [nzSize]="'small'">
+              <input type="file" (mouseenter)="checkFileExist($event)"
+                accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel,.xlsm"
+                (change)="uploadInputs($event);"
+                (click)="resetFile($event)" /> Browse
+            </button>
+          </div>
+        </div>
+        <div class="template-data" *ngIf="uploadResults?.length">
+          <span>Total : {{uploadResults?.length}}</span>
+        </div>
+      </div>
+
+      <!-- Preview table for uploaded CI readings -->
+      <div class="import-template original-table" *ngIf="uploadResults?.length">
+        <nz-table #ciImportTable [nzBordered]="true" [nzHideOnSinglePage]="true" [nzVirtualItemSize]="24"
+          [nzVirtualMinBufferPx]="400" [nzVirtualMaxBufferPx]="800"
+          [nzScroll]="{ x: '100%', y: '400px' }" [nzData]="uploadResults"
+          [nzFrontPagination]="false" [nzShowPagination]="false" nzSize="small">
+          <thead>
+            <tr>
+              <th nzWidth="50px">#</th>
+              <th nzWidth="60px">
+                <label nz-checkbox [(ngModel)]="allSelected"
+                  (ngModelChange)="selectAllRows(allSelected)"></label>
+              </th>
+              <th nzWidth="70px">New</th>
+              <ng-container *ngFor="let header of importHeaders">
+                <th [nzWidth]="header.width || null"
+                    [nzShowSort]="header.isSortable"
+                    [nzSortOrder]="header.isSortable ? header.sortOrder : null"
+                    [nzSortDirections]="header.isSortable ? header.sortDirections : []"
+                    [nzSortFn]="header.isSortable ? true : null"
+                    (nzSortOrderChange)="onImportSortChange($event, header)">
+                  {{ header.name }}<span *ngIf="header.unitName"> ({{ getUnitLabel(header) }})</span>
+                </th>
+              </ng-container>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-template nz-virtual-scroll let-row let-index="index">
+              <tr [class.selected]="row._selected"
+                  [class.disabled-row]="!isRowSelectable(row)"
+                  [title]="isRowOutOfRange(row) ? 'Inc must be <= 180\u00b0 and Az must be <= 360\u00b0' : null"
+                  (mousedown)="onCiRowMouseDown($event, row, index)"
+                  (mouseenter)="onCiRowMouseEnter($event, row, index)"
+                  (click)="onCiRowSelect($event, row, index)">
+                <td nzEllipsis nzWidth="50px" [title]="index + 1">
+                  {{ index + 1 }}
+                </td>
+                <td nzWidth="60px">
+                  <label nz-checkbox [(ngModel)]="row._selected" [nzDisabled]="!isRowSelectable(row)"
+                    (ngModelChange)="onCiRowCheckboxChange()" (click)="$event.stopPropagation()"></label>
+                </td>
+                <td nzWidth="70px">{{ row.IsNew ? 'Yes' : 'No' }}</td>
+                <ng-container *ngFor="let header of importHeaders">
+                  <td nzEllipsis>
+                    <span *ngIf="header.key === 'DateTime'">{{ formatDateTime(row.DateTime) }}</span>
+                    <span *ngIf="header.key !== 'DateTime'">{{ row[header.key] ?? '-' }}</span>
+                  </td>
+                </ng-container>
+              </tr>
+            </ng-template>
+          </tbody>
+        </nz-table>
+      </div>
+
+      <nz-empty *ngIf="!uploadResults?.length" nzNotFoundContent="No preview data"></nz-empty>
+    </div>
+
+    <div *nzModalFooter>
+      <button nz-button nzType="primary"
+        [disabled]="!hasSelectedUploadRows || isIfsWellLocked"
+        (click)="submitUploadedResults()">Submit</button>
+      <button nz-button nzType="default" (click)="uploadedModalDataCancel()">Close</button>
+    </div>
+  </nz-modal>
+
+  <!-- Process Configuration Modal -->
+  <nz-modal
+    appDraggableModal
+    [(nzVisible)]="isProcessConfigModalVisible"
+    nzTitle="IFS Process Configuration"
+    nzWidth="480px"
+    [nzMask]="true"
+    [nzMaskClosable]="false"
+    (nzOnCancel)="onProcessConfigCancel()">
+
+    <div *nzModalContent class="process-config-modal">
+
+      <div class="config-hint">
+        <span nz-icon nzType="info-circle" nzTheme="outline"></span>
+        Review and adjust the IFS configuration below before processing.
+      </div>
+
+      <div class="config-section-title">IFS Configuration</div>
+
+      <div class="config-grid">
+
+        <div class="config-row">
+          <label class="config-label">Inc Diff Limit <span class="config-unit">(°)</span></label>
+          <input type="number"
+                 class="config-input"
+                 [(ngModel)]="processConfig.IncDiffLimit"
+                 min="0" step="0.1" />
+        </div>
+
+        <div class="config-row">
+          <label class="config-label">Depth Increment <span class="config-unit">({{ unitSystem === 'Metric' ? 'm' : 'ft' }})</span></label>
+          <input type="number"
+                 class="config-input"
+                 [(ngModel)]="processConfig.DepthIncrement"
+                 min="0" [attr.max]="maxDepthLimit" step="1" />
+        </div>
+
+        <div class="config-row">
+          <label class="config-label">Min N Meas</label>
+          <input type="number"
+                 class="config-input"
+                 [(ngModel)]="processConfig.MinNMeas"
+                 min="1" step="1" />
+        </div>
+
+        <div class="config-row">
+          <label class="config-label">Start Depth <span class="config-unit">({{ unitSystem === 'Metric' ? 'm' : 'ft' }})</span></label>
+          <input type="number"
+                 class="config-input"
+                 [(ngModel)]="processConfig.StartDepth"
+                 min="0" [attr.max]="maxDepthLimit" step="0.001" />
+        </div>
+
+        <div class="config-row config-row--checkbox" [class.config-row--disabled]="!hasDefinitiveSurveys">
+          <div class="config-label-group">
+            <label class="config-label">Tie MWD</label>
+            <span *ngIf="!hasDefinitiveSurveys" class="config-disabled-hint">No definitive surveys</span>
+          </div>
+          <label nz-checkbox [(ngModel)]="processConfig.TieMWD" [nzDisabled]="!hasDefinitiveSurveys"></label>
+        </div>
+
+      </div>
+    </div>
+
+    <div *nzModalFooter>
+      <button nz-button nzType="primary"
+              [disabled]="!activeSessionId || !isProcessConfigValid || isIfsWellLocked || !hasDefinitiveSurveys"
+              (click)="onProcessConfigConfirm()">
+        <span nz-icon nzType="play-circle" nzTheme="outline"></span>
+        Process
+      </button>
+      <button nz-button nzType="default" (click)="onProcessConfigCancel()">Cancel</button>
+    </div>
+  </nz-modal>
+</div>
+
+

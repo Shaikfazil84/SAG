@@ -1,0 +1,209 @@
+<nz-form-item>
+    <nz-form-label [nzSpan]="10" nzLabelAlign="left">Group/Region</nz-form-label>
+    <nz-form-control [nzSpan]="14">
+        <nz-select [(ngModel)]= "group[0]" (blur)= "_internalUserCommonService.updateEditedWellStatus()" nzDisabled="true" nzSize="small" >
+            <nz-option *ngFor="let item of group" [nzValue]="item" [nzLabel]="item">
+            </nz-option> 
+        </nz-select>
+    </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+    <nz-form-label [nzSpan]="10" nzLabelAlign="left">Central meridian</nz-form-label>
+    <nz-form-control [nzSpan]="14">
+        <nz-input-group nzAddOnAfter="°">
+            <input nz-input [ngModel]="centralMeridianDisplays" (blur)= "_internalUserCommonService.updateEditedWellStatus()" disabled="true"/>
+          </nz-input-group>
+    </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+    <nz-form-label [nzSpan]="10" nzLabelAlign="left">Hemisphere</nz-form-label>
+    <nz-form-control [nzSpan]="14">
+        <nz-select [(ngModel)]="hemisphere" nzDisabled="true" nzSize="small">
+            <nz-option *ngIf="hemisphere" [nzValue]="hemisphere" [nzLabel]="hemisphere"></nz-option>
+        </nz-select>
+    </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+    <nz-form-label [nzSpan]="10" nzLabelAlign="left">Country/Area</nz-form-label>
+    <nz-form-control [nzSpan]="14">
+        <nz-select [(ngModel)]="country[0]" (blur)= "_internalUserCommonService.updateEditedWellStatus()" nzDisabled="true" nzSize="small">
+            <nz-option *ngFor= "let item of country" [nzValue]= "item" [nzLabel]= "item"></nz-option>
+        </nz-select>
+    </nz-form-control>
+</nz-form-item>
+
+<nz-form-item>
+    <nz-form-label [nzSpan]="10" nzLabelAlign="left">Zone</nz-form-label>
+    <nz-form-control [nzSpan]="14">
+        <nz-select [(ngModel)]="selectedZone" (blur)= "_internalUserCommonService.updateEditedWellStatus()" nzDisabled="true" nzSize="small">
+            <nz-option *ngFor= "let item of zone" [nzValue]= "item" [nzLabel]= "item"></nz-option>
+        </nz-select>
+    </nz-form-control>
+</nz-form-item>
+
+<nz-collapse>
+    <nz-collapse-panel nzHeader="Grid System Details:" nzActive="true">
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Description</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+                    <input nz-input [(ngModel)] = "description" (blur)= "_internalUserCommonService.updateEditedWellStatus()" disabled/>
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Source</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+                    <input nz-input [(ngModel)] = "source" (blur)= "_internalUserCommonService.updateEditedWellStatus()" disabled/>
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Projection</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+                    <input nz-input [(ngModel)] = "projection" (blur)= "_internalUserCommonService.updateEditedWellStatus()" disabled/>
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Datum</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+                    <input nz-input [(ngModel)] = "datum" (blur)= "_internalUserCommonService.updateEditedWellStatus()" disabled/>
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Ellipsoid</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+                    <input nz-input [(ngModel)] = "ellipsoid" (blur)= "_internalUserCommonService.updateEditedWellStatus()" disabled/>
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Central meridian</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+                <nz-input-group nzAddOnAfter="°">
+                    <input nz-input [ngModel]="centralMeridianDisplay" (blur)= "_internalUserCommonService.updateEditedWellStatus()" disabled/>
+                  </nz-input-group>
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">False easting</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+                <nz-input-group [nzAddOnAfter]="unitLabel()">
+                    <input nz-input [(ngModel)] = "falseEasting" (blur)= "onFalseEastingBlur(); _internalUserCommonService.updateEditedWellStatus()" disabled/>
+                </nz-input-group>
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">False northing</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+                <nz-input-group [nzAddOnAfter]="unitLabel()">
+                    <input nz-input [(ngModel)] = "falseNorthing" (blur)= "onFalseNorthingBlur(); _internalUserCommonService.updateEditedWellStatus()" disabled/>
+                </nz-input-group>
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Latitude origin</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+                <nz-input-group nzAddOnAfter="N/S">
+                    <input nz-input  [(ngModel)]="latitude" (blur)= "_internalUserCommonService.updateEditedWellStatus()" disabled/>
+                  </nz-input-group>
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Longitude origin</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+                <nz-input-group nzAddOnAfter="E/W">
+                    <input nz-input [(ngModel)]="longitude" (blur)= "_internalUserCommonService.updateEditedWellStatus()" disabled/>
+                  </nz-input-group>
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Scale reduction</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+                    <input nz-input [value]="scaleReductionDisplay" (input)="scaleReduction = $any($event.target).value" (blur)="_internalUserCommonService.updateEditedWellStatus()" disabled/>
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Equatorial radius</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+                <nz-input-group [nzAddOnAfter]="unitLabel()">
+                    <input nz-input [ngModel]="equatorialRadiusDisplay" (blur)= "onEquatorialRadiusBlur(); _internalUserCommonService.updateEditedWellStatus()" disabled/>
+                </nz-input-group>
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Polar radius</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+                <nz-input-group [nzAddOnAfter]="unitLabel()">
+                    <input nz-input [ngModel]="polarRadiusDisplay" (blur)= "onPolarRadiusBlur(); _internalUserCommonService.updateEditedWellStatus()" disabled/>
+                </nz-input-group>
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Inverse flattening</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+                <nz-input-group nzAddOnAfter="°">
+                    <input nz-input [value]="inverseFlatteningDisplay" (input)="inverseFlattening = $any($event.target).value" (blur)="_internalUserCommonService.updateEditedWellStatus()" disabled />
+                  </nz-input-group>
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+            <nz-form-label [nzSpan]="10" nzLabelAlign="left">Eccentricity squared</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+                <nz-input-group nzAddOnAfter="°">
+                    <input nz-input [value]="eccentricitySquaredDisplay" (input)="eccentricitySquared = $any($event.target).value" (blur)="_internalUserCommonService.updateEditedWellStatus()" disabled />
+                  </nz-input-group>
+            </nz-form-control>
+        </nz-form-item>
+
+        <nz-collapse>
+            <nz-collapse-panel nzHeader="Geodetic Scale Factor: {{geodeticScaleFactorEnum[_internalUserCommonService.selectedWellDataForInternalUser.GeodeticScaleFactorEnum]}} " nzActive="true">
+                <nz-form-item>
+                    <nz-form-label [nzSpan]="15" nzLabelAlign="left">Apply Geodetic Scale Factor</nz-form-label>
+                    <nz-form-control [nzSpan]="9">
+                         <nz-select [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.GeodeticScaleFactorEnum"
+                                    (ngModelChange)="_internalUserCommonService.updateEditedWellStatus()"
+                                    [disabled]="_internalUserCommonService.isWellPropertiesLocked()">
+                            <nz-option *ngFor="let item of geodeticScaleFactorEnum | enumKeyValueList" [nzValue]="item.index"
+                                [nzLabel]="item.name">
+                            </nz-option>
+                        </nz-select>
+                    </nz-form-control>
+                </nz-form-item>
+                
+                <nz-form-item>
+                    <nz-form-label [nzSpan]="15" nzLabelAlign="left">Geodetic Scale Factor</nz-form-label>
+                    <nz-form-control [nzSpan]="9">
+                            <input [(ngModel)]="geodeticScaleFactorDisplay" 
+                                   (blur)="onGeodeticScaleFactorBlur()"
+                                   nz-input 
+                                   [disabled]="!_internalUserCommonService.selectedWellDataForInternalUser.OverrideGeodeticScaleFactor || _internalUserCommonService.isWellPropertiesLocked()"/>
+                    </nz-form-control>
+                </nz-form-item>
+
+                <nz-form-item>
+                    <nz-form-control [nzSpan]="24">
+                        <label [(ngModel)]="_internalUserCommonService.selectedWellDataForInternalUser.OverrideGeodeticScaleFactor" 
+                               (ngModelChange)="_internalUserCommonService.updateEditedWellStatus()" 
+                               nz-checkbox
+                               [disabled]="_internalUserCommonService.isWellPropertiesLocked()">Override Geodetic Scale Factor</label>
+                    </nz-form-control>
+                  </nz-form-item>
+            </nz-collapse-panel>
+        </nz-collapse>
+
+    </nz-collapse-panel>
+</nz-collapse>

@@ -1,0 +1,12 @@
+[
+    {
+        "ReleasePath": "WebApp",
+        "ServerName": "\\Sperry.SurveyCombiner.WebApp.Server.exe",
+        "PortNumber": "64100"
+    },
+    {
+        "ReleasePath": "Processor",
+        "ServerName": "\\Sperry.SurveyCombiner.ADI.Processor.Server.exe",
+        "PortNumber": "64101"
+    }
+]

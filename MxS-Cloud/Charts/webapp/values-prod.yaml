@@ -1,0 +1,12 @@
+poolname: system
+image:
+  name: sdscmndevcr.azurecr.io/maxsurvey/webapp
+  tag: latest
+resources:
+  limits:
+    cpu: 3
+    memory: 4Gi
+  requests:
+    cpu: 1
+    memory: 2Gi
+host: prod.maxsurvey-api.ienergy.halliburton.com

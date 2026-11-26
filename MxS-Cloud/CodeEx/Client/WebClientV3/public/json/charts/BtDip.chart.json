@@ -1,0 +1,344 @@
+[
+  {
+    "seriesName": "MMBtDipSC",
+    "name": "MFM BtDip SC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "square",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":1,
+    "Hidden": false,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#EEECE1",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "MMBtDipLC",
+    "name": "MFM BtDip LC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":1,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#00CC66",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "IFRBtDipSC",
+    "name": "IFR1 BtDip SC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "square",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":2,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#00B0F0",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "IFRBtDipLC",
+    "name": "IFR1 BtDip LC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":2,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#E26B0A",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "IIFRBtDipSC",
+    "name": "IFR2 BtDip SC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "square",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":3,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#EE6ED6",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "IIFRBtDipLC",
+    "name": "IFR2 BtDip LC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":3,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#95B3D7",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "CazBtDipCalc",
+    "name": "Caz BtDip",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "star",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":0,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#61D6FF",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "BtDipMMLC",
+    "name": "MFM LC",
+    "type": "line",
+    "yAxisIndex": 1,
+    "symbol": "circle",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":0,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#00CC66",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "BtDipMMSC",
+    "name": "MFM SC",
+    "type": "line",
+    "yAxisIndex": 1,
+    "symbol": "square",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":0,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#EEECE1",
+      "width": 5.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "BtDipGxyzInc",
+    "name": "Gxyz Inc",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "square",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":0,
+    "Hidden": true,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#FCD5B4",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "BtDipSolution",
+    "name": "Solution BtDip",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 10.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":0,
+    "Hidden": false,
+    "ExcludeFromAutoScale":false,
+    "lineStyle": {
+      "color": "#FFC000",
+      "width": 3.0,
+      "type": "solid"
+    }
+  },
+  {
+    "seriesName": "BtDipNomMax",
+    "name": "Nom BtDip QC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 0.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":0,
+    "Hidden": false,
+    "ExcludeFromAutoScale":true,
+    "lineStyle": {
+      "color": "#FF0000",
+      "width": 3.0,
+      "type": "dotted"
+    }
+  },
+  {
+    "seriesName": "MMBtDipQcSC",
+    "name": "MFM BtDip QC SC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 0.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":0,
+    "Hidden": true,
+    "ExcludeFromAutoScale":true,
+    "lineStyle": {
+      "color": "#FF0000",
+      "width": 3.0,
+      "type": "dotted"
+    }
+  },
+  {
+    "seriesName": "MMBtDipQcLC",
+    "name": "MFM BtDip QC LC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 0.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":0,
+    "Hidden": true,
+    "ExcludeFromAutoScale":true,
+    "lineStyle": {
+      "color": "#FF0000",
+      "width": 3.0,
+      "type": "dotted"
+    }
+  },
+  {
+    "seriesName": "IFRBtDipQcSC",
+    "name": "IFR1 BtDip QC SC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 0.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":0,
+    "Hidden": true,
+    "ExcludeFromAutoScale":true,
+    "lineStyle": {
+      "color": "#FF0000",
+      "width": 3.0,
+      "type": "dotted"
+    }
+  },
+  {
+    "seriesName": "IIFRBtDipQcLC",
+    "name": "IFR2 BtDip QC LC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 0.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":3,
+    "Hidden": false,
+    "ExcludeFromAutoScale":true,
+    "lineStyle": {
+      "color": "#FF0000",
+      "width": 3.0,
+      "type": "dotted"
+    }
+  },
+  {
+    "seriesName": "IIFRBtDipQcSC",
+    "name": "IFR2 BtDip QC SC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 0.0,
+    "data": [],
+    "smooth": true,
+    "connectNulls": true,
+    "SolutionServiceGroup":3,
+    "Hidden": false,
+    "ExcludeFromAutoScale":true,
+    "lineStyle": {
+      "color": "#FF0000",
+      "width": 3.0,
+      "type": "dotted"
+    }
+  },
+  {
+    "seriesName": "IFRBtDipQcLC",
+    "name": "IFR1 BtDip QC LC",
+    "type": "line",
+    "yAxisIndex": 0,
+    "symbol": "circle",
+    "symbolSize": 0.0,
+    "data": [],
+    "smooth": false,
+    "connectNulls": true,
+    "SolutionServiceGroup":0,
+    "Hidden": true,
+    "ExcludeFromAutoScale":true,
+    "lineStyle": {
+      "color": "#FF0000",
+      "width": 3.0,
+      "type": "dotted"
+    }
+  }
+]

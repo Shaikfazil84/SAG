@@ -1,0 +1,219 @@
+<div class="e-user-ifs-page">
+  <div data-loader="ifsResults"></div>
+
+  <!-- Header bar: well name, unit system -->
+  <div class="ifs-bar">
+    <div class="ifs-meta">
+      <div class="ifs-meta-item">
+        <span class="meta-label">Well Name</span>
+        <span class="meta-value">{{ ifsResult?.WellName || '—' }}</span>
+      </div>
+      <div class="ifs-meta-item">
+        <span class="meta-label">Unit System</span>
+        <span class="meta-value">{{ ifsResult?.UnitSystem || '—' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs: IFS Inputs + IFS Results (same pattern as Well Details Raw/Corrected Surveys).
+       Download/Upload actions live in the tab bar extra content on the right. -->
+  <nz-tabset [(nzSelectedIndex)]="selectedTabIndex" (nzSelectedIndexChange)="onTabChange($event)" [nzTabBarExtraContent]="ifsActions">
+
+    <!-- ── IFS Inputs tab ── -->
+    <nz-tab nzTitle="IFS Inputs">
+      <div class="ifs-copy-bar" *ngIf="ifsResult?.Runs?.length">
+        <div class="copy-controls">
+          <label nz-checkbox [(ngModel)]="doNotCopyInputHeader">Do Not Copy Header</label>
+          <nz-select [(ngModel)]="selectedRunId" (ngModelChange)="onRunChange($event)" nzSize="small" style="width: 140px">
+            <nz-option *ngFor="let run of ifsResult.Runs" [nzValue]="run.RunId" [nzLabel]="run.SerialNumber ? (run.RunNumber + ' - ' + run.SerialNumber) : run.RunNumber"></nz-option>
+          </nz-select>
+            <button nz-button nzType="primary" nzSize="small" (click)="copyIfsInputs()" [disabled]="hasMissingIfsTemplates" title="Copy">Copy</button>
+        </div>
+      </div>
+
+      <div class="ifs-results" *ngIf="!errorMessage; else emptyState">
+        <div class="ifs-results-table" *ngIf="displayInputRows.length; else noInputs">
+          <nz-table #ifsInputsTable
+            [nzBordered]="true" [nzVirtualItemSize]="24" [nzVirtualMinBufferPx]="400" [nzVirtualMaxBufferPx]="800"
+            [nzData]="displayInputRows" [nzVirtualForTrackBy]="trackByIndex"
+            [nzFrontPagination]="false" [nzShowPagination]="false"
+            [nzScroll]="ifsInputsScroll" nzSize="small" nzTableLayout="fixed">
+            <thead>
+              <tr class="table-row">
+                <th class="table-column sno-col" [nzLeft]="true" nzEllipsis>S.No</th>
+                <ng-container *ngFor="let col of ifsInputsHeaders; let last = last">
+                  <th nz-resizable nzBounds="window" class="table-column" nzPreview
+                    [style.width.px]="col.width" [style.min-width.px]="col.width"
+                    [style.flex-grow]="last ? 1 : 0"
+                    (nzResizeEnd)="onInputResize($event, col.title)" nzEllipsis>
+                    {{ col.title }}
+                    <nz-resize-handle nzDirection="right">
+                      <div class="right-wrap">
+                        <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                      </div>
+                    </nz-resize-handle>
+                    <span nz-icon [nzType]="col.sortIcon" nzTheme="outline" (click)="sortInputData(col)"></span>
+                  </th>
+                </ng-container>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-template nz-virtual-scroll let-row let-index="index">
+                <tr class="table-row">
+                  <td class="table-column sno-col" [nzLeft]="true" nzEllipsis>{{ index + 1 }}</td>
+                  <td *ngFor="let data of row.Values; let i = index; let last = last" class="table-column" nzEllipsis
+                    [style.width.px]="ifsInputsHeaders[i]?.width" [style.min-width.px]="ifsInputsHeaders[i]?.width"
+                    [style.flex-grow]="last ? 1 : 0"
+                    [ngClass]="(data.State == 3) ? 'redbg' : (data.State == 2) ? 'yellowbg' : ''">
+                    {{ data.Value }}
+                  </td>
+                </tr>
+              </ng-template>
+            </tbody>
+          </nz-table>
+        </div>
+        <ng-template #noInputs>
+          <nz-empty [nzNotFoundContent]="'There are currently no IFS inputs available for this run.'"></nz-empty>
+        </ng-template>
+      </div>
+    </nz-tab>
+
+    <!-- ── IFS Results tab ── -->
+    <nz-tab nzTitle="IFS Results">
+      <div class="ifs-copy-bar" *ngIf="ifsResult?.Runs?.length">
+        <div class="copy-controls">
+          <label nz-checkbox [(ngModel)]="doNotCopyHeader">Do Not Copy Header</label>
+          <nz-select [(ngModel)]="selectedRunId" (ngModelChange)="onRunChange($event)" nzSize="small" style="width: 140px">
+            <nz-option *ngFor="let run of ifsResult.Runs" [nzValue]="run.RunId" [nzLabel]="run.SerialNumber ? (run.RunNumber + ' - ' + run.SerialNumber) : run.RunNumber"></nz-option>
+          </nz-select>
+          <button nz-button nzType="primary" nzSize="small" (click)="copyIfsResults()" [disabled]="hasMissingIfsTemplates" title="Copy">Copy</button>
+        </div>
+      </div>
+
+      <div class="ifs-results" *ngIf="!errorMessage; else emptyState">
+        <div class="ifs-results-table">
+          <nz-table #ifsTable
+            [nzBordered]="true" [nzVirtualItemSize]="24" [nzVirtualMinBufferPx]="400" [nzVirtualMaxBufferPx]="800"
+            [nzData]="displayRows" [nzVirtualForTrackBy]="trackByIndex"
+            [nzFrontPagination]="false" [nzShowPagination]="false"
+            [nzScroll]="ifsResultsScroll" nzSize="small" nzTableLayout="fixed">
+            <thead>
+              <tr class="table-row">
+                <th class="table-column sno-col" [nzLeft]="true" nzEllipsis>S.No</th>
+                <ng-container *ngFor="let col of ifsResultsHeaders; let last = last">
+                  <th nz-resizable nzBounds="window" class="table-column" nzPreview
+                    [style.width.px]="col.width" [style.min-width.px]="col.width"
+                    [style.flex-grow]="last ? 1 : 0"
+                    (nzResizeEnd)="onResize($event, col.title)" nzEllipsis>
+                    {{ col.title }}
+                    <nz-resize-handle nzDirection="right">
+                      <div class="right-wrap">
+                        <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                      </div>
+                    </nz-resize-handle>
+                    <span nz-icon [nzType]="col.sortIcon" nzTheme="outline" (click)="sortData(col)"></span>
+                  </th>
+                </ng-container>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-template nz-virtual-scroll let-row let-index="index">
+                <tr class="table-row">
+                  <td class="table-column sno-col" [nzLeft]="true" nzEllipsis>{{ index + 1 }}</td>
+                  <td *ngFor="let data of row.Values; let i = index; let last = last" class="table-column" nzEllipsis
+                    [style.width.px]="ifsResultsHeaders[i]?.width" [style.min-width.px]="ifsResultsHeaders[i]?.width"
+                    [style.flex-grow]="last ? 1 : 0"
+                    [ngClass]="(data.State == 3) ? 'redbg' : (data.State == 2) ? 'yellowbg' : ''">
+                    {{ data.Value }}
+                  </td>
+                </tr>
+              </ng-template>
+            </tbody>
+          </nz-table>
+        </div>
+      </div>
+    </nz-tab>
+  </nz-tabset>
+
+  <!-- Tab bar extra content: Download (context-aware) + Upload -->
+  <ng-template #ifsActions>
+    <div class="ifs-tab-actions" *ngIf="ifsResult?.Runs?.length">
+      <!-- <button *ngIf="selectedTabIndex === 0" nz-button nzType="primary" nzSize="small" (click)="downloadIfsInputs()"
+        [disabled]="hasMissingIfsTemplates || !displayInputRows.length" title="Download IFS Inputs">
+        Download IFS Inputs <span nz-icon nzType="download" nzTheme="outline"></span>
+      </button> -->
+      <button *ngIf="selectedTabIndex === 1" nz-button nzType="primary" nzSize="small" (click)="downloadIfsResults()"
+        [disabled]="hasMissingIfsTemplates || !displayRows.length" title="Download IFS Results">
+        Download IFS Results <span nz-icon nzType="download" nzTheme="outline"></span>
+      </button>
+        <button *ngIf="!hasMissingIfsTemplates" nz-button nzType="primary" nzSize="small" (click)="onImport()">
+        Upload File <span nz-icon nzType="upload" nzTheme="outline"></span>
+      </button>
+    </div>
+  </ng-template>
+
+  <ng-template #emptyState>
+    <nz-empty [nzNotFoundContent]="errorMessage"></nz-empty>
+  </ng-template>
+</div>
+
+<!-- Import (upload -> preview -> confirm) modal -->
+<nz-modal [(nzVisible)]="isImportModalVisible" nzTitle="Import IFS Surveys" nzWidth="1000px" nzMaskClosable="false"
+  (nzOnCancel)="onImportCancel()" (nzAfterClose)="onImportAfterClose()">
+  <div *nzModalContent>
+    <div data-loader="ifsImportUpload"></div>
+    <div data-loader="ifsProcessing"></div>
+
+    <div class="import-toolbar">
+      <label class="upload-btn" nz-button nzType="default">
+        <span nz-icon nzType="upload" nzTheme="outline"></span> Select Excel File
+        <input type="file" accept=".xlsx,.xls,.xlsm" (change)="uploadInputs($event)" (click)="resetFile($event)" hidden />
+      </label>
+      <span class="upload-hint">The uploaded sheet must match the well's assigned IFS Import template columns.</span>
+    </div>
+
+    <!-- Template-driven preview grid (parsed + validated per the assigned IFS Import template).
+         Cells are colored by validation state: red = error, yellow = warning. Hover for the message. -->
+    <div class="preview-section" *ngIf="importColumns.length">
+      <div class="preview-heading">
+        <span>Preview ({{ importRows.length }} rows)</span>
+        <label nz-checkbox [(ngModel)]="allSelected" (ngModelChange)="selectAllRows($event)">Select All</label>
+      </div>
+      <nz-table #previewTable [nzData]="importRows" [nzBordered]="true" [nzFrontPagination]="false"
+        [nzShowPagination]="false" [nzVirtualItemSize]="24" [nzVirtualMinBufferPx]="400" [nzVirtualMaxBufferPx]="800"
+        [nzVirtualForTrackBy]="trackByIndex" [nzScroll]="{ x: previewScrollX, y: '300px' }" nzSize="small" nzTableLayout="fixed">
+        <thead>
+          <tr>
+            <th [nzWidth]="previewFixedColWidth + 'px'">#</th>
+            <th [nzWidth]="previewFixedColWidth + 'px'">
+              <label nz-checkbox [(ngModel)]="allSelected" (ngModelChange)="selectAllRows($event)"></label>
+            </th>
+            <th *ngFor="let col of importColumns" [nzWidth]="previewDataColWidth + 'px'">{{ col }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-template nz-virtual-scroll let-row let-index="index">
+            <tr [class.row-error]="rowHasError(row)" [class.row-duplicate]="isDuplicateRow(row)">
+              <td nzEllipsis>{{ index + 1 }}</td>
+              <td><label nz-checkbox [(ngModel)]="row._selected" [nzDisabled]="isDuplicateRow(row)" (ngModelChange)="onRowCheckboxChange()" (click)="$event.stopPropagation()"></label></td>
+              <td *ngFor="let cell of row.Values" nzEllipsis [title]="cell.ToolTip"
+                [ngClass]="[(cell.State == 3) ? 'redbg' : (cell.State == 2) ? 'yellowbg' : '']">
+                {{ cell.Value }}
+              </td>
+            </tr>
+          </ng-template>
+        </tbody>
+      </nz-table>
+      <div class="validation-legend">
+        <span class="legend-item"><span class="swatch redbg"></span> Error</span>
+        <span class="legend-item"><span class="swatch yellowbg"></span> Warning</span>
+      </div>
+    </div>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="default" (click)="onImportCancel()">Cancel</button>
+    <button nz-button nzType="primary" [disabled]="!hasSelectedImportRows" (click)="submitUploadedResults()">Submit</button>
+  </div>
+</nz-modal>
+
+

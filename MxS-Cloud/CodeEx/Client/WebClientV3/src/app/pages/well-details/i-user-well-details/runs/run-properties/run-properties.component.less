@@ -1,0 +1,97 @@
+.heading{
+    background-color: #22313a;
+    padding: 3px 5px;
+    margin-bottom: 10px;
+}
+.custom-context-menu {
+  position: fixed;
+  background-color: #2b2b2b;
+  color: #fff;
+  border: 1px solid #4a4a4a;
+  border-radius: 4px;
+  padding: 4px 0;
+  list-style: none;
+  z-index: 10000;
+  min-width: 150px;
+  font-size: 13px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.custom-context-menu li {
+  padding: 6px 10px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+}
+
+.custom-context-menu li:hover {
+  background-color: #444;
+}
+
+// Dirty field indicator - yellow/gold border for modified fields
+.field-dirty {
+  input, nz-select, nz-date-picker, textarea {
+    border: 2px solid #FFD700 !important; // Gold border
+    box-shadow: 0 0 3px rgba(255, 215, 0, 0.3) !important;
+  }
+
+  ::ng-deep {
+    .ant-input,
+    .ant-select-selector,
+    .ant-picker,
+    .ant-input-number,
+    textarea {
+      border: 2px solid #FFD700 !important;
+      box-shadow: 0 0 3px rgba(255, 215, 0, 0.3) !important;
+    }
+
+    .ant-input-group-addon {
+      border: 2px solid #FFD700 !important;
+      border-left: none !important;
+    }
+
+    .ant-input-group > .ant-input {
+      border-right: none !important;
+    }
+  }
+}
+
+// Dirty checkbox indicator
+.checkbox-dirty {
+  ::ng-deep {
+    .ant-checkbox-inner {
+      border: 2px solid #FFD700 !important;
+      box-shadow: 0 0 3px rgba(255, 215, 0, 0.3) !important;
+    }
+  }
+}
+
+// IFS Config section
+.ifs-config-wrap {
+  margin-top: 12px;
+  padding: 0 4px;
+
+  .ifs-config-header {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    padding: 8px 12px 6px;
+    border-top: 1px solid rgba(128, 128, 128, 0.15);
+    border-bottom: 1px solid rgba(128, 128, 128, 0.1);
+    margin-bottom: 4px;
+  }
+
+  .ifs-no-data {
+    font-size: 12px;
+    opacity: 0.4;
+    padding: 8px 12px;
+    font-style: italic;
+  }
+
+  .ifs-save-btn-wrap {
+    text-align: right;
+    padding-top: 4px;
+  }
+}

@@ -1,0 +1,178 @@
+<div class="wrapper" *ngIf="isAuthorized$ | async">
+
+    <div class="sidebar-logo" style="display:flex;justify-content:space-between;width:100%">
+      <a href="">
+        <img src="icon.png" alt="logo">
+        <h1 class="sidebar-h1">MaxSurvey <sup style="font-size: 11px;">TM</sup><br />
+          <!-- <span class="version">{{ applicationVersion }}</span> -->
+        </h1>
+      </a>
+    </div>
+  
+    <div class="status">
+      <div *ngIf="!!serverConnectionLight" class="server-status green"></div>
+      <div *ngIf="!serverConnectionLight" class="server-status red"></div>
+    </div>
+  
+    <ul nz-menu nzMode="inline" nzTheme="dark" [nzInlineCollapsed]="_commonService.isSidebarCollapsed">
+      <ng-container *ngFor="let menu of sidebarservice.menuitems; index as i">
+  
+        <li *ngIf="menu.id == 101" nz-menu-item [nzMatchRouter]="true" (click)="sidebarservice.openHandler(menu.index)"
+          class="sidemenu_border" routerLink="/{{menu.name}}" [title]="_commonService.isSidebarCollapsed ? menu.DisplayName : ''">
+          <i nz-icon [nzType]="menu.nzicon"></i>
+          <span>{{menu.DisplayName}}</span>
+        </li>
+
+
+  
+        <li *ngIf="menu.id == 102 && menu.isVisible" nz-submenu [(nzOpen)]="menu.expandStatus"
+          (click)="sidebarservice.openHandler(menu.index)" nzTitle="{{menu.DisplayName}}" nzIcon="{{menu.nzicon}}"
+          class="sidemenu_border">
+  
+          <!--Internal user-->
+          <ul *ngIf="_commonService.isExternalUser || _internalUserCommonService.internalWellListArr.length !== 0">
+            <ng-container *ngFor="let wellname of _internalUserCommonService.internalWellListArr; let i=index">
+              <ng-container *ngIf="wellname.isAddToDashboardBtnDisable">
+                <li class="sidemenu_border" nz-menu-item [nzMatchRouter]="true">
+                  <a *ngIf="wellname.Name!=null" (click)="navigateToDetails(wellname.Id)">
+                    {{wellname.Name}}
+                  </a>
+                </li>
+              </ng-container>
+            </ng-container>
+          </ul>
+          <!--Internal user-->
+          <!--External user-->
+          <ul *ngIf="_commonService.isExternalUser || _externalUserCommonService.externalWellList.length !== 0">
+            <ng-container *ngFor="let wellname of _externalUserCommonService.externalWellList; let i=index">
+              <ng-container *ngIf="wellname.isAddToDashboardBtnDisable">
+                <li class="sidemenu_border" nz-menu-item [nzMatchRouter]="true">
+                  <a *ngIf="wellname.WellName!=null" routerLink="/{{menu.name}}/{{wellname.Id}}"
+                    (click)="_externalUserCommonService.selecteWellDetails(wellname.Id);sidebarservice.openHandler(menu.index,false)">
+                    {{wellname.WellName}}
+                  </a>
+                </li>
+              </ng-container>
+            </ng-container>
+  
+          </ul>
+        </li>
+        <!--External user-->
+        <!--admin user-->
+  <li *ngIf="menu.id == 103 && menu.isVisible && _internalUserCommonService.isUserIsAdmin && _commonService.isInternalUser && mxsAuthService.getCurrentUserAuthRole() === 'Full'" nz-submenu
+          [(nzOpen)]="menu.expandStatus" (click)="sidebarservice.openHandler(menu.index)" nzTitle="{{menu.DisplayName}}"
+          nzIcon="{{menu.nzicon}}" class="sidemenu_border">
+          <ul>
+  
+            <li class="sidemenu_border" nz-menu-item [nzMatchRouter]="true">
+              <a routerLink="/{{menu.name}}/pages">
+                Pages
+              </a>
+            </li>
+            <li class="sidemenu_border" nz-menu-item [nzMatchRouter]="true">
+              <a routerLink="/{{menu.name}}/users">
+                Admin Users
+              </a>
+            </li>
+            <li class="sidemenu_border" nz-menu-item [nzMatchRouter]="true">
+              <a routerLink="/{{menu.name}}/mxsappusers">
+                MaxSurvey Users
+              </a>
+            </li>
+            <li class="sidemenu_border" nz-menu-item [nzMatchRouter]="true">
+              <a routerLink="/{{menu.name}}/query">
+                Query
+              </a>
+            </li>
+            <li class="sidemenu_border" nz-menu-item [nzMatchRouter]="true">
+              <a routerLink="/{{menu.name}}/logs">
+                Logs
+              </a>
+            </li>
+          </ul>
+        </li>
+  
+        <!-- <li
+          *ngIf="menu.id == 104 && _commonService.isInternalUser && _internalUserCommonService.selectedSurveys.length > 9"
+          nz-menu-item [nzMatchRouter]="true" (click)="sidebarservice.openHandler(menu.index)" class="sidemenu_border"
+          routerLink="/{{menu.name}}" [title]="_commonService.isSidebarCollapsed ? menu.DisplayName : ''">
+          <i nz-icon [nzType]="menu.nzicon"></i>
+          <span>{{menu.DisplayName}}</span>
+        </li> -->
+  
+        <!-- <li *ngIf="menu.id == 106" nz-menu-item [nzMatchRouter]="true"
+          (click)="sidebarservice.openHandler(menu.index)" class="sidemenu_border" routerLink="/{{menu.name}}">
+        <i nz-icon [nzType]="menu.nzicon"></i>
+        <span>{{menu.DisplayName}}</span>
+      </li> -->
+  
+      <li *ngIf="menu.id == 107 && _commonService.isInternalUser" nz-menu-item 
+  [nzMatchRouter]="true"
+  [nzDisabled]="!hasAnyPinnedWells()"
+  (click)="onCustomerReportClick($event)"
+  class="sidemenu_border" 
+  routerLink="/{{menu.name}}"
+  [title]="_commonService.isSidebarCollapsed ? (hasAnyPinnedWells() ? menu.DisplayName : 'No wells pinned') : (hasAnyPinnedWells() ? '' : 'No wells pinned to dashboard')">
+      <i nz-icon [nzType]="menu.nzicon"></i>
+      <span>{{menu.DisplayName}}</span>
+    </li>
+
+<li *ngIf="menu.id == 108 && _commonService.isInternalUser" nz-menu-item [nzMatchRouter]="true" (click)="sidebarservice.openHandler(menu.index)"
+  class="sidemenu_border" routerLink="/{{menu.name}}" [title]="_commonService.isSidebarCollapsed ? menu.DisplayName : ''">
+  <i nz-icon [nzType]="menu.nzicon"></i>
+  <span>{{menu.DisplayName}}</span>
+</li>
+
+<li *ngIf="menu.id == 111 && _commonService.isExternalUser" nz-submenu [(nzOpen)]="menu.expandStatus"
+  (click)="sidebarservice.openHandler(menu.index)" nzTitle="{{menu.DisplayName}}" nzIcon="{{menu.nzicon}}"
+  class="sidemenu_border">
+  <ul *ngIf="_externalUserCommonService.externalWellList.length !== 0">
+    <ng-container *ngFor="let wellname of _externalUserCommonService.externalWellList">
+      <ng-container *ngIf="wellname.isAddToDashboardBtnDisable">
+        <li class="sidemenu_border" nz-menu-item [nzMatchRouter]="true">
+          <a *ngIf="wellname.WellName!=null" routerLink="/{{menu.name}}/{{wellname.Id}}"
+            (click)="_externalUserCommonService.selecteWellDetails(wellname.Id);sidebarservice.openHandler(menu.index,false)">
+            {{wellname.WellName}}
+          </a>
+        </li>
+      </ng-container>
+    </ng-container>
+  </ul>
+</li>
+
+<li *ngIf="menu.id == 111 && _commonService.isInternalUser" nz-menu-item
+  [nzMatchRouter]="!!_internalUserCommonService.selectedWellDataForInternalUser?.Id"
+  [nzDisabled]="!_internalUserCommonService.selectedWellDataForInternalUser?.Id"
+  (click)="sidebarservice.openHandler(menu.index)"
+  class="sidemenu_border"
+  [routerLink]="_internalUserCommonService.selectedWellDataForInternalUser?.Id ? '/ifs/' + _internalUserCommonService.selectedWellDataForInternalUser.Id : null"
+  [title]="_commonService.isSidebarCollapsed ? menu.DisplayName : (!_internalUserCommonService.selectedWellDataForInternalUser?.Id ? 'Open a well first' : '')">
+  <i nz-icon [nzType]="menu.nzicon"></i>
+  <span>{{menu.DisplayName}}</span>
+</li>
+
+  
+    <!-- <li *ngIf="menu.id == 109 && _commonService.isInternalUser" nz-menu-item [nzMatchRouter]="true" (click)="sidebarservice.openHandler(menu.index)"
+    class="sidemenu_border" routerLink="/{{menu.name}}" [title]="_commonService.isSidebarCollapsed ? menu.DisplayName : ''">
+    <i nz-icon [nzType]="menu.nzicon"></i>
+    <span>{{menu.DisplayName}}</span>
+  </li> -->
+  
+  
+    <!-- <li *ngIf="menu.id == 109 && _commonService.isInternalUser" nz-menu-item [nzMatchRouter]="true" (click)="sidebarservice.openHandler(menu.index)"
+    class="sidemenu_border" routerLink="/{{menu.name}}" [title]="_commonService.isSidebarCollapsed ? menu.DisplayName : ''">
+    <i nz-icon [nzType]="menu.nzicon"></i>
+    <span>{{menu.DisplayName}}</span>
+  </li> -->
+
+  
+<!-- <li *ngIf="menu.id == 110 && _commonService.isInternalUser" nz-menu-item [nzMatchRouter]="true" (click)="sidebarservice.openHandler(menu.index)"
+  class="sidemenu_border" routerLink="/{{menu.name}}" [title]="_commonService.isSidebarCollapsed ? menu.DisplayName : ''">
+  <i nz-icon [nzType]="menu.nzicon"></i>
+  <span>{{menu.DisplayName}}</span>
+</li> -->
+  
+  
+      </ng-container>
+    </ul>
+  </div>

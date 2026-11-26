@@ -1,0 +1,560 @@
+openapi: 3.0.3
+info:
+  title: MaxSurvey IFS - OpenAPI 3.0
+  description: _MaxSurvey IFS Third-Party API documentation_
+  version: 6.0.0.0
+servers:
+  - url: https://stg.maxsurvey-api.ienergy.halliburton.com/api/v3
+    description: Stage Server
+tags:
+  - name: wells
+    description: Details of third-party well
+  - name: ifs
+    description: Operations about IFS surveys
+paths:
+  /wells/getthirdpartyallwellsforuser:
+    get:
+      tags:
+        - wells
+      summary: Get the existing third-Party Well
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  _messages:
+                    type: array
+                    items:
+                      type: string
+                    example: []
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ThirdPartyWell'
+                    example: []
+                  success:
+                    type: boolean
+                    example: true
+            application/xml:
+              schema:
+                type: object
+                properties:
+                  _messages:
+                    type: array
+                    items:
+                      type: string
+                    example: []
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ThirdPartyWell'
+                    example: []
+                  success:
+                    type: boolean
+                    example: true
+        '401':
+          description: Unauthorized
+      security:
+        - api_key: []
+  /wells/getthirdpartywellforuser/{wellId}:
+    get:
+      tags:
+        - wells
+      summary: Get the existing third-Party Well
+      parameters:
+        - name: wellId
+          in: path
+          description: >-
+            ID of third-party well that needs to be fetched to get parsed
+            surveys
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  _messages:
+                    type: array
+                    items:
+                      type: string
+                    example: []
+                  data:
+                    $ref: '#/components/schemas/ThirdPartyWell'
+                  success:
+                    type: boolean
+                    example: true
+            application/xml:
+              schema:
+                type: object
+                properties:
+                  _messages:
+                    type: array
+                    items:
+                      type: string
+                    example: []
+                  data:
+                    $ref: '#/components/schemas/ThirdPartyWell'
+                  success:
+                    type: boolean
+                    example: true
+        '401':
+          description: Unauthorized
+      security:
+        - api_key: []
+  /wells/getthirdpartyifsresult/{wellId}:
+    get:
+      tags:
+        - wells
+      summary: Get the IFS run/session information for a third-party well
+      parameters:
+        - name: wellId
+          in: path
+          description: ID of third-party well that needs to be fetched to get IFS results
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  _messages:
+                    type: array
+                    items:
+                      type: string
+                    example: []
+                  data:
+                    $ref: '#/components/schemas/ThirdPartyIfsResult'
+                  success:
+                    type: boolean
+                    example: true
+            application/xml:
+              schema:
+                type: object
+                properties:
+                  _messages:
+                    type: array
+                    items:
+                      type: string
+                    example: []
+                  data:
+                    $ref: '#/components/schemas/ThirdPartyIfsResult'
+                  success:
+                    type: boolean
+                    example: true
+        '400':
+          description: Invalid ID supplied
+        '401':
+          description: Unauthorized
+        '404':
+          description: Well not found
+      security:
+        - api_key: []
+  /SurveyImporter/ParseIfsSurveys/{wellId}:
+    post:
+      tags:
+        - ifs
+      summary: To get the parsed IFS surveys from an uploaded Excel file
+      description: >-
+        The response's wellId, runId and importGridData can be copied
+        as-is into the SubmitIfsSurveys request body.
+      parameters:
+        - name: wellId
+          in: path
+          description: >-
+            ID of third-party well that needs to be fetched to get parsed
+            surveys
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                DemoFile.xlsx:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  _messages:
+                    type: array
+                    items:
+                      type: string
+                    example: []
+                  data:
+                    $ref: '#/components/schemas/ParsedExcelDataResult'
+                  success:
+                    type: boolean
+                    example: true
+            application/xml:
+              schema:
+                type: object
+                properties:
+                  _messages:
+                    type: array
+                    items:
+                      type: string
+                    example: []
+                  data:
+                    $ref: '#/components/schemas/ParsedExcelDataResult'
+                  success:
+                    type: boolean
+                    example: true
+        '400':
+          description: Invalid ID supplied
+        '401':
+          description: Unauthorized
+        '404':
+          description: Well not found
+      security:
+        - api_key: []
+  /Ifs/SubmitIfsSurveys:
+    post:
+      tags:
+        - ifs
+      summary: To submit the parsed IFS surveys for processing
+      description: >-
+        Accepts the wellId, runId and importGridData copied directly from
+        the ParseIfsSurveys response.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IfsSubmitSurveysRequest'
+          application/xml:
+            schema:
+              $ref: '#/components/schemas/IfsSubmitSurveysRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/IfsSubmitSurveysRequest'
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  _messages:
+                    type: array
+                    items:
+                      type: string
+                    example: []
+                  success:
+                    type: boolean
+                    example: true
+        '400':
+          description: Invalid ID supplied
+        '404':
+          description: Well or run not found
+      security:
+        - api_key: []
+components:
+  schemas:
+    ThirdPartyWell:
+      type: object
+      properties:
+        headers:
+          type: string
+          enum:
+            - Northing
+            - Easting
+            - Elevation
+        id:
+          type: string
+          format: uuid
+          example: 00000000-0000-0000-0000-000000000000
+        rig:
+          type: string
+          example: null
+        status:
+          type: string
+          example: PreSpud
+        company:
+          type: string
+          example: null
+        latitude:
+          type: string
+          example: 12.97
+        customer:
+          type: string
+          example: null
+        wellName:
+          type: string
+          example: Well Name
+        longitude:
+          type: string
+          example: 77.59
+        unitSystem:
+          type: string
+          example: English
+        northReference:
+          type: string
+          example: Grid
+        easting:
+          type: number
+          format: double
+          example: 0
+        northing:
+          type: number
+          format: double
+          example: 0
+        elevation:
+          type: number
+          format: double
+          example: 0
+        totalCorrection:
+          type: number
+          format: double
+          example: 0
+        rawSurveys:
+          type: object
+          properties:
+            columns:
+              type: array
+              items:
+                type: string
+              example: []
+            rows:
+              type: array
+              items:
+                $ref: '#/components/schemas/SurveyRow'
+        correctedDefinitiveSurveys:
+          type: object
+          properties:
+            columns:
+              type: array
+              items:
+                type: string
+              example: []
+            rows:
+              type: array
+              items:
+                $ref: '#/components/schemas/SurveyRow'
+      xml:
+        name: thirdPartyWell
+    ThirdPartyIfsRunOption:
+      type: object
+      properties:
+        runId:
+          type: string
+          format: uuid
+          example: 00000000-0000-0000-0000-000000000000
+        runNumber:
+          type: string
+          example: '1'
+        serialNumber:
+          type: string
+          example: SN-12345
+        sessionId:
+          type: string
+          format: uuid
+          example: 00000000-0000-0000-0000-000000000000
+      xml:
+        name: thirdPartyIfsRunOption
+    ThirdPartyIfsResult:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 00000000-0000-0000-0000-000000000000
+        wellName:
+          type: string
+          example: Well Name
+        insiteWellId:
+          type: string
+          example: null
+        unitSystem:
+          type: string
+          example: English
+        depthUnit:
+          type: string
+          example: ft
+        runs:
+          type: array
+          items:
+            $ref: '#/components/schemas/ThirdPartyIfsRunOption'
+        selectedRunId:
+          type: string
+          format: uuid
+          example: 00000000-0000-0000-0000-000000000000
+        selectedRunNumber:
+          type: string
+          example: '1'
+        selectedSerialNumber:
+          type: string
+          example: SN-12345
+        ifsInputs:
+          type: object
+          properties:
+            columns:
+              type: array
+              items:
+                type: string
+              example: []
+            rows:
+              type: array
+              items:
+                $ref: '#/components/schemas/SurveyRow'
+        ifsResults:
+          type: object
+          properties:
+            columns:
+              type: array
+              items:
+                type: string
+              example: []
+            rows:
+              type: array
+              items:
+                $ref: '#/components/schemas/SurveyRow'
+      xml:
+        name: thirdPartyIfsResult
+    SurveyRow:
+      type: object
+      properties:
+        values:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResultSurveyValue'
+      xml:
+        name: surveyRow
+    ParsedExcelDataResult:
+      type: object
+      properties:
+        importId:
+          type: string
+          format: uuid
+          example: 00000000-0000-0000-0000-000000000000
+        showPreview:
+          type: boolean
+          example: true
+        wellId:
+          type: string
+          format: uuid
+          example: 00000000-0000-0000-0000-000000000000
+        runId:
+          type: string
+          format: uuid
+          description: >-
+            The IFS run this parse resolved to. Copy this response's wellId,
+            runId and importGridData directly into the SubmitIfsSurveys
+            request body.
+          example: 00000000-0000-0000-0000-000000000000
+        importGridData:
+          $ref: '#/components/schemas/IfsImportGridData'
+        resultsGridData:
+          type: object
+          items:
+            $ref: '#/components/schemas/SurveyGrid'
+      xml:
+        name: parsedExcelDataResult
+    SurveyGrid:
+      type: object
+      properties:
+        columns:
+          type: array
+          items:
+            type: string
+          example: ''
+        rows:
+          type: array
+          items:
+            type: object
+      xml:
+        name: surveyGrid
+    ResultSurveyValue:
+      type: object
+      properties:
+        value:
+          type: object
+        toolTip:
+          type: string
+          example: ''
+        state:
+          type: string
+          enum:
+            - None
+            - Pass
+            - Warning
+            - Error
+      xml:
+        name: resultSurveyValue
+    IfsSubmitSurveysRequest:
+      type: object
+      properties:
+        wellId:
+          type: string
+          format: uuid
+          example: 00000000-0000-0000-0000-000000000000
+        runId:
+          type: string
+          format: uuid
+          example: 00000000-0000-0000-0000-000000000000
+        importGridData:
+          $ref: '#/components/schemas/IfsImportGridData'
+      xml:
+        name: ifsSubmitSurveysRequest
+    IfsImportGridData:
+      type: object
+      properties:
+        columns:
+          type: array
+          items:
+            type: string
+          example: []
+        rows:
+          type: array
+          items:
+            $ref: '#/components/schemas/IfsImportRow'
+      xml:
+        name: ifsImportGridData
+    IfsImportRow:
+      type: object
+      properties:
+        values:
+          type: array
+          items:
+            $ref: '#/components/schemas/IfsImportCell'
+      xml:
+        name: ifsImportRow
+    IfsImportCell:
+      type: object
+      properties:
+        value:
+          type: object
+        state:
+          type: integer
+          format: int32
+          description: 'Raw ImportState value: 0=None, 1=Pass, 2=Warning, 3=Error'
+          example: 0
+      xml:
+        name: ifsImportCell
+  securitySchemes:
+    api_key:
+      type: apiKey
+      name: Authorization
+      in: header

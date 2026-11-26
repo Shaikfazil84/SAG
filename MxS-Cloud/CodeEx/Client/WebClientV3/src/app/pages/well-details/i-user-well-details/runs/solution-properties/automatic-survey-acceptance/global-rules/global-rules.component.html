@@ -1,0 +1,104 @@
+<div>
+    <span>Global Rules:</span>
+    <div class="original-table">
+        <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="24" [nzFrontPagination]="false"
+            [nzShowPagination]="false" [nzData]="_asaGlobalRuleService.globalRulesData"
+            [nzScroll]="{ x: '100%', y:'150px' }" [nzVirtualForTrackBy]="trackByIndex"
+            (nzQueryParams)="sortTableData($event, '_asaGlobalRuleService.globalRulesData')" nzSize="small"
+            nzTableLayout="fixed">
+            <thead>
+                <tr class="table-row">
+                    <th [style.width.px]="50" [style.min-width.px]="50">Sl.No</th>
+                    <ng-container *ngFor="let header of _asaGlobalRuleService.globalRuleHeaders; let i = index">
+                        <th *ngIf="header.Visible" class="table-column" nz-resizable nzBounds="window" nzPreview
+                            [nzWidth]="header.ColumnWidth"
+                            (nzResizeEnd)="onResizeGlobalRule($event, header.FriendlyName)"
+                            [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth"
+                            nzColumnKey="{{header.columnKey}}" [nzSortFn]="true" nzEllipsis>
+                            {{ header.FriendlyName }}
+                            <span *ngIf="header.UnitName !== '' ">({{ header.UnitName }})</span>
+                            <nz-resize-handle nzDirection="right">
+                                <div class="right-wrap">
+                                    <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                                </div>
+                            </nz-resize-handle>
+                        </th>
+                    </ng-container>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-template nz-virtual-scroll let-well let-index="index">
+                    <tr class="table-row">
+                        <td [style.width.px]="50" [style.min-width.px]="50" [title]="index + 1">
+                            {{ index + 1 }}
+                        </td>
+                        <ng-container
+                            *ngFor="let header of _asaGlobalRuleService.globalRuleHeaders;let iHeader = index">
+                            <td nzEllipsis class="table-column" *ngIf="header.Variable === 'SelectRule'"
+                                [title]="getVariableValue(well, header.Variable, header.EnumName, header.SubName, header.DecimalFormat)|| ''"
+                                [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth">
+                                <label nz-checkbox (nzCheckedChange)="onRuleSelectionChange($event, well)">
+                                </label>
+                            </td>
+                            <td nzEllipsis class="table-column" *ngIf="header.Variable !== 'SelectRule'"
+                                [title]="getVariableValue(well, header.Variable, header.EnumName, header.SubName, header.DecimalFormat)|| ''"
+                                [style.width.px]="header.ColumnWidth" [style.min-width.px]="header.ColumnWidth">
+                                {{ getVariableValue(well, header.Variable, header.EnumName, header.SubName,
+                                header.DecimalFormat) }}
+                            </td>
+                        </ng-container>
+                    </tr>
+                </ng-template>
+            </tbody>
+        </nz-table>
+    </div>
+</div>
+
+<div style="margin:15px 0px;">
+    <span>Precondition Rules</span>
+    <div class="original-table">
+        <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="24"
+            (nzQueryParams)="sortTableData($event, '_asaGlobalRuleService.preconditionRules')"
+            [nzFrontPagination]="false" [nzShowPagination]="false" [nzData]="_asaGlobalRuleService.preconditionRules"
+            [nzScroll]="{ x: '100%', y:'150px' }" nzSize="small" nzTableLayout="fixed"
+            [nzVirtualForTrackBy]="trackByIndex">
+            <thead>
+                <tr class="table-row">
+                    <th [style.width.px]="50" [style.min-width.px]="50">Sl.No</th>
+                    <ng-container *ngFor="let header of _asaGlobalRuleService.preConditionRuleHeaders; let i = index">
+                        <th *ngIf="header.Visible" class="table-column" nzColumnKey="{{header.columnKey}}"
+                            [nzSortFn]="true" nzEllipsis nz-resizable nzBounds="window" nzPreview
+                            [nzWidth]="header.ColumnWidth" [style.width.px]="header.ColumnWidth"
+                            [style.min-width.px]="header.ColumnWidth"
+                            (nzResizeEnd)="onResizePreRule($event, header.FriendlyName)">
+                            {{ header.FriendlyName }}
+                            <span *ngIf="header.UnitName !== '' ">({{ header.UnitName }})</span>
+                            <nz-resize-handle nzDirection="right">
+                                <div class="right-wrap">
+                                    <span class="right" nz-icon nzType="more" nzTheme="outline"></span>
+                                </div>
+                            </nz-resize-handle>
+                        </th>
+                    </ng-container>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-template nz-virtual-scroll let-preconditionData let-index="index">
+                    <tr class="table-row">
+                        <td nzEllipsis [style.width.px]="50" [style.min-width.px]="50" [title]="index + 1">
+                            {{ index + 1 }}
+                        </td>
+                        <ng-container
+                            *ngFor="let header of _asaGlobalRuleService.preConditionRuleHeaders;let iHeader = index">
+                            <td [title]="getPreconditionData(preconditionData,header.Variable, header.EnumName)|| ''"
+                                nzEllipsis class="table-column" [style.width.px]="header.ColumnWidth"
+                                [style.min-width.px]="header.ColumnWidth">
+                                {{ getPreconditionData(preconditionData, header.Variable, header.EnumName) }}
+                            </td>
+                        </ng-container>
+                    </tr>
+                </ng-template>
+            </tbody>
+        </nz-table>
+    </div>
+</div>

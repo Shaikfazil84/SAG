@@ -1,0 +1,48 @@
+<!-- Loading state while Okta processes the callback -->
+<div class="callback-container" *ngIf="isLoading">
+  <nz-spin nzSimple [nzSize]="'large'"></nz-spin>
+  <h2>Signing in...</h2>
+</div>
+
+<!-- Error state with Request Access form -->
+<div class="callback-container" *ngIf="hasError && !requestSubmitted">
+  <nz-result
+    nzStatus="warning"
+    nzTitle="Access Required"
+    nzSubTitle="You are not currently assigned to the MaxSurvey application.">
+    <div nz-result-extra>
+      <div class="request-access-form">
+        <p class="form-description">
+          Enter your Halliburton email below to request access. An administrator will review and approve your request.
+        </p>
+        <div class="form-row">
+          <nz-input-group>
+            <input nz-input
+              placeholder="yourname@halliburton.com"
+              [(ngModel)]="email"
+              (keyup.enter)="submitAccessRequest()"
+              [disabled]="isSubmitting" />
+          </nz-input-group>
+          <button nz-button nzType="primary"
+            (click)="submitAccessRequest()"
+            [nzLoading]="isSubmitting">
+            Request Access
+          </button>
+        </div>
+        <div class="error-text" *ngIf="emailError">{{ emailError }}</div>
+      </div>
+    </div>
+  </nz-result>
+</div>
+
+<!-- Success state after request submitted -->
+<div class="callback-container" *ngIf="requestSubmitted">
+  <nz-result
+    nzStatus="success"
+    nzTitle="Access Request Submitted"
+    nzSubTitle="Your request has been sent to the MaxSurvey administrators. You will be able to sign in once your request is approved.">
+    <div nz-result-extra>
+      <button nz-button nzType="primary" (click)="oktaAuth.signOut()">Return to Login</button>
+    </div>
+  </nz-result>
+</div>

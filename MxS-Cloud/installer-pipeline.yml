@@ -1,0 +1,17 @@
+trigger: none
+#  branches:
+#     include:
+#     - master 
+#     - Release/*
+
+variables:
+  MxSSetupPath: $(Build.SourcesDirectory)\Installer\
+  mxs_agentex_setup: \\sds-storage\Teams\MxS-Cloud\AgentExSetup\$(Build.SourceBranchName)
+  Major: 6
+  Minor: 2
+  Patch: 0
+  # Build: 1
+name: $(major).$(minor).$(patch)$(Rev:.r)
+# name: $(Major).$(Minor).$(Patch).$(Build)
+extends:
+  template: Installer/template/MxS-pipeline.yaml

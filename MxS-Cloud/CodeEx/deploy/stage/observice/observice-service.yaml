@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: observice
+  name: observice
+spec:
+  internalTrafficPolicy: Cluster
+  ports:
+  - port: 80
+    protocol: TCP
+    targetPort: 52330
+  selector:
+    app: observice
+  sessionAffinity: None
+  type: ClusterIP

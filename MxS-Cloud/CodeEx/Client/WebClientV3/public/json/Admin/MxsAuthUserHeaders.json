@@ -1,0 +1,62 @@
+[
+  {
+    "Id": 1,
+    "FriendlyName": "S.No",
+    "Visible": true,
+    "Variable": "SerialNumber",
+    "EnumName": "",
+    "UnitName": "",
+    "DecimalFormat": "",
+    "ColumnWidth": 80,
+    "columnKey": "SerialNumber",
+    "Order": 1
+  },
+  {
+    "Id": 2,
+    "FriendlyName": "Email",
+    "Visible": true,
+    "Variable": "EmailId",
+    "EnumName": "",
+    "UnitName": "",
+    "DecimalFormat": "",
+    "ColumnWidth": 250,
+    "columnKey": "EmailId",
+    "Order": 2
+  },
+  {
+    "Id": 3,
+    "FriendlyName": "Name",
+    "Visible": true,
+    "Variable": "DisplayName", 
+    "EnumName": "",
+    "UnitName": "",
+    "DecimalFormat": "",
+    "ColumnWidth": 200,
+    "columnKey": "DisplayName",
+    "Order": 3
+  },
+  {
+    "Id": 4,
+    "FriendlyName": "Auth Role",
+    "Visible": true,
+    "Variable": "AuthRole",
+    "EnumName": "",
+    "UnitName": "",
+    "DecimalFormat": "",
+    "ColumnWidth": 120,
+    "columnKey": "AuthRole",
+    "Order": 4
+  },
+  {
+    "Id": 5,
+    "FriendlyName": "Action",
+    "Visible": true,
+    "Variable": "Action",
+    "EnumName": "",
+    "UnitName": "",
+    "DecimalFormat": "",
+    "ColumnWidth": 150,
+    "columnKey": "action",
+    "Order": 5
+  }
+]

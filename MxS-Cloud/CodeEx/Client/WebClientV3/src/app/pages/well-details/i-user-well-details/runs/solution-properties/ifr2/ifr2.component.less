@@ -1,0 +1,40 @@
+.heading{
+    padding: 3px 5px;
+    margin-bottom: 10px;
+}
+
+.ifr2Disabled {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.cal-values {
+    padding: 5px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.warning-message {
+    font-weight: 700;
+    color: #ff4d4f;
+    margin-top: 4px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.distance-warning {
+    input {
+        border-color: #ff4d4f !important;
+        background-color: #fff2f0;
+    }
+    
+    &:hover input {
+        border-color: #ff7875 !important;
+    }
+    
+    &:focus-within input {
+        border-color: #ff4d4f !important;
+        box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2);
+    }
+}

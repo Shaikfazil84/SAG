@@ -1,0 +1,322 @@
+stages:
+- stage: build_backend
+  jobs:
+  - job: build_backend_job
+    pool:
+      #name: 'VSC'
+      vmImage: 'windows-latest'
+    steps:
+    - checkout: self
+
+    - task: NuGetToolInstaller@1
+      displayName: 'NuGet Install'
+      inputs:
+        versionSpec:
+
+    - task: NuGetCommand@2
+      displayName: 'NuGet Restore'
+      continueOnError: true
+      inputs:
+        command: 'restore'
+        restoreSolution: '**/*.sln'
+        feedsToUse: 'select'
+
+    - task: UseDotNet@2
+      displayName: 'sdk Install'
+      inputs:
+        packageType: 'sdk'
+        version: '7.x'
+
+    - task: Assembly-Info-NetFramework@3
+      inputs:
+        Path: '$(Build.SourcesDirectory)'
+        FileNames: |
+          **/AssemblyInfo.cs
+          **/AssemblyInfo.vb
+        InsertAttributes: false
+        FileEncoding: 'auto'
+        WriteBOM: false
+        VersionNumber: '$(Build.BuildNumber)'
+        FileVersionNumber: '$(Build.BuildNumber)'
+        LogLevel: 'verbose'
+        FailOnWarning: false
+        DisableTelemetry: false
+
+    - task: Assembly-Info-NetCore@2
+      inputs:
+        Path: '$(Build.SourcesDirectory)'
+        FileNames: '**/*.csproj'
+        InsertAttributes: true
+        FileEncoding: 'auto'
+        WriteBOM: false
+        VersionNumber: '$(Build.BuildNumber)'
+        FileVersionNumber: '$(Build.BuildNumber)'
+        LogLevel: 'verbose'
+        FailOnWarning: false
+        DisableTelemetry: false
+    - task: PowerShell@2
+      displayName: 'Publish Processor via dotnet'
+      inputs:
+        targetType: 'inline'
+        script: |
+          $projectPath = "$(Build.SourcesDirectory)/CodeEx/Server/Processor/Sperry.MxS.Processor.Server.sln"
+          Write-Host "Publishing project: $projectPath"
+          dotnet publish $projectPath -c Release -r win-x64 --self-contained true 
+    - task: MSBuild@1
+      displayName: 'Build DataProvider'
+      inputs:
+        solution: 'CodeEx/Server/DataProvider/Sperry.MxS.DataProvider.Server.sln'
+        platform: 'any cpu'
+        configuration: 'release'
+        clean: true
+        maximumCpuCount: true
+        msbuildArguments: /restore /property:langversion=latest
+
+    - task: MSBuild@1
+      displayName: 'Build Processor'
+      continueOnError: false
+      inputs:
+        solution: 'CodeEx/Server/Processor/Sperry.MxS.Processor.Server.sln'
+        platform: 'any cpu'
+        configuration: 'release'
+        clean: true
+        maximumCpuCount: true
+        msbuildArguments: /restore /property:langversion=latest
+
+    - task: MSBuild@1
+      displayName: 'Build Webapp'
+      inputs:
+        solution: 'CodeEx/Server/WebApp/Sperry.MxS.WebApp.Server.sln'
+        platform: 'any cpu'
+        configuration: 'release'
+        clean: true
+        maximumCpuCount: true
+        msbuildArguments: /restore /property:langversion=latest
+
+    - task: MSBuild@1
+      displayName: 'Build Launcher'
+      inputs:
+        solution: 'CodeEx/Server/Launcher/Sperry.MxS.Launcher/Sperry.MxS.Launcher.sln'
+        platform: 'any cpu'
+        configuration: 'release'
+        clean: true
+        maximumCpuCount: true
+        msbuildArguments: /restore /property:langversion=latest
+
+    - task: MSBuild@1
+      displayName: 'Build CoordSys'
+      inputs:
+        solution: 'CodeEx/Server/CoordSys/Sperry.MxS.CoordSys.Server.sln'
+        platform: 'x86'
+        configuration: 'release'
+        clean: true
+        maximumCpuCount: true
+        msbuildArguments: /restore /property:langversion=latest
+
+    - task: MSBuild@1
+      displayName: 'Build ObservatoryService'
+      inputs:
+        solution: 'CodeEx/Server/ObservatoryService/Sperry.MxS.ObservatoryService.Server.sln'
+        platform: 'any cpu'
+        configuration: 'release'
+        clean: true
+        maximumCpuCount: true
+        msbuildArguments: /restore /property:langversion=latest
+
+    - task: MSBuild@1
+      displayName: 'Build QueryInsite'
+      inputs:
+        solution: 'CodeEx/Server/QueryInsite/Sperry.MxS.QueryInsite.Server.sln'
+        platform: 'x86'
+        configuration: 'release'
+        clean: true
+        maximumCpuCount: true
+        msbuildArguments: /restore /property:langversion=latest
+    - task: MSBuild@1
+      displayName: 'Build TemplateManager'
+      inputs:
+        solution: 'CodeEx/Utilities/TemplateManager/TempManagerSol.sln'
+        platform: 'any cpu'
+        configuration: 'release'
+        clean: true
+        maximumCpuCount: true
+        msbuildArguments: /restore /property:langversion=latest
+    - task: CopyFiles@2
+      inputs:
+        SourceFolder: 'CodeEx/Server/Launcher/Sperry.MxS.Launcher/Sperry.MxS.Launcher/bin/Release'
+        Contents: '**'
+        TargetFolder: '$(Build.SourcesDirectory)/CodeEx/Server/WebApp/Sperry.MxS.WebApp.Server/bin/Release/net7.0'
+
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish DataProvider'
+      inputs:
+        PathtoPublish: '$(Build.SourcesDirectory)/CodeEx/Server/DataProvider/Sperry.MxS.DataProvider.Server/bin/Release/net7.0'
+        ArtifactName: 'DataProvider'
+        publishLocation: 'Container'
+
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish Processor'
+      inputs:
+        PathtoPublish: '$(Build.SourcesDirectory)/CodeEx/Server/Processor/Sperry.MxS.Processor.Server/bin/Release/net7.0'
+        ArtifactName: 'Processor'
+        publishLocation: 'Container'
+
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish Webapp'
+      inputs:
+        PathtoPublish: '$(Build.SourcesDirectory)/CodeEx/Server/WebApp/Sperry.MxS.WebApp.Server/bin/Release/net7.0'
+        ArtifactName: 'WebApp'
+        publishLocation: 'Container'
+
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish CoordSys'
+      inputs:
+        PathtoPublish: '$(Build.SourcesDirectory)/CodeEx/Server/CoordSys/Sperry.MxS.CoordSys.Server/bin/x86/Release/net472'
+        ArtifactName: 'CoordSys'
+        publishLocation: 'Container'
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish ObservatoryService'
+      inputs:
+        PathtoPublish: '$(Build.SourcesDirectory)/CodeEx/Server/ObservatoryService/Sperry.MxS.ObservatoryService.Server/bin/Release/net7.0'
+        ArtifactName: 'ObservatoryService'
+        publishLocation: 'Container'
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish CoordSys'
+      inputs:
+        PathtoPublish: '$(Build.SourcesDirectory)/CodeEx/Server/CoordSys/Sperry.MxS.CoordSys.Server/bin/x86/Release/net472'
+        ArtifactName: 'CoordSys'
+        publishLocation: 'Container'
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish QueryInsite'
+      inputs:
+        PathtoPublish: '$(Build.SourcesDirectory)/CodeEx/Server/QueryInsite/Sperry.MxS.QueryInsite.Server/bin/x86/Release/net472'
+        ArtifactName: 'QueryInsite'
+        publishLocation: 'Container'
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish TemplateManager'
+      inputs:
+        PathtoPublish: '$(Build.SourcesDirectory)/CodeEx/Utilities/TemplateManager/Sperry.TempMgr.App/bin/Release'
+        ArtifactName: 'TemplateManager'
+        publishLocation: 'Container'
+
+
+  - job: build_frontend_job
+    pool:
+      vmImage: 'ubuntu-latest'
+      demands:
+      - npm
+    steps:
+    - task: npmAuthenticate@0
+      inputs:
+        workingFile: 'CodeEx/Client/WebClientV3/.npmrc'
+        customEndpoint: 'MxS-Npm'
+    - task: NodeTool@0
+      displayName: 'Install Node.js'
+      inputs:
+        versionSpec: '18.19.x'
+
+    - script: |
+        echo "//pkgs.dev.azure.com/HAL-Sperry/_packaging/RTSUtilities/npm/registry/:_authToken=$(mxs-pat)" > $(Build.SourcesDirectory)/CodeEx/Client/WebClientV3/.npmrc        
+        echo "@hal-sperry-rts:registry=https://pkgs.dev.azure.com/HAL-Sperry/_packaging/RTSUtilities/npm/registry/" >> $(Build.SourcesDirectory)/CodeEx/Client/WebClientV3/.npmrc
+        cd $(Build.SourcesDirectory)/CodeEx/Client/WebClientV3
+        npm install --force
+      displayName: 'Authenticate and Install Dependencies'
+
+    - task: Npm@1
+      inputs:
+        command: 'custom'
+        workingDir: 'CodeEx/Client/WebClientV3'
+        customCommand: 'run build --configuration=rigsite'
+
+    - task: CopyFiles@2
+      enabled: false
+      inputs:
+        SourceFolder: 'CodeEx/Client/WebClientV3'
+        Contents: 'web.config'
+        TargetFolder: '$(Build.SourcesDirectory)/CodeEx/Client/WebClientV3/dist/base-template/browser'
+
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish wwwroot'
+      inputs:
+        PathtoPublish: '$(Build.SourcesDirectory)/CodeEx/Client/WebClientV3/dist/base-template/browser'
+        ArtifactName: 'wwwroot'
+        publishLocation: 'Container'
+
+- stage: build_installer
+  jobs:
+  - job: build_installer_job
+    pool:
+      name: 'VSC'
+      demands:
+        - Agent.Name -equals Az1VSCBuild03
+    steps:
+    - checkout: self
+      clean: true
+
+    - task: DownloadPipelineArtifact@2
+      inputs:
+        buildType: 'current'
+        targetPath: '$(Build.ArtifactStagingDirectory)'
+
+    - task: CopyFiles@2
+      inputs:
+        SourceFolder: '$(Build.ArtifactStagingDirectory)'
+        Contents: '**'
+        TargetFolder: 'C:/Installer/MxS/Sperry.MxS'
+        CleanTargetFolder: true
+
+    - task: PowerShell@2
+      displayName: 'Run ConfuserEx'
+      inputs:
+        targetType: 'inline'
+        script: |
+          Write-Host "Running ConfuserEx..."
+
+          $confuserPath = "C:/Program Files (x86)/ConfuserEx/Confuser.CLI.exe"
+          $confuserProj = "$(Build.SourcesDirectory)/PreEmptive-Config/protect.crproj"
+
+          if ((Test-Path $confuserPath) -and (Test-Path $confuserProj)) {
+              Write-Host "ConfuserEx found. Running project: $confuserProj"
+              & "$confuserPath" "$confuserProj" /n
+          } else {
+              Write-Error "ConfuserEx executable or project file not found."
+              exit 1
+          }
+
+
+    - task: PowerShell@2
+      displayName: 'Build MxS Installer'
+      inputs:
+        targetType: filePath
+        filePath: ./Installer/BuildInstaller.ps1
+        failOnStderr: true
+        workingDirectory: '$(Build.SourcesDirectory)'
+
+    - task: CopyFiles@2
+      displayName: 'Copy Installer to ArtifactsStaging'
+      inputs:
+        SourceFolder: '$(MxSSetupPath)'
+        Contents: |
+          MxS_Setup*.exe
+        TargetFolder: '$(Build.ArtifactStagingDirectory)/.'
+        CleanTargetFolder: true
+        OverWrite: true
+
+    - task: PublishBuildArtifacts@1
+      enabled: true
+      inputs:
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+        ArtifactName: 'MxSSetup'
+        publishLocation: 'Container'
+
+    # - task: PublishBuildArtifacts@1
+    #   enabled: true
+    #   continueOnError: true
+    #   displayName: 'Publish Artifacts:$(Build.BuildNumber)'
+    #   inputs:
+    #     ArtifactName: 'Build_$(Build.BuildNumber)'
+    #     publishLocation: 'FilePath'
+    #     TargetPath: '$(mxs_agentex_setup)'
+    #     Parallel: true
+    #     ParallelCount: 8
+    #     FileCopyOptions: '/IS /IT'
