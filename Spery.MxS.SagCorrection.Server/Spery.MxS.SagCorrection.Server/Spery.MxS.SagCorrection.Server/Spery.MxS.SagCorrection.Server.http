@@ -1,0 +1,58 @@
+@host = http://localhost:5000
+
+### Health check (reports process bitness; x64 required for Regulus)
+GET {{host}}/api/health
+Accept: application/json
+
+### Sag correction - Motor (self-contained, no MATLAB needed)
+POST {{host}}/api/sagcorrection/correct
+Content-Type: application/json
+
+{
+  "toolType": "MOTOR",
+  "rss": false,
+  "mudWeightPpg": 10.5,
+  "formationIndex": 1.0,
+  "surveyToBit": 45.0,
+  "usePseudoStabilizers": true,
+  "components": [
+    { "kind": "DrillCollar", "bitDistance": 0.0, "od": 6.75, "id": 2.25, "weight": 0.283, "material": "Steel", "youngsModulus": 28260000 },
+    { "kind": "Stabilizer", "bitDistance": 3.0, "od": 6.75, "id": 2.25, "gauge": 8.5, "blades": 3, "stabilizerType": "Stabilizer", "removable": true },
+    { "kind": "DrillCollar", "bitDistance": 30.0, "od": 6.75, "id": 2.25, "weight": 0.283, "material": "Steel", "youngsModulus": 28260000 }
+  ],
+  "holeSections": [
+    { "distance": 0.0, "gaugeInches": 8.5, "wob": 20000, "length": 500, "overgaugeInches": 0.0 }
+  ],
+  "stations": [
+    { "depth": 5000.0, "rawInclination": 30.0, "azimuth": 120.0, "toolface": 0.0, "surveySource": 1 },
+    { "depth": 5100.0, "rawInclination": 31.5, "azimuth": 121.0, "toolface": 0.0, "surveySource": 1 },
+    { "depth": 5200.0, "rawInclination": 33.0, "azimuth": 122.0, "toolface": 0.0, "surveySource": 1 }
+  ]
+}
+
+### Sag correction - Regulus (requires MATLAB Runtime R2023b + x64 process)
+POST {{host}}/api/sagcorrection/correct
+Content-Type: application/json
+
+{
+  "toolType": "REGULUS",
+  "rss": true,
+  "mudWeightPpg": 11.0,
+  "formationIndex": 1.0,
+  "surveyToBit": 50.0,
+  "ddeMode": "LinearV3",
+  "regulusActuatorForce": 2000.0,
+  "regulusActuatorPos": 12.0,
+  "components": [
+    { "kind": "DrillCollar", "bitDistance": 0.0, "od": 6.75, "id": 2.25, "weight": 0.283, "material": "Steel", "youngsModulus": 28260000 },
+    { "kind": "Stabilizer", "bitDistance": 3.0, "od": 6.75, "id": 2.25, "gauge": 8.5, "blades": 3, "stabilizerType": "Stabilizer", "removable": true },
+    { "kind": "DrillCollar", "bitDistance": 30.0, "od": 6.75, "id": 2.25, "weight": 0.283, "material": "Steel", "youngsModulus": 28260000 }
+  ],
+  "holeSections": [
+    { "distance": 0.0, "gaugeInches": 8.5, "wob": 25000, "length": 500, "overgaugeInches": 0.0 }
+  ],
+  "stations": [
+    { "depth": 6000.0, "rawInclination": 45.0, "azimuth": 200.0, "toolface": 0.0, "gpToolface": 0.0, "gpDeflection": 0.0, "surveySource": 1 },
+    { "depth": 6100.0, "rawInclination": 46.0, "azimuth": 201.0, "toolface": 0.0, "gpToolface": 0.0, "gpDeflection": 0.0, "surveySource": 1 }
+  ]
+}

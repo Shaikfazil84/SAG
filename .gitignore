@@ -1,0 +1,44 @@
+@'
+# Visual Studio
+.vs/
+*.suo
+*.user
+
+# Build outputs
+**/bin/
+**/obj/
+**/Debug/
+**/Release/
+
+# Node and Angular
+**/node_modules/
+**/dist/
+**/.angular/
+
+# Logs and temporary files
+*.log
+*.log.*
+*.tmp
+*.cache
+
+# Secrets
+.env
+.env.*
+!.env.example
+**/secrets.json
+**/appsettings.Development.json
+*.pfx
+*.key
+
+# Database backups
+*.bak
+*.mdf
+*.ldf
+
+# Docker backups
+*.vhdx
+*.tar
+
+# Test results
+**/TestResults/
+'@ | Set-Content -Path .gitignore -Encoding UTF8

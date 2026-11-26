@@ -1,0 +1,22 @@
+{
+  "toolType": "REGULUS",
+  "rss": true,
+  "mudWeightPpg": 11.0,
+  "formationIndex": 1.0,
+  "surveyToBit": 50.0,
+  "ddeMode": "LinearV3",
+  "regulusActuatorForce": 2000.0,
+  "regulusActuatorPos": 12.0,
+  "components": [
+    { "kind": "DrillCollar", "bitDistance": 0.0, "od": 6.75, "id": 2.25, "weight": 0.283, "material": "Steel", "youngsModulus": 28260000 },
+    { "kind": "Stabilizer", "bitDistance": 3.0, "od": 6.75, "id": 2.25, "gauge": 8.5, "blades": 3, "stabilizerType": "Stabilizer", "removable": true },
+    { "kind": "DrillCollar", "bitDistance": 30.0, "od": 6.75, "id": 2.25, "weight": 0.283, "material": "Steel", "youngsModulus": 28260000 }
+  ],
+  "holeSections": [
+    { "distance": 0.0, "gaugeInches": 8.5, "wob": 25000, "length": 500, "overgaugeInches": 0.0 }
+  ],
+  "stations": [
+    { "depth": 6000.0, "rawInclination": 45.0, "azimuth": 200.0, "toolface": 0.0, "gpToolface": 0.0, "gpDeflection": 0.0, "surveySource": 1 },
+    { "depth": 6100.0, "rawInclination": 46.0, "azimuth": 201.0, "toolface": 0.0, "gpToolface": 0.0, "gpDeflection": 0.0, "surveySource": 1 }
+  ]
+}

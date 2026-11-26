@@ -1,0 +1,21 @@
+{
+  "toolType": "MOTOR",
+  "rss": false,
+  "mudWeightPpg": 10.5,
+  "formationIndex": 1.0,
+  "surveyToBit": 45.0,
+  "usePseudoStabilizers": true,
+  "components": [
+    { "kind": "DrillCollar", "bitDistance": 0.0, "od": 6.75, "id": 2.25, "weight": 0.283, "material": "Steel", "youngsModulus": 28260000 },
+    { "kind": "Stabilizer", "bitDistance": 3.0, "od": 6.75, "id": 2.25, "gauge": 8.5, "blades": 3, "stabilizerType": "Stabilizer", "removable": true },
+    { "kind": "DrillCollar", "bitDistance": 30.0, "od": 6.75, "id": 2.25, "weight": 0.283, "material": "Steel", "youngsModulus": 28260000 }
+  ],
+  "holeSections": [
+    { "distance": 0.0, "gaugeInches": 8.5, "wob": 20000, "length": 500, "overgaugeInches": 0.0 }
+  ],
+  "stations": [
+    { "depth": 5000.0, "rawInclination": 30.0, "azimuth": 120.0, "toolface": 0.0, "surveySource": 1 },
+    { "depth": 5100.0, "rawInclination": 31.5, "azimuth": 121.0, "toolface": 0.0, "surveySource": 1 },
+    { "depth": 5200.0, "rawInclination": 33.0, "azimuth": 122.0, "toolface": 0.0, "surveySource": 1 }
+  ]
+}

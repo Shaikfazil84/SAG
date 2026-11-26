@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Spery.MxS.SagCorrection.Server/Spery.MxS.SagCorrection.Server.csproj" />
+  <Project Path="Spery.MxS.SagCorrection.PayloadClient/Spery.MxS.SagCorrection.PayloadClient.csproj" />
+  <Project Path="Spery.MxS.SagCorrection.InsiteClient/Spery.MxS.SagCorrection.InsiteClient.csproj" />
+  <Project Path="../../../SagCorrection/src/SagCorrection.Algorithm/SagCorrection.Algorithm.csproj" />
+</Solution>

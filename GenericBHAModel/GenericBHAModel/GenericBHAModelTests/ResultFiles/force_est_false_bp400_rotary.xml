@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Result xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <calcresult>NoSolution</calcresult>
+  <p />
+  <stabs>
+    <Stab>
+      <dfb>0</dfb>
+      <force>4508.9966735697026</force>
+      <type>STAB_Stabilizer</type>
+    </Stab>
+    <Stab>
+      <dfb>2.35</dfb>
+      <force>-5357.8968128754486</force>
+      <type>STAB_Stabilizer</type>
+    </Stab>
+    <Stab>
+      <dfb>43.6</dfb>
+      <force>401.44933102822017</force>
+      <type>STAB_Stabilizer</type>
+    </Stab>
+  </stabs>
+  <tangent>638.67266783706145</tangent>
+  <bitangle>0</bitangle>
+  <dls>0</dls>
+  <build>0</build>
+  <turn>0</turn>
+  <fi>0</fi>
+  <HousingForce>0</HousingForce>
+  <HousingContact>false</HousingContact>
+  <WallForce>0</WallForce>
+  <MandrelContact>false</MandrelContact>
+</Result>
