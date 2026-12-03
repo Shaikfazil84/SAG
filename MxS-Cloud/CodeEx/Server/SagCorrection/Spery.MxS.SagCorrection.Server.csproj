@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <!-- MATLAB/MWArray (Regulus force solver) only runs in an x64 process. -->
+    <PlatformTarget>x64</PlatformTarget>
+    <!-- SagCorrection.Algorithm is a nested project; don't let the server's default globs
+         compile its sources/obj files — it's consumed via ProjectReference below. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);SagCorrection.Algorithm\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore" Version="2.1.7" />
+    <PackageReference Include="Microsoft.AspNetCore.HttpsPolicy" Version="2.1.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.1.3" />
+    <!-- Last Swashbuckle line that supports ASP.NET Core 2.1. -->
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="5.6.3" />
+    <!-- Console sink so the library's Serilog log calls are visible. -->
+    <PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="SagCorrection.Algorithm\SagCorrection.Algorithm.csproj" />
+  </ItemGroup>
+
+</Project>

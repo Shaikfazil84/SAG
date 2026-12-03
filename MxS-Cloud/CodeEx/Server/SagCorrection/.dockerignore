@@ -1,0 +1,63 @@
+# ------------------------------------------------------------------------------
+# .dockerignore for SagCorrection
+#
+# Files and folders that match these patterns are NOT sent to the Docker build
+# context. This keeps the context small, speeds up builds, and keeps secrets
+# and local-only files out of the image.
+#
+# Notes:
+#   - "**/" matches the pattern at any depth (root and every sub-project).
+#   - Comments must be on their own line; inline comments are not supported.
+# ------------------------------------------------------------------------------
+
+# --- Source control and Docker metadata ---
+**/.dockerignore
+**/.git
+**/.gitignore
+
+# --- Local environment variables (may contain secrets) ---
+**/.env
+
+# --- IDE / editor settings (Eclipse, Visual Studio, VS Code) ---
+**/.classpath
+**/.project
+**/.settings
+**/.toolstarget
+**/.vs
+**/.vscode
+
+# --- Per-user and local tooling files ---
+# *.csproj.user / *.vbproj.user etc. - per-developer project settings
+**/*.*proj.user
+# Database designer files
+**/*.dbmdl
+# Jet/ESE database log files
+**/*.jfm
+# HTTP request scratch files used for local API testing
+**/*.http
+
+# --- Dev-space / Kubernetes / Helm config (not needed inside the image) ---
+**/azds.yaml
+**/charts
+
+# --- Build outputs ---
+# Local bin/obj folders are excluded so the image is built from source inside
+# the container, not from whatever was last built on the developer machine.
+**/bin
+**/obj
+
+# --- Docker files themselves ---
+# Docker reads the Dockerfile directly, so it doesn't need to be in the context.
+**/docker-compose*
+**/Dockerfile*
+
+# --- Dev-only secrets and values (must never end up in an image) ---
+**/secrets.dev.yaml
+**/values.dev.yaml
+
+# --- Test results ---
+**/TestResults
+
+# --- Repository docs (not needed at runtime) ---
+LICENSE
+README.md

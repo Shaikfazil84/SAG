@@ -1,3 +1,4 @@
 SagCorrection.Algorithm/SagCorrection.Algorithm/3rdParty/DDEModelv3.dll filter=lfs diff=lfs merge=lfs -text
 MxS-Cloud/CodeEx/Server/Core/Sperry.MxS.Core.Repository/SeedData/MagneticModel.sql filter=lfs diff=lfs merge=lfs -text
 MxS-Cloud/DataBase/Scripts/MagneticModel.sql filter=lfs diff=lfs merge=lfs -text
+MxS-Cloud/CodeEx/Server/SagCorrection/SagCorrection.Algorithm/3rdParty/DDEModelv3.dll filter=lfs diff=lfs merge=lfs -text
